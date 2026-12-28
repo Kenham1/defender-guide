@@ -9,7 +9,7 @@ const LINKS = [
   { route: 'values', label: 'Verified values', note: 'Stage 7' },
   { route: 'log', label: 'Service log', note: 'Stage 7' },
   { route: 'backup', label: 'Backup: export and import', note: 'Stage 7' },
-  { route: 'glossary', label: 'Glossary', note: 'Stage 4' }
+  { route: 'glossary', label: 'Glossary', note: 'Plain-English meanings of workshop words' }
 ];
 
 export default {

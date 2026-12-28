@@ -1,0 +1,850 @@
+{
+  "schema": "glossary/1",
+  "terms": [
+    {
+      "id": "lift-pump",
+      "term": "Lift pump",
+      "means": "A small mechanical pump bolted to the side of the engine. It pulls diesel from the tank and pushes it through the fuel filter to the injection pump. It has a small hand lever for pumping fuel through with the engine stopped.",
+      "also": [
+        "fuel lift pump",
+        "feed pump"
+      ],
+      "see": [
+        "priming-lever",
+        "injection-pump",
+        "diaphragm"
+      ]
+    },
+    {
+      "id": "priming-lever",
+      "term": "Priming lever",
+      "means": "The small hand lever on the lift pump. Working it up and down pumps fuel by hand.",
+      "also": [
+        "hand primer",
+        "primer lever"
+      ],
+      "see": [
+        "lift-pump",
+        "prime"
+      ]
+    },
+    {
+      "id": "prime",
+      "term": "Prime",
+      "means": "To fill a pump, pipe or filter with fuel so that it can work. An empty one is full of air and cannot pump.",
+      "also": [
+        "priming"
+      ],
+      "see": [
+        "bleed"
+      ]
+    },
+    {
+      "id": "bleed",
+      "term": "Bleed",
+      "means": "To let trapped air out of a system that should be full of liquid, such as the fuel system, the brakes or the clutch. You open a small screw or joint and push liquid through until it comes out with no bubbles.",
+      "also": [
+        "bleeding"
+      ],
+      "see": [
+        "bleed-screw",
+        "prime"
+      ]
+    },
+    {
+      "id": "bleed-screw",
+      "term": "Bleed screw",
+      "means": "A small screw or nipple at a high point, made to be loosened so that air can be let out. On the fuel filter head it is the small screw on its own, with no pipe attached.",
+      "also": [
+        "bleed nipple"
+      ],
+      "see": [
+        "bleed"
+      ]
+    },
+    {
+      "id": "injection-pump",
+      "term": "Injection pump",
+      "means": "The large pump on the engine, driven by the timing gears. It measures out each tiny shot of diesel and sends it to the injectors at very high pressure. It is a precision part. It cannot be rebuilt at the roadside.",
+      "also": [
+        "fuel injection pump",
+        "FIP",
+        "Bosch pump"
+      ],
+      "see": [
+        "injector",
+        "stop-solenoid",
+        "lift-pump"
+      ]
+    },
+    {
+      "id": "injector",
+      "term": "Injector",
+      "means": "One per cylinder, screwed into the cylinder head. It sprays the shot of diesel into the cylinder as a fine mist.",
+      "see": [
+        "injection-pump",
+        "injector-pipe",
+        "leak-off-pipe"
+      ]
+    },
+    {
+      "id": "injector-pipe",
+      "term": "Injector pipe",
+      "means": "One of the four thin steel pipes from the injection pump to the injectors. They carry fuel at very high pressure. Never put a hand near a loosened one while the engine is turning.",
+      "also": [
+        "high-pressure pipe"
+      ],
+      "see": [
+        "injector",
+        "union"
+      ]
+    },
+    {
+      "id": "leak-off-pipe",
+      "term": "Leak-off pipe",
+      "means": "Short, thin rubber pipes that link the tops of the injectors and carry spare fuel back. They harden and crack with age.",
+      "also": [
+        "spill pipe",
+        "spill rail"
+      ],
+      "see": [
+        "injector"
+      ]
+    },
+    {
+      "id": "stop-solenoid",
+      "term": "Stop solenoid",
+      "means": "An electric valve screwed into the injection pump. With the ignition on it opens and lets fuel in. With the ignition off it shuts, and that is what stops the engine.",
+      "also": [
+        "fuel cut-off solenoid"
+      ],
+      "see": [
+        "injection-pump",
+        "solenoid"
+      ]
+    },
+    {
+      "id": "solenoid",
+      "term": "Solenoid",
+      "means": "An electric coil that pulls a metal plunger when it is powered. Used as a switch or a valve. It usually clicks when it works.",
+      "see": [
+        "stop-solenoid"
+      ]
+    },
+    {
+      "id": "fuel-filter",
+      "term": "Fuel filter",
+      "means": "A throwaway canister that traps dirt and water before the fuel reaches the injection pump. It screws onto the filter head.",
+      "also": [
+        "filter element",
+        "filter canister"
+      ],
+      "see": [
+        "filter-head",
+        "drain-tap"
+      ]
+    },
+    {
+      "id": "filter-head",
+      "term": "Filter head",
+      "means": "The metal block, bolted to the vehicle, that the fuel filter screws onto. The fuel pipes and the bleed screw are on it. It stays on the vehicle when the filter is changed.",
+      "see": [
+        "fuel-filter",
+        "bleed-screw"
+      ]
+    },
+    {
+      "id": "drain-tap",
+      "term": "Drain tap",
+      "means": "A small tap or plug at the bottom of the fuel filter for letting out the water that collects there.",
+      "also": [
+        "drain plug",
+        "water drain"
+      ],
+      "see": [
+        "fuel-filter",
+        "sedimenter"
+      ]
+    },
+    {
+      "id": "sedimenter",
+      "term": "Sedimenter",
+      "means": "A bowl in the fuel pipe between the tank and the lift pump that lets water and heavy dirt settle out. Not every vehicle has one.",
+      "also": [
+        "water separator"
+      ],
+      "see": [
+        "drain-tap"
+      ]
+    },
+    {
+      "id": "banjo",
+      "term": "Banjo bolt",
+      "means": "A hollow bolt that passes through a ring-shaped pipe end. Fuel or fluid flows through the bolt into the ring. There is a sealing washer on each side of the ring, and both must go back.",
+      "also": [
+        "banjo union",
+        "banjo fitting"
+      ],
+      "see": [
+        "sealing-washer",
+        "union"
+      ]
+    },
+    {
+      "id": "union",
+      "term": "Union",
+      "means": "A joint where a pipe is fixed to a part with a nut or a bolt, made so that it can be undone.",
+      "also": [
+        "pipe nut",
+        "pipe union"
+      ],
+      "see": [
+        "banjo"
+      ]
+    },
+    {
+      "id": "suction-side",
+      "term": "Suction side",
+      "means": "The part of the fuel line between the tank and the lift pump, where fuel is being pulled, not pushed. A bad joint here lets air in and stays dry, so it is hard to spot.",
+      "see": [
+        "lift-pump",
+        "air-leak"
+      ]
+    },
+    {
+      "id": "air-leak",
+      "term": "Air leak",
+      "means": "A joint that lets air be drawn into the fuel line. The engine becomes hard to start, hunts at idle, or stops.",
+      "also": [
+        "drawing air"
+      ],
+      "see": [
+        "suction-side",
+        "hunting"
+      ]
+    },
+    {
+      "id": "glow-plug",
+      "term": "Glow plug",
+      "means": "A small electric heater in each cylinder that warms the air for a cold start. A diesel has no spark plugs.",
+      "also": [
+        "heater plug"
+      ]
+    },
+    {
+      "id": "crank",
+      "term": "Crank",
+      "means": "To turn the engine over with the starter motor. \"It cranks but will not fire\" means the starter turns the engine but the engine does not run.",
+      "also": [
+        "cranking",
+        "turn over"
+      ],
+      "see": [
+        "fire"
+      ]
+    },
+    {
+      "id": "fire",
+      "term": "Fire",
+      "means": "The engine fires when the fuel starts to burn and the engine begins to run under its own power.",
+      "also": [
+        "catch",
+        "start"
+      ],
+      "see": [
+        "crank"
+      ]
+    },
+    {
+      "id": "idle",
+      "term": "Idle",
+      "means": "The engine running at its slowest steady speed, with your foot off the accelerator.",
+      "also": [
+        "tickover"
+      ],
+      "see": [
+        "hunting"
+      ]
+    },
+    {
+      "id": "hunting",
+      "term": "Hunting",
+      "means": "Engine speed that rises and falls by itself at idle. Often a sign of air in the fuel.",
+      "also": [
+        "surging"
+      ],
+      "see": [
+        "idle",
+        "air-leak"
+      ]
+    },
+    {
+      "id": "sump",
+      "term": "Sump",
+      "means": "The oil pan bolted under the engine. The engine oil sits in it when the engine is stopped.",
+      "also": [
+        "oil pan"
+      ],
+      "see": [
+        "dipstick"
+      ]
+    },
+    {
+      "id": "dipstick",
+      "term": "Dipstick",
+      "means": "The metal rod you pull out to read the engine oil level. The oil should be between the two marks.",
+      "see": [
+        "sump"
+      ]
+    },
+    {
+      "id": "diaphragm",
+      "term": "Diaphragm",
+      "means": "A flexible sheet inside a pump that moves up and down to move the liquid. In the lift pump it also keeps the diesel apart from the engine oil.",
+      "see": [
+        "lift-pump"
+      ]
+    },
+    {
+      "id": "camshaft",
+      "term": "Camshaft",
+      "means": "A shaft inside the engine with egg-shaped bumps (cams) on it. As it turns, the bumps push the valves open, and one of them works the lift pump.",
+      "also": [
+        "cam"
+      ],
+      "see": [
+        "lift-pump"
+      ]
+    },
+    {
+      "id": "crank-pulley",
+      "term": "Crankshaft pulley",
+      "means": "The large pulley low down at the front of the engine. Turning the bolt in its centre with a socket turns the whole engine by hand.",
+      "also": [
+        "crank pulley",
+        "bottom pulley"
+      ],
+      "see": [
+        "crank"
+      ]
+    },
+    {
+      "id": "zeus-gears",
+      "term": "Zeus timing gears",
+      "means": "A set of gears fitted to this vehicle in place of the standard rubber timing belt. They drive the camshaft and the injection pump from the crankshaft, run in engine oil, and have no belt to change.",
+      "also": [
+        "timing gear conversion"
+      ],
+      "see": [
+        "timing-belt",
+        "injection-pump"
+      ]
+    },
+    {
+      "id": "timing-belt",
+      "term": "Timing belt",
+      "means": "On a standard 300Tdi, the toothed rubber belt that drives the camshaft and the injection pump. Not fitted to this vehicle, which has Zeus timing gears.",
+      "also": [
+        "cam belt"
+      ],
+      "see": [
+        "zeus-gears"
+      ]
+    },
+    {
+      "id": "aux-belt",
+      "term": "Auxiliary belt",
+      "means": "The long ribbed belt on the front of the engine that drives the alternator, the water pump and the power steering pump.",
+      "also": [
+        "serpentine belt",
+        "fan belt",
+        "drive belt"
+      ]
+    },
+    {
+      "id": "turbo",
+      "term": "Turbo",
+      "means": "A pump driven by the exhaust gas that pushes extra air into the engine for more power.",
+      "also": [
+        "turbocharger"
+      ],
+      "see": [
+        "boost",
+        "intercooler"
+      ]
+    },
+    {
+      "id": "boost",
+      "term": "Boost",
+      "means": "The extra air pressure the turbo makes in the inlet. A split hose lets it escape, which gives low power and black smoke.",
+      "also": [
+        "boost pressure"
+      ],
+      "see": [
+        "turbo",
+        "intercooler"
+      ]
+    },
+    {
+      "id": "intercooler",
+      "term": "Intercooler",
+      "means": "A radiator for air. It cools the air from the turbo before it enters the engine.",
+      "see": [
+        "turbo",
+        "boost"
+      ]
+    },
+    {
+      "id": "viscous-fan",
+      "term": "Viscous fan",
+      "means": "The engine cooling fan and its coupling. The coupling lets the fan spin slowly when the engine is cool and grips harder as the engine gets hot.",
+      "also": [
+        "viscous coupling",
+        "fan clutch"
+      ]
+    },
+    {
+      "id": "seized",
+      "term": "Seized",
+      "means": "Stuck solid by rust or dirt, so that it will not turn with normal force.",
+      "also": [
+        "frozen",
+        "stuck"
+      ],
+      "see": [
+        "penetrating-spray",
+        "rounded"
+      ]
+    },
+    {
+      "id": "rounded",
+      "term": "Rounded",
+      "means": "A nut or bolt head whose corners have been worn off by a slipping tool, so that a spanner no longer grips it.",
+      "also": [
+        "rounded off"
+      ],
+      "see": [
+        "six-point",
+        "bolt-extractor"
+      ]
+    },
+    {
+      "id": "sheared",
+      "term": "Sheared",
+      "means": "Snapped off. A sheared bolt leaves its threaded part stuck in the hole.",
+      "also": [
+        "snapped"
+      ],
+      "see": [
+        "seized"
+      ]
+    },
+    {
+      "id": "cross-thread",
+      "term": "Cross-thread",
+      "means": "To start a bolt or filter crooked, so that it cuts across the thread instead of following it. It goes tight very early and feels gritty. Stop, undo it and start again by hand.",
+      "also": [
+        "cross-threaded"
+      ],
+      "see": [
+        "stripped"
+      ]
+    },
+    {
+      "id": "stripped",
+      "term": "Stripped thread",
+      "means": "A thread that has been torn out, so the bolt turns but never goes tight.",
+      "see": [
+        "cross-thread"
+      ]
+    },
+    {
+      "id": "nip-up",
+      "term": "Nip up",
+      "means": "To tighten a small amount past the point where it stops turning freely. Firm, not forced.",
+      "also": [
+        "nip",
+        "snug"
+      ],
+      "see": [
+        "torque"
+      ]
+    },
+    {
+      "id": "finger-tight",
+      "term": "Finger tight",
+      "means": "As tight as your fingers alone can turn it, with no tool.",
+      "also": [
+        "hand tight"
+      ],
+      "see": [
+        "nip-up"
+      ]
+    },
+    {
+      "id": "torque",
+      "term": "Torque",
+      "means": "How hard a nut or bolt is tightened, measured with a torque wrench. Every torque figure in this guide is UNVERIFIED until you enter it from your manual.",
+      "also": [
+        "tightening torque"
+      ],
+      "see": [
+        "unverified",
+        "torque-wrench"
+      ]
+    },
+    {
+      "id": "torque-wrench",
+      "term": "Torque wrench",
+      "means": "A wrench that clicks or shows a reading when a set tightness is reached.",
+      "see": [
+        "torque"
+      ]
+    },
+    {
+      "id": "six-point",
+      "term": "Six-point socket",
+      "means": "A socket with six flat sides inside. It grips the flats of a nut, so it is far less likely to round it off than a twelve-point socket or an open spanner.",
+      "also": [
+        "hex socket"
+      ],
+      "see": [
+        "rounded",
+        "ring-spanner"
+      ]
+    },
+    {
+      "id": "ring-spanner",
+      "term": "Ring spanner",
+      "means": "A spanner whose end is a closed ring that goes right round the nut. It grips better than the open end.",
+      "also": [
+        "ring end"
+      ],
+      "see": [
+        "six-point"
+      ]
+    },
+    {
+      "id": "strap-wrench",
+      "term": "Strap wrench",
+      "means": "A handle with a strap or band that tightens round a smooth round object, such as a filter canister, to turn it.",
+      "also": [
+        "filter wrench"
+      ],
+      "see": [
+        "fuel-filter"
+      ]
+    },
+    {
+      "id": "breaker-bar",
+      "term": "Breaker bar",
+      "means": "A long, strong bar that takes a socket, used to undo very tight fasteners.",
+      "also": [
+        "knuckle bar"
+      ],
+      "see": [
+        "seized"
+      ]
+    },
+    {
+      "id": "bolt-extractor",
+      "term": "Bolt extractor",
+      "means": "A special socket with spiral teeth inside. It is hammered onto a rounded nut or bolt head and bites as you turn.",
+      "also": [
+        "extractor socket"
+      ],
+      "see": [
+        "rounded"
+      ]
+    },
+    {
+      "id": "penetrating-spray",
+      "term": "Penetrating spray",
+      "means": "A thin oil in a spray can that creeps into rusted threads and helps to free them. It needs time to work.",
+      "also": [
+        "penetrating oil",
+        "releasing fluid"
+      ],
+      "see": [
+        "seized"
+      ]
+    },
+    {
+      "id": "sealing-washer",
+      "term": "Sealing washer",
+      "means": "A soft washer, often copper or aluminium, that is squashed to make a joint leak-proof. One that is lost or fitted twice makes the joint leak.",
+      "also": [
+        "copper washer",
+        "crush washer"
+      ],
+      "see": [
+        "banjo"
+      ]
+    },
+    {
+      "id": "o-ring",
+      "term": "O-ring",
+      "means": "A rubber ring that sits in a groove and seals a joint when it is squeezed.",
+      "also": [
+        "rubber seal",
+        "sealing ring"
+      ],
+      "see": [
+        "gasket"
+      ]
+    },
+    {
+      "id": "gasket",
+      "term": "Gasket",
+      "means": "A shaped sheet of soft material clamped between two metal faces to seal them.",
+      "see": [
+        "o-ring"
+      ]
+    },
+    {
+      "id": "ptfe-tape",
+      "term": "PTFE tape",
+      "means": "Thin white tape wound onto a thread to help it seal. Bits of it must never get into the fuel or the brake fluid.",
+      "also": [
+        "thread tape",
+        "plumber's tape"
+      ]
+    },
+    {
+      "id": "chock",
+      "term": "Chock",
+      "means": "A wedge, rock or block put tight against a wheel to stop the vehicle rolling.",
+      "also": [
+        "wheel chock"
+      ],
+      "see": [
+        "axle-stand"
+      ]
+    },
+    {
+      "id": "axle-stand",
+      "term": "Axle stand",
+      "means": "A strong adjustable stand that holds the vehicle up once it has been jacked. Never go under a vehicle held only by a jack.",
+      "also": [
+        "jack stand"
+      ],
+      "see": [
+        "chock"
+      ]
+    },
+    {
+      "id": "preload",
+      "term": "Preload",
+      "means": "A small squeeze put on a bearing when it is set up, so that it runs with no slack.",
+      "also": [
+        "bearing preload"
+      ],
+      "see": [
+        "end-float"
+      ]
+    },
+    {
+      "id": "end-float",
+      "term": "End-float",
+      "means": "The small amount a shaft or hub can move in and out along its length.",
+      "also": [
+        "end play"
+      ],
+      "see": [
+        "preload",
+        "free-play"
+      ]
+    },
+    {
+      "id": "free-play",
+      "term": "Free play",
+      "means": "The distance a pedal or lever moves before it starts to do anything.",
+      "also": [
+        "slack"
+      ],
+      "see": [
+        "end-float"
+      ]
+    },
+    {
+      "id": "clearance",
+      "term": "Clearance",
+      "means": "A small measured gap between two parts.",
+      "also": [
+        "gap"
+      ]
+    },
+    {
+      "id": "dot4",
+      "term": "DOT 4",
+      "means": "A grade of brake fluid, also used in the clutch. It lifts paint, harms eyes and skin, and takes in water from the air, so keep the bottle sealed.",
+      "also": [
+        "brake fluid",
+        "clutch fluid"
+      ],
+      "see": [
+        "master-cylinder",
+        "slave-cylinder"
+      ]
+    },
+    {
+      "id": "master-cylinder",
+      "term": "Master cylinder",
+      "means": "The cylinder worked by the pedal. It pushes fluid down the pipe when you press the pedal. The brakes have one and the clutch has one.",
+      "see": [
+        "slave-cylinder",
+        "dot4"
+      ]
+    },
+    {
+      "id": "slave-cylinder",
+      "term": "Slave cylinder",
+      "means": "The cylinder at the far end of the clutch pipe, on the gearbox bell housing. Fluid from the master cylinder pushes its rod out, and the rod moves the clutch fork.",
+      "see": [
+        "master-cylinder",
+        "clutch-fork"
+      ]
+    },
+    {
+      "id": "clutch-fork",
+      "term": "Clutch fork",
+      "means": "The lever inside the bell housing that the slave cylinder pushes. It presses on the clutch to release it.",
+      "also": [
+        "release fork",
+        "release lever"
+      ],
+      "see": [
+        "slave-cylinder"
+      ]
+    },
+    {
+      "id": "r380",
+      "term": "R380",
+      "means": "The five-speed main gearbox fitted to this vehicle.",
+      "also": [
+        "gearbox",
+        "main gearbox"
+      ],
+      "see": [
+        "lt230"
+      ]
+    },
+    {
+      "id": "lt230",
+      "term": "LT230",
+      "means": "The transfer box bolted behind the gearbox. It gives high and low range, drives both propshafts, and contains the centre differential and its lock.",
+      "also": [
+        "transfer box",
+        "transfer case"
+      ],
+      "see": [
+        "r380",
+        "propshaft"
+      ]
+    },
+    {
+      "id": "salisbury",
+      "term": "Salisbury axle",
+      "means": "The heavy-duty rear axle fitted to this vehicle. It has a large round cover on the back of the differential.",
+      "see": [
+        "propshaft"
+      ]
+    },
+    {
+      "id": "propshaft",
+      "term": "Propshaft",
+      "means": "A shaft that carries the drive from the transfer box to an axle. There is one to the front and one to the rear.",
+      "also": [
+        "prop shaft",
+        "drive shaft"
+      ],
+      "see": [
+        "uj",
+        "lt230"
+      ]
+    },
+    {
+      "id": "uj",
+      "term": "UJ",
+      "means": "Universal joint. The cross-shaped joint at each end of a propshaft that lets it bend as the axle moves.",
+      "also": [
+        "universal joint",
+        "Hooke joint"
+      ],
+      "see": [
+        "propshaft"
+      ]
+    },
+    {
+      "id": "swivel-housing",
+      "term": "Swivel housing",
+      "means": "The ball-shaped housing at each end of the front axle that turns with the steering.",
+      "also": [
+        "swivel hub",
+        "swivel pin housing",
+        "chrome ball"
+      ]
+    },
+    {
+      "id": "hub",
+      "term": "Hub",
+      "means": "The part the wheel bolts to. It turns on two bearings.",
+      "also": [
+        "wheel hub"
+      ],
+      "see": [
+        "end-float"
+      ]
+    },
+    {
+      "id": "unverified",
+      "term": "UNVERIFIED",
+      "means": "A figure this guide does not give because it has not been checked. Look it up in your workshop manual. Once you type it into Verified values it shows everywhere as VERIFIED.",
+      "see": [
+        "verified",
+        "check-against-manual"
+      ]
+    },
+    {
+      "id": "verified",
+      "term": "VERIFIED (my manual)",
+      "means": "A figure you have typed in yourself from your own workshop manual.",
+      "see": [
+        "unverified"
+      ]
+    },
+    {
+      "id": "check-against-manual",
+      "term": "CHECK AGAINST MANUAL",
+      "means": "A mark on a step, test or piece of stuck help that was written from general knowledge and may not match this vehicle exactly. Read the manual section it names before you rely on it.",
+      "see": [
+        "unverified"
+      ]
+    },
+    {
+      "id": "bush-mode",
+      "term": "Bush mode",
+      "means": "Shows the minimum-tool, temporary repair that gets you moving. Every bush repair is temporary and must be redone properly.",
+      "also": [
+        "bush fix",
+        "bush option"
+      ],
+      "see": [
+        "workshop-mode"
+      ]
+    },
+    {
+      "id": "workshop-mode",
+      "term": "Workshop mode",
+      "means": "Shows the full, correct repair, with the right parts and tools, and what to tell a garage.",
+      "see": [
+        "bush-mode"
+      ]
+    },
+    {
+      "id": "quick-test",
+      "term": "Quick test",
+      "means": "A short check that shows whether one possible cause is the real one, before you take anything apart."
+    }
+  ]
+}

@@ -12,7 +12,7 @@
 */
 
 import { validate } from './validate.js';
-import { SCHEMAS } from './schema.js';
+import { SCHEMAS, STUCK_OPTIONS } from './schema.js';
 
 export const TOKEN = /\[\[([^\[\]]+)\]\]/g;
 
@@ -89,6 +89,8 @@ export function buildKnowledgeBase(files) {
     inventory: new Map(),
     inventorySource: '',
     status: new Map(),
+    glossary: new Map(),
+    stuckGeneral: null,
     vehicle: null,
     files: { listed: files.length, used: 0 }
   };
@@ -109,6 +111,35 @@ export function buildKnowledgeBase(files) {
   const inInventory = (name, where, label, list) => {
     for (const itemId of list || []) {
       if (!kb.inventory.has(itemId)) error(name, `${where}${label} names "${itemId}", which is not in content/inventory.json`);
+    }
+  };
+
+  /* Stuck branches. "links" collects the "see" links, which are checked once everything is loaded. */
+  const links = [];
+  const checkStuck = (name, where, stuck, own) => {
+    if (!stuck) return;
+    for (const option of STUCK_OPTIONS) {
+      const titles = new Set();
+      (stuck[option] || []).forEach((branch, i) => {
+        const at = `${where}stuck "${option}" branch ${i + 1}`;
+        if (titles.has(branch.title)) error(name, `${at}: the title "${branch.title}" is used twice in this list`);
+        titles.add(branch.title);
+        if (branch.for && !kb.inventory.has(branch.for)) error(name, `${at}: "for" names "${branch.for}", which is not in content/inventory.json`);
+        for (const itemId of branch.needs || []) {
+          if (!kb.inventory.has(itemId)) error(name, `${at}: "needs" names "${itemId}", which is not in content/inventory.json`);
+        }
+        if (branch.for && (branch.needs || []).includes(branch.for)) error(name, `${at}: "needs" includes "${branch.for}", the very thing this branch is meant to replace`);
+        if (branch.kind === 'bush' && !branch.limits) error(name, `${at}: a "bush" branch must have "limits": how long it lasts and how far and how fast it is safe to go`);
+        if (branch.kind === 'stop' && !branch.unsafe) error(name, `${at}: a "stop" branch must have "unsafe": why carrying on is unsafe or causes damage`);
+        if (branch.kind === 'check' && !branch.see) warn(name, `${at}: a "check" branch usually has "see", a link to the fault, cause or job to look at next`);
+        if (branch.see) {
+          const see = branch.see;
+          if (!see.fault && !see.job) error(name, `${at}: "see" must name a "fault" or a "job"`);
+          if (see.cause && !see.fault) error(name, `${at}: "see" has a "cause" but no "fault"`);
+          if (see.step && !see.job) error(name, `${at}: "see" has a "step" but no "job"`);
+          links.push({ name, at, see, own });
+        }
+      });
     }
   };
 
@@ -170,7 +201,31 @@ export function buildKnowledgeBase(files) {
     } else if (kind === 'vehicle/1') {
       kb.vehicle = data;
       kb.files.used += 1;
+    } else if (kind === 'glossary/1') {
+      for (const term of data.terms) {
+        if (kb.glossary.has(term.id)) { error(name, `glossary id "${term.id}" is used twice`); continue; }
+        kb.glossary.set(term.id, term);
+      }
+      for (const term of data.terms) {
+        for (const other of term.see || []) {
+          if (!data.terms.some((t) => t.id === other)) warn(name, `term "${term.id}": "see" names "${other}", which is not in the glossary`);
+        }
+      }
+      kb.files.used += 1;
     }
+  }
+
+  /* Pass 1b: the general stuck help. It names tools, so it is read after the carried list. */
+  for (const { name, kind, data } of good) {
+    if (kind === 'glossary/1') lintText(data, name);
+    if (kind !== 'stuck/1') continue;
+    if (kb.stuckGeneral) { error(name, 'general stuck help is already loaded from another file'); continue; }
+    const errorsBefore = problems.filter((p) => p.level === 'error').length;
+    checkStuck(name, 'general ', data.general, {});
+    lintText(data, name);
+    if (problems.filter((p) => p.level === 'error').length > errorsBefore) continue;
+    kb.stuckGeneral = { file: name, cannotHelp: data.cannotHelp, general: data.general };
+    kb.files.used += 1;
   }
 
   /* Pass 2: faults, checked against the reference lists. */
@@ -206,6 +261,7 @@ export function buildKnowledgeBase(files) {
           if (!kb.inventory.has(itemId)) error(name, `${where}: ${label} names "${itemId}", which is not in content/inventory.json`);
         }
       }
+      checkStuck(name, `${where}: `, cause.stuck, { fault: fault.id });
       if (cause.fieldFix === 'no' && cause.bush) {
         warn(name, `${where}: "fieldFix" is "no" but a bush fix is given. Use "temporary" if the bush fix gets you moving`);
       }
@@ -259,10 +315,12 @@ export function buildKnowledgeBase(files) {
     }
     const listed = new Set([...job.tools, ...job.parts, ...job.consumables]);
     const stepIds = new Set();
+    checkStuck(name, 'job ', job.stuck, { job: job.id, steps: job.steps });
     job.steps.forEach((step, i) => {
       const where = `step ${i + 1} ("${step.id}")`;
       if (stepIds.has(step.id)) error(name, `${where}: this id is used twice in the file`);
       stepIds.add(step.id);
+      checkStuck(name, `${where}: `, step.stuck, { job: job.id, steps: job.steps });
       for (const itemId of step.needs || []) {
         if (!kb.inventory.has(itemId)) error(name, `${where}: "needs" names "${itemId}", which is not in content/inventory.json`);
         else if (!listed.has(itemId)) error(name, `${where}: "needs" names "${itemId}", but it is not in the job's tools, parts or consumables list`);
@@ -279,6 +337,17 @@ export function buildKnowledgeBase(files) {
         }
       }
     });
+
+    /* Every tool, part and consumable the job lists should have a branch saying what to do without it. */
+    const covered = new Set();
+    for (const stuck of [job.stuck, ...job.steps.map((step) => step.stuck)]) {
+      for (const option of STUCK_OPTIONS) for (const branch of (stuck && stuck[option]) || []) if (branch.for) covered.add(branch.for);
+    }
+    for (const itemId of listed) {
+      if (kb.inventory.has(itemId) && !covered.has(itemId)) {
+        warn(name, `no stuck branch says what to do without "${itemId}". Add a branch with "for": "${itemId}" to the step that uses it, or to the job's own "stuck" list`);
+      }
+    }
 
     lintText(job, name);
 
@@ -308,6 +377,29 @@ export function buildKnowledgeBase(files) {
       warn(job.file, `no entry for "job/${job.id}" in content/status.json. It is treated as "general knowledge - needs my review"`);
     }
   }
+  /* "see" links in stuck branches. A link into a file that is loaded must be exact.
+     A link to a fault or job that is not written yet is only a note. */
+  for (const { name, at, see, own } of links) {
+    if (see.fault) {
+      const target = kb.faults.get(see.fault);
+      if (!target) {
+        if (own.fault === see.fault) continue; // its own file was left out for another reason
+        warn(name, `${at}: links to fault "${see.fault}", which is not written yet`);
+      } else if (see.cause && !target.causes.some((c) => c.id === see.cause)) {
+        error(name, `${at}: links to cause "${see.cause}", which is not in fault "${see.fault}"`);
+      }
+    }
+    if (see.job) {
+      const steps = own.job === see.job ? own.steps : (kb.jobs.get(see.job) || {}).steps;
+      if (!steps) warn(name, `${at}: links to job "${see.job}", which is not written yet`);
+      else if (see.step && !steps.some((step) => step.id === see.step)) {
+        error(name, `${at}: links to step "${see.step}", which is not in job "${see.job}"`);
+      }
+    }
+  }
+  if (!kb.stuckGeneral) warn('content/index.json', 'no general stuck help is loaded (content/stuck.json). Stuck screens then only show what each step has of its own');
+  if (!kb.glossary.size) warn('content/index.json', 'no glossary is loaded (content/glossary.json)');
+
   const usedDrawings = new Set();
   for (const job of kb.jobs.values()) for (const step of job.steps) if (step.diagram) usedDrawings.add(step.diagram.id);
   for (const drawing of kb.diagrams.values()) {

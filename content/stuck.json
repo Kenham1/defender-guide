@@ -1,0 +1,286 @@
+{
+  "schema": "stuck/1",
+  "_readme": "General stuck help. These show under every step and every quick test, after the help written for that step. \"notFor\" hides a branch for those systems. See docs/CONTENT-FORMAT.md.",
+  "cannotHelp": "This guide has nothing more written for this problem. It only holds pre-written answers and cannot work out a new one. Stop here. Make the vehicle safe, write down what you found, and get a mechanic, or ask for advice when you next have signal.",
+  "general": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "Use the adjustable spanner",
+        "needs": [
+          "adjustable-spanner"
+        ],
+        "steps": [
+          "Close the jaws tight on the flats of the nut or bolt, with no rock.",
+          "Turn so that the pull is taken by the fixed jaw, not the moving one.",
+          "Pull steadily. If the spanner starts to slip, stop at once and tighten the jaws again."
+        ],
+        "risk": "An adjustable spanner rounds off small, soft or very tight fasteners. Do not use it on brake pipe nuts, injector pipe nuts or bleed screws."
+      },
+      {
+        "kind": "substitute",
+        "title": "Use a socket in place of a spanner, or a spanner in place of a socket",
+        "steps": [
+          "A six-point socket grips better than an open spanner, so use one wherever it will reach.",
+          "Where a socket will not reach, use the ring end of a spanner, not the open end.",
+          "Check the fit before you pull: it should go on fully and not rock."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "Use pliers, only on something you are about to replace",
+        "needs": [
+          "pliers-large"
+        ],
+        "steps": [
+          "Grip as close to the base of the fastener as you can.",
+          "Squeeze hard and turn in short movements.",
+          "Throw the fastener away afterwards and fit a new one."
+        ],
+        "risk": "Pliers chew the flats off. After that no spanner will fit."
+      },
+      {
+        "kind": "method",
+        "title": "Borrow the tool",
+        "steps": [
+          "Ask other travellers, a lodge workshop, a farm, or a roadside mechanic in the next village. Most have basic spanners.",
+          "Take the old part or the fastener with you so that the size can be matched.",
+          "Leave the job closed up and safe while you go. Check what the step says about stopping here."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "Stop if the only tool you have is the wrong one",
+        "steps": [
+          "Do not carry on with a tool that slips or only half fits.",
+          "Put back anything you have loosened.",
+          "Write down the tool you need, and its size if you know it."
+        ],
+        "unsafe": "A rounded or broken fastener turns a simple job into one that needs a workshop. On brakes, steering, wheels and fuel pipes a damaged fastener can also make the vehicle unsafe to drive."
+      }
+    ],
+    "seized": [
+      {
+        "kind": "method",
+        "title": "Clean it, and check the size and the direction",
+        "steps": [
+          "Brush or wipe the dirt and rust off the fastener and the thread that sticks out.",
+          "Try the next size down. A spanner that rocks is the wrong size.",
+          "Check which way undoes it. Looking at the head of a normal bolt, anticlockwise undoes it. Seen from behind or from below it looks the other way round.",
+          "Use a six-point socket or the ring end of a spanner, pushed fully on."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Soak it with penetrating spray and wait",
+        "needs": [
+          "wd40"
+        ],
+        "steps": [
+          "Spray where the thread goes in, not just on the head.",
+          "Tap the fastener a few times to help the spray creep in.",
+          "Wait. Ten minutes helps. An hour, with a second spray, helps more.",
+          "Try again, first a touch tighter, then undo."
+        ],
+        "risk": "Keep the spray off brake pads, brake discs, the clutch and drive belts. Wipe up any that lands on them."
+      },
+      {
+        "kind": "method",
+        "title": "Shock it loose",
+        "needs": [
+          "hammer"
+        ],
+        "steps": [
+          "Fit the spanner or socket fully on.",
+          "Give the end of the spanner a few sharp taps with the hammer in the undoing direction. A sharp tap breaks rust better than a slow pull.",
+          "Or tap the head of the bolt squarely a few times, then try the spanner again.",
+          "Try tightening it a hair first. That often breaks the grip."
+        ],
+        "risk": "Do not hammer on aluminium or plastic parts, on the injection pump, or on anything hollow or cast."
+      },
+      {
+        "kind": "method",
+        "title": "More leverage, applied slowly",
+        "needs": [
+          "breaker-bar",
+          "socket-set"
+        ],
+        "steps": [
+          "Use a six-point socket on the breaker bar, pushed fully on and held square.",
+          "Pull steadily. Do not jerk.",
+          "Feel what it does. A sudden crack and then free turning is good. A springy, stretchy feel means the bolt is twisting and is about to snap: stop."
+        ],
+        "risk": "Enough leverage will shear a rusted bolt. A sheared bolt is much harder to deal with than a tight one."
+      },
+      {
+        "kind": "method",
+        "title": "Rounded head: use a bolt extractor socket",
+        "needs": [
+          "bolt-extractors",
+          "hammer"
+        ],
+        "steps": [
+          "Pick the extractor socket that only just fails to slide on by hand.",
+          "Tap it on squarely with the hammer until it bites.",
+          "Undo slowly with a ratchet or the breaker bar.",
+          "Fit a new fastener. Never reuse a rounded one."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Heat the part around the thread",
+        "needs": [
+          "blow-torch"
+        ],
+        "steps": [
+          "Check all round and behind for fuel pipes, brake pipes, rubber hoses, wiring, seals and oily dirt. Move them, shield them, or do not use heat.",
+          "Put the fire extinguisher within reach.",
+          "Heat the nut, or the metal around a bolt, not the bolt itself. The aim is to make the outer part grow.",
+          "Try it while it is still hot. Wear gloves: it stays hot for a long time."
+        ],
+        "risk": "Heat ruins rubber seals, bushes and bearings near by, and takes the temper out of springs and high-strength bolts.",
+        "unsafe": "Never use a flame near the fuel system, the brake or clutch hydraulics, a tyre, an air bag spring, a shock absorber or the battery.",
+        "notFor": [
+          "fuel",
+          "brakes",
+          "clutch"
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "It has sheared off, or the thread has stripped",
+        "steps": [
+          "Stop. Do not try to drill it out unless you have done it before and have the right drills and extractors.",
+          "Look at what the fastener held. If it is one of several, check the others are tight.",
+          "Write down which fastener it is and where the break is: flush, standing proud, or below the surface."
+        ],
+        "unsafe": "A broken stud drilled off-centre scraps the part it is in. Whether the vehicle can be driven depends on what the fastener held: if it is part of the brakes, steering, suspension, wheels or a fuel joint, do not drive."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "method",
+        "title": "Look again under another name",
+        "steps": [
+          "Check the spares boxes and your written list again. The same part often goes by two names.",
+          "Check whether the part came in a kit: a gasket set or a seal kit holds many small parts.",
+          "Hold the old part against what you find. Do not go by the label alone."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Clean and refit the old part for now",
+        "steps": [
+          "Only if the old part still does its job and is not cracked, split or leaking.",
+          "Clean it and look at it closely in good light.",
+          "Refit it with care and finish the job.",
+          "Write down that it still needs changing."
+        ],
+        "risk": "A worn part put back will fail sooner than a new one. Check it more often than usual."
+      },
+      {
+        "kind": "method",
+        "title": "Find one locally",
+        "steps": [
+          "Take the old part with you as a pattern. Sizes and threads matter more than the name on the box.",
+          "Land Rover parts of this age are found in many larger African towns, and parts from other makes sometimes match in size.",
+          "Compare old and new side by side before you pay, and again before you fit."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "Do not fit a part that only nearly fits",
+        "steps": [
+          "Put the old part back if it is safe to do so, or leave the job closed up and safe.",
+          "Write down exactly what is needed."
+        ],
+        "unsafe": "A part with the wrong thread, size or rating can strip its thread, leak, or fail under load. On brakes, steering, fuel and wheels that can cause a crash or a fire."
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "Read the step again and check you are on the right part",
+        "steps": [
+          "Read \"What you should see\" and \"A mistake looks like\" on the step once more.",
+          "Check against the drawing, if the step has one, that you are working on the right part.",
+          "Go back one step and check that it really was finished."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Undo your last change and try once more",
+        "steps": [
+          "Put things back to how they were before this step.",
+          "Do the step again slowly, one line at a time.",
+          "If the result is the same twice, it is not a slip. Write down exactly what happens."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Start again from the symptoms",
+        "steps": [
+          "Open Diagnose and tap the symptoms you have now, not the ones you started with.",
+          "Answer the short questions. The list of causes re-orders itself.",
+          "Test the cause at the top of the list."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "You cannot tell what is wrong",
+        "steps": [
+          "Stop taking things apart.",
+          "Put back what you have removed, if you can do so correctly.",
+          "Write a note of what you did and what happened, in order."
+        ],
+        "unsafe": "Working on by guesswork usually adds a second fault to the first. Do not drive if the brakes, steering, wheels or a fuel joint have been disturbed and you are not sure they are right."
+      }
+    ],
+    "damage": [
+      {
+        "kind": "method",
+        "title": "Clean it and find exactly where it comes from",
+        "steps": [
+          "Wipe the whole area clean and dry.",
+          "Run the engine, or work the part, for a short time.",
+          "Look for the highest wet point. Fluid runs down and back, so the leak is at or above the top of the wet patch.",
+          "A strip of blue roll wrapped round a joint shows a slow leak as a wet spot."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Work out which fluid it is",
+        "steps": [
+          "Diesel: thin, oily, strong smell, slow to dry.",
+          "Engine oil: brown to black, slippery.",
+          "Gear and axle oil: thick, with a strong sharp smell.",
+          "Coolant: watery, coloured, sweet smell, leaves a crusty stain when dry.",
+          "Brake and clutch fluid: thin, clear to amber, not oily, lifts paint.",
+          "Plain water from the exhaust or a drain is normal."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "A weeping joint: check it is tight, once",
+        "steps": [
+          "Check the clip, nut or bolt with the right tool.",
+          "Nip it up a little. If it was loose, wipe dry and watch it.",
+          "If it was already tight, do not force it. The seal, washer or gasket is the problem, not the tightness."
+        ],
+        "risk": "Overtightening strips threads in aluminium, cracks plastic and crushes seals, which makes the leak worse."
+      },
+      {
+        "kind": "stop",
+        "title": "Do not drive with these",
+        "steps": [
+          "Fuel leaking onto or near the exhaust or the turbo.",
+          "Any loss of brake fluid, or a brake pedal that sinks.",
+          "A crack in a steering, suspension, axle or chassis part.",
+          "A wheel with play, a loose wheel nut that will not tighten, or a tyre with a cut in the side.",
+          "Coolant or oil pouring out, not just weeping."
+        ],
+        "unsafe": "Each of these can cause a fire, loss of brakes or steering, or a wrecked engine within a short distance. Stop where you are safe and get help."
+      }
+    ]
+  }
+}

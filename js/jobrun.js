@@ -13,14 +13,16 @@
     at          the step you were last on (0 = the first step)
     done        steps ticked off:  { "step-id": time }
     skipped     steps skipped because they do not apply: { "step-id": time }
-    stuck       notes you wrote when stuck: [{ step, text, at }]
+    stuck       notes you wrote when stuck: [{ step, option, text, at }]
+    tried       stuck options you marked as no good: { "step-id": { "option|title": "failed" } }
+    blocked     set when no pre-written help fitted: { step, option, at }  (null = not blocked)
     worked      "how do I know it worked" checks ticked: { "0": true }
 */
 
 export function emptyProgress(jobId) {
   return {
     jobId, startedAt: null, updatedAt: null, finishedAt: null,
-    safetyRead: false, have: {}, at: 0, done: {}, skipped: {}, stuck: [], worked: {}
+    safetyRead: false, have: {}, at: 0, done: {}, skipped: {}, stuck: [], worked: {}, tried: {}, blocked: null
   };
 }
 
@@ -45,6 +47,17 @@ export function normalise(job, saved) {
   for (const key of Object.keys(progress.worked)) {
     if (!(Number(key) >= 0 && Number(key) < job.worked.checks.length)) delete progress.worked[key];
   }
+  const tried = {};
+  if (isPlainObject(progress.tried)) {
+    for (const [id, marks] of Object.entries(progress.tried)) {
+      if (ids.has(id) && isPlainObject(marks)) tried[id] = { ...marks };
+    }
+  }
+  progress.tried = tried;
+  const blocked = progress.blocked;
+  progress.blocked = isPlainObject(blocked) && ids.has(blocked.step) && !progress.done[blocked.step] && !progress.skipped[blocked.step]
+    ? { step: blocked.step, option: String(blocked.option || ''), at: blocked.at || null }
+    : null;
   progress.at = clampIndex(job, progress.at);
   progress.safetyRead = progress.safetyRead === true;
   return progress;
@@ -107,6 +120,7 @@ export function tick(job, progress, index, now = Date.now()) {
   const step = job.steps[clampIndex(job, index)];
   progress.done[step.id] = now;
   delete progress.skipped[step.id];
+  if (progress.blocked && progress.blocked.step === step.id) progress.blocked = null; // you got past it
   return touch(progress, now);
 }
 
@@ -114,6 +128,7 @@ export function skip(job, progress, index, now = Date.now()) {
   const step = job.steps[clampIndex(job, index)];
   progress.skipped[step.id] = now;
   delete progress.done[step.id];
+  if (progress.blocked && progress.blocked.step === step.id) progress.blocked = null;
   return touch(progress, now);
 }
 
@@ -130,12 +145,48 @@ export function nextTarget(job, index) {
   return index + 1 < job.steps.length ? index + 1 : 'finish';
 }
 
-export function addStuckNote(job, progress, index, text, now = Date.now()) {
+export function addStuckNote(job, progress, index, text, now = Date.now(), option = '') {
   const clean = String(text || '').trim();
   if (!clean) return progress;
   const step = job.steps[clampIndex(job, index)];
-  progress.stuck.push({ step: step.id, text: clean, at: now });
+  progress.stuck.push({ step: step.id, option: option || '', text: clean, at: now });
   return touch(progress, now);
+}
+
+/* ---------- stuck: what you tried, and where you had to stop ---------- */
+
+/* The stuck options you marked as no good on one step: { "option|title": "failed" } */
+export function triedOn(job, progress, index) {
+  const step = job.steps[clampIndex(job, index)];
+  return progress.tried[step.id] || {};
+}
+
+export function setTried(job, progress, index, key, failed, now = Date.now()) {
+  const step = job.steps[clampIndex(job, index)];
+  const marks = { ...(progress.tried[step.id] || {}) };
+  if (failed) marks[key] = 'failed';
+  else delete marks[key];
+  if (Object.keys(marks).length) progress.tried[step.id] = marks;
+  else delete progress.tried[step.id];
+  return touch(progress, now);
+}
+
+/* No pre-written help fitted. The job is marked as stopped at this step until the step is ticked or skipped. */
+export function block(job, progress, index, option, now = Date.now()) {
+  const step = job.steps[clampIndex(job, index)];
+  progress.blocked = { step: step.id, option: option || '', at: now };
+  return touch(progress, now);
+}
+
+export function unblock(progress, now = Date.now()) {
+  progress.blocked = null;
+  progress.updatedAt = now;
+  return progress;
+}
+
+/* The step number (from 0) you are stopped at, or -1. */
+export function blockedIndex(job, progress) {
+  return progress.blocked ? job.steps.findIndex((step) => step.id === progress.blocked.step) : -1;
 }
 
 export function removeStuckNote(progress, at, now = Date.now()) {
@@ -222,5 +273,7 @@ export function statusLine(job, progress, formatDate = (ms) => new Date(ms).toDa
   if (!progress.startedAt) return 'Not started';
   const c = counts(job, progress);
   if (c.left === 0) return 'All steps ticked. Check that it worked';
+  const stopped = blockedIndex(job, progress);
+  if (stopped !== -1) return `Stopped at step ${stopped + 1} of ${c.total}: stuck`;
   return `Step ${clampIndex(job, progress.at) + 1} of ${c.total} · ${c.handled} ticked`;
 }

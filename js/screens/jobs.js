@@ -4,7 +4,8 @@
     #/jobs/<job>                before you start: safety, time, what you have with you
     #/jobs/<job>/steps          every step in one list, to jump about
     #/jobs/<job>/step/<n>       ONE step, with Back, Stuck and Done
-    #/jobs/<job>/stuck/<n>      stuck on step n
+    #/jobs/<job>/stuck/<n>      stuck on step n: what is the problem?
+    #/jobs/<job>/stuck/<n>/<p>  the pre-written ways forward for problem p
     #/jobs/<job>/finish         how do I know it worked
   The rules (ticking, skipping, resuming) are in js/jobrun.js.
   Progress is saved on the device after every tap (js/jobstore.js).
@@ -16,6 +17,8 @@ import { rich } from '../values.js';
 import { effort, statusTag, bushBlock, diagramBlock, DIFFICULTY, minutesText } from '../render.js';
 import * as run from '../jobrun.js';
 import { getProgress, saveProgress, clearProgress, allProgress } from '../jobstore.js';
+import { optionLabel } from '../stuck.js';
+import { explainBlock, explainClick, explainReveal, stuckMenu, stuckOption, stuckClick, allTried, resetStuckView } from '../stuckview.js';
 
 export const TOTAL_JOBS_PLANNED = 12;
 const KIND_HEADING = {
@@ -27,6 +30,7 @@ const KIND_HEADING = {
 };
 
 let confirmReset = false; // "Start again" needs two taps
+let noteDraft = '';        // a stuck note being typed, kept across redraws
 
 function lookups(kb, user) {
   return {
@@ -87,6 +91,7 @@ function renderMenu(kb, progressMap, errorCount) {
             <p class="hint">${esc(run.statusLine(job, progress, formatDate))}. Last worked on ${esc(formatDate(progress.updatedAt))}.</p>
             ${progressBar(c, 'Steps ticked')}
             <a class="btn" href="${target}">${open === -1 ? 'Check that it worked' : 'Resume at step ' + (run.clampIndex(job, progress.at) + 1)}</a>
+            ${run.blockedIndex(job, progress) !== -1 ? `<a class="btn btn-secondary" href="${jobHref(job, '/stuck/' + (run.blockedIndex(job, progress) + 1))}">Open the stuck help for step ${run.blockedIndex(job, progress) + 1}</a>` : ''}
           </section>`;
       }).join('')}` : ''}
 
@@ -151,7 +156,7 @@ function needsSummary(rows, job) {
       <section class="notice notice-bad">
         <p class="notice-title">You do not have ${missing.length === 1 ? 'this' : 'these'}</p>
         <ul class="plain-list">${missing.map((row) => `<li>${esc(row.name)}</li>`).join('')}</ul>
-        <p>A step that needs something you do not have warns you. ${job.bush ? 'A bush alternative is given further down.' : ''} Substitute tools and other ways round are added to the Stuck button in stage 4.</p>
+        <p>A step that needs something you do not have warns you. Tap Stuck on that step for substitute tools and other ways round. ${job.bush ? 'A bush alternative for the whole job is given further down.' : ''}</p>
       </section>` : ''}
     ${unanswered.length ? `<p class="hint">${unanswered.length} ${unanswered.length === 1 ? 'item is' : 'items are'} not answered yet. Tap Have or Don't have.</p>` : ''}`;
 }
@@ -342,6 +347,11 @@ function stepNumber(ctx, job) {
   return n - 1;
 }
 
+/* The wording of a step, for finding glossary words in it. */
+function stepTexts(step) {
+  return [step.title, ...step.do, step.expect, step.mistake, step.warning || '', step.bushNote || ''];
+}
+
 function renderStep(kb, user, job, progress, ctx) {
   const index = stepNumber(ctx, job);
   if (index === -1) {
@@ -395,7 +405,15 @@ function renderStep(kb, user, job, progress, ctx) {
       <section class="notice notice-bad">
         <p class="notice-title">You said you do not have</p>
         <ul class="plain-list">${missing.map((row) => `<li>${esc(row.name)}</li>`).join('')}</ul>
-        <p>Tap Stuck if you cannot do this step without ${missing.length === 1 ? 'it' : 'them'}.</p>
+        <p>Tap Stuck for substitutes and other ways to do this step.</p>
+        <a class="btn btn-small btn-secondary" href="${jobHref(job, '/stuck/' + (index + 1) + '/missing-tool')}">What can I use instead?</a>
+      </section>` : ''}
+
+    ${progress.blocked && progress.blocked.step === step.id ? `
+      <section class="notice notice-bad">
+        <p class="notice-title">You stopped here</p>
+        <p>None of the pre-written help fitted: ${esc(optionLabel(progress.blocked.option).toLowerCase())}. ${rich(kb, user, step.stuck.ifStop)}</p>
+        <a class="btn btn-small btn-secondary" href="${jobHref(job, '/stuck/' + (index + 1))}">Open the stuck help</a>
       </section>` : ''}
 
     ${diagramBlock(kb, user, step.diagram)}
@@ -406,6 +424,8 @@ function renderStep(kb, user, job, progress, ctx) {
       ${uses.length ? `<p class="hint">Uses: ${esc(uses.join(', '))}.</p>` : ''}
       ${step.checkManual ? '<p class="hint">CHECK AGAINST MANUAL: this step is written from general knowledge. Confirm it in your workshop manual before relying on it.</p>' : ''}
     </section>
+
+    ${explainBlock(kb, user, job.id + '/' + step.id, step.explain, stepTexts(step))}
 
     ${step.bushNote && ctx.state.mode === 'bush' ? `
       <section class="card">
@@ -451,7 +471,14 @@ function mountStep(screen, ctx, job, progress) {
     const next = run.nextTarget(job, index);
     ctx.navigate(next === 'finish' ? `jobs/${job.id}/finish` : `jobs/${job.id}/step/${next + 1}`);
   };
+  const step = job.steps[index];
   screen.addEventListener('click', async (event) => {
+    if (explainClick(event, job.id + '/' + step.id, step.explain)) {
+      const what = event.target.closest('[data-explain]').dataset.explain;
+      await ctx.rerender();
+      explainReveal(document.querySelector('.screen'), what);
+      return;
+    }
     if (event.target.closest('[data-done]')) {
       if (run.stepState(job, progress, index) !== 'done') run.tick(job, progress, index);
       await saveProgress(progress);
@@ -474,83 +501,166 @@ function mountStep(screen, ctx, job, progress) {
 
 /* ---------- view 5: stuck ---------- */
 
+/* Everything the shared stuck screens (js/stuckview.js) need to know about this step. */
+function stuckViewFor(kb, user, job, progress, index) {
+  const step = job.steps[index];
+  const { carriedOf, nameOf } = lookups(kb, user);
+  const rows = run.needs(job, progress, carriedOf, nameOf);
+  const has = (id) => {
+    const row = rows.find((r) => r.id === id);
+    if (row) return row.have;                 // what you said for this job
+    const listed = carriedOf(id);             // otherwise your carried list
+    return typeof listed === 'boolean' ? listed : null;
+  };
+  return {
+    kb, user,
+    base: jobHref(job, '/stuck/' + (index + 1)),
+    backHref: jobHref(job, '/step/' + (index + 1)),
+    backLabel: 'Back to step ' + (index + 1),
+    heading: 'Stuck on step ' + (index + 1),
+    title: step.title,
+    own: step.stuck,
+    shared: job.stuck || null,
+    system: job.system,
+    explain: step.explain,
+    texts: stepTexts(step),
+    has, nameOf,
+    tried: run.triedOn(job, progress, index),
+    blocked: progress.blocked && progress.blocked.step === step.id ? progress.blocked.option : null,
+    ifStop: step.stuck.ifStop,
+    garage: job.garage
+  };
+}
+
+function noteForm(placeholder) {
+  return `
+    <form class="form stack" id="stuck-form">
+      <label for="stuck-text">Write down what you are stuck on. It is saved with this job, and stage 7 adds it to the job summary you can paste into an AI chat when you have signal.</label>
+      <textarea id="stuck-text" rows="4" placeholder="${esc(placeholder)}">${esc(noteDraft)}</textarea>
+      <button type="submit" class="btn btn-secondary">Save this note</button>
+    </form>`;
+}
+
+function savedNotes(progress, step) {
+  const notes = progress.stuck.filter((note) => note.step === step.id);
+  if (!notes.length) return '';
+  return `
+    <ul class="stuck-notes">
+      ${notes.map((note) => `
+        <li class="card">
+          <p>${esc(note.text)}</p>
+          <p class="hint">${note.option ? esc(optionLabel(note.option)) + ' · ' : ''}${esc(formatDate(note.at))}</p>
+          <button type="button" class="btn btn-quiet btn-small" data-forget="${note.at}">Delete this note</button>
+        </li>`).join('')}
+    </ul>`;
+}
+
 function renderStuck(kb, user, job, progress, ctx) {
   const index = stepNumber(ctx, job);
   if (index === -1) return notFound();
   const step = job.steps[index];
-  const notes = progress.stuck.filter((note) => note.step === step.id);
-  return `
-    <a class="back-link" href="${jobHref(job, '/step/' + (index + 1))}">${icon('chevron-left', 20)} Back to step ${index + 1}</a>
-    <h1>Stuck on step ${index + 1}</h1>
-    <p class="lede">${esc(step.title)}</p>
+  const view = stuckViewFor(kb, user, job, progress, index);
+  const option = ctx.params[3];
 
-    <section class="notice notice-bad">
-      <p class="notice-title">If in doubt, stop</p>
-      <p>Stopping is always allowed. Do not force a fastener, and do not start the engine or drive with the job half done unless the step says it is safe. Note where you got to below: it is kept.</p>
-    </section>
+  if (!option) {
+    return `
+      ${stuckMenu(view)}
 
-    <section class="notice notice-warn">
-      <p class="notice-title">Step-by-step stuck help is not built yet</p>
-      <p>Stage 4 adds pre-written help here for: a missing tool, a seized or rounded fastener, a part you do not have, a result that is not as expected, a leak or damage found, and "I don't understand". Until then, this is what the guide has for this step.</p>
-    </section>
+      <h2>Check this first</h2>
+      <div class="outcome outcome-fail">
+        <p class="outcome-title">${icon('x', 18)} A mistake on this step looks like</p>
+        <p>${rich(kb, user, step.mistake)}</p>
+      </div>
 
-    <h2>Check this first</h2>
-    <div class="outcome outcome-fail">
-      <p class="outcome-title">${icon('x', 18)} A mistake on this step looks like</p>
-      <p>${rich(kb, user, step.mistake)}</p>
-    </div>
-    <div class="outcome outcome-pass">
-      <p class="outcome-title">${icon('check', 18)} You should see or feel</p>
-      <p>${rich(kb, user, step.expect)}</p>
-    </div>
+      <h2>Your notes on this step</h2>
+      ${noteForm('For example: bleed screw is rounded, the spanner slips')}
+      ${savedNotes(progress, step)}
 
-    <h2>Other ways forward</h2>
+      <a class="btn" href="${view.backHref}">${esc(view.backLabel)}</a>`;
+  }
+
+  // What the dead end adds for a job: the bush alternative for the whole job, and a note box.
+  view.extra = `
     <details class="fold fold-major">
       <summary>${job.bush ? 'Bush alternative for this job' : 'No safe bush option'}</summary>
       <div class="fold-body">${bushBlock(kb, user, job)}</div>
     </details>
-    <details class="fold">
-      <summary>What to tell a garage</summary>
-      <div class="fold-body"><p class="quote">${esc(job.garage)}</p></div>
-    </details>
-
-    <h2>What are you stuck on?</h2>
-    <form class="form stack" id="stuck-form">
-      <label for="stuck-text">Write it down. It is saved with this job, and stage 7 adds it to the job summary you can paste into an AI chat when you have signal.</label>
-      <textarea id="stuck-text" rows="4" placeholder="For example: bleed screw is rounded, 10 mm spanner slips"></textarea>
-      <button type="submit" class="btn btn-secondary">Save this note</button>
-    </form>
-    ${notes.length ? `
-      <ul class="stuck-notes">
-        ${notes.map((note) => `
-          <li class="card">
-            <p>${esc(note.text)}</p>
-            <p class="hint">${esc(formatDate(note.at))}</p>
-            <button type="button" class="btn btn-quiet btn-small" data-forget="${note.at}">Delete this note</button>
-          </li>`).join('')}
-      </ul>` : ''}
-
-    <a class="btn" href="${jobHref(job, '/step/' + (index + 1))}">Back to step ${index + 1}</a>`;
+    ${noteForm('What you tried, and what happened')}
+    ${savedNotes(progress, step)}`;
+  const markup = stuckOption(view, option);
+  if (markup === null) {
+    return `
+      <h1>Not found</h1>
+      <p>That stuck option does not exist.</p>
+      <a class="btn" href="${view.base}">Back to the stuck help</a>`;
+  }
+  return markup;
 }
 
-function mountStuck(screen, ctx, job, progress) {
+function mountStuck(screen, ctx, kb, user, job, progress) {
   const index = stepNumber(ctx, job);
   if (index === -1) return;
-  screen.querySelector('#stuck-form').addEventListener('submit', async (event) => {
+  const option = ctx.params[3] || '';
+  if (ctx.fresh) { noteDraft = ''; resetStuckView(); }
+
+  screen.addEventListener('input', (event) => {
+    if (event.target.id === 'stuck-text') noteDraft = event.target.value;
+  });
+  screen.addEventListener('submit', async (event) => {
+    if (event.target.id !== 'stuck-form') return;
     event.preventDefault();
     const box = screen.querySelector('#stuck-text');
     if (!box.value.trim()) { toast('Type what you are stuck on first.'); return; }
-    run.addStuckNote(job, progress, index, box.value);
+    run.addStuckNote(job, progress, index, box.value, Date.now(), option);
+    noteDraft = '';
     await saveProgress(progress);
     toast('Note saved with this job.');
     ctx.rerender();
   });
+
+  const actions = {
+    say: toast,
+    tried: async (key, failed) => {
+      run.setTried(job, progress, index, key, failed);
+      const view = stuckViewFor(kb, user, job, progress, index);
+      if (failed && option && allTried(view, option)) run.block(job, progress, index, option);
+      if (!failed && view.blocked === option) run.unblock(progress);
+      await saveProgress(progress);
+    },
+    block: async (which) => {
+      run.block(job, progress, index, which);
+      await saveProgress(progress);
+    },
+    unblock: async () => {
+      run.unblock(progress);
+      await saveProgress(progress);
+      toast('Good. The job is no longer marked as stopped.');
+    },
+    sorted: async () => {
+      if (progress.blocked && progress.blocked.step === job.steps[index].id) run.unblock(progress);
+      await saveProgress(progress);
+      ctx.navigate(`jobs/${job.id}/step/${index + 1}`);
+    }
+  };
+
   screen.addEventListener('click', async (event) => {
     const forget = event.target.closest('[data-forget]');
-    if (!forget) return;
-    run.removeStuckNote(progress, Number(forget.dataset.forget));
-    await saveProgress(progress);
-    ctx.rerender();
+    if (forget) {
+      run.removeStuckNote(progress, Number(forget.dataset.forget));
+      await saveProgress(progress);
+      ctx.rerender();
+      return;
+    }
+    const wasNone = !!event.target.closest('[data-none]') || !!event.target.closest('[data-tried]');
+    const view = stuckViewFor(kb, user, job, progress, index);
+    if (await stuckClick(event, screen, view, option, actions)) {
+      if (event.target.closest('[data-sorted]')) return; // already moved back to the step
+      await ctx.rerender();
+      if (wasNone) {
+        const end = document.querySelector('#dead-end');
+        if (end) end.scrollIntoView({ block: 'start' });
+      }
+    }
   });
 }
 
@@ -654,7 +764,7 @@ export default {
     const progress = await getProgress(job);
     const view = ctx.params[1];
     if (view === 'step') mountStep(screen, ctx, job, progress);
-    else if (view === 'stuck') mountStuck(screen, ctx, job, progress);
+    else if (view === 'stuck') mountStuck(screen, ctx, kb, await getUserData(), job, progress);
     else if (view === 'finish') mountFinish(screen, ctx, job, progress);
     else if (!view) mountOverview(screen, ctx, job, progress);
   }

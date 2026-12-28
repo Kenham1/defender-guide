@@ -11,12 +11,34 @@
   "safety": [
     "At least one safety warning. For example: support the vehicle on axle stands and chock the wheels before going underneath."
   ],
-  "tools": ["spanner-set"],
+  "tools": [
+    "spanner-set"
+  ],
   "parts": [],
-  "consumables": ["blue-roll"],
-  "also": ["Something needed that is not on the carried list, for example: a drain tray"],
-  "specialTools": ["Optional. A special tool the job needs, in plain words"],
-  "before": ["Optional. Something to do or know before step 1."],
+  "consumables": [
+    "blue-roll"
+  ],
+  "also": [
+    "Something needed that is not on the carried list, for example: a drain tray"
+  ],
+  "specialTools": [
+    "Optional. A special tool the job needs, in plain words"
+  ],
+  "before": [
+    "Optional. Something to do or know before step 1."
+  ],
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "Stuck help that applies to every step of this job",
+        "for": "socket-set",
+        "steps": [
+          "First step."
+        ]
+      }
+    ]
+  },
   "steps": [
     {
       "id": "first-step",
@@ -25,24 +47,140 @@
         "One short instruction per line.",
         "A second instruction. Tighten to [[stop-solenoid-torque]]."
       ],
-      "needs": ["spanner-set"],
+      "needs": [
+        "spanner-set"
+      ],
       "expect": "What you should see or feel when it has gone right.",
       "mistake": "What a mistake looks like, and what to do about it.",
       "warning": "Optional. Shown in red above the step.",
       "checkManual": true,
       "bushNote": "Optional. An extra line that is only shown in Bush mode.",
-      "skipIf": "the part is not fitted. Optional: the rest of the sentence 'Skip it if ...'."
+      "skipIf": "the part is not fitted. Optional: the rest of the sentence 'Skip it if ...'.",
+      "explain": {
+        "simpler": [
+          "The same thing in easier words.",
+          "Easier again, in very short sentences. Each tap on Explain simpler shows the next one."
+        ],
+        "breakdown": [
+          "The step cut into smaller moves.",
+          "One move per line.",
+          "At least two lines."
+        ],
+        "why": "Why this is done, and what goes wrong if it is not."
+      },
+      "stuck": {
+        "ifStop": "What state the vehicle is in if you stop at this step, and what must be done before it can be driven.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "What to use instead",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "also": [
+              "Anything needed that is not on the carried list"
+            ],
+            "steps": [
+              "First step.",
+              "Second step."
+            ],
+            "risk": "Optional. What can go wrong."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "Another way to do it",
+            "steps": [
+              "First step."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "stop",
+            "title": "When to stop",
+            "steps": [
+              "What to do instead."
+            ],
+            "unsafe": "Why carrying on is unsafe or causes damage. Required for a stop branch."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "A temporary way round",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "First step."
+            ],
+            "risk": "What can go wrong.",
+            "limits": "How long it lasts and how to drive on it. Required for a bush branch."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Look at this next",
+            "see": {
+              "job": "example-job",
+              "step": "second-step"
+            },
+            "steps": [
+              "Why this is the next thing to look at."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "What to do about a leak or damage found here",
+            "steps": [
+              "First step."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "second-step",
       "title": "A step can be as small as this",
-      "do": ["Wipe everything dry."],
+      "do": [
+        "Wipe everything dry."
+      ],
       "expect": "It stays dry.",
-      "mistake": "A weep that comes back within a minute."
+      "mistake": "A weep that comes back within a minute.",
+      "explain": {
+        "simpler": [
+          "Dry it, then watch it."
+        ],
+        "breakdown": [
+          "Wipe each joint.",
+          "Watch each joint for a minute."
+        ],
+        "why": "A dry joint that gets wet again is leaking."
+      },
+      "stuck": {
+        "ifStop": "Nothing is open. The vehicle can be driven.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It gets wet again",
+            "steps": [
+              "Find the highest wet point.",
+              "Nip that joint."
+            ]
+          }
+        ]
+      }
     }
   ],
   "worked": {
-    "checks": ["One thing you can see for yourself that proves the job worked."],
+    "checks": [
+      "One thing you can see for yourself that proves the job worked."
+    ],
     "ifNot": "Optional. What to do if a check fails."
   },
   "noSafeBush": "Say why there is no safe improvised version of this job. Or delete this line and write a 'bush' block instead: see docs/CONTENT-FORMAT.md.",

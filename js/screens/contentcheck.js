@@ -3,6 +3,7 @@
 import { esc, checkRow } from '../ui.js';
 import { getContent } from '../content.js';
 import { statusOf } from '../kb.js';
+import { STUCK_OPTIONS } from '../schema.js';
 
 function problemList(problems) {
   const byFile = new Map();
@@ -28,6 +29,20 @@ export default {
     const jobs = [...kb.jobs.values()].sort((a, b) => (a.number || 99) - (b.number || 99));
     const jobsNeedReview = jobs.filter((j) => statusOf(kb, 'job/' + j.id) !== 'reviewed');
     const figures = [...kb.values.values()];
+
+    // stage 4: how much stuck help and how many explanation layers are loaded
+    const countBranches = (stuck) => (stuck ? STUCK_OPTIONS.reduce((n, option) => n + (stuck[option] || []).length, 0) : 0);
+    let stuckOwn = 0;
+    let explained = 0;
+    for (const job of jobs) {
+      stuckOwn += countBranches(job.stuck);
+      for (const step of job.steps) { stuckOwn += countBranches(step.stuck); if (step.explain) explained += 1; }
+    }
+    for (const fault of faults) {
+      for (const cause of fault.causes) { stuckOwn += countBranches(cause.stuck); if (cause.explain) explained += 1; }
+    }
+    const stuckGeneral = kb.stuckGeneral ? countBranches(kb.stuckGeneral.general) : 0;
+    const stuckCount = stuckOwn + stuckGeneral;
 
     const checks = [
       {
@@ -63,6 +78,9 @@ export default {
           <div><dt>Jobs</dt><dd>${jobs.length} of 12</dd></div>
           <div><dt>Drawings</dt><dd>${kb.diagrams.size}</dd></div>
           <div><dt>Symptoms</dt><dd>${kb.symptoms.size}</dd></div>
+          <div><dt>Stuck help</dt><dd>${stuckCount} pre-written ways forward: ${stuckOwn} written for a step or a test, ${stuckGeneral} general</dd></div>
+          <div><dt>Explanation layers</dt><dd>${explained} steps and quick tests, each with simpler wording, a breakdown and the reason why</dd></div>
+          <div><dt>Glossary</dt><dd>${kb.glossary.size} words</dd></div>
           <div><dt>Figures</dt><dd>${figures.length}, all UNVERIFIED until you enter them from your manual (stage 7)</dd></div>
           <div><dt>Tools and spares</dt><dd>${kb.inventory.size} items, ${[...kb.inventory.values()].filter((i) => i.carried).length} carried</dd></div>
         </dl>

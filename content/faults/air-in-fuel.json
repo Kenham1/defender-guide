@@ -93,7 +93,74 @@
           "spanner-set"
         ]
       },
-      "job": "fuel-filter-bleed"
+      "job": "fuel-filter-bleed",
+      "explain": {
+        "simpler": [
+          "Look inside the main fuel tank to see whether there is really fuel in it. The gauge can be wrong.",
+          "Take off the fuel cap. Shine a torch in. Can you see diesel?"
+        ],
+        "breakdown": [
+          "Park as level as you can.",
+          "Take off the main tank filler cap.",
+          "Shine a torch down the filler. No flame.",
+          "If you cannot see fuel, push a clean stick down until it touches the bottom, pull it out, and see how much of it is wet.",
+          "Switch on the pump that moves fuel across from the secondary tank. Listen for it running and for fuel arriving."
+        ],
+        "why": "The engine draws only from the main tank. If the pick-up pipe in that tank is uncovered it sucks air, and no amount of bleeding helps until there is fuel over the pipe again. This check costs nothing, so it comes first."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot see or dip into the tank",
+            "steps": [
+              "Rock the vehicle from side to side and listen at the filler for fuel sloshing.",
+              "If you cannot tell, treat the tank as empty: pump fuel across, or add fuel from a can.",
+              "Then bleed the system."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The transfer pump makes no sound",
+            "needs": [
+              "test-light"
+            ],
+            "steps": [
+              "Check its switch and its fuse.",
+              "With the switch on, use the test light to see whether power reaches the pump.",
+              "Power but no sound means the pump has failed. No power means a wiring, switch or fuse fault."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Move fuel across by hand",
+            "needs": [
+              "syphon-hose"
+            ],
+            "also": [
+              "A clean fuel can"
+            ],
+            "steps": [
+              "Syphon fuel from the secondary tank into a clean can.",
+              "Pour it into the main tank.",
+              "Bleed the system before you try to start."
+            ],
+            "risk": "Never start a syphon by mouth. Diesel in the lungs is a medical emergency."
+          },
+          {
+            "kind": "check",
+            "title": "The tank has fuel, and it still behaves as if it has run out",
+            "steps": [
+              "Then air is getting in somewhere between the tank and the injection pump, or the filter is blocked.",
+              "Test for an air leak next."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "suction-air-leak"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "suction-air-leak",
@@ -192,7 +259,79 @@
         "difficulty": 3,
         "minutes": 90
       },
-      "job": "fuel-filter-bleed"
+      "job": "fuel-filter-bleed",
+      "explain": {
+        "simpler": [
+          "Look for a loose or damp joint in the fuel pipe. Then pump fuel out of the bleed screw and watch for bubbles that never stop.",
+          "Open the small screw on top of the fuel filter. Pump the lever. Bubbles that never stop mean that air is getting in somewhere."
+        ],
+        "breakdown": [
+          "With the engine cold and stopped, run a hand along the fuel pipe from the lift pump to the filter and on to the injection pump. Feel for damp or dirty joints.",
+          "Check that the filter is hand tight.",
+          "Check that the drain tap under it and the bleed screw on top are closed.",
+          "Loosen the bleed screw one turn and put a rag under it.",
+          "Work the lift pump lever steadily for a full minute.",
+          "Watch the fuel at the screw: does it turn to solid fuel, or does it stay frothy?",
+          "Tighten the bleed screw while fuel is still running."
+        ],
+        "why": "Before the lift pump the fuel is being sucked, not pushed. A bad joint there does not drip. It lets air in. Bubbles that never clear at the bleed screw are the proof, and a damp, dirty joint is often the place."
+      },
+      "stuck": {
+        "ifStop": "Tighten the bleed screw while fuel is running. If it was closed with air still coming, bleed the system before you rely on the engine starting.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There are bubbles, but I cannot find where the air gets in",
+            "steps": [
+              "Work back from the filter towards the tank, one joint at a time.",
+              "First the filter seal and the drain tap. Then the pipe joints on the filter head. Then the two pipe joints on the lift pump. Then the sedimenter, if one is fitted. Last, the pipe at the tank.",
+              "Nip each joint, then repeat the test before moving to the next.",
+              "A joint that changes the bubbles when you wiggle its pipe is the one."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Feed the lift pump from a can, to split the problem in two",
+            "needs": [
+              "fuel-hose-spare"
+            ],
+            "also": [
+              "A clean container of diesel"
+            ],
+            "steps": [
+              "Take the inlet pipe off the lift pump and plug it with something clean.",
+              "Run a spare length of fuel hose from the lift pump inlet into a clean container of diesel.",
+              "Repeat the test. If the bubbles stop, the air is getting in between the tank and the lift pump. If they carry on, look at the lift pump, the filter and the joints after them.",
+              "Refit the proper pipe and bleed."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The fuel comes out solid, with no bubbles",
+            "steps": [
+              "Then air is not being drawn in on this side.",
+              "Look at the small rubber pipes between the injectors next. A cracked one lets the fuel drain back overnight."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "leak-off-pipes"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "A fuel pipe is chafed or cracked",
+            "steps": [
+              "A rubber hose with a split at its end can be cut back to sound rubber and pushed on again, if there is enough length.",
+              "Tighten its clip.",
+              "A cracked metal or hard plastic pipe needs replacing. Write down where it is."
+            ],
+            "risk": "A shortened hose that is pulled tight will chafe and split again. Check it daily."
+          }
+        ]
+      }
     },
     {
       "id": "filter-blocked",
@@ -273,7 +412,70 @@
         "difficulty": 2,
         "minutes": 30
       },
-      "job": "fuel-filter-bleed"
+      "job": "fuel-filter-bleed",
+      "explain": {
+        "simpler": [
+          "Let a little fuel out of the bottom of the fuel filter into a clear jar, and look for water or dirt in it.",
+          "Open the tap under the fuel filter. Catch what comes out in a jar. Is it clean?"
+        ],
+        "breakdown": [
+          "Hold a clear jar under the fuel filter.",
+          "Open the drain tap at the bottom about half a turn.",
+          "Let a small amount run out, then close the tap finger tight.",
+          "Stand the jar on something level for a minute.",
+          "Hold it up to the light and look at the bottom.",
+          "Water shows as beads or as a clear layer under the diesel. Dirt shows as dark specks."
+        ],
+        "why": "Water and dirt settle at the bottom of the filter, so the first fuel out of the drain tap shows what the filter has been catching. Clean fuel here does not prove that the filter is clear inside, but dirty fuel proves that there is a problem."
+      },
+      "stuck": {
+        "ifStop": "Close the drain tap. If more than a little fuel came out, bleed the system before you try to start.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No clear jar",
+            "steps": [
+              "Cut the bottom off a clear plastic water bottle and use that.",
+              "Make sure it is clean and dry inside first."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The drain tap will not turn",
+            "steps": [
+              "Do not force it. It is often plastic.",
+              "Treat the filter as due for a change instead. The old filter tells you the same thing when you tip it out."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Nothing comes out of the tap",
+            "steps": [
+              "Loosen the bleed screw on top of the filter head half a turn, to let air in.",
+              "If still nothing comes, the tap is blocked with dirt. Treat that as a failed test.",
+              "Tighten the bleed screw again."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The fuel looks clean, but power is still low",
+            "needs": [
+              "fuel-filter"
+            ],
+            "steps": [
+              "The paper inside the filter can be clogged while the fuel at the bottom looks clean.",
+              "The real test is to fit a spare filter and see whether the power comes back."
+            ],
+            "see": {
+              "job": "fuel-filter-bleed"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "stop-solenoid-closed",
@@ -360,7 +562,103 @@
         "minutes": 45
       },
       "seeFault": "injection-pump",
-      "checkManual": true
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The stop solenoid is an electric tap on the injection pump. It should click when the ignition is switched on. No click means that it is not opening, so no fuel gets in.",
+          "Turn the key on and off. Listen at the pump for a click. A click is good. No click is the fault."
+        ],
+        "breakdown": [
+          "Find the injection pump on the engine: the part that the four thin steel pipes come from.",
+          "On it, find a small metal cylinder with one wire on its end.",
+          "Put a fingertip on it.",
+          "Ask someone to switch the ignition on, then off, a few times. Do not crank the engine.",
+          "Feel and listen for a click each time the ignition goes on.",
+          "No click: clip the test light to bare metal on the engine, and touch its probe on the solenoid terminal with the ignition on.",
+          "Light on means power is arriving, so the solenoid has failed. Light off means no power is arriving, so look at the wire and the fuse."
+        ],
+        "why": "A diesel is stopped by cutting off its fuel, and the solenoid does that when the key is turned off. If it fails or loses its power it stays shut, and the engine cranks with no fuel exactly as if the tank were empty. The click test separates a dead solenoid from a wiring fault in a minute."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light: use the multimeter",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Set the meter to DC volts.",
+              "Hold the black probe on bare metal on the engine and the red probe on the solenoid terminal, with the ignition on.",
+              "A good supply reads about the same as the meter shows across the two battery terminals.",
+              "A reading near nothing means no power is arriving."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No tester at all: feed the solenoid straight from the battery",
+            "needs": [
+              "fused-cable"
+            ],
+            "steps": [
+              "Pull the vehicle wire off the solenoid terminal.",
+              "Run a fused cable from the battery positive terminal and touch it on the solenoid terminal.",
+              "A click means the solenoid works, and the fault is in the vehicle wiring or fuse.",
+              "No click means the solenoid has failed."
+            ],
+            "risk": "A bare wire from the battery that touches the engine makes a dead short, with sparks and burns. Use a fused cable only, and keep its free end in your hand."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am alone and cannot switch on and listen at once",
+            "steps": [
+              "Pull the wire off the solenoid terminal.",
+              "Switch the ignition on. Do not crank.",
+              "Go to the pump and touch the wire back onto the terminal.",
+              "You should hear and feel the click as it touches."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "It clicks, but the click is faint, or comes only sometimes",
+            "steps": [
+              "Check that the terminal is clean and tight.",
+              "Check the battery is not flat: a weak battery gives a weak click.",
+              "A solenoid that only works sometimes is failing. If you carry a spare, fit it."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "It clicks every time and the engine still gets no fuel",
+            "steps": [
+              "The solenoid is doing its job.",
+              "Go back to checking for air in the fuel line."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "suction-air-leak"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The wire or its terminal is broken or loose",
+            "needs": [
+              "wire-strippers",
+              "ring-terminals"
+            ],
+            "steps": [
+              "Cut back to clean, bright wire.",
+              "Crimp on a new terminal and fit it firmly.",
+              "Repeat the click test."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "leak-off-pipes",
@@ -434,6 +732,65 @@
         "garage": "The injector leak-off pipes are perished and leaking. Please renew all of them and the blanking cap.",
         "difficulty": 1,
         "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "Look at the short, thin rubber pipes that join the tops of the injectors. Cracked, hard or wet ones are the fault.",
+          "Find the little rubber pipes on top of the engine that link the injectors. Are any cracked or wet?"
+        ],
+        "breakdown": [
+          "With the engine cold and stopped, find the injectors: where the four thin steel pipes end in the cylinder head.",
+          "Find the short rubber pipes that link one injector to the next, and the small rubber cap on the last one.",
+          "Bend each pipe gently and look for cracks.",
+          "Feel underneath each for wet diesel.",
+          "Start the engine. Stand back and look again for a drip."
+        ],
+        "why": "These pipes carry only a trickle of fuel at almost no pressure, so they are thin and held on by their own grip. Engine heat hardens them. A cracked one drips diesel onto the engine and lets the fuel drain back when the engine is stopped, so the next start is slow."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The pipes look sound, but there is diesel on the engine",
+            "steps": [
+              "Check the small rubber cap on the end injector. It splits like the pipes.",
+              "Check where the last pipe joins the injection pump.",
+              "Wipe everything dry, run the engine, and see which place gets wet first."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I cannot see them for dirt",
+            "steps": [
+              "Wipe the tops of the injectors and the pipes clean with blue roll.",
+              "Use a torch from the side."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The pipes are soft, dry and tight",
+            "steps": [
+              "Then they are not the cause.",
+              "If the hard starting is only when cold, test the glow plugs next."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "glow-plugs-dead"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Diesel is dripping or spraying onto hot parts",
+            "steps": [
+              "Switch off.",
+              "Wipe up the fuel and let the engine cool.",
+              "Replace or repair the pipe before you run the engine again."
+            ],
+            "unsafe": "Diesel on a hot exhaust or turbo can catch fire."
+          }
+        ]
       }
     },
     {
@@ -504,7 +861,87 @@
         "difficulty": 2,
         "minutes": 60
       },
-      "seeFault": "glow-plugs"
+      "seeFault": "glow-plugs",
+      "explain": {
+        "simpler": [
+          "Each glow plug is a small heater. Test each one with the test light. If the light comes on, the heater wire inside is unbroken.",
+          "Touch the test light on each glow plug in turn. Light on is good. Light off means that plug is dead."
+        ],
+        "breakdown": [
+          "Find the glow plugs: one for each cylinder, in the cylinder head, joined together by one feed wire.",
+          "Undo the small nut on each and lift the feed wire off all of them. Keep the nuts safe.",
+          "Clip the lead of the test light to the battery positive terminal.",
+          "Touch the probe on the bare terminal of the first glow plug.",
+          "Note whether the light comes on.",
+          "Do the same on each of the others.",
+          "Refit the feed wire and the nuts."
+        ],
+        "why": "A glow plug is a coil of wire that glows when current flows through it. If the wire inside has burnt through, no current can pass and the test light stays dark. The test uses the plug as part of the circuit: battery positive, through the light, through the plug, into the engine and back to the battery."
+      },
+      "stuck": {
+        "ifStop": "Refit the feed wire to every glow plug and nip the small nuts. They are small and strip easily.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light: use the multimeter",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "With the feed wire off, set the meter to its lowest resistance range.",
+              "Touch the two probes together and note the reading. That is what a good connection looks like.",
+              "Hold one probe on the glow plug terminal and the other on clean bare metal on the engine.",
+              "A good plug reads almost the same as the probes touched together. A failed plug reads the same as the probes held apart."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A terminal nut will not undo",
+            "needs": [
+              "wd40"
+            ],
+            "steps": [
+              "Spray it and wait.",
+              "Use a socket or a ring spanner that fits exactly. These nuts are very small.",
+              "If it will not move, leave it and test the plugs with the feed wire still on: the result is then for all the plugs together, not for each one."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "Do not try to remove a glow plug that is tight",
+            "steps": [
+              "Leave the plug in the head.",
+              "The engine will still start with one plug dead. It only takes longer and smokes when cold."
+            ],
+            "unsafe": "A seized glow plug snaps off in the cylinder head. Getting the broken part out means a workshop, and sometimes taking the head off."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The light is dim on every plug",
+            "steps": [
+              "Check that the clip is on clean metal at the battery positive terminal.",
+              "Check the battery is charged.",
+              "Clean the tip of each glow plug terminal and try again."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Every plug passes, but cold starting is still poor",
+            "steps": [
+              "Then test the supply. Refit the feed wire.",
+              "Clip the test light lead to bare metal on the engine and touch the probe on the feed wire.",
+              "Ask a helper to turn the key to the glow position.",
+              "Light on means that power is arriving. No light means the relay, the fuse or the wiring is at fault."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
     },
     {
       "id": "slow-cranking",
@@ -572,7 +1009,103 @@
         "difficulty": 2,
         "minutes": 45
       },
-      "seeFault": "starter-charging"
+      "seeFault": "starter-charging",
+      "explain": {
+        "simpler": [
+          "Listen to how fast the starter spins the engine. If it is slower than normal, the engine will not start however good the fuel supply is.",
+          "Does the starter sound slow and tired? Check the battery leads are tight. Try again with the jump starter."
+        ],
+        "breakdown": [
+          "Turn the key and listen. Compare the sound with a normal start.",
+          "Switch off. Try to twist each battery terminal by hand. Neither should move.",
+          "Look for white or green crust on the terminals.",
+          "Find the earth strap between the engine and the body or chassis, and check that both ends are tight.",
+          "Connect the jump starter to the starter battery.",
+          "Try again and listen for the difference."
+        ],
+        "why": "A diesel has no spark. It lights its fuel with the heat made by squeezing air very fast. If the engine is spun slowly, that heat leaks away before the fuel can light. So a tired battery or a poor connection looks just like a fuel fault."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No jump starter: charge the starter battery and wait",
+            "for": "jump-starter",
+            "needs": [
+              "starter-charger"
+            ],
+            "steps": [
+              "Connect the battery charger to the starter battery, or leave the solar panel charging it.",
+              "Switch off everything that draws current.",
+              "Try again when it has had time to charge."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No jump starter: jump from another vehicle",
+            "needs": [
+              "jump-leads"
+            ],
+            "steps": [
+              "Connect positive to positive first.",
+              "Connect the negative lead to the other vehicle, and its far end to bare metal on your engine, away from the battery.",
+              "Let the other engine run for a few minutes, then try the starter.",
+              "Take the leads off in the reverse order."
+            ],
+            "risk": "Leads connected the wrong way round destroy electrical parts and can make a battery burst."
+          },
+          {
+            "kind": "method",
+            "title": "Roll-start on a slope",
+            "steps": [
+              "Only on a clear, straight downhill slope with room to stop.",
+              "Ignition on, second or third gear, clutch pedal down.",
+              "Let the vehicle roll to a brisk walking pace, then let the clutch up smoothly.",
+              "As soon as the engine fires, press the clutch down again and brake."
+            ],
+            "risk": "Until the engine runs there is no help from the brake servo, so the brake pedal needs far more force.",
+            "unsafe": "Do not try this on a slope with a drop, traffic, people or a bend at the bottom."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot tell whether it is slow",
+            "steps": [
+              "Switch the headlights on and watch them while someone cranks. Lights that go very dim point to the battery or its connections.",
+              "After cranking, feel each battery terminal and each end of the earth strap. A hot one is a bad joint."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "It spins fast and still will not start",
+            "steps": [
+              "Then cranking speed is not the cause.",
+              "Check that fuel is being let into the injection pump: test the stop solenoid."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "stop-solenoid-closed"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "A terminal or the earth strap is corroded or loose",
+            "needs": [
+              "sandpaper",
+              "spanner-set"
+            ],
+            "steps": [
+              "Disconnect the negative lead first.",
+              "Rub the terminal and the post bright with sandpaper.",
+              "Refit and tighten until it cannot be twisted by hand.",
+              "Reconnect the negative lead last."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "pump-worn-hot-start",
@@ -641,7 +1174,66 @@
         "minutes": 480
       },
       "seeFault": "injection-pump",
-      "checkManual": true
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "When the hot engine will not restart, cool the injection pump with water and try again. If it then starts, the pump is worn.",
+          "Hot engine will not start? Pour cold water over the fuel pump on the engine. Try again."
+        ],
+        "breakdown": [
+          "Wait for a time when the engine is hot and refuses to restart.",
+          "Open the bonnet and find the injection pump: the part that the four thin steel pipes come from.",
+          "Pour cold water slowly over the body of the pump for about a minute. Keep it off the wiring and the alternator.",
+          "Or lay a rag soaked in cold water on the pump.",
+          "Try the starter.",
+          "Write down whether it started. Repeat on the next two hot stops to be sure."
+        ],
+        "why": "Hot diesel is thinner. In a worn pump, thin fuel slips past the worn parts at cranking speed instead of being pushed to the injectors. Cooling the pump thickens the fuel just enough. If cold water cures it every time, the pump is worn."
+      },
+      "stuck": {
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "There is no field repair for a worn injection pump",
+            "steps": [
+              "Carry water and a rag, and cool the pump whenever a hot restart fails.",
+              "Avoid switching off a hot engine where a failed restart would leave you stuck.",
+              "Plan to have the pump tested and rebuilt by a diesel injection specialist."
+            ],
+            "unsafe": "Opening the injection pump loses its settings and lets dirt in. It needs a specialist with a test bench."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no water to spare",
+            "steps": [
+              "A wet rag uses far less water than pouring.",
+              "Or prop the bonnet open and wait until the pump is cool enough to hold a hand on."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The result is not clear: it started once and not the next time",
+            "steps": [
+              "Repeat the test on three hot stops and write down each result.",
+              "Three out of three points to the pump. A mixed result points elsewhere."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Cooling the pump makes no difference",
+            "steps": [
+              "Then the pump is not the cause of the hot-start trouble.",
+              "Check the cranking speed when hot. A starter or a connection can also fail only when hot."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "slow-cranking"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "lift-pump-weak",
@@ -692,7 +1284,57 @@
         "difficulty": 2,
         "minutes": 45
       },
-      "seeFault": "lift-pump"
+      "seeFault": "lift-pump",
+      "explain": {
+        "simpler": [
+          "Loosen the bleed screw on the fuel filter and work the hand lever on the lift pump. A good pump pushes out a strong spurt of fuel with each stroke.",
+          "Undo the small screw on top of the fuel filter one turn. Pump the little lever on the lift pump. Does diesel spurt out?"
+        ],
+        "breakdown": [
+          "Put a rag round the filter head.",
+          "Loosen the bleed screw on top of the filter head one turn.",
+          "Find the hand lever on the lift pump, on the side of the engine block.",
+          "Work it through its full travel several times.",
+          "Watch the bleed screw: a spurt with each stroke, or a dribble, or nothing?",
+          "Tighten the bleed screw while fuel is still coming."
+        ],
+        "why": "The lift pump is the only thing that moves fuel from the tank to the filter. Working it by hand with the bleed screw open shows directly how much fuel it can move, with nothing else in the way."
+      },
+      "stuck": {
+        "ifStop": "Tighten the bleed screw while fuel is running, or bleed the system before you try to start.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The lever feels dead, with no resistance",
+            "steps": [
+              "The engine has stopped where the lift pump cannot be worked by hand.",
+              "Give the starter one very short touch, with everyone clear of the fan and belt.",
+              "Try the lever again. Repeat until you feel a springy resistance."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I cannot judge what a strong spurt is",
+            "steps": [
+              "A good pump throws fuel out of the loosened screw on every full stroke. A weak one only wets the screw.",
+              "Then tighten the bleed screw and keep pumping. With a good pump the lever goes stiff within a few strokes. With a weak one it never does."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "No fuel at all",
+            "steps": [
+              "Before blaming the pump, make sure there is fuel in the main tank.",
+              "Look into the tank. Do not trust the gauge."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "main-tank-empty"
+            }
+          }
+        ]
+      }
     }
   ],
   "questions": [

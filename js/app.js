@@ -18,6 +18,7 @@ import help from './screens/help.js';
 import diagnose from './screens/diagnose.js';
 import contentcheck from './screens/contentcheck.js';
 import jobs from './screens/jobs.js';
+import glossary from './screens/glossary.js';
 import { placeholder } from './screens/placeholder.js';
 
 const STALE_AFTER_DAYS = 21;
@@ -55,11 +56,7 @@ const ROUTES = {
     summary: 'Export your notes, log and verified values to a file in Files or iCloud, and import them again.',
     points: []
   }),
-  glossary: placeholder({
-    title: 'Glossary', tab: 'more', stage: 4,
-    summary: 'Plain-English meanings for workshop terms.',
-    points: []
-  })
+  glossary
 };
 
 const state = {

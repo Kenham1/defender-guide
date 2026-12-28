@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
   Tests for the parts of the guide that make decisions: the content checker,
-  the word matching, the ranking of causes and the guided walkthrough.
+  the word matching, the ranking of causes, the guided walkthrough and the stuck help.
 
   Run from the guide folder:   node tools/test.mjs
   Needs Node.js 18 or newer. No packages to install. Exit code 0 means all passed.
@@ -14,6 +14,7 @@ import { validate, editDistance } from '../js/validate.js';
 import { SCHEMAS } from '../js/schema.js';
 import { buildKnowledgeBase, checkDiagram, diagramId } from '../js/kb.js';
 import * as run from '../js/jobrun.js';
+import * as stuck from '../js/stuck.js';
 import { rank, emptySession, detectSymptoms, tokens, wordsMatch, phraseScore } from '../js/diagnose.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -538,7 +539,10 @@ test('stuck notes are kept with the step, and empty notes are ignored', () => {
   run.addStuckNote(job, p, 5, '   ', 10);
   equal(p.stuck, []);
   run.addStuckNote(job, p, 5, '  filter will not unscrew ', 20);
-  equal(p.stuck, [{ step: job.steps[5].id, text: 'filter will not unscrew', at: 20 }]);
+  equal(p.stuck, [{ step: job.steps[5].id, option: '', text: 'filter will not unscrew', at: 20 }]);
+  run.addStuckNote(job, p, 5, 'no strap wrench', 30, 'missing-tool');
+  equal(p.stuck[1].option, 'missing-tool');
+  run.removeStuckNote(p, 30);
   run.removeStuckNote(p, 20);
   equal(p.stuck, []);
 });
@@ -548,6 +552,181 @@ test('every step of every job has the three things a step must say', () => {
     for (const step of j.steps) ok(step.do.length && step.expect && step.mistake, j.id + ' / ' + step.id);
     ok(j.safety.length && j.worked.checks.length && j.garage, j.id);
   }
+});
+
+/* ---------- stage 4: stuck help and explanation layers ---------- */
+
+const STEP = 5; // "Unscrew the old filter"
+const branch = (extra) => ({ kind: 'method', title: 'A test branch', steps: ['Do it.'], ...extra });
+const stuckErrors = (extra) => jobErrors((j) => { j.steps[STEP].stuck.unexpected.push(branch(extra)); });
+
+test('every step and every quick test must have explain layers and stuck help', () => {
+  ok(jobErrors((j) => { delete j.steps[0].explain; }).some((m) => m.includes('"explain"')));
+  ok(jobErrors((j) => { delete j.steps[0].stuck; }).some((m) => m.includes('"stuck"')));
+  ok(jobErrors((j) => { delete j.steps[0].stuck.ifStop; }).some((m) => m.includes('"ifStop"')));
+  const { built } = withFault((f) => { delete f.causes[0].explain; });
+  ok(built.problems.some((p) => p.level === 'error' && p.message.includes('"explain"')));
+});
+
+test('"break this down" needs at least two lines, and "simpler" at least one', () => {
+  ok(jobErrors((j) => { j.steps[0].explain.breakdown = ['Only one.']; }).length > 0);
+  ok(jobErrors((j) => { j.steps[0].explain.simpler = []; }).length > 0);
+});
+
+test('a bush branch must state its limits, and a stop branch must say why', () => {
+  ok(stuckErrors({ kind: 'bush' }).some((m) => /limits/.test(m)), 'bush without limits');
+  ok(stuckErrors({ kind: 'stop' }).some((m) => /unsafe/.test(m)), 'stop without unsafe');
+  equal(stuckErrors({ kind: 'bush', limits: 'Temporary.' }), []);
+  equal(stuckErrors({ kind: 'stop', unsafe: 'It can catch fire.' }), []);
+});
+
+test('a branch cannot name a tool that is not on the list, or a link that goes nowhere', () => {
+  ok(stuckErrors({ needs: ['no-such-tool'] }).length > 0, 'unknown needs');
+  ok(stuckErrors({ for: 'no-such-tool' }).length > 0, 'unknown for');
+  ok(stuckErrors({ for: 'hammer', needs: ['hammer'] }).length > 0, 'needs the thing it replaces');
+  ok(stuckErrors({ kind: 'check', see: { job: 'fuel-filter-bleed', step: 'no-such-step' } }).length > 0, 'bad step link');
+  ok(stuckErrors({ kind: 'check', see: { fault: 'air-in-fuel', cause: 'no-such-cause' } }).length > 0, 'bad cause link');
+  equal(stuckErrors({ kind: 'check', see: { fault: 'air-in-fuel', cause: 'filter-blocked' } }), []);
+});
+
+test('two branches in one list cannot share a title, and a figure in a branch is flagged', () => {
+  ok(jobErrors((j) => { const list = j.steps[STEP].stuck.unexpected; list.push(clone(list[0])); }).length > 0);
+  const { built } = withJob((j) => { j.steps[STEP].stuck.unexpected.push(branch({ steps: ['Tighten to 25 Nm.'] })); });
+  ok(built.problems.some((p) => /torque figure/.test(p.message)));
+});
+
+test('the general stuck file covers all five problems, and the glossary loads', () => {
+  ok(kb.stuckGeneral && kb.stuckGeneral.cannotHelp, 'general stuck file');
+  for (const option of ['missing-tool', 'seized', 'no-part', 'unexpected', 'damage']) ok(kb.stuckGeneral.general[option].length > 0, option);
+  ok(kb.glossary.size >= 60, 'glossary has ' + kb.glossary.size + ' terms');
+  for (const term of kb.glossary.values()) for (const id of term.see || []) ok(kb.glossary.has(id), term.id + ' -> ' + id);
+});
+
+test('every tool and part of a job has a written stand-in', () => {
+  for (const j of kb.jobs.values()) {
+    const covered = new Set();
+    const collect = (s) => { for (const o of stuck.OPTIONS) for (const b of (s && s[o.id]) || []) if (b.for) covered.add(b.for); };
+    collect(j.stuck);
+    for (const step of j.steps) collect(step.stuck);
+    for (const id of [...j.tools, ...j.parts, ...j.consumables]) ok(covered.has(id), j.id + ' has no stand-in for ' + id);
+  }
+});
+
+const own = {
+  'missing-tool': [
+    branch({ kind: 'substitute', title: 'own-plain' }),
+    branch({ kind: 'substitute', title: 'own-needs-hammer', needs: ['hammer'] }),
+    branch({ kind: 'stop', title: 'own-stop', unsafe: 'x' })
+  ]
+};
+const shared = { 'missing-tool': [branch({ kind: 'substitute', title: 'job-for-spanner', for: 'spanner-set' })] };
+const general = {
+  'missing-tool': [
+    branch({ title: 'general-plain' }),
+    branch({ title: 'general-heat', notFor: ['fuel'] }),
+    branch({ title: 'own-plain', steps: ['The general one with the same title.'] })
+  ]
+};
+const rows = (system = 'engine') => stuck.gather({ option: 'missing-tool', own, shared, general, system });
+const titles = (list) => list.map((item) => item.branch.title);
+
+test('stuck branches come from the step first, then the job, then the general file', () => {
+  equal(titles(rows()), ['own-plain', 'own-needs-hammer', 'own-stop', 'job-for-spanner', 'general-plain', 'general-heat']);
+  equal(rows().map((r) => r.source), ['step', 'step', 'step', 'job', 'general', 'general']);
+});
+
+test('a general branch marked "notFor" a system is left out for that system', () => {
+  ok(!titles(rows('fuel')).includes('general-heat'));
+  ok(titles(rows('engine')).includes('general-heat'));
+});
+
+test('a branch that needs something you said you do not have is hidden', () => {
+  const { shown, hidden } = stuck.arrange(rows(), (id) => (id === 'hammer' ? false : null));
+  equal(titles(hidden), ['own-needs-hammer']);
+  equal(hidden[0].missing, ['hammer']);
+  ok(!titles(shown).includes('own-needs-hammer'));
+});
+
+test('a stand-in for something you lack comes first, and "stop" comes last', () => {
+  const { shown } = stuck.arrange(rows(), (id) => (id === 'spanner-set' ? false : null));
+  equal(titles(shown)[0], 'job-for-spanner');
+  equal(titles(shown)[shown.length - 1], 'own-stop');
+});
+
+test('a job-wide stand-in for something you do have is put to one side', () => {
+  const { shown, aside } = stuck.arrange(rows(), (id) => (id === 'spanner-set' ? true : null));
+  equal(titles(aside), ['job-for-spanner']);
+  ok(!titles(shown).includes('job-for-spanner'));
+});
+
+test('branches marked "no good" drop down, and when none is left the guide says so', () => {
+  const has = () => null;
+  let tried = { [stuck.branchKey('missing-tool', own['missing-tool'][0])]: 'failed' };
+  let { shown } = stuck.arrange(rows(), has, tried);
+  ok(!stuck.nothingLeft(shown));
+  ok(shown.findIndex((i) => i.failed) > shown.findIndex((i) => i.branch.title === 'general-plain'));
+  tried = Object.fromEntries(rows().map((r) => [r.key, 'failed']));
+  ({ shown } = stuck.arrange(rows(), has, tried));
+  ok(stuck.nothingLeft(shown), 'all tried');
+  ok(stuck.nothingLeft([]), 'no branches at all');
+});
+
+test('the menu counts usable ways forward and hidden ones', () => {
+  const c = stuck.countFor({ option: 'missing-tool', own, shared, general, system: 'engine', has: (id) => (id === 'hammer' ? false : null) });
+  equal(c, { usable: 4, hidden: 1 });
+});
+
+test('"Explain simpler" steps down one level per tap and then stops', () => {
+  const explain = { simpler: ['one', 'two'], breakdown: ['a', 'b'], why: 'w' };
+  equal(stuck.simplerState(explain, 0).button, 'Explain simpler');
+  equal([stuck.simplerState(explain, 1).text, stuck.simplerState(explain, 1).more], ['one', true]);
+  equal([stuck.simplerState(explain, 2).text, stuck.simplerState(explain, 2).more], ['two', false]);
+  equal(stuck.simplerState(explain, 9).level, 2);
+});
+
+test('glossary words are found in a step, whole words only', () => {
+  const found = stuck.termsIn(kb.glossary, ['Loosen the bleed screw, then work the lift pump.', 'Unions and sumps.']).map((t) => t.id);
+  equal(found[0], 'bleed-screw');
+  ok(found.includes('lift-pump'), 'lift pump');
+  ok(found.includes('union') && found.includes('sump'), 'plurals');
+  equal(stuck.termsIn(kb.glossary, ['A bleeder of a job.']).map((t) => t.id), []);
+});
+
+test('glossary search matches names first, then meanings, and every word typed', () => {
+  equal(stuck.searchGlossary(kb.glossary, 'banjo').map((t) => t.id)[0], 'banjo');
+  equal(stuck.searchGlossary(kb.glossary, 'zzzz'), []);
+  ok(stuck.searchGlossary(kb.glossary, 'tickover').some((t) => t.id === 'idle'), 'other names');
+  equal(stuck.searchGlossary(kb.glossary, '').length, kb.glossary.size);
+});
+
+test('"no good" marks are saved with the step and can be taken back', () => {
+  const p = run.normalise(job, null);
+  run.setTried(job, p, STEP, 'missing-tool|x', true);
+  equal(run.triedOn(job, p, STEP), { 'missing-tool|x': 'failed' });
+  equal(run.triedOn(job, p, 0), {});
+  run.setTried(job, p, STEP, 'missing-tool|x', false);
+  equal(run.triedOn(job, p, STEP), {});
+});
+
+test('a job can be marked as stopped at a step, and ticking the step clears it', () => {
+  const p = run.normalise(job, null);
+  run.start(job, p, 1);
+  run.block(job, p, STEP, 'seized', 5);
+  equal(run.blockedIndex(job, p), STEP);
+  ok(run.statusLine(job, p).includes('Stopped at step ' + (STEP + 1)));
+  const back = run.normalise(job, clone(p));
+  equal(back.blocked, { step: job.steps[STEP].id, option: 'seized', at: 5 });
+  run.tick(job, back, STEP);
+  equal(run.blockedIndex(job, back), -1);
+  run.block(job, p, STEP, 'seized');
+  run.unblock(p);
+  equal(p.blocked, null);
+});
+
+test('saved stuck state for a step that no longer exists is dropped', () => {
+  const p = run.normalise(job, { job: job.id, tried: { 'gone-step': { a: 'failed' }, [job.steps[0].id]: { b: 'failed' } }, blocked: { step: 'gone-step', option: 'seized', at: 1 } });
+  equal(Object.keys(p.tried), [job.steps[0].id]);
+  equal(p.blocked, null);
 });
 
 /* ---------- report ---------- */

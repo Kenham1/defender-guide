@@ -274,7 +274,8 @@ html[data-theme="sunlight"] h2 { font-size: 15px; }
   padding: 14px 16px;
   display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
 }
-.notice-title { font-weight: 800; }
+.notice-title { font-weight: 800; display: flex; gap: 8px; align-items: flex-start; }
+.notice-title .icon { flex: none; margin-top: 2px; }
 .notice-bad { background: var(--bad-bg); border-color: var(--bad); }
 .notice-bad .notice-title { color: var(--bad); }
 .notice-warn { background: var(--warn-bg); border-color: var(--warn); }
@@ -755,6 +756,61 @@ html[data-theme="sunlight"] .progress { height: 14px; }
 .step-nav .btn { padding-left: 6px; padding-right: 6px; min-height: 56px; }
 .btn-stuck { border-color: var(--bad); color: var(--bad); }
 .stuck-notes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- explain layers, stuck branches, glossary (stage 4) ---------- */
+
+.explain { display: flex; flex-direction: column; gap: 10px; }
+.explain-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.explain-row .btn { min-height: var(--tap); padding-left: 6px; padding-right: 6px; font-size: 15px; line-height: 1.15; }
+.explain-row .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.explain-panel {
+  display: flex; flex-direction: column; gap: 8px; align-items: flex-start;
+  padding: 14px; border-radius: var(--radius);
+  background: var(--surface); border: 2px solid var(--accent);
+}
+.explain-panel .steps { align-self: stretch; }
+.explain-text { font-size: 19px; line-height: 1.4; }
+.card .explain { margin-top: 4px; }
+@media (max-width: 350px) { .explain-row { grid-template-columns: 1fr; } }
+
+.branches { display: flex; flex-direction: column; gap: 12px; }
+.branches:empty { display: none; }
+.branch {
+  display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  padding: 14px; border-radius: var(--radius);
+  background: var(--surface); border: var(--line-width) solid var(--line-strong);
+}
+.branch > .steps, .branch > .answer-row, .branch > .branch-unsafe { align-self: stretch; }
+.branch .steps li { background: var(--bg); }
+.branch-title, html[data-theme="sunlight"] .branch-title {
+  font-size: 19px; font-weight: 800; line-height: 1.25; margin: 0; display: flex; gap: 8px; align-items: flex-start;
+  text-transform: none; letter-spacing: 0; color: var(--text);
+}
+.branch-title .icon { flex: none; margin-top: 2px; }
+.branch-bush { border-color: var(--banner-bush-bg); border-width: 2px; }
+.branch-stop { border-color: var(--bad); border-width: 2px; background: var(--bad-bg); }
+.branch-stop .branch-title { color: var(--bad); }
+.branch-failed { opacity: 1; border-style: dashed; background: transparent; }
+.branch-failed .branch-title { font-size: 17px; text-decoration: line-through; color: var(--muted); }
+.branch-risk { font-size: 16px; }
+.branch-missing { color: var(--bad); font-weight: 700; }
+.branch-unsafe {
+  padding: 12px; border-radius: var(--radius-sm);
+  background: var(--bad-bg); border: var(--line-width) solid var(--bad);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.branch-unsafe .outcome-title { color: var(--bad); }
+.tag-stop { background: var(--bad); color: var(--bg); }
+.row-stopped { border-color: var(--bad); border-width: 2px; }
+
+.glossary { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.glossary .fold > summary { font-weight: 800; }
+.glossary-list { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.glossary-list dt { font-weight: 800; }
+.glossary-list dd { margin: 2px 0 0; color: var(--text); }
+a.chip { text-decoration: none; display: inline-flex; align-items: center; }
+html[data-theme="sunlight"] .branch-stop { background: #fde4e4; }
+html[data-theme="sunlight"] .branch-unsafe { background: #fde4e4; }
 
 /* drawings: content/diagrams/*.svg use these classes so they follow the theme */
 .diagram {

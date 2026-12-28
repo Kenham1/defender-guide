@@ -6,10 +6,11 @@ Land Rover Defender 110 300Tdi (R380, LT230, Salisbury rear axle, Zeus timing ge
 It is a Progressive Web App written in plain HTML, CSS and JavaScript. There is no
 build step, no framework, no account, no API and no network use once it is installed.
 
-Current stage: 3 of 7. Built so far: the offline shell, the content checker, the
-diagnosis engine and the guided walkthrough for jobs. Stuck branches, explain-simpler
-layers, the remaining faults and jobs, notes, log, verified values and backup arrive
-in later stages and show as "Not built yet" in the app.
+Current stage: 4 of 7. Built so far: the offline shell, the content checker, the
+diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
+the three explanation layers on every step and quick test, and the glossary. The
+remaining faults and jobs, notes, log, verified values and backup arrive in later
+stages and show as "Not built yet" in the app.
 
 ## Folder structure
 
@@ -33,6 +34,8 @@ defender-guide/
   js/session.js           Saves the diagnosis in progress
   js/jobrun.js            The guided walkthrough rules: ticking, skipping, resuming, what you have
   js/jobstore.js          Saves the progress of each job on the device
+  js/stuck.js             The stuck rules: which pre-written options to show, hide or set aside
+  js/stuckview.js         The stuck screens and the Explain buttons, shared by Jobs and Diagnose
   js/render.js            Pieces of screen shared by Diagnose and Jobs (bush block, drawings)
   js/screens/             One file per screen
   content/index.json      List of every content file. Add new files here
@@ -41,6 +44,8 @@ defender-guide/
   content/values.json     Every figure the guide refers to. All empty: you enter them from your manual
   content/inventory.json  Tools, parts and consumables carried, from your spreadsheet
   content/status.json     Review status of every fault and job
+  content/stuck.json      General stuck help used on every step, and the "cannot help further" wording
+  content/glossary.json   Plain-English meanings of workshop words
   content/faults/         One file per fault
   content/jobs/           One file per guided job
   content/diagrams/       Simple line drawings (.svg) used by job steps
@@ -49,7 +54,7 @@ defender-guide/
   docs/job-template.json    A job to copy. Not part of the running app
   icons/                  App icons
   tools/check.mjs         Pre-upload check. Not part of the running app
-  tools/test.mjs          Tests for the checker, the diagnosis engine and the walkthrough. Not part of the running app
+  tools/test.mjs          Tests for the checker, the diagnosis engine, the walkthrough and the stuck help. Not part of the running app
   package.json            Lets Node.js run the two tools. Nothing to install
   README.md               This file. Not part of the running app
 ```
@@ -150,11 +155,39 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.3.
     Have / Don't have answers are kept.
 17. More, Content check: no errors, and the job is listed as needing your review.
 
+## Stuck and explain test checklist (stage 4)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.0.
+
+1. Jobs: open the fuel filter job and go to any step.
+2. Tap Explain simpler twice. The wording gets simpler each time, then the button
+   reads "Simplest version shown".
+3. Tap Break this down, then Why. Each opens its own panel under the step.
+4. Open "Words used here" and tap a word. It opens in the glossary.
+5. Go to step 6 and tap Stuck. Six problems are listed, each with a count of ways forward.
+6. Tap "I don't have the tool". The options written for this step come first, then the
+   general ones. Stand-ins for tools you do have are behind a "Show them" button.
+7. Go back to "Before you start", tap Don't have on the fuel filter, and return to the
+   stuck help for step 6, "I don't have the tool". The menu says "1 hidden". The option
+   that needs the new filter is hidden, with a line saying why and a button to show it anyway.
+8. Tap "No good" on every option, or tap "None of these fit". The guide says plainly that
+   it cannot help further, how to leave the vehicle safe, and what to tell a mechanic.
+9. Go back to the step. It says "You stopped here", and the Jobs list says
+   "Stopped at step 6 of 16: stuck".
+10. Open the stuck help again and tap "I got past it after all". The stopped mark clears.
+11. Type a note on the stuck screen and save it. It is listed with the step.
+12. Diagnose: open any cause, tap Test this first, try the three Explain buttons, then
+    tap "Stuck on this test". The same kind of help opens, with the next-best cause below it.
+13. More, Glossary: type a word in the search box.
+14. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 5 and 6.
+15. More, Content check: no errors, and counts shown for stuck help, explanation layers
+    and glossary.
+
 ## Edit and publish a change
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.3.0` to `0.3.1`. Without this, phones will not notice the change.
+   `0.4.0` to `0.4.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`

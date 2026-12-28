@@ -118,7 +118,71 @@
         "difficulty": 2,
         "minutes": 45
       },
-      "checkManual": true
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Loosen the bleed screw on the fuel filter and work the hand lever on the lift pump. A good pump pushes out a strong spurt of fuel with each stroke. A worn one gives a dribble.",
+          "Undo the small screw on top of the fuel filter one turn. Pump the little lever on the lift pump. Spurt or dribble?"
+        ],
+        "breakdown": [
+          "Put a rag round the filter head.",
+          "Loosen the bleed screw on top of the filter head one turn.",
+          "Find the hand lever on the lift pump, on the side of the engine block.",
+          "Work it through its full travel several times, and feel for a firm, springy resistance.",
+          "Watch the bleed screw: a spurt with each stroke, or a dribble, or nothing?",
+          "Tighten the bleed screw while fuel is still coming."
+        ],
+        "why": "A worn lift pump still moves enough fuel for idling and gentle driving, which is why the engine seems fine until it is working hard. Pumping by hand with the bleed screw open shows how much it can really move."
+      },
+      "stuck": {
+        "ifStop": "Tighten the bleed screw while fuel is running, or bleed the system before you try to start.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The lever feels dead, with no resistance",
+            "steps": [
+              "The engine has stopped where the lift pump cannot be worked by hand.",
+              "Give the starter one very short touch, with everyone clear of the fan and belt.",
+              "Try the lever again. Repeat until you feel a springy resistance."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I cannot judge what a strong spurt is",
+            "steps": [
+              "A good pump throws fuel out of the loosened screw on every full stroke. A weak one only wets the screw.",
+              "Then tighten the bleed screw and keep pumping. With a good pump the lever goes stiff within a few strokes. With a weak one it never does."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The pump delivers well, but power still fades",
+            "steps": [
+              "Then the pump is probably not the cause.",
+              "Rule out a blocked filter next. It gives exactly the same symptom."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "filter-not-pump"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "check",
+            "title": "Fuel or oil leaks from the pump as you work the lever",
+            "steps": [
+              "Wipe the pump dry and pump again to see where it comes from.",
+              "Open the external leak cause for what each kind of leak means."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "pump-external-leak"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "diaphragm-split",
@@ -201,7 +265,70 @@
         "difficulty": 2,
         "minutes": 90
       },
-      "job": "engine-oil"
+      "job": "engine-oil",
+      "explain": {
+        "simpler": [
+          "Check the engine oil level and smell the oil. If the level has gone up, or the oil smells of diesel, fuel is leaking into the oil.",
+          "Pull out the dipstick. Is the oil too high? Does it smell of diesel?"
+        ],
+        "breakdown": [
+          "Park on level ground and stop the engine. Wait a few minutes for the oil to drain down.",
+          "Pull the dipstick out and wipe it clean.",
+          "Push it fully in, pull it out again and read the level.",
+          "Compare it with the two marks, and with where it was last time.",
+          "Smell the oil on the stick.",
+          "Rub a drop between finger and thumb. Oil thinned with diesel feels watery, not slippery."
+        ],
+        "why": "The oil level should only ever go down between top-ups. A level that rises means that something is being added, and on this engine the likely source is diesel coming through a split lift pump diaphragm. Diesel thins the oil so that it cannot protect the bearings."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure whether it smells of diesel",
+            "needs": [
+              "engine-oil-topup"
+            ],
+            "steps": [
+              "Put a drop of oil from the dipstick on a piece of blue roll.",
+              "Put a drop of fresh oil from the top-up can next to it.",
+              "Oil thinned with diesel spreads quickly into a wide, pale ring and smells of fuel. Fresh oil stays as a tight, dark spot."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I do not know what the level was before",
+            "steps": [
+              "Write down today's level, measured on level ground.",
+              "Run the engine for a short time only. Do not make a long drive.",
+              "Check again next morning on the same ground. A level that has risen is the fault."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The level is normal and the oil smells of oil",
+            "steps": [
+              "Then the diaphragm is not leaking into the engine.",
+              "Test how much fuel the pump delivers next."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "pump-worn"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The level is well above the top mark and the oil smells of diesel",
+            "steps": [
+              "Do not start the engine.",
+              "The lift pump has to be changed, and the engine oil and filter changed, before the engine runs again."
+            ],
+            "unsafe": "Overfull oil thinned with diesel can wreck the engine bearings. It can also be drawn into the engine and burnt as fuel, so that the engine races out of control and cannot be stopped with the key."
+          }
+        ]
+      }
     },
     {
       "id": "pump-external-leak",
@@ -276,6 +403,86 @@
         "garage": "The lift pump is leaking externally. Please renew the gasket or the pump.",
         "difficulty": 2,
         "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "Clean the lift pump, run the engine, and look for where it gets wet again.",
+          "Wipe the pump dry. Run the engine a few minutes. Look for fresh wet."
+        ],
+        "breakdown": [
+          "With the engine stopped and cool, find the lift pump on the side of the engine block.",
+          "Wipe the pump, its two pipe joints and the block around it until they are clean and dry.",
+          "Start the engine and let it run for a few minutes.",
+          "Stop the engine.",
+          "Look and feel round the pump body, the two pipe joints, and the joint between the pump and the block.",
+          "Smell your finger: diesel or oil?"
+        ],
+        "why": "An old leak leaves dirt that looks the same whether or not it is still leaking. Starting from clean and dry shows what is leaking now, and from exactly where. Where it comes from tells you whether it is diesel from the pump, or engine oil from the gasket behind it."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner: use diesel on a rag",
+            "for": "brake-cleaner",
+            "steps": [
+              "Wet a rag with a little diesel and rub the oily dirt off.",
+              "Wipe dry with clean blue roll."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It is too oily all over to tell where it starts",
+            "steps": [
+              "Wrap one strip of blue roll round the base of the pump, where it meets the block.",
+              "Wrap another round each pipe joint.",
+              "Run the engine, then see which strip is wet."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "It is wet, but I cannot tell diesel from oil",
+            "steps": [
+              "Diesel is thin, pale and smells strongly of fuel.",
+              "Engine oil is darker, thicker and slippery.",
+              "Diesel means the pump or its pipe joints. Oil means the gasket between the pump and the block."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Everything stays dry",
+            "steps": [
+              "Then the pump is not leaking on the outside.",
+              "Test how much fuel it delivers next."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "pump-worn"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The leak is at a pipe joint",
+            "steps": [
+              "Nip the joint with the right spanner.",
+              "Wipe dry and run the engine again.",
+              "If it still weeps, the joint needs taking apart and its seal checking."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Oil at the joint between the pump and the block",
+            "steps": [
+              "Check that the pump fixings are tight. Do not force them.",
+              "If they are tight and it still weeps oil, the gasket has to be changed."
+            ],
+            "checkManual": true
+          }
+        ]
       }
     },
     {
@@ -323,7 +530,58 @@
         "minutes": 30
       },
       "job": "fuel-filter-bleed",
-      "seeFault": "air-in-fuel"
+      "seeFault": "air-in-fuel",
+      "explain": {
+        "simpler": [
+          "Before blaming the lift pump, check the fuel filter. Drain a little fuel from it and look for water or dirt. If you are not sure, fit a spare filter and see whether the power comes back.",
+          "Open the tap under the fuel filter. Catch what comes out. Dirty or watery means the filter is the problem."
+        ],
+        "breakdown": [
+          "Hold a clear jar under the fuel filter.",
+          "Open the drain tap about half a turn, let a little run out, and close it.",
+          "Let the jar stand for a minute and look for water or dirt at the bottom.",
+          "If the fuel is dirty, or you do not know when the filter was last changed, fit a spare filter.",
+          "Bleed the system.",
+          "Drive, and see whether the power has come back."
+        ],
+        "why": "A clogged filter and a weak lift pump both starve the engine of fuel when it is working hard, and they feel exactly the same from the driving seat. The filter is cheaper and quicker to check, and you carry spares, so it is ruled out first."
+      },
+      "stuck": {
+        "ifStop": "Close the drain tap. If a filter was changed, the system must be bled before the engine will start.",
+        "no-part": [
+          {
+            "kind": "method",
+            "title": "No spare filter to try",
+            "steps": [
+              "Go by the drain sample and the age of the filter.",
+              "If the sample is dirty or watery, or the filter is older than its service interval, treat the filter as the cause.",
+              "Drain it each morning until a new one can be fitted."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The power came back, then faded again",
+            "steps": [
+              "The new filter is clogging quickly, which means dirt or water in the tank.",
+              "Drain the filter every morning and look at what comes out."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "filter-blocked"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Nothing comes out of the drain tap",
+            "steps": [
+              "Loosen the bleed screw on top of the filter head half a turn, to let air in.",
+              "If still nothing comes, the tap is blocked with dirt. Treat the filter as blocked."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "boost-leak-not-fuel",
@@ -394,7 +652,69 @@
         "difficulty": 2,
         "minutes": 45
       },
-      "seeFault": "turbo-boost"
+      "seeFault": "turbo-boost",
+      "explain": {
+        "simpler": [
+          "Squeeze and look at the big rubber hoses that carry air from the turbo to the engine. A split or loose one loses the air the engine needs.",
+          "Find the big rubber air hoses. Squeeze each one. Any split, oily or loose?"
+        ],
+        "breakdown": [
+          "With the engine stopped and cool, find the turbo and the hose that leaves it.",
+          "Follow that hose to the intercooler, at the front next to the radiator.",
+          "Follow the next hose from the intercooler back to the inlet manifold on the engine.",
+          "Squeeze and twist each hose along its whole length, above all underneath and at the bends.",
+          "Look for splits, for oily patches where air has been blowing out, and for clips that are loose.",
+          "Check that each hose is pushed fully onto its stub."
+        ],
+        "why": "The turbo pushes extra air into the engine so that it can burn more fuel. If that air escapes through a split hose, the fuel still arrives but there is not enough air to burn it. The result is low power with black smoke, which is the opposite of fuel starvation."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No screwdriver for the hose clips: use a small socket",
+            "for": "screwdriver-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Most hose clips have a hexagon head as well as a slot.",
+              "Use a small socket on it, turned with fingers or the ratchet."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The hoses look sound, but I still suspect a leak",
+            "steps": [
+              "With the engine idling, ask a helper to raise the revs briefly while you listen near each joint for a hiss. Keep clear of the fan and belt.",
+              "Or brush soapy water on the joints. Bubbles show the leak when the revs rise.",
+              "Feel for a soft patch that balloons when the revs rise."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I cannot reach the lower hoses",
+            "steps": [
+              "Look from underneath with the vehicle on its wheels. Do not jack it up for this.",
+              "Use a torch, and feel along the underside of each hose, where splits usually start."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Every hose is sound, and there is still low power with black smoke",
+            "needs": [
+              "air-filter"
+            ],
+            "steps": [
+              "Check the air filter. A blocked one starves the engine of air in the same way.",
+              "Take it out, tap the dust out of it, and hold it up to the light.",
+              "Fit the spare if it is clogged or oily."
+            ]
+          }
+        ]
+      }
     }
   ],
   "questions": [

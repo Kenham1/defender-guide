@@ -10,9 +10,9 @@ let current = null;
 export async function getSession() {
   if (current) return current;
   const saved = await db.getValue(STORE, ID, null);
-  current = { ...emptySession(), ranks: {}, startedAt: null, ...(saved && typeof saved === 'object' ? saved : {}) };
+  current = { ...emptySession(), ranks: {}, stuck: {}, startedAt: null, ...(saved && typeof saved === 'object' ? saved : {}) };
   for (const key of ['symptoms', 'ignored']) if (!Array.isArray(current[key])) current[key] = [];
-  for (const key of ['answers', 'tests', 'ranks']) if (!current[key] || typeof current[key] !== 'object') current[key] = {};
+  for (const key of ['answers', 'tests', 'ranks', 'stuck']) if (!current[key] || typeof current[key] !== 'object') current[key] = {};
   return current;
 }
 
@@ -24,7 +24,7 @@ export async function saveSession() {
 
 export async function resetSession() {
   const sort = current ? current.sort : 'easy';
-  current = { ...emptySession(), ranks: {}, startedAt: null, sort };
+  current = { ...emptySession(), ranks: {}, stuck: {}, startedAt: null, sort };
   await db.setValue(STORE, ID, current);
   return current;
 }

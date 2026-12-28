@@ -15,7 +15,7 @@ const STAGES = [
   'Remaining faults and jobs',
   'Job notes, service log, verified values, backup, job summary'
 ];
-const STAGES_DONE = 3;
+const STAGES_DONE = 4;
 
 function statusCard(result) {
   if (result.offlineReady) {

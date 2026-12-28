@@ -99,9 +99,90 @@ const QUICK_TEST = {
   }
 };
 
+/* ---------- stuck branches and explanation layers (stage 4) ---------- */
+
+/* The problems you can pick on the Stuck screen. "I don't understand" is not in this list:
+   it is built from the "explain" layers. */
+export const STUCK_OPTIONS = ['missing-tool', 'seized', 'no-part', 'unexpected', 'damage'];
+
+/* substitute = use something else;  method = another way to do it;  bush = temporary get-you-moving fix;
+   check = look at this next (the next-best cause);  stop = do not carry on. */
+export const BRANCH_KINDS = ['substitute', 'method', 'bush', 'check', 'stop'];
+
+/* A link from a branch to somewhere else in the guide. */
+const SEE = {
+  type: 'object',
+  additionalProperties: false,
+  properties: { fault: ID, cause: ID, job: ID, step: ID }
+};
+
+/* One pre-written way forward. */
+const BRANCH = {
+  type: 'object',
+  required: ['kind', 'title', 'steps'],
+  additionalProperties: false,
+  properties: {
+    kind: { type: 'string', enum: BRANCH_KINDS },
+    title: TEXT,
+    for: ID,                                            // the tool or part this stands in for
+    needs: ID_LIST,                                     // hidden if you said you do not have one of these
+    also: TEXT_LIST,                                    // things needed that are not on the carried list
+    steps: { type: 'array', minItems: 1, items: TEXT },
+    risk: TEXT,                                         // what can go wrong
+    limits: TEXT,                                       // bush only: how long it lasts, speed, distance
+    unsafe: TEXT,                                       // shown in red: why carrying on is unsafe or causes damage
+    see: SEE,
+    checkManual: { type: 'boolean' },
+    notFor: { type: 'array', items: { type: 'string', enum: SYSTEMS } }   // general branches only: hide for these systems
+  }
+};
+const BRANCHES = { type: 'array', minItems: 1, items: BRANCH };
+const STUCK_LISTS = {
+  'missing-tool': BRANCHES,
+  seized: BRANCHES,
+  'no-part': BRANCHES,
+  unexpected: BRANCHES,
+  damage: BRANCHES
+};
+
+/* Stuck help for one job step. "ifStop" says what state the vehicle is in if you stop here. */
+const STEP_STUCK = {
+  type: 'object',
+  required: ['ifStop', 'unexpected'],
+  additionalProperties: false,
+  properties: { ifStop: TEXT, ...STUCK_LISTS }
+};
+
+/* Stuck help for the quick test of one cause. */
+const CAUSE_STUCK = {
+  type: 'object',
+  required: ['unexpected'],
+  additionalProperties: false,
+  properties: { ifStop: TEXT, ...STUCK_LISTS }
+};
+
+/* Stuck help that applies to every step of a job. */
+const JOB_STUCK = {
+  type: 'object',
+  additionalProperties: false,
+  properties: { ...STUCK_LISTS }
+};
+
+/* The three explanation layers. "simpler" is a list: each entry is simpler than the one before. */
+const EXPLAIN = {
+  type: 'object',
+  required: ['simpler', 'breakdown', 'why'],
+  additionalProperties: false,
+  properties: {
+    simpler: { type: 'array', minItems: 1, items: TEXT },
+    breakdown: { type: 'array', minItems: 2, items: TEXT },
+    why: TEXT
+  }
+};
+
 const CAUSE = {
   type: 'object',
-  required: ['id', 'title', 'commonness', 'fits', 'why', 'quickTest', 'fieldFix', 'workshop'],
+  required: ['id', 'title', 'commonness', 'fits', 'why', 'quickTest', 'fieldFix', 'workshop', 'explain', 'stuck'],
   oneRequired: ['bush', 'noSafeBush'],
   additionalProperties: false,
   properties: {
@@ -124,7 +205,9 @@ const CAUSE = {
     job: ID,
     seeFault: ID,
     checkManual: { type: 'boolean' },
-    stop: TEXT
+    stop: TEXT,
+    explain: EXPLAIN,                                   // explains the quick test
+    stuck: CAUSE_STUCK                                  // stuck on the quick test
   }
 };
 
@@ -153,7 +236,7 @@ const DIAGRAM_REF = {
 /* One step of a guided job. Shown on its own screen. */
 const JOB_STEP = {
   type: 'object',
-  required: ['id', 'title', 'do', 'expect', 'mistake'],
+  required: ['id', 'title', 'do', 'expect', 'mistake', 'explain', 'stuck'],
   additionalProperties: false,
   properties: {
     id: ID,
@@ -166,7 +249,9 @@ const JOB_STEP = {
     needs: ID_LIST,                                     // tools and parts used in this step
     diagram: DIAGRAM_REF,
     bushNote: TEXT,                                     // extra line shown in Bush mode
-    skipIf: TEXT                                        // when the step does not apply, e.g. "no sedimenter is fitted"
+    skipIf: TEXT,                                       // when the step does not apply, e.g. "no sedimenter is fitted"
+    explain: EXPLAIN,
+    stuck: STEP_STUCK
   }
 };
 
@@ -207,7 +292,47 @@ export const SCHEMAS = {
       },
       bush: BUSH,
       noSafeBush: TEXT,
-      garage: TEXT
+      garage: TEXT,
+      stuck: JOB_STUCK                                  // stuck help that applies to every step
+    }
+  },
+
+  /* General stuck help, used under every step and every quick test. */
+  'stuck/1': {
+    type: 'object',
+    required: ['schema', 'cannotHelp', 'general'],
+    additionalProperties: false,
+    properties: {
+      schema: { type: 'string', enum: ['stuck/1'] },
+      cannotHelp: TEXT,                                 // said when no branch fits
+      general: {
+        type: 'object',
+        required: STUCK_OPTIONS,
+        additionalProperties: false,
+        properties: { ...STUCK_LISTS }
+      }
+    }
+  },
+
+  'glossary/1': {
+    type: 'object',
+    required: ['schema', 'terms'],
+    additionalProperties: false,
+    properties: {
+      schema: { type: 'string', enum: ['glossary/1'] },
+      terms: {
+        type: 'array', minItems: 1,
+        items: {
+          type: 'object', required: ['id', 'term', 'means'], additionalProperties: false,
+          properties: {
+            id: ID,
+            term: TEXT,
+            means: TEXT,
+            also: TEXT_LIST,                            // other words for the same thing
+            see: ID_LIST                                // related terms
+          }
+        }
+      }
     }
   },
 

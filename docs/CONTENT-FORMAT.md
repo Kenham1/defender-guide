@@ -27,9 +27,10 @@ old version stays in use.
 | `content/faults/*.json` | `fault/1` | One fault per file. |
 | `content/jobs/*.json` | `job/1` | One guided job per file. |
 | `content/diagrams/*.svg` | | One line drawing per file, used by job steps. |
+| `content/stuck.json` | `stuck/1` | General stuck help used on every step and test, and the "cannot help further" wording. |
+| `content/glossary.json` | `glossary/1` | Plain-English meanings of workshop words. |
 
-Stuck branches and explain-simpler layers are added in stage 4. This document is extended
-at each stage.
+This document is extended at each stage.
 
 Any key that starts with `_` (for example `_readme`) is ignored, so you can leave yourself notes.
 
@@ -53,6 +54,15 @@ Any key that starts with `_` (for example `_readme`) is ignored, so you can leav
   `consumables` list.
 - A drawing named by a step must be a loaded `.svg` file.
 - If the same question id is used in two faults, the wording must be identical. It is asked once.
+- Every job step and every cause needs `explain` and `stuck` (see below).
+- A stuck branch of kind `bush` must state its `limits`. A branch of kind `stop` must say
+  why in `unsafe`.
+- A stuck branch cannot `need` the same item it stands in `for`, and two branches in one
+  list cannot share a title.
+- A `see` link in a stuck branch must point at a fault, cause, job or step that exists.
+  A link to a fault or job that is not written yet is a note, not an error.
+- Every tool, part and consumable of a job should have at least one stuck branch written
+  `for` it. A missing one is a note, not an error.
 
 ## Adding a fault
 
@@ -97,6 +107,8 @@ An in-app form for adding faults and jobs is part of stage 7.
 | `seeFault` | no | Id of another fault that covers this cause in more depth. |
 | `checkManual` | no | `true` shows "CHECK AGAINST MANUAL" on the cause. |
 | `stop` | no | A warning shown in red when this cause is likely or confirmed. |
+| `explain` | yes | The three explanation layers for the quick test. See "Explanation layers". |
+| `stuck` | yes | Stuck help for the quick test. Must include `unexpected`. See "Stuck help". |
 
 A step is either a sentence, or `{ "text": "...", "checkManual": true }` for a step you are
 not confident about.
@@ -161,6 +173,7 @@ move the Likely and Possible causes the most.
 | `worked` | yes | `checks`: the list shown under "How do I know it worked?". `ifNot`: what to do if a check fails. |
 | `bush` or `noSafeBush` | exactly one | The same `bush` block as a cause uses, or a sentence saying why there is none. |
 | `garage` | yes | What to tell a garage if you are not doing the job yourself. |
+| `stuck` | no | Stuck branches that apply to every step of the job, mostly stand-ins for its tools and parts. |
 
 ## Step fields
 
@@ -179,6 +192,87 @@ Each step is shown on a screen of its own.
 | `diagram` | no | `id` of a drawing, a `caption`, and `labels`: one line of text for each numbered pin. |
 | `bushNote` | no | An extra line shown only in Bush mode. |
 | `skipIf` | no | The end of the sentence "Skip it if ...". Adds a Skip button to the step. |
+| `explain` | yes | The three explanation layers. See below. |
+| `stuck` | yes | Stuck help for this step. Must include `ifStop` and `unexpected`. See below. |
+
+## Explanation layers
+
+Every job step and every cause has an `explain` block. Nothing is written at run time:
+the buttons only reveal what is in the file.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `simpler` | yes | A list with one or more versions of the step, each simpler than the one before. Each tap of "Explain simpler" shows the next. Two is usual. |
+| `breakdown` | yes | A list of two or more small actions, shown by "Break this down". |
+| `why` | yes | One or two sentences: why the step matters and what goes wrong without it. |
+
+The app also looks for glossary words in the step and lists them under "Words used here".
+
+## Stuck help
+
+A `stuck` block holds a list of branches for each of five problems:
+
+| Key | The button the user taps |
+| --- | --- |
+| `missing-tool` | I don't have the tool |
+| `seized` | A fastener is seized or rounded |
+| `no-part` | I don't have the part |
+| `unexpected` | The result is not as expected |
+| `damage` | I found a leak or damage |
+
+"I don't understand" is the sixth button. It has no branches: it shows the `explain` layers.
+
+A step's `stuck` block must also have `ifStop`: how to leave the vehicle safe if the job
+stops at this step. On a cause, `ifStop` is optional.
+
+Each branch:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `kind` | yes | `substitute` (another tool or part), `method` (another way to do it), `bush` (a temporary fix), `check` (look at something else first) or `stop` (do not continue). |
+| `title` | yes | Short and specific. Shown as the heading of the card. |
+| `steps` | yes, except for `stop` | What to do, one action per line. |
+| `for` | no | The inventory id this branch stands in for. Shown first when the user said they do not have that item. |
+| `needs` | no | Inventory ids this branch uses. If the user said they do not have one, the branch is hidden. |
+| `also` | no | Things needed that are not on the carried list, in plain words. |
+| `risk` | no | What can go wrong. |
+| `limits` | `bush` only, required | How long it lasts and how far or fast to go. |
+| `unsafe` | `stop` only, required | Why continuing is unsafe or could cause damage. Shown in red. |
+| `see` | no | A link: `{ "fault": "...", "cause": "..." }` or `{ "job": "...", "step": "..." }`. Used by `check` branches to point at the next-best cause. |
+| `checkManual` | no | `true` shows CHECK AGAINST MANUAL on the branch. |
+| `notFor` | general file only | Systems the branch must not be offered on. Heat is `notFor` fuel, brakes and clutch. |
+
+### Where branches come from, and the order shown
+
+1. The step's or cause's own `stuck` block.
+2. The job's `stuck` block (jobs only).
+3. `content/stuck.json`, the general file.
+
+If two have the same title, the more specific one is kept. Within the list, a stand-in for
+something the user said they do not have comes first, `stop` branches come last, and
+anything the user marked "No good" drops below the rest.
+
+### What is hidden, and what is set aside
+
+- Hidden: a branch that `needs` an item answered "Don't have" on the job's "What do you
+  actually have with you?" list. If no answer was given, the carried list in
+  `content/inventory.json` is used. The screen says how many are hidden and why, with a
+  button to show them anyway.
+- Set aside: a job-wide or general stand-in `for` an item the user does have. These are
+  behind a "Show them" button, so the list stays short.
+
+### When nothing fits
+
+When every usable branch is marked "No good", or the user taps "None of these fit", the
+app shows `cannotHelp` from `content/stuck.json`, then the step's `ifStop`, then the job's
+or cause's wording for a garage. The step is marked as stopped until it is ticked, skipped
+or cleared.
+
+## Glossary
+
+`content/glossary.json` holds a list of `terms`. Each has an `id`, the `term`, what it
+`means` in one or two sentences, and optionally `also` (other names for the same thing)
+and `see` (ids of related terms). Keep meanings free of figures.
 
 ## Drawings
 
@@ -219,6 +313,7 @@ text in the step's `labels` list:
 
 Progress is stored on the device, one record per job: whether the safety warnings were
 ticked, your Have / Don't have answers, the step you were on, the steps ticked and skipped,
-any notes typed on the Stuck screen, the "how do I know it worked" ticks and the finish
+any notes typed on the Stuck screen, the stuck options marked "No good", the step you
+stopped at if the guide could not help, the "how do I know it worked" ticks and the finish
 date. If you edit a job later, ticks for steps that no longer exist are dropped and the
 rest are kept.

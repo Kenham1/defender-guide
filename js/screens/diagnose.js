@@ -3,6 +3,8 @@
     #/diagnose                         choose symptoms and/or type a description
     #/diagnose/results                 ranked causes, follow-up questions
     #/diagnose/cause/<fault>/<cause>   one cause: why, quick test, bush and workshop repair
+    #/diagnose/cause/<fault>/<cause>/stuck      stuck on the quick test: what is the problem?
+    #/diagnose/cause/<fault>/<cause>/stuck/<p>  the pre-written ways forward for problem p
     #/diagnose/faults, /fault/<id>     browse the faults that are loaded
   The ranking itself is in js/diagnose.js.
 */
@@ -12,8 +14,10 @@ import { getContent, getUserData, itemInfo } from '../content.js';
 import { rank, usableSymptoms, effectiveSymptoms, causeKey, tokens } from '../diagnose.js';
 import { getSession, saveSession, resetSession, sessionInUse } from '../session.js';
 import { rich } from '../values.js';
-import { statusOf } from '../kb.js';
+import { statusOf, stepText } from '../kb.js';
 import { effort, statusTag, stepsList, haveList, bushBlock } from '../render.js';
+import { optionLabel } from '../stuck.js';
+import { explainBlock, explainClick, explainReveal, stuckMenu, stuckOption, stuckClick, allTried, resetStuckView } from '../stuckview.js';
 
 const TOTAL_FAULTS_PLANNED = 20;
 const BAND_LABEL = { confirmed: 'Confirmed', likely: 'Likely', possible: 'Possible', unlikely: 'Unlikely' };
@@ -387,6 +391,121 @@ function testOutcome(cause, tested) {
     </section>`;
 }
 
+/* The wording of a quick test, for finding glossary words in it. */
+function testTexts(cause) {
+  const t = cause.quickTest;
+  return [cause.title, cause.why, ...t.steps.map(stepText), t.pass, t.fail];
+}
+
+/* What you tried when stuck on a quick test, kept with the diagnosis. */
+function stuckState(session, key) {
+  if (!session.stuck || typeof session.stuck !== 'object') session.stuck = {};
+  const state = session.stuck[key];
+  if (!state || typeof state !== 'object') return { tried: {}, blocked: null };
+  return { tried: state.tried && typeof state.tried === 'object' ? state.tried : {}, blocked: state.blocked || null };
+}
+
+/* The cause to look at next: the best-ranked one that is not this one and not ruled out. */
+function nextCause(kb, session, key) {
+  if (!sessionInUse(session)) return null;
+  const rows = rank(kb, session).causes.filter((r) => r.key !== key);
+  return rows.find((r) => !session.tests[r.key]) || rows[0] || null;
+}
+
+/* Everything the shared stuck screens (js/stuckview.js) need to know about this quick test. */
+function stuckViewFor(kb, user, session, fault, cause) {
+  const key = causeKey(fault.id, cause.id);
+  const state = stuckState(session, key);
+  const here = `#/diagnose/cause/${encodeURIComponent(fault.id)}/${encodeURIComponent(cause.id)}`;
+  const next = nextCause(kb, session, key);
+  return {
+    kb, user,
+    base: here + '/stuck',
+    backHref: here + '?go=test',
+    backLabel: 'Back to the quick test',
+    heading: 'Stuck on this test',
+    title: cause.title,
+    own: cause.stuck,
+    shared: null,
+    system: fault.system,
+    explain: cause.explain,
+    texts: testTexts(cause),
+    has: (id) => { const item = itemInfo(kb, user, id); return item.known ? item.carried : null; },
+    nameOf: (id) => itemInfo(kb, user, id).name,
+    tried: state.tried,
+    blocked: state.blocked,
+    ifStop: cause.stuck.ifStop || 'A quick test changes nothing on the vehicle. Put back anything you loosened or unplugged, then it is as it was before the test.',
+    garage: cause.workshop.garage,
+    extra: next ? `
+      <section class="card">
+        <p class="hint">Next-best cause from your symptoms</p>
+        <p class="branch-title">${esc(next.cause.title)}</p>
+        <a class="btn btn-small btn-secondary" href="${causeHref(next, 'test')}">Test this one instead</a>
+      </section>` : `
+      <section class="card">
+        <p class="hint">Other causes</p>
+        <a class="btn btn-small btn-secondary" href="#/diagnose/fault/${esc(fault.id)}">See the other causes of this fault</a>
+      </section>`
+  };
+}
+
+function renderCauseStuck(kb, user, session, ctx, fault, cause) {
+  const view = stuckViewFor(kb, user, session, fault, cause);
+  const option = ctx.params[4];
+  if (!option) {
+    return `
+      ${stuckMenu(view)}
+      ${view.extra}
+      <a class="btn" href="${view.backHref}">${esc(view.backLabel)}</a>`;
+  }
+  const markup = stuckOption(view, option);
+  return markup !== null ? markup : `
+    <h1>Not found</h1>
+    <p>That stuck option does not exist.</p>
+    <a class="btn" href="${view.base}">Back to the stuck help</a>`;
+}
+
+function mountCauseStuck(screen, ctx, kb, user, session, fault, cause) {
+  const key = causeKey(fault.id, cause.id);
+  const option = ctx.params[4] || '';
+  if (ctx.fresh) resetStuckView();
+  const write = async (change) => {
+    const state = stuckState(session, key);
+    change(state);
+    session.stuck[key] = state;
+    await saveSession();
+  };
+  const actions = {
+    say: toast,
+    tried: async (branch, failed) => {
+      await write((state) => {
+        if (failed) state.tried[branch] = 'failed'; else delete state.tried[branch];
+      });
+      const view = stuckViewFor(kb, user, session, fault, cause);
+      if (failed && option && allTried(view, option)) await write((state) => { state.blocked = option; });
+      if (!failed && view.blocked === option) await write((state) => { state.blocked = null; });
+    },
+    block: (which) => write((state) => { state.blocked = which; }),
+    unblock: async () => { await write((state) => { state.blocked = null; }); toast('Good. No longer marked as stopped.'); },
+    sorted: async () => {
+      await write((state) => { state.blocked = null; });
+      ctx.navigate(`diagnose/cause/${fault.id}/${cause.id}?go=test`);
+    }
+  };
+  screen.addEventListener('click', async (event) => {
+    const toEnd = !!event.target.closest('[data-none]') || !!event.target.closest('[data-tried]');
+    const view = stuckViewFor(kb, user, session, fault, cause);
+    if (await stuckClick(event, screen, view, option, actions)) {
+      if (event.target.closest('[data-sorted]')) return;
+      await ctx.rerender();
+      if (toEnd) {
+        const end = document.querySelector('#dead-end');
+        if (end) end.scrollIntoView({ block: 'start' });
+      }
+    }
+  });
+}
+
 function renderCause(kb, user, session, ctx) {
   const fault = kb.faults.get(ctx.params[1]);
   const cause = fault && fault.causes.find((c) => c.id === ctx.params[2]);
@@ -396,7 +515,9 @@ function renderCause(kb, user, session, ctx) {
       <p>This cause is not in the content that is loaded.</p>
       <a class="btn" href="#/diagnose">Back to Diagnose</a>`;
   }
+  if (ctx.params[3] === 'stuck') return renderCauseStuck(kb, user, session, ctx, fault, cause);
   const key = causeKey(fault.id, cause.id);
+  const stuck = stuckState(session, key);
   const result = rank(kb, session);
   const row = [...result.causes, ...result.ruledOut].find((r) => r.key === key);
   const tested = session.tests[key] || null;
@@ -445,6 +566,13 @@ function renderCause(kb, user, session, ctx) {
       ${stepsList(kb, user, test.steps)}
       <div class="outcome outcome-pass"><p class="outcome-title">${icon('check', 18)} Looks OK if</p><p>${rich(kb, user, test.pass)}</p></div>
       <div class="outcome outcome-fail"><p class="outcome-title">${icon('x', 18)} Fault found if</p><p>${rich(kb, user, test.fail)}</p></div>
+      ${explainBlock(kb, user, key, cause.explain, testTexts(cause), 'test')}
+      ${stuck.blocked ? `
+        <section class="notice notice-bad">
+          <p class="notice-title">You stopped on this test</p>
+          <p>None of the pre-written help fitted: ${esc(optionLabel(stuck.blocked).toLowerCase())}.</p>
+        </section>` : ''}
+      <a class="btn btn-secondary btn-stuck" href="#/diagnose/cause/${esc(fault.id)}/${esc(cause.id)}/stuck">Stuck on this test</a>
       <p class="hint">Record what you found. The list of causes re-ranks.</p>
       <div class="answer-row">
         <button type="button" class="btn ${tested === 'pass' ? '' : 'btn-secondary'}" data-test="pass" aria-pressed="${tested === 'pass'}">Looked OK</button>
@@ -472,12 +600,22 @@ function renderCause(kb, user, session, ctx) {
       : '<p class="hint">A fuller entry for this cause is planned in a later content batch and is not loaded yet.</p>') : ''}`;
 }
 
-function mountCause(screen, ctx, kb, session) {
+function mountCause(screen, ctx, kb, user, session) {
+  const fault = kb.faults.get(ctx.params[1]);
+  const cause = fault && fault.causes.find((c) => c.id === ctx.params[2]);
+  if (!cause) return;
+  if (ctx.params[3] === 'stuck') { mountCauseStuck(screen, ctx, kb, user, session, fault, cause); return; }
   if (ctx.fresh && ctx.query.go) {
     const target = screen.querySelector(ctx.query.go === 'repair' ? '#dx-repair' : '#dx-test');
     if (target) target.scrollIntoView({ block: 'start' });
   }
   screen.addEventListener('click', async (event) => {
+    if (explainClick(event, causeKey(fault.id, cause.id), cause.explain)) {
+      const what = event.target.closest('[data-explain]').dataset.explain;
+      await ctx.rerender();
+      explainReveal(document.querySelector('.screen'), what);
+      return;
+    }
     const button = event.target.closest('[data-test]');
     if (button) {
       const key = causeKey(ctx.params[1], ctx.params[2]);
@@ -571,7 +709,7 @@ export default {
     const session = await getSession();
     const view = ctx.params[0];
     if (view === 'results') mountResults(screen, ctx, kb, session);
-    else if (view === 'cause') mountCause(screen, ctx, kb, session);
+    else if (view === 'cause') mountCause(screen, ctx, kb, await getUserData(), session);
     else if (!view) mountStart(screen, ctx, kb, session);
   }
 };

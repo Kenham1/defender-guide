@@ -19,9 +19,19 @@
     "Spilt diesel is slippery and damages rubber hoses and bushes. Catch it in a container and wipe up what you miss.",
     "Crank the starter in short bursts with rests in between, so the starter does not overheat and the battery is not flattened."
   ],
-  "tools": ["spanner-set", "socket-set", "safety-glasses", "fire-extinguisher"],
-  "parts": ["fuel-filter"],
-  "consumables": ["blue-roll", "gloves-soft"],
+  "tools": [
+    "spanner-set",
+    "socket-set",
+    "safety-glasses",
+    "fire-extinguisher"
+  ],
+  "parts": [
+    "fuel-filter"
+  ],
+  "consumables": [
+    "blue-roll",
+    "gloves-soft"
+  ],
   "also": [
     "Filter strap wrench or chain wrench",
     "Container to catch the fuel",
@@ -46,9 +56,64 @@
         "Open the bonnet and let the engine cool until you can rest a hand on the exhaust side.",
         "Put the fire extinguisher where you can reach it. Put on gloves and eye protection."
       ],
-      "needs": ["safety-glasses", "fire-extinguisher", "gloves-soft"],
+      "needs": [
+        "safety-glasses",
+        "fire-extinguisher",
+        "gloves-soft"
+      ],
       "expect": "The vehicle cannot roll, the engine is cool enough to touch, and the extinguisher is within reach.",
-      "mistake": "Starting while the engine is hot. Diesel dripping onto a hot exhaust or turbo smokes and can catch fire."
+      "mistake": "Starting while the engine is hot. Diesel dripping onto a hot exhaust or turbo smokes and can catch fire.",
+      "explain": {
+        "simpler": [
+          "Stop the vehicle from moving and let the engine cool before you touch the fuel system. Keep the fire extinguisher next to you.",
+          "Handbrake on. Key out. Block a wheel. Wait until the engine is not hot. Extinguisher beside you."
+        ],
+        "breakdown": [
+          "Stop on ground that is as flat as you can find.",
+          "Pull the handbrake on and leave the gearbox in gear.",
+          "Switch off and take the key out, so that nobody can turn the engine while your hands are in it.",
+          "Push a chock, a rock or a log tight against a wheel on the downhill side.",
+          "Lift the bonnet and prop it.",
+          "Wait. Touch the engine on the exhaust side quickly with the back of a finger. If you cannot keep your hand there, wait longer.",
+          "Put the extinguisher on the ground beside you.",
+          "Put on gloves and eye protection."
+        ],
+        "why": "Cold diesel is hard to light, but on a hot exhaust or turbo it smokes and can catch fire. You will also be reaching past the fan and belt, so the engine must not be able to turn. The chock is there in case the handbrake is weak or gets knocked off."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened yet. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No wheel chock: use a rock or a log",
+            "steps": [
+              "Pick a rock or a log at least as high as a clenched fist, with a flat side to sit on the ground.",
+              "Push it tight against the tyre on the downhill side.",
+              "On a slope, chock a second wheel as well."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no level ground",
+            "steps": [
+              "Park with the vehicle pointing straight up or straight down the slope, not across it.",
+              "Leave it in first gear or reverse, handbrake on hard, and chock two wheels on the downhill side.",
+              "A fuel tank on a slope can uncover its pick-up pipe. If the tank is low, add fuel before you bleed."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The engine will not cool down in the sun",
+            "steps": [
+              "Prop the bonnet fully open and wait in the shade.",
+              "Do not pour water on a hot engine or turbo to cool it.",
+              "The job can wait. A cool engine is the safety measure that matters most here."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "find-parts",
@@ -72,7 +137,51 @@
         ]
       },
       "expect": "You can put a finger on the bleed screw, the drain tap and the lift pump lever.",
-      "mistake": "Mistaking the oil filter for the fuel filter. The oil filter screws onto the engine itself. The fuel filter hangs from a head on the body and has fuel pipes going to it."
+      "mistake": "Mistaking the oil filter for the fuel filter. The oil filter screws onto the engine itself. The fuel filter hangs from a head on the body and has fuel pipes going to it.",
+      "explain": {
+        "simpler": [
+          "Before you undo anything, find three things: the fuel filter, the small screw on top of it, and the hand lever on the lift pump.",
+          "The fuel filter is a can hanging under a metal block with thin pipes going to it. The lift pump is a small metal lump on the side of the engine with two fuel pipes and a little lever."
+        ],
+        "breakdown": [
+          "Look for a metal can hanging from a metal block that is bolted to the body, not to the engine.",
+          "Check it has thin fuel pipes going to the block. Thick rubber hoses are for water, not fuel.",
+          "On top of the block find a small screw standing on its own, with no pipe on it. That is the bleed screw.",
+          "Feel under the can for a small tap or knob. That is the drain tap.",
+          "Follow the pipe from the filter back down to the side of the engine block. It ends at the lift pump.",
+          "Feel under and beside the lift pump for a small lever that moves up and down."
+        ],
+        "why": "Every later step uses one of these three. Finding them first, with clean hands and a cold engine, stops you undoing the wrong thing, such as a pipe bolt with loose washers, or the oil filter."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened yet. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The filter is not where the step says",
+            "steps": [
+              "This vehicle was assembled from a kit, so some parts may sit in a different place from the manual.",
+              "Start at the injection pump on the engine and follow its fuel inlet pipe backwards. It leads to the filter head.",
+              "Or start at the lift pump on the side of the block and follow its outlet pipe forwards.",
+              "Compare what you find with the drawing in your workshop manual."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "I cannot find a lever on the lift pump",
+            "steps": [
+              "The lever is small and often underneath the pump, where it cannot be seen. Find it by feel.",
+              "Some replacement pumps have a different lever, or none.",
+              "If there really is none, the system can still be bled by cranking. The stuck help on the pumping step explains how."
+            ],
+            "see": {
+              "job": "fuel-filter-bleed",
+              "step": "prime"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "drain-water",
@@ -84,7 +193,10 @@
         "Close the tap as soon as clean diesel runs. Leave it open longer and you let air in.",
         "If nothing comes out, loosen the bleed screw on top a little to let air in, then tighten it again afterwards."
       ],
-      "needs": ["spanner-set", "blue-roll"],
+      "needs": [
+        "spanner-set",
+        "blue-roll"
+      ],
       "diagram": {
         "id": "fuel-filter",
         "caption": "The drain tap is number 5.",
@@ -98,7 +210,90 @@
         ]
       },
       "expect": "Let the jar stand for a minute. Water shows as a clear or cloudy layer, or beads, under the diesel. A little is normal. A lot means bad fuel: drain again after the next few fills.",
-      "mistake": "Leaving the tap open or loose. It then drips fuel and lets air in, and the engine becomes hard to start. The tap is plastic on many filters: finger tight only."
+      "mistake": "Leaving the tap open or loose. It then drips fuel and lets air in, and the engine becomes hard to start. The tap is plastic on many filters: finger tight only.",
+      "explain": {
+        "simpler": [
+          "Water is heavier than diesel, so it sinks to the bottom of the filter. Open the tap at the bottom, let the water run into a jar, and close the tap when clean diesel comes.",
+          "Open the tap under the filter a little. Catch what comes out. Close the tap when it looks like clean diesel."
+        ],
+        "breakdown": [
+          "Hold a clear jar or a cut-down bottle right under the tap.",
+          "Looking up at the tap, turn it anticlockwise about half a turn. Try fingers first.",
+          "Watch what runs out. Water looks clear or milky and stays separate from the diesel.",
+          "If nothing runs, loosen the small bleed screw on top by half a turn, so that air can get in at the top.",
+          "When only diesel is running, close the tap finger tight.",
+          "If you loosened the bleed screw, tighten it again.",
+          "Stand the jar down for a minute and look at it from the side."
+        ],
+        "why": "Water in the diesel rusts and wears the injection pump, which is the most expensive part of the fuel system and cannot be repaired at the roadside. The filter traps water at the bottom so that you can let it out before it gets through."
+      },
+      "stuck": {
+        "ifStop": "Close the drain tap and the bleed screw. If the engine ran before, it should still run. If a lot of fuel came out, bleed the system before you try to start.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The drain tap will not turn: leave it",
+            "steps": [
+              "Do not force it. On many filters the tap is plastic and snaps.",
+              "Grip it with a dry cloth and try a small movement each way.",
+              "If it still will not move, leave it closed. Change the filter instead: the water leaves with the old filter."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Nothing comes out, even with the bleed screw loosened",
+            "needs": [
+              "wire-thin"
+            ],
+            "steps": [
+              "Check there really is a tap. Some replacement filters have none.",
+              "With the tap open, push a piece of thin wire gently up the outlet to clear dirt.",
+              "If it is still blocked, close the tap and change the filter. Dirt packed into the bottom means it is due."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "A lot of water keeps coming",
+            "steps": [
+              "More than a small amount of water means the tank has water in it.",
+              "Keep draining until clean diesel runs.",
+              "Drain the sedimenter too, if one is fitted, and change the filter.",
+              "Drain again every morning until no more water comes."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "filter-blocked"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The tap drips after it is closed",
+            "steps": [
+              "Open it and close it again, to clear grit from its seat.",
+              "Check that its small rubber seal is there and is not split.",
+              "If it still drips, fit a new filter. A dripping tap also lets air in."
+            ]
+          },
+          {
+            "kind": "bush",
+            "title": "The tap has snapped and there is no spare filter",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "Wind PTFE tape onto the thread of what is left of the tap, keeping the tape clear of the tip.",
+              "Screw it back in finger tight.",
+              "Wipe dry, bleed the system, and watch the tap with the engine running."
+            ],
+            "risk": "It may still weep fuel or draw air. Water can no longer be drained from this filter.",
+            "limits": "Temporary. Check it at every stop. Fit a new filter at the first place that sells one."
+          }
+        ]
+      }
     },
     {
       "id": "drain-sedimenter",
@@ -110,9 +305,73 @@
       ],
       "skipIf": "no sedimenter is fitted. Many vehicles do not have one.",
       "checkManual": true,
-      "needs": ["spanner-set"],
+      "needs": [
+        "spanner-set"
+      ],
       "expect": "Water, then clean diesel. The plug is dry once tightened and wiped.",
-      "mistake": "Undoing the centre bolt that holds the bowl on, instead of the small drain plug. The bowl then comes apart and its seals can be lost."
+      "mistake": "Undoing the centre bolt that holds the bowl on, instead of the small drain plug. The bowl then comes apart and its seals can be lost.",
+      "explain": {
+        "simpler": [
+          "A sedimenter is a small bowl in the fuel pipe that catches water before the lift pump. If your vehicle has one, let the water out at the bottom. If it has none, skip this step.",
+          "Look along the fuel pipe from the tank for a small bowl. No bowl: skip. Bowl: undo the little plug at the bottom, let the water out, do it up again."
+        ],
+        "breakdown": [
+          "Follow the fuel pipe from the main tank forwards along the chassis.",
+          "Look for a bowl about the size of a fist, with one pipe in and one pipe out.",
+          "If there is none, tap Skip.",
+          "Find the small plug at the very bottom of the bowl. Leave the large bolt in the middle alone.",
+          "Hold the jar under the plug and loosen it a turn or two.",
+          "Tighten it as soon as the diesel runs clean.",
+          "Wipe it dry."
+        ],
+        "why": "It catches most of the water before it reaches the filter. If it is full, the water carries on to the filter and then to the injection pump. It sits where the fuel is being sucked, so a loose plug also lets air in and makes the engine hard to start."
+      },
+      "stuck": {
+        "ifStop": "Tighten the drain plug. The system is then as it was, apart from a little air that the bleed steps clear.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The plug is seized or rounded: leave it",
+            "steps": [
+              "Do not force it. Tap Skip on this step.",
+              "Draining the fuel filter does the more important half of the job.",
+              "Write a note so that the plug can be freed or replaced in a workshop."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure whether one is fitted",
+            "steps": [
+              "Follow the fuel pipe by hand all the way from the tank to the lift pump.",
+              "If the pipe runs unbroken, with no bowl in it, there is no sedimenter. Tap Skip.",
+              "Write a note of what you found, so that you need not look again."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Nothing runs out",
+            "steps": [
+              "Take off the fuel filler cap, so that air can get into the tank.",
+              "Loosen the plug a little more.",
+              "If still nothing comes, tighten it and move on. Do not take the bowl apart at the roadside."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The bowl weeps after the plug is tightened",
+            "steps": [
+              "Check the plug has its washer.",
+              "Nip the plug. Do not force it.",
+              "If the centre bolt was disturbed, the bowl seals must sit square before it is tightened."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
     },
     {
       "id": "clean-head",
@@ -122,9 +381,43 @@
         "Put the container under the filter."
       ],
       "skipIf": "you are not changing the filter.",
-      "needs": ["blue-roll"],
+      "needs": [
+        "blue-roll"
+      ],
       "expect": "No loose dirt left that could fall into the open head.",
-      "mistake": "Leaving grit on the head. It drops into the clean side when the canister comes off and ends up in the injection pump."
+      "mistake": "Leaving grit on the head. It drops into the clean side when the canister comes off and ends up in the injection pump.",
+      "explain": {
+        "simpler": [
+          "Wipe all the dirt off the filter and the block it hangs from, so that none falls in when the filter comes off.",
+          "Clean the top of the can and the block above it. Put a bowl underneath."
+        ],
+        "breakdown": [
+          "Take a clean piece of blue roll.",
+          "Wipe the top of the can and the underside of the block, where the two meet.",
+          "Wipe the pipes and bolts just above, so that nothing drops down later.",
+          "Take a fresh piece and wipe again until it comes away clean.",
+          "Stand a bowl or a cut-down container under the filter."
+        ],
+        "why": "Once the filter is off, the middle hole in the head leads straight to the injection pump with nothing in between. A single grain of sand there can score the pump or block an injector."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Caked, oily dirt will not wipe off",
+            "needs": [
+              "brake-cleaner"
+            ],
+            "steps": [
+              "Spray brake cleaner onto the cloth, not onto the filter head.",
+              "Rub the dirt off and wipe dry.",
+              "A cloth wetted with a little diesel also works."
+            ],
+            "risk": "Brake cleaner burns easily. Use it only on a cold engine, and let it dry off before you go on."
+          }
+        ]
+      }
     },
     {
       "id": "remove-filter",
@@ -137,7 +430,113 @@
       ],
       "skipIf": "you are not changing the filter.",
       "expect": "The filter spins off and fuel runs into the container. The sealing face on the head is bare, clean metal.",
-      "mistake": "The old seal stays stuck to the head. A new filter fitted on top of it leaks fuel and draws air. Peel the old seal off."
+      "mistake": "The old seal stays stuck to the head. A new filter fitted on top of it leaks fuel and draws air. Peel the old seal off.",
+      "explain": {
+        "simpler": [
+          "Unscrew the old filter can from the block above it, like a big jar lid held upside down. It is full of diesel, so keep it upright as it comes off.",
+          "Turn the can to the left as you look up at it. Catch it. Pour it out. Check that the rubber ring came off with it."
+        ],
+        "breakdown": [
+          "Wipe the can dry so that you can grip it.",
+          "Put both hands round it, or one hand with a dry rag.",
+          "Looking up at it from underneath, turn it anticlockwise. Seen from above, that looks like clockwise, which is what catches people out.",
+          "Once it moves, take its weight and keep unscrewing.",
+          "Lower it level and tip the fuel into the container.",
+          "Look up at the head and find the flat ring where the rubber seal sat.",
+          "Run a clean finger round it. It should be bare metal, with no rubber left on it."
+        ],
+        "why": "The filter is a throwaway part that traps dirt and water. It seals against the head with a single rubber ring. If the old ring stays behind and a second one goes on top of it, the two cannot seal: fuel leaks out when the engine runs and air gets in when it stops."
+      },
+      "stuck": {
+        "ifStop": "If the filter is still on and tight, the vehicle is as it was. If the filter is off, the engine cannot run: screw the old filter back on by hand, with its seal, and bleed the system before you try to start.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No strap wrench: get a better grip",
+            "also": [
+              "A strip of sandpaper, a rubber glove or a piece of inner tube"
+            ],
+            "steps": [
+              "Wipe the can and your hands completely dry.",
+              "Wrap the sandpaper round the can with the rough side inwards, or wear the rubber glove.",
+              "Grip with both hands and turn anticlockwise, looking up from below."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No strap wrench: make one from a belt or a strap",
+            "also": [
+              "A trouser belt, a ratchet strap or a length of rope",
+              "A bar or a large screwdriver"
+            ],
+            "steps": [
+              "Wrap the belt once round the can, near the top, and pass the end back through the buckle or loop, so that it tightens as you pull.",
+              "Wind it in the direction that turns the can anticlockwise, looking up from below.",
+              "Pull the free end, or put the bar through the loop and use it as a lever."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "Last resort: drive a screwdriver through the can",
+            "needs": [
+              "screwdriver-set",
+              "hammer",
+              "fuel-filter"
+            ],
+            "steps": [
+              "Only do this with a new filter that fits already in your hand.",
+              "Put the container underneath. Fuel will pour out.",
+              "Hammer a large old screwdriver right through the can from side to side, in the lower half and well below the head.",
+              "Use the screwdriver as a lever to turn the can."
+            ],
+            "risk": "There is no going back: the old filter is destroyed. A rusty can may tear instead of turning."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The filter will not unscrew by hand",
+            "steps": [
+              "Check the direction first: anticlockwise, looking up from below.",
+              "Wipe the can dry. Diesel on the can is the usual reason for slipping.",
+              "Then tap \"I don't have the tool\" on the stuck screen for ways to grip it without a strap wrench."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The old rubber seal has stayed on the head",
+            "steps": [
+              "Peel it off with a fingernail, or with a sliver of wood or plastic.",
+              "Do not dig at it with a screwdriver. A scratch across the sealing face will leak.",
+              "Wipe the face clean and check it is bare metal all the way round."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "A threaded tube came out of the head with the filter",
+            "steps": [
+              "On some filter heads the short threaded tube that the filter screws onto can unscrew and come away inside the old filter.",
+              "Unscrew it from the old filter, wipe it, and screw it back into the head firmly.",
+              "Check in the manual how it should be fitted before you rely on it."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The filter head is cracked, or its thread is stripped",
+            "steps": [
+              "Screw the old filter back on by hand if it will hold.",
+              "Do not start the engine if fuel runs from the head.",
+              "The head has to be replaced."
+            ],
+            "unsafe": "A filter on a damaged head can leak fuel onto the engine, draw air, or drop off."
+          }
+        ]
+      }
     },
     {
       "id": "prepare-filter",
@@ -149,10 +548,61 @@
       ],
       "skipIf": "you are not changing the filter.",
       "checkManual": true,
-      "needs": ["fuel-filter"],
+      "needs": [
+        "fuel-filter"
+      ],
       "expect": "The seal is wet all the way round and sits flat in its groove. The drain tap is closed.",
       "mistake": "Filling the new filter with fuel from a can to save bleeding. Anything poured into the middle hole goes straight to the injection pump without being filtered. Fit it empty unless you are sure the fuel is clean.",
-      "bushNote": "No new filter that fits? Do not run without a filter and do not join the pipes to bypass it. See the bush alternative on the job's first screen."
+      "bushNote": "No new filter that fits? Do not run without a filter and do not join the pipes to bypass it. See the bush alternative on the job's first screen.",
+      "explain": {
+        "simpler": [
+          "Check that the new filter is the same as the old one, check that its drain tap is shut, and wet its rubber ring with clean diesel.",
+          "Same size? Tap shut? Rubber ring wet? Then it is ready."
+        ],
+        "breakdown": [
+          "Stand the old filter and the new one side by side.",
+          "Compare the threaded hole in the top. It must be the same width.",
+          "Compare the rubber ring. It must be the same width across and in the same place.",
+          "Compare the height. A small difference does not matter if the thread and the ring match.",
+          "Look for a drain tap on the bottom of the new one and check that it is closed finger tight.",
+          "Dip a clean finger in clean diesel.",
+          "Wipe it all the way round the rubber ring."
+        ],
+        "why": "A filter with the wrong thread or the wrong ring will either not screw on, or will leak and draw air. A wet ring slides as it tightens instead of gripping and twisting, so it seals properly and comes off easily next time."
+      },
+      "stuck": {
+        "ifStop": "The old filter is off, so the engine cannot run. Screw the old filter back on by hand, with its seal, and bleed the system before you try to start.",
+        "no-part": [
+          {
+            "kind": "method",
+            "title": "The new filter has no drain tap",
+            "steps": [
+              "If the new filter has a threaded hole in the bottom, unscrew the tap from the old filter, with its seal, and fit it to the new one finger tight.",
+              "If the new filter has a solid bottom, fit it as it is.",
+              "Write a note that water cannot be drained from this filter, so it must be changed sooner."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The new filter does not match the old one",
+            "steps": [
+              "Do not fit it.",
+              "Check the other spare filter.",
+              "If neither matches, refit the old filter: see \"I don't have the part\" on the stuck screen."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "No clean diesel to wet the seal",
+            "steps": [
+              "A smear of clean engine oil on the rubber ring does the same job.",
+              "Do not use grease, and do not use fuel from the bottom of the old filter."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "fit-filter",
@@ -164,9 +614,62 @@
         "Check again that the drain tap is closed."
       ],
       "skipIf": "you are not changing the filter.",
-      "needs": ["fuel-filter"],
+      "needs": [
+        "fuel-filter"
+      ],
       "expect": "The filter turns on smoothly with no gritty feel, then firms up as the seal is squeezed.",
-      "mistake": "Cross-threading: it goes tight after less than a turn, or sits crooked. Unscrew and start again. Do not tighten with the strap wrench: that crushes the seal and makes the next change hard."
+      "mistake": "Cross-threading: it goes tight after less than a turn, or sits crooked. Unscrew and start again. Do not tighten with the strap wrench: that crushes the seal and makes the next change hard.",
+      "explain": {
+        "simpler": [
+          "Screw the new filter on by hand. When the rubber ring touches the head, tighten it by the extra amount that the filter or your manual states. Hands only.",
+          "Spin it on. When it touches, turn it a bit more by hand. No tools."
+        ],
+        "breakdown": [
+          "Wipe the flat face on the head with clean blue roll.",
+          "Hold the filter up square and turn it clockwise, looking up from below.",
+          "It should spin on freely with your fingertips for several turns. If it binds straight away, back it off and start again.",
+          "Feel for the point where the rubber ring first touches. The turning suddenly gets stiffer.",
+          "From that point, tighten it by hand by the stated amount.",
+          "Check the drain tap is closed."
+        ],
+        "why": "The rubber ring makes the seal, not force. Hand tight squeezes the ring enough. More than that flattens or cuts the ring, and makes the filter very hard to get off next time."
+      },
+      "stuck": {
+        "ifStop": "With the filter on hand tight, the system is closed but full of air. The engine will not start until it has been bled: carry on to the bleed steps.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It goes tight straight away, or sits crooked",
+            "steps": [
+              "Unscrew it. Do not force it.",
+              "Hold it square and turn it gently anticlockwise until you feel it drop into the start of the thread.",
+              "Then turn it clockwise with your fingertips only.",
+              "If it still binds, look for an old seal left on the head, or a damaged thread."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "My hands slip and I cannot tighten it enough",
+            "steps": [
+              "Wipe the can and your hands dry.",
+              "Grip it through a dry cloth, or with a rubber glove.",
+              "Hand tight is still the limit. Do not use a tool."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The filter never goes tight, or wobbles when it is tight",
+            "steps": [
+              "Take it off and look at the thread in the filter and on the head.",
+              "Try the other spare filter.",
+              "If the thread on the head is the damaged one, do not run the engine."
+            ],
+            "unsafe": "A filter on a damaged thread can come loose and pour fuel over the engine."
+          }
+        ]
+      }
     },
     {
       "id": "open-bleed",
@@ -175,7 +678,10 @@
         "Wrap blue roll around the filter head, below the bleed screw.",
         "Loosen the bleed screw on top of the filter head about one turn. Do not take it out."
       ],
-      "needs": ["spanner-set", "blue-roll"],
+      "needs": [
+        "spanner-set",
+        "blue-roll"
+      ],
       "diagram": {
         "id": "fuel-filter",
         "caption": "The bleed screw is number 1.",
@@ -189,7 +695,74 @@
         ]
       },
       "expect": "The screw turns freely. Nothing much comes out yet.",
-      "mistake": "Loosening one of the pipe bolts on the head instead. Those have a sealing washer on each side that can be lost. The bleed screw is the small one on its own, with no pipe attached."
+      "mistake": "Loosening one of the pipe bolts on the head instead. Those have a sealing washer on each side that can be lost. The bleed screw is the small one on its own, with no pipe attached.",
+      "explain": {
+        "simpler": [
+          "The bleed screw is a small screw on top of the filter block that lets air out. Undo it one turn. Leave it in its hole.",
+          "Find the small screw on top with no pipe on it. Undo it one full turn."
+        ],
+        "breakdown": [
+          "Tuck blue roll round the head, below the screw, to catch the fuel.",
+          "Find the small screw standing on its own on top of the head. The larger bolts with pipes on them are not it.",
+          "Fit the spanner fully onto it. It must be the right size and must not rock.",
+          "Turn it anticlockwise one full turn.",
+          "Leave it loose in its hole."
+        ],
+        "why": "A new filter is full of air. Air squashes, so the pumps cannot push fuel through it properly, and the engine will not start until the air is out. The bleed screw is at the highest point, where the air collects, so that is where it is let out."
+      },
+      "stuck": {
+        "ifStop": "Tighten the bleed screw. The system is then closed. If the filter was changed it is still full of air, and the engine will not start until it has been bled.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "Leave the screw alone and bleed at the next joint along",
+            "steps": [
+              "Do not force a small screw in a soft aluminium head.",
+              "Instead, loosen by one turn the bolt that holds the outlet pipe to the filter head. That is the pipe that goes on to the injection pump.",
+              "Pump the lift pump lever until fuel with no bubbles runs from that joint, then tighten the bolt while fuel is still running.",
+              "Or bleed at the injection pump inlet, as described in the later step."
+            ],
+            "risk": "The pipe bolt has a sealing washer on each side. Loosen it, do not remove it, or the washers can be lost.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Fuel runs out as soon as the screw is loosened",
+            "steps": [
+              "That is fine. It means the filter already has fuel in it.",
+              "Carry on to the next step and pump until there are no bubbles."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The screw came right out",
+            "steps": [
+              "Find the screw, and its small sealing washer if it has one.",
+              "Wipe both clean.",
+              "Screw it back in two turns by hand and carry on."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "Thread is worn and the screw will not seal: wrap it with PTFE tape",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "Take the screw right out and wipe it and the hole clean.",
+              "Wind two or three turns of PTFE tape onto the thread only. Keep the tape clear of the tip and the first thread.",
+              "Screw it back in by hand, then nip it gently.",
+              "Bleed again, then watch the screw with the engine running."
+            ],
+            "risk": "A shred of tape that gets into the fuel can block an injector or damage the injection pump. That is why the tape must stay off the tip of the screw.",
+            "limits": "Temporary. Look for wetness and for bubbles at every stop. Fit a new bleed screw, or a new filter head if the thread in the head is the damaged one, at the next town with parts."
+          }
+        ]
+      }
     },
     {
       "id": "prime",
@@ -200,7 +773,9 @@
         "If the lever moves but feels dead, with no springy resistance, the engine has stopped where the pump cannot work. Turn the engine a little, then try again.",
         "To turn the engine: a socket on the crankshaft pulley bolt, or a very short touch on the starter with everyone clear."
       ],
-      "needs": ["socket-set"],
+      "needs": [
+        "socket-set"
+      ],
       "diagram": {
         "id": "lift-pump",
         "caption": "Lift pump and hand priming lever.",
@@ -212,7 +787,101 @@
         ]
       },
       "expect": "You feel a springy resistance on each stroke. First air hisses and spits from the bleed screw, then frothy fuel, then solid fuel with no bubbles.",
-      "mistake": "Pumping a dead lever for minutes. If it stays dead however far you turn the engine, the lever linkage inside the pump may be broken. If there is resistance but no fuel ever arrives, check the tank has fuel, then suspect the lift pump: tap Stuck."
+      "mistake": "Pumping a dead lever for minutes. If it stays dead however far you turn the engine, the lever linkage inside the pump may be broken. If there is resistance but no fuel ever arrives, check the tank has fuel, then suspect the lift pump: tap Stuck.",
+      "explain": {
+        "simpler": [
+          "The lift pump has a small hand lever. Pumping it pulls fuel from the tank and pushes it into the filter. Keep pumping until fuel, not air, comes out of the loose screw.",
+          "Push the little lever up and down, many times, until diesel comes out of the screw on top of the filter."
+        ],
+        "breakdown": [
+          "Find the lever on the lift pump by feel.",
+          "Push it through its whole travel, then let it spring back. That is one stroke.",
+          "Feel for resistance, like a weak spring pushing back. That means it is pumping.",
+          "No resistance at all means the engine has stopped where the pump cannot work. Turn the engine about one turn and try again.",
+          "Watch the bleed screw, or ask a helper to watch it.",
+          "Air comes first, then froth, then fuel.",
+          "Keep going. A new, empty filter can take several minutes of steady pumping."
+        ],
+        "why": "The lift pump is normally worked by a cam inside the engine. With the engine stopped, the hand lever does the same job. If the engine has stopped with the high point of the cam against the pump arm, the arm is already pushed fully in and the hand lever has nothing left to move, so it feels dead."
+      },
+      "stuck": {
+        "ifStop": "Tighten the bleed screw. The engine will not start, or will start and then die, until the system has been bled.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The lever feels dead: turn the engine",
+            "steps": [
+              "Give the starter one very short touch, with everyone clear of the fan and belt. Then try the lever.",
+              "Or put a socket on the crankshaft pulley bolt and turn the engine about one turn in its normal direction. The manual shows which way that is.",
+              "Try the lever again. Repeat up to four times, turning the engine a little each time."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The lever is dead wherever the engine stops: bleed by cranking",
+            "steps": [
+              "Leave the bleed screw one turn loose, with blue roll round it.",
+              "Ask a helper to crank the engine in short bursts while you watch the screw. The engine works the lift pump as it turns.",
+              "When fuel with no bubbles runs out, tighten the screw during a burst.",
+              "Rest the starter between bursts."
+            ],
+            "risk": "This drains the battery and heats the starter. If the battery is weak, connect the jump starter first."
+          },
+          {
+            "kind": "check",
+            "title": "There is resistance, but no fuel ever arrives",
+            "steps": [
+              "First make sure there is fuel in the main tank. Look in, do not trust the gauge.",
+              "Check that the drain tap on the filter is closed.",
+              "If the tank has fuel, the lift pump or the pipe from the tank is the next suspect."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "main-tank-empty"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Still no fuel, and the tank is not empty",
+            "steps": [
+              "A worn lift pump moves little or no fuel however long you pump.",
+              "Open the lift pump fault and test the pump."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "pump-worn"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Fuel arrives but never stops frothing",
+            "steps": [
+              "Air is being drawn in somewhere before the filter.",
+              "Check that the filter seal is seated and the drain tap is closed.",
+              "Then check the joints between the tank and the lift pump."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "suction-air-leak"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "check",
+            "title": "Fuel or oil leaks from the lift pump as you pump",
+            "steps": [
+              "Wipe the pump dry and pump again, to see exactly where it comes from.",
+              "Open the lift pump fault for what each kind of leak means."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "pump-external-leak"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "close-bleed",
@@ -222,9 +891,77 @@
         "When the fuel has no bubbles in it, tighten the bleed screw while fuel is still running out.",
         "Wipe the head dry."
       ],
-      "needs": ["spanner-set", "blue-roll"],
+      "needs": [
+        "spanner-set",
+        "blue-roll"
+      ],
       "expect": "The screw nips up firmly. The lever then gets stiffer after a few more strokes, because the filter is full.",
-      "mistake": "Stopping pumping first, then tightening. Air is drawn back in and the bleed has to be done again. Overtightening is the other mistake: the screw is small and goes into a soft alloy head. Nip it up, no more."
+      "mistake": "Stopping pumping first, then tightening. Air is drawn back in and the bleed has to be done again. Overtightening is the other mistake: the screw is small and goes into a soft alloy head. Nip it up, no more.",
+      "explain": {
+        "simpler": [
+          "While fuel is still running out of the bleed screw, tighten it. Fuel flowing out means that no air can get back in.",
+          "Keep pumping. When it is all diesel and no bubbles, do the screw up while it is still running."
+        ],
+        "breakdown": [
+          "Put the spanner on the bleed screw before the last few strokes, so that it is ready.",
+          "Pump steadily with the other hand, or ask a helper to pump.",
+          "Watch the fuel at the screw. Wait until there are no bubbles at all.",
+          "While fuel is coming out, turn the screw clockwise until it stops.",
+          "Give it a small, firm nip. Not hard.",
+          "Wipe it dry, pump a few more strokes and watch for wetness at the screw."
+        ],
+        "why": "If you stop pumping first, the fuel level drops back and pulls air in through the open screw. Closing the screw against a flow of fuel traps only fuel. The head is soft aluminium, so the thread for this small screw strips easily if it is overtightened."
+      },
+      "stuck": {
+        "ifStop": "With the bleed screw tight, the system is closed. If you are not sure that all the air is out, the engine may be hard to start: repeat the last two steps.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am alone and cannot pump and tighten at the same time",
+            "steps": [
+              "Tighten the screw until it is almost closed and fuel only seeps past it.",
+              "Pump until what seeps out has no bubbles.",
+              "Reach up and give the screw its final nip straight away.",
+              "Pump a few more strokes and check that it stays dry."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The lever does not get stiffer afterwards",
+            "steps": [
+              "There is probably still air in the filter, or air is getting in.",
+              "Check that the drain tap is closed and the filter is hand tight.",
+              "Loosen the bleed screw and repeat the last two steps."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The screw weeps after it is tightened",
+            "steps": [
+              "Undo it and take it out.",
+              "Wipe the screw, its sealing washer if it has one, and the seat in the head.",
+              "Refit it and nip it. Do not force it."
+            ]
+          },
+          {
+            "kind": "bush",
+            "title": "Thread is worn and the screw will not seal: wrap it with PTFE tape",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "Take the screw right out and wipe it and the hole clean.",
+              "Wind two or three turns of PTFE tape onto the thread only. Keep the tape clear of the tip and the first thread.",
+              "Screw it back in by hand, then nip it gently.",
+              "Bleed again, then watch the screw with the engine running."
+            ],
+            "risk": "A shred of tape that gets into the fuel can block an injector or damage the injection pump. That is why the tape must stay off the tip of the screw.",
+            "limits": "Temporary. Look for wetness and for bubbles at every stop. Fit a new bleed screw, or a new filter head if the thread in the head is the damaged one, at the next town with parts."
+          }
+        ]
+      }
     },
     {
       "id": "start-engine",
@@ -235,7 +972,65 @@
         "Once it fires, hold the revs just above idle until it runs evenly."
       ],
       "expect": "It starts within a few bursts. It may stumble and smoke for a short time while the last air clears, then settles to an even idle.",
-      "mistake": "Cranking without a break. That overheats the starter and flattens the battery. If it has not fired after several bursts, stop and go to the next step."
+      "mistake": "Cranking without a break. That overheats the starter and flattens the battery. If it has not fired after several bursts, stop and go to the next step.",
+      "explain": {
+        "simpler": [
+          "Try to start the engine in short goes, with a rest between each. It may run badly for a moment and then smooth out.",
+          "Turn the key for a few seconds. Rest. Try again. A few tries should do it."
+        ],
+        "breakdown": [
+          "Check that nothing is left in the engine bay: rags, tools, the jar.",
+          "Check that the drain tap and the bleed screw are closed.",
+          "Make sure everyone is clear of the fan and belt.",
+          "Gearbox in neutral, handbrake on.",
+          "Use the glow plugs as normal if the engine is cold.",
+          "Crank for a short burst, then let the starter rest.",
+          "When it fires, hold the revs a little above idle until it runs evenly.",
+          "Let it idle and listen."
+        ],
+        "why": "The last of the air, between the filter and the injectors, is pushed out by the injection pump itself as the engine turns. Short bursts with rests keep the starter cool and save the battery for the next try."
+      },
+      "stuck": {
+        "ifStop": "If it has not started, the vehicle is safe to leave as it is. Nothing is open. Carry on to the next step when you are ready.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "It fires, runs for a few seconds, then dies",
+            "steps": [
+              "There is still air in the filter or the pipes.",
+              "Go back and bleed at the filter head again. Keep pumping for longer after the bubbles stop."
+            ],
+            "see": {
+              "job": "fuel-filter-bleed",
+              "step": "open-bleed"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "It cranks well but does not fire at all",
+            "steps": [
+              "Do the next step first: bleed at the injection pump.",
+              "If fuel reaches the pump and it still will not fire, check that the stop solenoid clicks when the ignition is switched on."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "stop-solenoid-closed"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "It cranks slowly",
+            "steps": [
+              "Stop cranking. A slow engine will not fire, and the battery is being drained.",
+              "Connect the jump starter, or check the battery terminals."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "slow-cranking"
+            }
+          }
+        ]
+      }
     },
     {
       "id": "bleed-pump",
@@ -249,9 +1044,115 @@
       ],
       "skipIf": "the engine started and runs evenly.",
       "checkManual": true,
-      "needs": ["spanner-set", "blue-roll"],
+      "needs": [
+        "spanner-set",
+        "blue-roll"
+      ],
       "expect": "Air, then solid fuel at the bolt. The engine then starts within a few bursts.",
-      "mistake": "Taking the bolt right out. There is a sealing washer on each side of the ring fitting: lose one and the joint leaks and draws air."
+      "mistake": "Taking the bolt right out. There is a sealing washer on each side of the ring fitting: lose one and the joint leaks and draws air.",
+      "explain": {
+        "simpler": [
+          "If the engine still will not start, there is air further on, at the injection pump. Loosen the bolt where the fuel pipe from the filter joins the pump, work the lever until diesel comes out there, then tighten the bolt.",
+          "Follow the pipe from the filter to the big pump on the engine. Loosen the bolt at its end one turn. Pump the lever until diesel comes out. Tighten."
+        ],
+        "breakdown": [
+          "Start at the filter head. Find the pipe that leaves it and runs to the injection pump on the engine.",
+          "Follow it to where it ends on the pump, in a ring-shaped fitting with a bolt through the middle.",
+          "Put blue roll underneath.",
+          "Fit the right spanner and loosen the bolt one turn. Do not take it out.",
+          "Work the lift pump lever and watch the joint.",
+          "When fuel with no bubbles runs out all round the fitting, tighten the bolt while it is still running.",
+          "Wipe it dry.",
+          "Try the starter in short bursts."
+        ],
+        "why": "Air trapped in the pipe after the filter cannot get out at the filter bleed screw, because it is already past it. Letting it out where the pipe joins the injection pump clears the whole low-pressure side."
+      },
+      "stuck": {
+        "ifStop": "Tighten the bolt you loosened and wipe it dry. The system is closed. The engine may still not start.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The bolt will not move: let the pump clear itself",
+            "steps": [
+              "Leave the bolt alone.",
+              "Make sure the filter is fully bled at the filter head.",
+              "Crank in short bursts, with rests. The injection pump pushes the air through by itself, only more slowly."
+            ],
+            "risk": "This takes a lot of cranking. Connect the jump starter if the battery is not strong."
+          },
+          {
+            "kind": "stop",
+            "title": "No force and no heat on the injection pump",
+            "steps": [
+              "Do not use a breaker bar, a hammer or the blow torch on any fitting on the injection pump.",
+              "If the bolt is rounded, leave it for a workshop."
+            ],
+            "unsafe": "The pump body is aluminium. A stripped thread or a cracked casting means a replacement pump."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure which bolt is the inlet",
+            "steps": [
+              "Put a finger on the outlet pipe at the filter head and follow it by hand all the way to the pump. The bolt at the end of that pipe is the inlet.",
+              "It is not one of the four thin steel pipes that go to the injectors.",
+              "If you cannot be sure, check the drawing in the manual before loosening anything on the pump."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "Fuel with no bubbles at the pump, and it still will not start",
+            "steps": [
+              "Fuel is reaching the pump, so look at what lets it in.",
+              "Check that the stop solenoid clicks when the ignition is switched on."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "stop-solenoid-closed"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "No fuel reaches the pump inlet",
+            "steps": [
+              "Go back to the filter head and check that fuel with no bubbles comes out there first.",
+              "If it does not, test the lift pump."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "lift-pump-weak"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The joint leaks after it is tightened",
+            "steps": [
+              "Switch off. Take the bolt out and catch both sealing washers.",
+              "Check there is one washer on each side of the ring fitting, and that the faces are clean.",
+              "Refit and tighten. Do not force it."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Soften old copper washers so that they seal again",
+            "needs": [
+              "blow-torch",
+              "pliers-medium"
+            ],
+            "steps": [
+              "Only for washers that are copper coloured. Aluminium and rubber-faced washers cannot be treated this way.",
+              "Carry the washers well away from the vehicle and the fuel.",
+              "Hold each one in pliers and heat it in the flame until it glows dull red.",
+              "Let it cool, rub it clean, and refit it."
+            ],
+            "risk": "A blow torch near the vehicle while the fuel system is open is a fire risk. Do this at a distance, and let the washers go cold before you bring them back."
+          }
+        ]
+      }
     },
     {
       "id": "bleed-injectors",
@@ -266,9 +1167,121 @@
       "warning": "Fuel comes out of these pipes at very high pressure. Wear eye protection, keep your hands and face away while the engine is cranking, and never feel for fuel with a finger.",
       "skipIf": "the engine started and runs evenly.",
       "checkManual": true,
-      "needs": ["spanner-set", "safety-glasses", "blue-roll"],
+      "needs": [
+        "spanner-set",
+        "safety-glasses",
+        "blue-roll"
+      ],
       "expect": "Fuel spits at each nut within a few bursts. With the nuts tight, the engine fires and clears.",
-      "mistake": "No fuel at the injectors although fuel reaches the pump. Then the fault is not air. Check that the stop solenoid on the injection pump clicks when the key is turned on, then open Diagnose."
+      "mistake": "No fuel at the injectors although fuel reaches the pump. Then the fault is not air. Check that the stop solenoid on the injection pump clicks when the key is turned on, then open Diagnose.",
+      "explain": {
+        "simpler": [
+          "Last resort. Loosen the pipe nut on top of each injector a little, crank the engine until fuel spits out at each nut, then tighten them. The fuel comes out with great force, so keep hands and face away.",
+          "Loosen the four pipe nuts half a turn. Cover them with a rag. Stand back. Crank. When they are wet, tighten them."
+        ],
+        "breakdown": [
+          "Find the four thin steel pipes that run from the injection pump to the injectors in the cylinder head.",
+          "At the injector end of each pipe there is a nut. Choose the spanner that fits it exactly.",
+          "Loosen each nut half a turn. Hold the spanner square so that it cannot slip.",
+          "Put on eye protection. Lay a rag loosely over the four nuts.",
+          "Stand back from the nuts and crank in short bursts.",
+          "After each burst, look for wet fuel at each nut.",
+          "When all four are wet, tighten each nut to the figure.",
+          "Wipe dry and start the engine."
+        ],
+        "why": "The injection pump pushes fuel along these pipes at very high pressure, but it cannot build that pressure against a pipe full of air. Loosening the nut lets the air out at the far end. The same pressure is why you must never put a hand near: a jet of diesel can go through skin."
+      },
+      "stuck": {
+        "ifStop": "Tighten all four injector pipe nuts before you leave it. A loose nut sprays fuel when the engine is cranked.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "Skip this step and let the pump clear the pipes",
+            "steps": [
+              "Leave the injector pipe nuts tight.",
+              "Crank in short bursts, with a rest between each.",
+              "The pump pushes the air through by itself. It only takes longer."
+            ],
+            "risk": "This takes a lot of cranking. Connect the jump starter if the battery is not strong."
+          },
+          {
+            "kind": "stop",
+            "title": "No adjustable spanner or pliers on the injector pipe nuts",
+            "steps": [
+              "Use only a spanner that fits these nuts exactly.",
+              "If you have none, or no eye protection, skip this step."
+            ],
+            "unsafe": "These nuts are soft and round off easily. A rounded injector pipe nut cannot be sealed or removed without a workshop. Without eye protection, a spray of fuel at this pressure can blind."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A nut starts to round: leave that one",
+            "steps": [
+              "Stop turning as soon as the spanner slips.",
+              "Leave that nut tight and bleed the others.",
+              "The engine will start on the remaining cylinders and clear the last pipe by itself."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No fuel at any nut, although fuel reaches the pump",
+            "steps": [
+              "Then the fault is not air.",
+              "Tighten the nuts.",
+              "Check that the stop solenoid clicks when the ignition is switched on."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "stop-solenoid-closed"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Fuel at some nuts but not at others",
+            "steps": [
+              "Tighten the wet ones.",
+              "Keep cranking in short bursts until the dry ones spit fuel.",
+              "If one stays dry while the engine runs on the others, tighten it and let the engine clear it."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Fuel at every nut, and it still will not start",
+            "steps": [
+              "Fuel is getting through, so the cause is not air or fuel supply.",
+              "Tighten the nuts.",
+              "Open Diagnose and work through the other causes of hard starting, such as glow plugs and slow cranking."
+            ],
+            "see": {
+              "fault": "air-in-fuel"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "A pipe nut weeps after it is tightened",
+            "steps": [
+              "Switch off. Slacken the nut.",
+              "Check that the pipe sits square in the injector, then tighten again.",
+              "Do not overtighten. That splits the end of the pipe."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "A steel injector pipe is cracked, kinked or weeping along its length",
+            "steps": [
+              "Switch off and do not restart.",
+              "The pipe has to be replaced."
+            ],
+            "unsafe": "A cracked injector pipe sprays fuel at very high pressure over a hot engine. It cannot be patched."
+          }
+        ]
+      }
     },
     {
       "id": "check-leaks",
@@ -279,9 +1292,71 @@
         "Raise the revs for a short time and look again.",
         "Switch off and look once more."
       ],
-      "needs": ["blue-roll"],
+      "needs": [
+        "blue-roll"
+      ],
       "expect": "Everything stays dry. The idle is even, with no hunting.",
-      "mistake": "A joint that looks dry but draws air. Signs are bubbles, an idle that hunts, or hard starting next morning. Check the filter seal, the bleed screw and the drain tap first."
+      "mistake": "A joint that looks dry but draws air. Signs are bubbles, an idle that hunts, or hard starting next morning. Check the filter seal, the bleed screw and the drain tap first.",
+      "explain": {
+        "simpler": [
+          "Dry everything you touched, run the engine, and look for anything that gets wet again.",
+          "Wipe it dry. Start the engine. Watch. Anything wet is a leak."
+        ],
+        "breakdown": [
+          "Wipe each joint dry: the filter seal, the bleed screw, the drain tap, and any plug, bolt or nut you loosened.",
+          "Start the engine and let it idle.",
+          "Shine the torch on each joint in turn. Keep hands, sleeves and rags clear of the fan and belt.",
+          "Hold a dry piece of blue roll under each joint for a moment. A wet spot shows a leak that you cannot see.",
+          "Raise the revs for a few seconds and look again.",
+          "Switch off. Look once more after a minute."
+        ],
+        "why": "After the lift pump a bad joint leaks fuel, which is a fire risk. Before the lift pump a bad joint stays dry and draws air in instead, which shows as hunting or hard starting and not as a wet patch."
+      },
+      "stuck": {
+        "ifStop": "If you stop with a leak you know about, do not drive. Switch off and deal with the leak first.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The idle hunts, but everything is dry",
+            "steps": [
+              "Give it a few minutes. The last of the air may still be clearing.",
+              "If it carries on, air is being drawn in. Check the drain tap, the filter seal and the bleed screw in that order."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "It still hunts after those checks",
+            "steps": [
+              "The air is getting in somewhere else between the tank and the injection pump.",
+              "Open the air leak cause and work through its test."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "suction-air-leak"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "Wet at the filter seal",
+            "steps": [
+              "Switch off. Unscrew the filter.",
+              "Check there is only one rubber ring, that it sits in its groove, and that the face on the head is clean.",
+              "Screw the filter back on hand tight and bleed again."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Wet at the bleed screw or the drain tap",
+            "steps": [
+              "Switch off and nip it up.",
+              "If it still weeps, take it out, wipe the seat and refit it.",
+              "A drain tap that will not seal means a new filter."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "clean-up",
@@ -291,9 +1366,39 @@
         "Seal the old filter and the drained fuel in a bag or container and take them to a garage or fuel station to be disposed of.",
         "Write down the date and the mileage. You now carry one spare filter fewer."
       ],
-      "needs": ["blue-roll"],
+      "needs": [
+        "blue-roll"
+      ],
       "expect": "A clean, dry engine bay, so that a new leak will show.",
-      "mistake": "Leaving diesel-soaked rags in the engine bay. They are a fire risk."
+      "mistake": "Leaving diesel-soaked rags in the engine bay. They are a fire risk.",
+      "explain": {
+        "simpler": [
+          "Wipe up spilt diesel, bag the old filter and the dirty fuel, and write down what you did and the mileage.",
+          "Clean up. Take the rags out. Write down the date and the mileage."
+        ],
+        "breakdown": [
+          "Wipe diesel off rubber hoses, wiring and the area round the exhaust.",
+          "Take every rag out of the engine bay.",
+          "Put the old filter and the drained fuel in a sealed bag or container.",
+          "Hand them in at a garage or a fuel station.",
+          "Write down the date and the mileage.",
+          "Note that you have used a spare filter, so that you can buy another."
+        ],
+        "why": "Diesel softens rubber hoses over time, and a rag soaked in diesel near the exhaust can catch fire. A clean engine bay also means that the next leak shows up straight away. The note tells you when the filter is next due."
+      },
+      "stuck": {
+        "ifStop": "The job is finished apart from tidying up. Do not leave rags in the engine bay.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is nowhere to hand in the old filter and fuel",
+            "steps": [
+              "Keep them in a sealed container and carry them with you until there is.",
+              "Never pour old fuel on the ground or into water, and never burn the filter."
+            ]
+          }
+        ]
+      }
     }
   ],
   "worked": {
@@ -325,8 +1430,157 @@
     "maxDistance": "To the next place where you can buy the correct filter. Check for leaks after the first 20 to 30 km (12 to 20 miles), and drain water from the filter every morning until the filter is changed. This is a checking routine, not a guaranteed safe distance.",
     "difficulty": 2,
     "minutes": 30,
-    "tools": ["spanner-set", "blue-roll"],
-    "also": ["Clear jar or bottle", "A little clean diesel"]
+    "tools": [
+      "spanner-set",
+      "blue-roll"
+    ],
+    "also": [
+      "Clear jar or bottle",
+      "A little clean diesel"
+    ]
   },
-  "garage": "Please change the fuel filter, drain any water from the filter and from the sedimenter if one is fitted, and bleed the fuel system at the filter head, and at the injection pump inlet if it needs it. This is a 300Tdi with a mechanical injection pump and a mechanical lift pump with a hand priming lever. Please check for fuel leaks and air leaks with the engine running. I have a spare filter with me."
+  "garage": "Please change the fuel filter, drain any water from the filter and from the sedimenter if one is fitted, and bleed the fuel system at the filter head, and at the injection pump inlet if it needs it. This is a 300Tdi with a mechanical injection pump and a mechanical lift pump with a hand priming lever. Please check for fuel leaks and air leaks with the engine running. I have a spare filter with me.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No spanner that fits: use a six-point socket",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "The bleed screw and the drain plug can both be reached with a small six-point socket.",
+          "Push the socket fully on and turn it with the ratchet, held close to the socket.",
+          "For the pipe nuts on the injectors a socket will not go over the pipe. Skip that step if you have no spanner that fits exactly."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No socket for the crankshaft pulley bolt: turn the engine another way",
+        "for": "socket-set",
+        "steps": [
+          "The socket is only needed to turn the engine if the lift pump lever feels dead.",
+          "Easiest: one very short touch on the starter, with everyone clear of the fan and belt.",
+          "Or: key out, top gear, handbrake off, chocks out, on level ground. Push the vehicle forward by hand a short way. The wheels turn the engine. Put the handbrake and chocks back straight away.",
+          "Try the lever again after each move."
+        ],
+        "risk": "Only push the vehicle on level ground, with a second person ready at the handbrake."
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses: use any glasses, and skip the injector step",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing for the filter and bleed screw steps.",
+          "Keep your face to one side, not over the joint you are loosening.",
+          "With no eye protection at all, do not do the last-resort step that bleeds at the injectors."
+        ],
+        "risk": "Ordinary glasses do not seal at the sides. Diesel in the eye needs washing out with a lot of clean water at once."
+      },
+      {
+        "kind": "substitute",
+        "title": "No fire extinguisher: have sand or earth and a wet cloth ready",
+        "for": "fire-extinguisher",
+        "steps": [
+          "Wait until the engine and exhaust are fully cold, not just warm.",
+          "Put a bucket or pan of dry sand or earth and a wet blanket or towel within reach.",
+          "No smoking, no stove and no flame near the vehicle.",
+          "Wipe up every spill as you go."
+        ],
+        "risk": "Sand and a wet cloth can smother a small fire on a spill. They will not stop a fire that has taken hold."
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves: work bare-handed and wash afterwards",
+        "for": "gloves-soft",
+        "steps": [
+          "Diesel is not dangerous on the skin for a short time, but it dries and irritates it.",
+          "Keep it out of cuts.",
+          "Wash with soap and water when you finish, before you eat or touch your face."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No blue roll: use clean cloth that does not shed",
+        "for": "blue-roll",
+        "steps": [
+          "Use clean cotton cloth, such as an old shirt.",
+          "Do not use anything fluffy near the open filter head. Loose threads must not get into the fuel.",
+          "Keep one clean piece back for wiping the sealing face."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "stop",
+        "title": "No heat anywhere on the fuel system",
+        "steps": [
+          "Do not use the blow torch on the filter, the filter head, the pipes, the lift pump or the injection pump.",
+          "Use penetrating spray, the right-size tool and patience instead.",
+          "If it still will not move, leave it and look at the other ways forward on this screen."
+        ],
+        "unsafe": "Diesel vapour and spilt diesel catch fire from a flame. The filter head and the pumps are soft aluminium and plastic and are ruined by heat."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No new filter: keep the old one",
+        "for": "fuel-filter",
+        "steps": [
+          "If the old filter is still on, leave it on. Drain the water from it and skip the filter-change steps.",
+          "If it is already off, tip the fuel and dirt out of it, wipe its seal and the head, and screw it back on by hand.",
+          "Bleed the system as normal.",
+          "Drain a little from the tap every morning until a new filter is fitted."
+        ],
+        "risk": "A dirty filter can starve the engine on hills and at speed. It still protects the injection pump, which is why it stays on.",
+        "limits": "Temporary. Drive gently and expect less power on climbs. Fit a new filter at the first place that sells one. There is no fixed safe distance: stop and drain it whenever the power fades."
+      },
+      {
+        "kind": "stop",
+        "title": "Never run without a filter, and never join the pipes to bypass it",
+        "steps": [
+          "Refit the old filter, however dirty.",
+          "If the filter itself is split or its thread is damaged, the vehicle stays where it is until a filter is found."
+        ],
+        "unsafe": "Unfiltered fuel carries dirt and water straight into the injection pump and the injectors. They are worn out within a short distance, and they cannot be repaired outside a diesel specialist."
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "check",
+        "title": "It still will not start after a full bleed",
+        "steps": [
+          "Bleeding only cures air. If fuel with no bubbles reaches the injection pump and the engine still will not start, the cause is something else.",
+          "Open the fault \"Hard starting and air in the fuel system\" and work down its causes."
+        ],
+        "see": {
+          "fault": "air-in-fuel"
+        }
+      }
+    ],
+    "damage": [
+      {
+        "kind": "method",
+        "title": "Diesel weeping from a joint you loosened",
+        "steps": [
+          "Switch off. Wipe the joint dry.",
+          "Check that every sealing washer is there and that the joint sits square.",
+          "Nip it up. Do not force it.",
+          "Run the engine and watch."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "Fuel dripping or spraying onto hot parts, or a split metal fuel pipe",
+        "steps": [
+          "Switch off at once.",
+          "Do not restart until the leak is cured.",
+          "Wipe up the spilt fuel and let the engine cool."
+        ],
+        "unsafe": "Diesel on a hot exhaust or turbo can catch fire. A split steel pipe cannot be sealed with tape or sealant: it needs a new pipe."
+      }
+    ]
+  }
 }

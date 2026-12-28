@@ -152,7 +152,7 @@ try {
   const errors = problems.filter((p) => p.level === 'error');
   contentNotes.push(...problems.filter((p) => p.level === 'warning'));
   if (errors.length) fail('Content passes schema and cross-reference checks', errors.map((p) => `${p.file}: ${p.message}`).join(' | '));
-  else pass('Content passes schema and cross-reference checks', `${kb.faults.size} faults, ${kb.jobs.size} jobs, ${kb.diagrams.size} drawings, ${kb.symptoms.size} symptoms, ${kb.values.size} figures, ${kb.inventory.size} inventory items`);
+  else pass('Content passes schema and cross-reference checks', `${kb.faults.size} faults, ${kb.jobs.size} jobs, ${kb.diagrams.size} drawings, ${kb.symptoms.size} symptoms, ${kb.values.size} figures, ${kb.inventory.size} inventory items, ${kb.glossary.size} glossary words, general stuck help ${kb.stuckGeneral ? 'loaded' : 'MISSING'}`);
 
   const filled = [...kb.values.values()].filter((v) => v.value !== null && v.value !== undefined);
   if (filled.length) fail('No figures stored in content files', 'these must be null in content/values.json: ' + filled.map((v) => v.id).join(', '));

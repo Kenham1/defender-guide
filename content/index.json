@@ -6,6 +6,8 @@
     "content/values.json",
     "content/inventory.json",
     "content/status.json",
+    "content/glossary.json",
+    "content/stuck.json",
     "content/faults/air-in-fuel.json",
     "content/faults/lift-pump.json",
     "content/jobs/fuel-filter-bleed.json",
