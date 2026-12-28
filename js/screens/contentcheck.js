@@ -1,7 +1,7 @@
 /* Content check: which content files loaded, what is wrong with any that did not, and the review status of each entry. */
 
 import { esc, checkRow } from '../ui.js';
-import { getContent } from '../content.js';
+import { getContent, getUserData } from '../content.js';
 import { statusOf } from '../kb.js';
 import { STUCK_OPTIONS } from '../schema.js';
 
@@ -25,10 +25,15 @@ export default {
   async render() {
     const { kb, errors, warnings } = await getContent();
     const faults = [...kb.faults.values()].sort((a, b) => (a.number || 99) - (b.number || 99));
-    const needReview = faults.filter((f) => statusOf(kb, 'fault/' + f.id) !== 'reviewed');
+    const needReview = faults.filter((f) => !f.custom && statusOf(kb, 'fault/' + f.id) !== 'reviewed');
     const jobs = [...kb.jobs.values()].sort((a, b) => (a.number || 99) - (b.number || 99));
-    const jobsNeedReview = jobs.filter((j) => statusOf(kb, 'job/' + j.id) !== 'reviewed');
+    const jobsNeedReview = jobs.filter((j) => !j.custom && statusOf(kb, 'job/' + j.id) !== 'reviewed');
     const figures = [...kb.values.values()];
+    const user = await getUserData();
+    const isVerified = (v) => { const mine = user.verified.get(v.id); return !!mine && String(mine.value ?? '').trim() !== ''; };
+    const unverified = figures.filter((v) => !isVerified(v));
+    const builtFaults = faults.filter((f) => !f.custom);
+    const builtJobs = jobs.filter((j) => !j.custom);
 
     // stage 4: how much stuck help and how many explanation layers are loaded
     const countBranches = (stuck) => (stuck ? STUCK_OPTIONS.reduce((n, option) => n + (stuck[option] || []).length, 0) : 0);
@@ -59,8 +64,15 @@ export default {
       },
       {
         level: needReview.length + jobsNeedReview.length ? 'warn' : 'pass',
-        title: `${needReview.length} of ${faults.length} faults and ${jobsNeedReview.length} of ${jobs.length} jobs need your review`,
+        title: `${needReview.length} of ${builtFaults.length} faults and ${jobsNeedReview.length} of ${builtJobs.length} jobs need your review`,
         detail: 'Every entry starts as "general knowledge - needs my review" until you mark it reviewed in content/status.json.'
+      },
+      {
+        level: unverified.length ? 'warn' : 'pass',
+        title: `${figures.length - unverified.length} of ${figures.length} figures verified`,
+        detail: unverified.length
+          ? 'The rest show as UNVERIFIED. Type them in from your paper manual: More, Verified values.'
+          : 'Every figure the guide refers to has been typed in from your manual.'
       }
     ];
 
@@ -74,14 +86,14 @@ export default {
       <h2>Loaded</h2>
       <section class="card">
         <dl class="facts">
-          <div><dt>Faults</dt><dd>${faults.length} of 20</dd></div>
-          <div><dt>Jobs</dt><dd>${jobs.length} of 12</dd></div>
+          <div><dt>Faults</dt><dd>${builtFaults.length} of 20${kb.own.faults ? `, plus ${kb.own.faults} of your own` : ''}</dd></div>
+          <div><dt>Jobs</dt><dd>${builtJobs.length} of 12${kb.own.jobs ? `, plus ${kb.own.jobs} of your own` : ''}</dd></div>
           <div><dt>Drawings</dt><dd>${kb.diagrams.size}</dd></div>
           <div><dt>Symptoms</dt><dd>${kb.symptoms.size}</dd></div>
           <div><dt>Stuck help</dt><dd>${stuckCount} pre-written ways forward: ${stuckOwn} written for a step or a test, ${stuckGeneral} general</dd></div>
           <div><dt>Explanation layers</dt><dd>${explained} steps and quick tests, each with simpler wording, a breakdown and the reason why</dd></div>
           <div><dt>Glossary</dt><dd>${kb.glossary.size} words</dd></div>
-          <div><dt>Figures</dt><dd>${figures.length}, all UNVERIFIED until you enter them from your manual (stage 7)</dd></div>
+          <div><dt>Figures</dt><dd>${figures.length}: ${figures.length - unverified.length} verified by you, ${unverified.length} UNVERIFIED</dd></div>
           <div><dt>Tools and spares</dt><dd>${kb.inventory.size} items, ${[...kb.inventory.values()].filter((i) => i.carried).length} carried</dd></div>
         </dl>
       </section>
@@ -91,23 +103,25 @@ export default {
         ${faults.map((f) => `
           <li><div>
             <p><a href="#/diagnose/fault/${esc(f.id)}">${f.number ? f.number + '. ' : ''}${esc(f.title)}</a></p>
-            <p class="hint">${esc(statusOf(kb, 'fault/' + f.id))}${kb.status.get('fault/' + f.id) && kb.status.get('fault/' + f.id).note ? '. ' + esc(kb.status.get('fault/' + f.id).note) : ''}</p>
+            <p class="hint">${f.custom ? 'My own entry' : esc(statusOf(kb, 'fault/' + f.id))}${kb.status.get('fault/' + f.id) && kb.status.get('fault/' + f.id).note ? '. ' + esc(kb.status.get('fault/' + f.id).note) : ''}</p>
           </div></li>`).join('') || '<li><div><p>No faults loaded.</p></div></li>'}
         ${jobs.map((j) => `
           <li><div>
             <p><a href="#/jobs/${esc(j.id)}">Job${j.number ? ' ' + j.number : ''}: ${esc(j.title)}</a></p>
-            <p class="hint">${esc(statusOf(kb, 'job/' + j.id))}${kb.status.get('job/' + j.id) && kb.status.get('job/' + j.id).note ? '. ' + esc(kb.status.get('job/' + j.id).note) : ''}</p>
+            <p class="hint">${j.custom ? 'My own entry' : esc(statusOf(kb, 'job/' + j.id))}${kb.status.get('job/' + j.id) && kb.status.get('job/' + j.id).note ? '. ' + esc(kb.status.get('job/' + j.id).note) : ''}</p>
           </div></li>`).join('')}
       </ul>
 
       <h2>Figures still unverified</h2>
-      <ul class="answers">
-        ${figures.map((v) => `
-          <li><div>
-            <p>${esc(v.label)}</p>
-            <p class="hint">${esc(v.manual || 'Look this up in the manual')}</p>
-          </div></li>`).join('')}
-      </ul>
+      <a class="row-link" href="#/values"><span><span class="row-label">Verified values</span><span class="row-note">Type figures in from your paper manual</span></span><span aria-hidden="true">›</span></a>
+      ${unverified.length ? `
+        <ul class="answers">
+          ${unverified.map((v) => `
+            <li><div>
+              <p><a href="#/values/${esc(v.id)}?from=content">${esc(v.label)}</a></p>
+              <p class="hint">${esc(v.manual || 'Look this up in the manual')}</p>
+            </div></li>`).join('')}
+        </ul>` : '<section class="notice notice-good"><p class="notice-title">None</p><p>Every figure has been verified by you.</p></section>'}
 
       ${warnings.length ? `
         <h2>Notes</h2>

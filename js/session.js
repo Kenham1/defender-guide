@@ -29,6 +29,11 @@ export async function resetSession() {
   return current;
 }
 
+/* Forget the copy held in memory, so the next read comes from the device. Used after a backup is imported. */
+export function forgetSession() {
+  current = null;
+}
+
 export function sessionInUse(session) {
   return session.symptoms.length > 0 || session.text.trim().length > 0;
 }

@@ -245,6 +245,22 @@ export async function runChecks(context = {}) {
       detail: 'After a long gap, run Test offline and make a backup before you rely on the guide.' });
   }
 
+  // 8. Backup of what you have typed
+  const lastBackup = await db.getValue('meta', 'lastBackup');
+  const unsavedSince = await db.getValue('meta', 'unsavedSince');
+  if (unsavedSince) {
+    const days = Math.floor((Date.now() - unsavedSince) / 86400000);
+    checks.push({ id: 'backup', level: days >= 7 ? 'fail' : 'warn',
+      title: lastBackup ? 'Changes since your last backup' : 'Your records have never been backed up',
+      detail: `${days >= 1 ? `The oldest change not backed up is ${days} ${days === 1 ? 'day' : 'days'} old.` : 'You changed something today.'} Go to More, Backup, and save a backup file.` });
+  } else if (lastBackup) {
+    checks.push({ id: 'backup', level: 'pass', title: 'Your records are backed up',
+      detail: 'Nothing has changed since the last backup file was saved.' });
+  } else {
+    checks.push({ id: 'backup', level: 'warn', title: 'No backup yet',
+      detail: 'Nothing of yours is stored yet. Once you add notes, log entries or verified values, save a backup file: More, Backup.' });
+  }
+
   const offlineReady = !!(info && controlling && cacheOk);
   return { checks, offlineReady, dataReady: test.ok, version: info ? info.version : null };
 }

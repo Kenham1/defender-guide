@@ -27,6 +27,15 @@ const FIGURE_RULES = [
   { name: 'what looks like a part number', rule: /\b[A-Z]{2,4}\d{3,6}[A-Z]{0,3}\b/ }
 ];
 
+/* The ids of every [[figure]] used anywhere inside a fault, a cause, a job or a step. */
+export function figureIds(node) {
+  const ids = [];
+  eachString(node, (text) => {
+    for (const match of text.matchAll(TOKEN)) if (!ids.includes(match[1])) ids.push(match[1]);
+  });
+  return ids;
+}
+
 /* Names that look like part numbers but are not. */
 const NOT_PART_NUMBERS = /\b(?:LT230|LT77|LT85|DOT4|WD40)\b/g;
 
@@ -92,15 +101,17 @@ export function buildKnowledgeBase(files) {
     glossary: new Map(),
     stuckGeneral: null,
     vehicle: null,
-    files: { listed: files.length, used: 0 }
+    files: { listed: files.filter((file) => !file.custom).length, used: 0 },
+    own: { faults: 0, jobs: 0 }       // faults and jobs you added with the in-app form
   };
 
   /* Every [[figure]] must exist, and no figure may be typed straight into the text. */
-  const lintText = (node, name) => {
+  const lintText = (node, name, own = false) => {
     eachString(node, (text, path) => {
       for (const match of text.matchAll(TOKEN)) {
         if (!kb.values.has(match[1])) error(name, `${path}: [[${match[1]}]] is not in content/values.json`);
       }
+      if (own) return; // an entry of your own is your own responsibility: no notes about figures
       const plain = text.replace(TOKEN, '').replace(NOT_PART_NUMBERS, '');
       for (const { name: what, rule } of FIGURE_RULES) {
         const hit = plain.match(rule);
@@ -162,13 +173,14 @@ export function buildKnowledgeBase(files) {
       error(file.name, `the "schema" field is ${kind ? `"${kind}", which is not known` : 'missing'}. It must be one of: ${Object.keys(SCHEMAS).join(', ')}`);
       continue;
     }
+    if (file.custom && kind !== 'fault/1' && kind !== 'job/1') { error(file.name, 'an entry of your own must be a fault or a job'); continue; }
     const issues = validate(data, SCHEMAS[kind]);
     if (issues.length) {
       for (const issue of issues.slice(0, 12)) error(file.name, issue);
       if (issues.length > 12) error(file.name, `and ${issues.length - 12} more problems`);
       continue;
     }
-    good.push({ name: file.name, kind, data });
+    good.push({ name: file.name, kind, data, custom: !!file.custom });
   }
 
   /* Pass 1: the reference lists that faults point at. */
@@ -230,7 +242,7 @@ export function buildKnowledgeBase(files) {
 
   /* Pass 2: faults, checked against the reference lists. */
   const questionText = new Map();
-  for (const { name, kind, data } of good) {
+  for (const { name, kind, data, custom } of good) {
     if (kind !== 'fault/1') continue;
     const fault = data;
     const errorsBefore = problems.filter((p) => p.level === 'error').length;
@@ -292,17 +304,17 @@ export function buildKnowledgeBase(files) {
       }
     }
 
-    lintText(fault, name);
+    lintText(fault, name, custom);
 
     const errorsAfter = problems.filter((p) => p.level === 'error').length;
     if (errorsAfter > errorsBefore) continue; // leave a broken fault out
     fault.file = name;
+    if (custom) { fault.custom = true; kb.own.faults += 1; } else kb.files.used += 1;
     kb.faults.set(fault.id, fault);
-    kb.files.used += 1;
   }
 
   /* Pass 2b: jobs, checked against the reference lists and the drawings. */
-  for (const { name, kind, data } of good) {
+  for (const { name, kind, data, custom } of good) {
     if (kind !== 'job/1') continue;
     const job = data;
     const errorsBefore = problems.filter((p) => p.level === 'error').length;
@@ -347,18 +359,18 @@ export function buildKnowledgeBase(files) {
       for (const option of STUCK_OPTIONS) for (const branch of (stuck && stuck[option]) || []) if (branch.for) covered.add(branch.for);
     }
     for (const itemId of listed) {
-      if (kb.inventory.has(itemId) && !covered.has(itemId)) {
+      if (!custom && kb.inventory.has(itemId) && !covered.has(itemId)) {
         warn(name, `no stuck branch says what to do without "${itemId}". Add a branch with "for": "${itemId}" to the step that uses it, or to the job's own "stuck" list`);
       }
     }
 
-    lintText(job, name);
+    lintText(job, name, custom);
 
     const errorsAfter = problems.filter((p) => p.level === 'error').length;
     if (errorsAfter > errorsBefore) continue; // leave a broken job out
     job.file = name;
+    if (custom) { job.custom = true; kb.own.jobs += 1; } else kb.files.used += 1;
     kb.jobs.set(job.id, job);
-    kb.files.used += 1;
   }
 
   /* Pass 3: links between faults, and the content-status list. */
@@ -371,12 +383,12 @@ export function buildKnowledgeBase(files) {
         warn(fault.file, `cause "${cause.id}": links to job "${cause.job}", which is not written yet`);
       }
     }
-    if (!kb.status.has('fault/' + fault.id)) {
+    if (!fault.custom && !kb.status.has('fault/' + fault.id)) {
       warn(fault.file, `no entry for "fault/${fault.id}" in content/status.json. It is treated as "general knowledge - needs my review"`);
     }
   }
   for (const job of kb.jobs.values()) {
-    if (!kb.status.has('job/' + job.id)) {
+    if (!job.custom && !kb.status.has('job/' + job.id)) {
       warn(job.file, `no entry for "job/${job.id}" in content/status.json. It is treated as "general knowledge - needs my review"`);
     }
   }

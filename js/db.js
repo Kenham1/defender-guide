@@ -10,13 +10,15 @@
     meta            small app facts: first run, last opened, last backup
     settings        repair mode, theme
     vehicle         your own vehicle details (VIN, notes)
-    jobNotes        one record per diagnosis or job you are working on
+    jobNotes        one record per diagnosis, job or loose note (js/userdata.js)
     progress        walkthrough position, ticked steps
-    serviceLog      date, mileage, work done, due next
+    serviceLog      date, odometer reading, work done, due next
     verifiedValues  figures you typed in from your paper manual
     inventory       tools and parts you carry
-    photos          photo blobs, linked to a note, job or manual page
+    photos          the picture data of each photo; its caption is kept in the note
     customContent   faults and jobs you add with the in-app form
+
+  What each record looks like is described at the top of js/userdata.js.
 */
 
 const DB_NAME = 'd110-guide';
@@ -102,6 +104,13 @@ export async function all(store) {
   const db = await open();
   if (!db) return [...memory.get(store).values()];
   return run(db, store, 'readonly', (s) => s.getAll());
+}
+
+/* Empties one store. Used when a backup replaces everything on this device. */
+export async function clear(store) {
+  const db = await open();
+  if (!db) { memory.get(store).clear(); return; }
+  await run(db, store, 'readwrite', (s) => s.clear());
 }
 
 /* Small helpers for single values */

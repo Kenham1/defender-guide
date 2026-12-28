@@ -15,6 +15,12 @@ import { SCHEMAS } from '../js/schema.js';
 import { buildKnowledgeBase, checkDiagram, diagramId } from '../js/kb.js';
 import * as run from '../js/jobrun.js';
 import * as stuck from '../js/stuck.js';
+import { figureIds } from '../js/kb.js';
+import { diagnosisFacts, jobFacts, buildSummary } from '../js/summary.js';
+import * as slog from '../js/servicelog.js';
+import * as backup from '../js/backup.js';
+import * as custom from '../js/custom.js';
+import { emptyNote, tidyNote, noteHasContent, noteId, fitInside } from '../js/userdata.js';
 import { rank, emptySession, detectSymptoms, usableSymptoms, tokens, wordsMatch, phraseScore } from '../js/diagnose.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -1502,6 +1508,379 @@ test('the words added for the last batch are found in their own steps', () => {
   const got = ids(['Check the A-frame ball joint and the lower link bushes.', 'Mark the sliding joint and each yoke.', 'A needle roller has fallen across the bearing cup.', 'Engage the diff lock.', 'Remove the filler and level plug.', 'Pull out the split pin and the anti-rattle spring.', 'Check the axle breather.']);
   for (const id of ['a-frame-ball-joint', 'lower-link', 'sliding-joint', 'yoke', 'needle-rollers', 'bearing-cup', 'diff-lock', 'level-plug', 'split-pin', 'anti-rattle-spring', 'breather']) ok(got.includes(id), id);
   ok(kb.glossary.size >= 247, 'glossary has ' + kb.glossary.size + ' words');
+});
+
+/* ---------- stage 7: notes and the job summary ---------- */
+
+const aNote = (extra = {}) => ({ ...emptyNote('dx:now'), ...extra });
+const NOW = new Date(2026, 11, 28, 9, 30).getTime();
+
+test('a note id says what the note belongs to', () => {
+  equal(noteId('job', 'fuel-filter'), 'job:fuel-filter');
+  equal(emptyNote('job:fuel-filter').jobId, 'fuel-filter');
+  equal(emptyNote('dx:now').jobId, null);
+});
+
+test('a damaged saved note is made safe to use', () => {
+  const note = tidyNote('dx:now', { established: 5, lines: [{ text: 'ok', at: 1 }, 'junk', null], photos: 'x', snapshot: [] });
+  equal(note.established, '');
+  equal(note.lines.length, 1);
+  equal(note.photos, []);
+  equal(note.snapshot, null);
+  ok(!noteHasContent(tidyNote('dx:now', null)), 'an empty note has no content');
+  ok(noteHasContent(note), 'a note with one line has content');
+});
+
+test('the summary of a diagnosis carries symptoms, answers, tests and ruled-out causes', () => {
+  const fault = [...kb.faults.values()][0];
+  const cause = fault.causes[0];
+  const symptom = Object.keys(cause.fits)[0];
+  const s = session({ symptoms: [symptom], text: 'it died on a hill', tests: { [fault.id + '/' + cause.id]: 'fail' } });
+  const facts = diagnosisFacts(kb, s);
+  equal(facts.kind, 'dx');
+  ok(facts.symptoms.includes(kb.symptoms.get(symptom).label), 'symptom label is in the facts');
+  equal(facts.tests, [{ title: cause.title, result: 'fail' }]);
+  const text = buildSummary({ note: aNote({ established: 'Fuel reaches the pump\nBattery is good', ruledOut: 'Not the filter', question: 'What next?' }), facts, vehicle: kb.vehicle, mode: 'bush', now: NOW });
+  for (const part of ['LAND ROVER DEFENDER 110 300Tdi: JOB SUMMARY', 'Written 28 Dec 2026', 'VEHICLE', 'SYMPTOMS', 'In my words: it died on a hill', 'ESTABLISHED', '- Fuel reaches the pump', '- Battery is good', 'fault found', 'RULED OUT', '- Not the filter', 'MY QUESTION', 'What next?', 'limited tools and spares']) {
+    ok(text.includes(part), 'summary should contain: ' + part);
+  }
+  ok(text.includes(kb.symptoms.get(symptom).label), 'symptom label is in the text');
+});
+
+test('the summary never invents a question and asks for figures to be confirmed', () => {
+  const text = buildSummary({ note: aNote(), facts: null, vehicle: null, mode: 'workshop', now: NOW });
+  ok(text.includes('What should I check or do next?'), 'default question');
+  ok(text.includes('confirm in the workshop manual'), 'asks for figures to be marked');
+  ok(text.includes('access to a workshop'), 'workshop mode wording');
+  ok(!text.includes('VEHICLE'), 'no vehicle section when no vehicle is given');
+  ok(!text.includes('SYMPTOMS'), 'no symptoms section for a loose note');
+});
+
+test('the summary leaves out the VIN and the photos themselves', () => {
+  const note = aNote({ photos: [{ id: 'p1', caption: 'Wet patch under the pump', stepLabel: 'Step 2', at: NOW }, { id: 'p2', caption: '', at: NOW }] });
+  const text = buildSummary({ note, facts: null, vehicle: kb.vehicle, now: NOW });
+  ok(text.includes('2 on my phone, not attached here.'), 'photo count');
+  ok(text.includes('Step 2: Wet patch under the pump'), 'caption with its step');
+  ok(!/\bVIN\b[^\n]*[A-HJ-NPR-Z0-9]{17}/.test(text), 'no 17-character VIN');
+  ok(!/base64|data:image/.test(text), 'no picture data');
+});
+
+test('the summary of a job says what is done, where you are and where you stopped', () => {
+  const job = kb.jobs.get('fuel-filter') || [...kb.jobs.values()][0];
+  const progress = run.normalise(job, run.emptyProgress(job.id));
+  run.start(job, progress, 1000);
+  run.tick(job, progress, 0, 2000);
+  run.visit(job, progress, 1, 3000);
+  run.addStuckNote(job, progress, 1, 'Bowl will not unscrew', NOW, 'seized');
+  run.block(job, progress, 1, 'seized', NOW);
+  const rows = [{ name: 'Strap wrench', have: false }, { name: 'Rag', have: true }, { name: 'Drain tray', have: null }];
+  const facts = jobFacts(job, progress, rows);
+  equal(facts.done.map((d) => d.n), [1]);
+  equal(facts.missing, ['Strap wrench']);
+  equal(facts.unanswered, ['Drain tray']);
+  equal(facts.blocked.n, 2);
+  const text = buildSummary({ note: emptyNote('job:' + job.id), facts, vehicle: null, now: NOW });
+  for (const part of ['Job: ' + job.title, 'In progress: 1 of ' + job.steps.length + ' steps done', 'STEPS DONE', '1. ' + job.steps[0].title, 'STEPS STILL TO DO', 'WHERE I AM STUCK', 'Stopped at step 2', 'Bowl will not unscrew', 'I do NOT have: Strap wrench.']) {
+    ok(text.includes(part), 'summary should contain: ' + part);
+  }
+});
+
+test('pasted answers and dated notes go into the summary in order', () => {
+  const note = aNote({ lines: [{ text: 'Bled the filter', at: NOW, stepLabel: 'Step 3: bleed' }], answers: [{ text: 'Check   the\nlift pump', at: NOW }] });
+  const text = buildSummary({ note, now: NOW });
+  ok(text.includes('- 28 Dec 2026, Step 3: bleed: Bled the filter'), 'dated note line');
+  ok(text.includes('- 28 Dec 2026: Check the lift pump'), 'answer on one line');
+  ok(text.indexOf('MY NOTES') < text.indexOf('ANSWERS I ALREADY HAVE'), 'notes come before answers');
+  ok(text.indexOf('ANSWERS I ALREADY HAVE') < text.indexOf('MY QUESTION'), 'question comes last');
+});
+
+test('a photo is shrunk to fit and never enlarged', () => {
+  equal(fitInside(4000, 3000, 1600), { width: 1600, height: 1200 });
+  equal(fitInside(3000, 4000, 1600), { width: 1200, height: 1600 });
+  equal(fitInside(800, 600, 1600), { width: 800, height: 600 });
+  equal(fitInside(0, 600, 1600), { width: 0, height: 0 });
+});
+
+/* ---------- stage 7: the service log ---------- */
+
+const entry = (extra) => ({ ...slog.emptyEntry(NOW), title: 'Engine oil and filter', date: '2026-12-01', ...extra });
+
+test('dates and odometer readings are read as typed', () => {
+  ok(slog.isDate('2026-12-28') && !slog.isDate('2026-13-01') && !slog.isDate('28/12/2026') && !slog.isDate('2026-02-30'), 'dates');
+  equal(slog.today(NOW), '2026-12-28');
+  equal(slog.daysBetweenDates('2026-12-28', '2027-01-04'), 7);
+  equal(slog.parseDistance('245,300'), 245300);
+  equal(slog.parseDistance('245 300'), 245300);
+  equal(slog.parseDistance(''), null);
+  ok(Number.isNaN(slog.parseDistance('about 245k')), 'nonsense is not a number');
+  equal(slog.showDistance(245300), '245,300');
+});
+
+test('a log entry with a mistake is refused in plain words', () => {
+  equal(slog.entryProblems(entry({ odo: 245000, dueOdo: 255000, dueDate: '2027-06-01' })), []);
+  ok(slog.entryProblems(entry({ title: ' ' })).some((p) => /what was done/i.test(p)), 'title needed');
+  ok(slog.entryProblems(entry({ odo: 245000, dueOdo: 240000 })).some((p) => /higher reading/.test(p)), 'due reading must be higher');
+  ok(slog.entryProblems(entry({ dueDate: '2026-11-01' })).some((p) => /later than/.test(p)), 'due date must be later');
+  ok(slog.entryProblems(entry({ odo: NaN })).some((p) => /must be a number/.test(p)), 'bad reading');
+});
+
+test('the log has no reminder unless you set one', () => {
+  ok(!slog.hasReminder(entry({ odo: 245000 })), 'no due reading or date means no reminder');
+  equal(slog.dueList([entry({ odo: 245000 })], 250000, '2026-12-28', 'km'), []);
+});
+
+test('what is due is sorted: overdue, then soon, then later', () => {
+  const entries = [
+    entry({ id: 'a', title: 'Later', dueOdo: 260000 }),
+    entry({ id: 'b', title: 'Soon by distance', dueOdo: 250800 }),
+    entry({ id: 'c', title: 'Overdue by date', dueDate: '2026-12-20' }),
+    entry({ id: 'd', title: 'Soon by date', dueDate: '2027-01-10' }),
+    entry({ id: 'e', title: 'Overdue by distance', dueOdo: 249000 }),
+    entry({ id: 'f', title: 'Dismissed', dueOdo: 100, dueClosed: true })
+  ];
+  const due = slog.dueList(entries, 250000, '2026-12-28', 'km');
+  equal(due.map((d) => d.level), ['overdue', 'overdue', 'soon', 'soon', 'later']);
+  ok(!due.some((d) => d.entry.id === 'f'), 'a dismissed reminder is not listed');
+  const byId = (id) => due.find((d) => d.entry.id === id);
+  ok(/overdue by 1,000 km/.test(byId('e').detail), byId('e').detail);
+  ok(/overdue by 8 days/.test(byId('c').detail), byId('c').detail);
+  ok(/800 km to go/.test(byId('b').detail), byId('b').detail);
+  ok(/13 days to go/.test(byId('d').detail), byId('d').detail);
+});
+
+test('a reminder by reading still shows when the odometer is not known', () => {
+  const due = slog.dueList([entry({ dueOdo: 260000 })], null, '2026-12-28', 'miles');
+  equal(due.length, 1);
+  equal(due[0].level, 'later');
+  ok(/set the odometer reading/.test(due[0].detail), due[0].detail);
+});
+
+test('the reminder text can be different from the work done', () => {
+  const due = slog.dueList([entry({ dueDate: '2027-03-01', dueNote: 'Check the level again' })], null, '2026-12-28');
+  equal(due[0].what, 'Check the level again');
+});
+
+test('the latest reading is the highest one known', () => {
+  equal(slog.latestReading([entry({ odo: 245000 }), entry({ odo: 247500 })], { value: 246000 }), 247500);
+  equal(slog.latestReading([entry({ odo: 245000 })], { value: 251000 }), 251000);
+  equal(slog.latestReading([], { value: null }), null);
+});
+
+test('logging a job again closes the older reminder for it', () => {
+  const old = entry({ id: 'old', jobId: 'engine-oil', dueOdo: 255000 });
+  const other = entry({ id: 'other', jobId: 'fuel-filter', dueOdo: 255000 });
+  const later = entry({ id: 'later', jobId: 'engine-oil', date: '2027-02-01', dueOdo: 270000 });
+  const saved = entry({ id: 'new', jobId: 'engine-oil', date: '2026-12-28', odo: 254000, dueOdo: 264000 });
+  const changed = slog.closeOlderReminders([old, other, later, saved], saved);
+  equal(changed.map((e) => e.id), ['old']);
+  ok(old.dueClosed && !other.dueClosed && !later.dueClosed && !saved.dueClosed, 'only the older one for the same job closes');
+  const source = entry({ id: 'src', dueDate: '2027-01-01' });
+  equal(slog.closeOlderReminders([source], entry({ id: 'n2', closes: 'src', date: '2026-12-28' })).map((e) => e.id), ['src']);
+});
+
+test('log entries are listed newest first', () => {
+  const list = slog.sortEntries([entry({ id: '1', date: '2026-01-01' }), entry({ id: '2', date: '2026-12-01', createdAt: 5 }), entry({ id: '3', date: '2026-12-01', createdAt: 9 })]);
+  equal(list.map((e) => e.id), ['3', '2', '1']);
+});
+
+/* ---------- stage 7: backup ---------- */
+
+const photoBytes = new Uint8Array([0, 1, 2, 250, 251, 252, 253, 254, 255, 13, 10]);
+const sampleStores = () => ({
+  settings: [{ id: 'mode', value: 'bush' }],
+  vehicle: [{ id: 'mine', vin: 'SALLDHMF8TA000000', updatedAt: 10 }],
+  jobNotes: [{ id: 'job:fuel-filter', established: 'Fuel reaches the pump', updatedAt: 20 }],
+  progress: [{ id: 'fuel-filter', at: 2, updatedAt: 20 }],
+  serviceLog: [{ id: 'log:1', title: 'Oil', updatedAt: 30 }],
+  verifiedValues: [{ id: 'wheel-nut-torque', value: 'typed by me', verifiedAt: 40 }],
+  inventory: [],
+  customContent: [],
+  photos: [{ id: 'photo:1', noteId: 'job:fuel-filter', type: 'image/jpeg', data: photoBytes.buffer, createdAt: 50 }]
+});
+
+test('photo data survives the trip to text and back', () => {
+  const text = backup.bytesToBase64(photoBytes.buffer);
+  ok(/^[A-Za-z0-9+/]+=*$/.test(text), 'is base64');
+  equal([...backup.base64ToBytes(text)], [...photoBytes]);
+  const big = new Uint8Array(100000).map((_, i) => i % 251);
+  equal(backup.base64ToBytes(backup.bytesToBase64(big)).length, 100000);
+});
+
+test('a backup file round-trips through JSON with nothing lost', () => {
+  const file = backup.buildBackup(sampleStores(), { appVersion: '1.0.0', now: NOW });
+  equal(file.app, 'd110-guide');
+  equal(file.counts.photos, 1);
+  const checked = backup.checkBackup(JSON.stringify(file));
+  equal(checked.problems, []);
+  ok(checked.ok, 'file is accepted');
+  equal(checked.counts.jobNotes, 1);
+  equal(checked.appVersion, '1.0.0');
+  equal(checked.exportedAt, NOW);
+  equal(checked.stores.jobNotes[0].established, 'Fuel reaches the pump');
+  equal([...backup.base64ToBytes(checked.stores.photos[0].data)], [...photoBytes]);
+});
+
+test('a backup without photos says so and keeps everything else', () => {
+  const file = backup.buildBackup(sampleStores(), { includePhotos: false, now: NOW });
+  equal(file.counts.photos, 0);
+  const checked = backup.checkBackup(file);
+  ok(checked.ok, 'accepted');
+  equal(checked.photosIncluded, false);
+  ok(checked.notes.some((n) => /without photos/.test(n)), 'note about photos');
+  equal(checked.counts.serviceLog, 1);
+});
+
+test('a file that is not a backup is refused before anything is written', () => {
+  ok(!backup.checkBackup('{ not json').ok, 'broken JSON');
+  ok(/cannot be read/.test(backup.checkBackup('{ not json').problems[0]), 'says why');
+  ok(!backup.checkBackup('[]').ok, 'a list');
+  ok(backup.checkBackup({ app: 'something-else', format: 1, stores: {} }).problems.some((p) => /not made by/.test(p)), 'another app');
+  ok(backup.checkBackup({ app: 'd110-guide', format: 99, stores: {} }).problems.some((p) => /newer version/.test(p)), 'newer format');
+  ok(backup.checkBackup({ app: 'd110-guide', format: 1 }).problems.some((p) => /stores/.test(p)), 'no stores');
+  ok(backup.checkBackup({ app: 'd110-guide', format: 1, stores: {} }).problems.some((p) => /empty/.test(p)), 'empty');
+});
+
+test('damaged records in a backup are left out and reported', () => {
+  const file = backup.buildBackup(sampleStores(), { now: NOW });
+  file.stores.jobNotes.push({ noId: true }, 'junk');
+  file.stores.photos.push({ id: 'photo:bad', data: 'not base64 !!' });
+  file.stores.somethingNew = [{ id: 'x' }];
+  const checked = backup.checkBackup(file);
+  ok(checked.ok, 'the good records are still usable');
+  equal(checked.counts.jobNotes, 1);
+  equal(checked.counts.photos, 1);
+  ok(checked.notes.some((n) => /2 records in "job notes"/.test(n)), 'dropped notes reported');
+  ok(checked.notes.some((n) => /1 record in "photos"/.test(n)), 'dropped photo reported');
+  ok(checked.notes.some((n) => /somethingNew/.test(n)), 'unknown section reported');
+});
+
+test('merging keeps the newer copy of each record', () => {
+  const here = [{ id: 'a', updatedAt: 10, v: 'here' }, { id: 'b', updatedAt: 50, v: 'here' }, { id: 'c', verifiedAt: 5, v: 'here' }];
+  const file = [{ id: 'a', updatedAt: 20, v: 'file' }, { id: 'b', updatedAt: 40, v: 'file' }, { id: 'c', verifiedAt: 5, v: 'file' }, { id: 'd', v: 'file' }];
+  const merged = backup.mergeRecords(here, file);
+  equal([merged.added, merged.replaced, merged.kept], [1, 1, 2]);
+  equal(merged.write.map((r) => r.id).sort(), ['a', 'd']);
+});
+
+test('the backup file name carries the date and time', () => {
+  equal(backup.fileName(NOW), 'defender-guide-backup-2026-12-28-0930.json');
+});
+
+test('the backup covers every store that holds something you typed', () => {
+  for (const name of ['jobNotes', 'progress', 'serviceLog', 'verifiedValues', 'photos', 'customContent', 'vehicle', 'inventory', 'settings']) {
+    ok(backup.BACKUP_STORES.includes(name), name + ' is backed up');
+    ok(backup.STORE_LABEL[name], name + ' has a plain name');
+  }
+  ok(!backup.BACKUP_STORES.includes('meta'), 'device housekeeping is not backed up');
+});
+
+/* ---------- stage 7: faults and jobs of your own ---------- */
+
+const faultDraft = (extra = {}) => ({
+  ...custom.emptyFaultDraft(), id: 'my-rear-door-will-not-latch', title: 'Rear door will not latch', summary: 'The rear door swings open.',
+  why: 'The striker has moved.', symptoms: [[...kb.symptoms.keys()][0]], keywords: 'door, latch, rear door open', safety: 'Chock the wheels.',
+  testSteps: 'Close the door slowly.\nWatch where the latch meets the striker.', testPass: 'The latch meets the striker squarely.', testFail: 'The latch hits above or below the striker.',
+  testMinutes: '5', needs: 'Torch', bushAchieves: 'Keeps the door shut.', bushSteps: 'Tie the door shut with a ratchet strap.', bushLasts: 'Until the next stop.',
+  bushRisks: 'The strap can chafe the paint.', bushSpeed: 'Normal road speed', bushDistance: 'Any', workshopSummary: 'Move the striker.', workshopSteps: 'Slacken the striker.\nMove it.\nTighten it.', garage: 'Rear door striker needs adjusting.',
+  ...extra
+});
+const jobDraft = (extra = {}) => ({
+  ...custom.emptyJobDraft(), id: 'my-change-the-cab-air-filter', title: 'Change the cab air filter', summary: 'Fit a clean filter.', minutes: '20', difficulty: '1',
+  safety: 'Engine off.', needs: 'Screwdriver', before: 'Park in the shade.',
+  steps: [{ ...custom.emptyStepDraft(1), title: 'Remove the cover', do: 'Undo the two screws.\nLift the cover.', expect: 'The cover lifts off.', mistake: 'A screw drops into the vent.' },
+    { ...custom.emptyStepDraft(2), title: 'Swap the filter', do: 'Lift out the old filter.', expect: 'The new one sits flat.', mistake: 'The filter is upside down.', warning: 'Dust: do not breathe it in.' }],
+  checks: 'Air flows from the vents.', noBush: true, noBushWhy: 'Not needed: the vehicle can be driven without it.', garage: 'Cab air filter needs changing.',
+  ...extra
+});
+
+test('an id for an entry of your own is made from its title and never clashes', () => {
+  equal(custom.slug('Rear door lock sticks!'), 'my-rear-door-lock-sticks');
+  equal(custom.slug('   '), 'my-entry');
+  ok(custom.slug('x'.repeat(200)).length <= 43, 'long titles are cut');
+  equal(custom.freeId('Fuel filter', (id) => id === 'my-fuel-filter'), 'my-fuel-filter-2');
+  equal(custom.freeId('Fuel filter', () => false), 'my-fuel-filter');
+  equal(custom.recordId('fault', 'my-x'), 'fault/my-x');
+});
+
+test('an empty form is refused with a list of what is missing', () => {
+  const fault = custom.draftProblems(custom.emptyFaultDraft());
+  ok(fault.includes('Give it a title.') && fault.includes('Give at least one safety warning.'), 'title and safety are required');
+  ok(fault.some((p) => /Bush fix/.test(p)), 'a bush fix or "no safe bush option" is required');
+  const job = custom.draftProblems(custom.emptyJobDraft());
+  ok(job.some((p) => /^Step 1: /.test(p)), 'step problems name the step');
+  ok(custom.draftProblems({ ...custom.emptyFaultDraft(), noBush: true }).includes('No safe bush option: say why not.'), 'no bush option needs a reason');
+  equal(custom.draftProblems(faultDraft()), []);
+  equal(custom.draftProblems(jobDraft()), []);
+});
+
+test('a fault made with the form passes the same checks as a content file', () => {
+  const doc = custom.buildFault(faultDraft());
+  equal(validate(doc, SCHEMAS['fault/1']), []);
+  equal(doc.causes[0].quickTest.ifFail, 'supports');
+  equal(custom.buildFault(faultDraft({ testSure: true })).causes[0].quickTest.ifFail, 'confirms');
+  ok(doc.causes[0].bush && !doc.causes[0].noSafeBush, 'has a bush fix');
+  const none = custom.buildFault(faultDraft({ noBush: true, noBushWhy: 'Do not drive with the door open.' }));
+  equal(validate(none, SCHEMAS['fault/1']), []);
+  ok(none.causes[0].noSafeBush && !none.causes[0].bush, 'no safe bush option');
+});
+
+test('a job made with the form passes the same checks as a content file', () => {
+  const doc = custom.buildJob(jobDraft());
+  equal(validate(doc, SCHEMAS['job/1']), []);
+  equal(doc.steps.length, 2);
+  equal(doc.steps[1].warning, 'Dust: do not breathe it in.');
+  ok(doc.steps.every((step) => step.stuck.ifStop && step.explain.breakdown.length >= 2), 'every step has stop advice and a breakdown');
+  ok(doc.noSafeBush, 'carries the "no safe bush option" reason');
+});
+
+test('entries of your own load next to the built-in content and are marked as yours', () => {
+  const files = [...realFiles(),
+    { name: 'Your own fault: Rear door will not latch', data: custom.build(faultDraft()), custom: true },
+    { name: 'Your own job: Change the cab air filter', data: custom.build(jobDraft()), custom: true }];
+  const built = buildKnowledgeBase(files);
+  equal(built.problems.filter((p) => p.level === 'error'), []);
+  equal(built.kb.own, { faults: 1, jobs: 1 });
+  ok(built.kb.faults.get('my-rear-door-will-not-latch').custom, 'fault is marked');
+  ok(built.kb.jobs.get('my-change-the-cab-air-filter').custom, 'job is marked');
+  equal(built.kb.faults.size, kb.faults.size + 1);
+  equal(built.kb.files.listed, kb.files.listed);
+  equal(built.problems.filter((p) => /^Your own/.test(p.file || p.name || '')), []);
+  ok(!kb.faults.get([...kb.faults.keys()][0]).custom, 'built-in faults are not marked');
+  equal(kb.own, { faults: 0, jobs: 0 });
+});
+
+test('a fault of your own is found by Diagnose from its symptom and from its keywords', () => {
+  const draft = faultDraft();
+  const built = buildKnowledgeBase([...realFiles(), { name: 'Your own fault: door', data: custom.build(draft), custom: true }]).kb;
+  const bySymptom = rank(built, session({ symptoms: draft.symptoms }));
+  ok(keys(bySymptom.causes).includes('my-rear-door-will-not-latch/cause'), 'found from the chip');
+  const byWords = rank(built, session({ text: 'rear door open and will not latch' }));
+  ok(keys(byWords.causes).includes('my-rear-door-will-not-latch/cause'), 'found from typed words');
+});
+
+test('an entry of your own cannot replace a built-in entry or break the guide', () => {
+  const clash = custom.build(faultDraft({ id: [...kb.faults.keys()][0] }));
+  const built = buildKnowledgeBase([...realFiles(), { name: 'Your own fault: clash', data: clash, custom: true }]);
+  ok(built.problems.some((p) => p.level === 'error'), 'the clash is reported');
+  equal(built.kb.faults.size, kb.faults.size);
+  ok(!built.kb.faults.get([...kb.faults.keys()][0]).custom, 'the built-in entry is kept');
+  const broken = buildKnowledgeBase([...realFiles(), { name: 'Your own fault: broken', data: { schema: 'fault/1', id: 'my-broken' }, custom: true }]);
+  equal(broken.kb.faults.size, kb.faults.size);
+  ok(broken.problems.some((p) => p.level === 'error'), 'the broken entry is reported');
+  const wrongKind = buildKnowledgeBase([...realFiles(), { name: 'Your own: glossary', data: { schema: 'glossary/1', terms: [] }, custom: true }]);
+  ok(wrongKind.problems.some((p) => /must be a fault or a job/.test(p.message || p.text || JSON.stringify(p))), 'only faults and jobs can be added');
+});
+
+test('the figures a step refers to are listed once each, in order', () => {
+  equal(figureIds({ a: 'Tighten to [[wheel-nut-torque]].', b: ['Check [[brake-fluid-grade]] and [[wheel-nut-torque]] again.'], c: { d: 'No figure here.' } }), ['wheel-nut-torque', 'brake-fluid-grade']);
+  equal(figureIds({ a: 'Nothing' }), []);
+  const job = kb.jobs.get('brake-pads') || [...kb.jobs.values()].find((j) => figureIds(j).length);
+  ok(figureIds(job).every((id) => kb.values.has(id)), 'every figure a job names is in the figures list');
+});
+
+test('every figure in the guide is still unverified in the content files', () => {
+  ok([...kb.values.values()].every((v) => v.value === null), 'no figure is stored in content');
+  equal(kb.values.size, 130);
 });
 
 /* ---------- report ---------- */

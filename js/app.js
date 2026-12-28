@@ -19,7 +19,11 @@ import diagnose from './screens/diagnose.js';
 import contentcheck from './screens/contentcheck.js';
 import jobs from './screens/jobs.js';
 import glossary from './screens/glossary.js';
-import { placeholder } from './screens/placeholder.js';
+import notes from './screens/notes.js';
+import log from './screens/log.js';
+import values from './screens/values.js';
+import backup from './screens/backup.js';
+import mine from './screens/mine.js';
 
 const STALE_AFTER_DAYS = 21;
 
@@ -32,30 +36,11 @@ const ROUTES = {
   diagnose,
   content: contentcheck,
   jobs,
-  notes: placeholder({
-    title: 'Job notes', tab: 'notes', stage: 7,
-    summary: 'What you have established, what you have ruled out, the tools and parts you have, and the steps done.',
-    points: [
-      'Photos stored on the device',
-      '"Copy job summary" for pasting into an AI chat when you have signal',
-      'A field to paste useful answers back in'
-    ]
-  }),
-  log: placeholder({
-    title: 'Service log', tab: 'more', stage: 7,
-    summary: 'Date, mileage and work done, with a "due next" view.',
-    points: []
-  }),
-  values: placeholder({
-    title: 'Verified values', tab: 'more', stage: 7,
-    summary: 'Torques, clearances, capacities and part numbers typed in from your paper manual. They replace every UNVERIFIED figure in the guide.',
-    points: []
-  }),
-  backup: placeholder({
-    title: 'Backup', tab: 'more', stage: 7,
-    summary: 'Export your notes, log and verified values to a file in Files or iCloud, and import them again.',
-    points: []
-  }),
+  notes,
+  log,
+  values,
+  backup,
+  mine,
   glossary
 };
 

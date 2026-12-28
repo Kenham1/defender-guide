@@ -9,7 +9,7 @@
   - A new version is only switched on when you tap "Update now" in the app.
 
   WHEN YOU EDIT ANYTHING (app code or content):
-  1. Change VERSION below (for example 0.9.0 -> 0.9.1).
+  1. Change VERSION below (for example 1.0.0 -> 1.0.1).
   2. If you added a new app file, add it to SHELL below.
      If you added a new content file, add it to content/index.json instead.
   3. Run:  node tools/check.mjs   (optional but recommended)
@@ -20,7 +20,7 @@
   working. A typo cannot break the installed app.
 */
 
-const VERSION = '0.9.0';
+const VERSION = '1.0.0';
 
 /* SHELL-START */
 const SHELL = [
@@ -45,9 +45,13 @@ const SHELL = [
   "js/jobstore.js",
   "js/stuck.js",
   "js/stuckview.js",
+  "js/userdata.js",
+  "js/summary.js",
+  "js/servicelog.js",
+  "js/backup.js",
+  "js/custom.js",
   "js/screens/home.js",
   "js/screens/more.js",
-  "js/screens/placeholder.js",
   "js/screens/readiness.js",
   "js/screens/vehicle.js",
   "js/screens/help.js",
@@ -55,6 +59,11 @@ const SHELL = [
   "js/screens/contentcheck.js",
   "js/screens/jobs.js",
   "js/screens/glossary.js",
+  "js/screens/notes.js",
+  "js/screens/values.js",
+  "js/screens/log.js",
+  "js/screens/backup.js",
+  "js/screens/mine.js",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",

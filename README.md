@@ -6,12 +6,15 @@ Land Rover Defender 110 300Tdi (R380, LT230, Salisbury rear axle, Zeus timing ge
 It is a Progressive Web App written in plain HTML, CSS and JavaScript. There is no
 build step, no framework, no account, no API and no network use once it is installed.
 
-Current stage: 6 of 7 complete. Built so far: the offline shell, the content checker, the
-diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
-the three explanation layers on every step and quick test, the glossary, and all the
-content: 20 faults and 12 jobs, written in five batches. Every fault and job is a draft
-that needs your review: see `docs/REVIEW.md`. Job notes, the service log, verified values,
-backup and the job summary arrive in stage 7 and show as "Not built yet" in the app.
+Current stage: 7 of 7 complete, version 1.0.0. The guide holds the offline shell, the
+content checker, the diagnosis engine, the guided walkthrough for jobs, the pre-written
+"I'm stuck" help, the three explanation layers, the glossary, 20 faults and 12 jobs, and
+your own records: job notes with photos, the "Copy job summary" button, the service log
+with reminders, verified values, faults and jobs of your own, and backup to a file.
+
+Every fault and job is a draft written from general knowledge that needs your review,
+and every figure is UNVERIFIED until you type it in from your paper workshop manual.
+See `docs/REVIEW.md` for the full list and `docs/HANDOVER.md` for the end-of-build notes.
 
 ## Folder structure
 
@@ -38,6 +41,11 @@ defender-guide/
   js/stuck.js             The stuck rules: which pre-written options to show, hide or set aside
   js/stuckview.js         The stuck screens and the Explain buttons, shared by Jobs and Diagnose
   js/render.js            Pieces of screen shared by Diagnose and Jobs (bush block, drawings)
+  js/userdata.js          Your records: notes, photos, verified values, service log, own entries
+  js/summary.js           Builds the "Copy job summary" text
+  js/servicelog.js        The service log rules: what is due soon and what is overdue
+  js/backup.js            Builds a backup file, checks one, and merges or replaces on import
+  js/custom.js            Turns the "add a fault or job" form into a content entry and checks it
   js/screens/             One file per screen
   content/index.json      List of every content file. Add new files here
   content/vehicle.json    Facts about this vehicle
@@ -54,6 +62,7 @@ defender-guide/
   docs/fault-template.json  A fault to copy. Not part of the running app
   docs/job-template.json    A job to copy. Not part of the running app
   docs/REVIEW.md          Review sheet: everything still to check against the manual. Not part of the running app
+  docs/HANDOVER.md        End-of-build notes: test checklist, backup routine, what is still unverified
   icons/                  App icons
   tools/check.mjs         Pre-upload check. Not part of the running app
   tools/test.mjs          Tests for the checker, the diagnosis engine, the walkthrough and the stuck help. Not part of the running app
@@ -100,8 +109,8 @@ Your notes, log and VIN are never on the site. They stay on your phone.
 
 Always open the guide from the Home Screen icon. Notes typed in a Safari tab are not
 shared with the Home Screen app. Notes also do not move between web addresses: if you
-change where the guide is hosted, it starts empty at the new address. Export and
-Import (stage 7) are the way to move them.
+change where the guide is hosted, it starts empty at the new address. More, Backup
+is the way to move them: save a backup file at the old address and import it at the new one.
 
 ## Offline test checklist (stage 1)
 
@@ -185,6 +194,36 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.
 14. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 5 and 6.
 15. More, Content check: no errors, and counts shown for stuck help, explanation layers
     and glossary.
+
+## Records, summary and backup checklist (stage 7)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 1.0.0.
+
+1. Home shows version 1.0.0, all seven stages ticked, and a "Your records" list.
+2. Diagnose: pick a symptom and tap Show likely causes. Tap "Notes and job summary".
+3. Type a line under "What I have established". It saves as you type: there is no Save button.
+4. Tap Add a photo. Take one with the camera, then add one from the photo library.
+   Tap a photo, type a caption, and save it.
+5. Tap Copy job summary. Open Notes or Messages and paste. Read it: it should list the
+   vehicle, symptoms, what you have tried, what you have and one clear question.
+   It must not contain your VIN.
+6. Jobs: open any job, go to a step, tap Stuck. Check the "Job overview" and "All steps"
+   buttons take you back out. Tap "Notes and job summary" from a step and add a note.
+7. More, Verified values: search "wheel nut". Open it, type the figure from your paper
+   manual, the unit and the page, and save. Open the brake job: the figure now shows
+   as VERIFIED (my manual). Remove it again if it was only a test.
+8. More, Service log: type the odometer reading and choose kilometres or miles.
+9. Add a log entry with a "due next" reading a little above the current one. It shows
+   under Due soon. Type a higher odometer reading: it moves to Overdue, and Home says so.
+10. Finish any job: the last screen offers "Add to the service log".
+11. More, My own faults and jobs: add a fault with a title, one cause and one symptom chip.
+    Diagnose finds it from that chip, marked "My own entry".
+12. More, Backup: tap Prepare backup, then Save backup file, then Save to Files.
+    Open the Files app and check the file is there.
+13. Delete the test note. Back in Backup, tap Choose a backup file, pick the file,
+    and tap "Add to what is on this device". The note and its photo come back.
+14. Turn on Aeroplane Mode, close the guide fully, reopen it, and repeat steps 3, 7 and 12.
+15. More, Offline readiness: the backup line reads "Your records are backed up".
 
 ## Drive line, hubs and brakes batch checklist (stage 6, last batch)
 
@@ -359,7 +398,7 @@ Have the paper workshop manual and `docs/REVIEW.md` to hand.
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.9.0` to `0.9.1`. Without this, phones will not notice the change.
+   `1.0.0` to `1.0.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`
@@ -376,8 +415,29 @@ the new version does not install. The phone keeps the old version and says so.
 ## Where your data lives
 
 In the browser's on-device database (IndexedDB) for the web address the guide was
-installed from. Nothing is sent anywhere. Until Export arrives in stage 7 there is
-no backup, so do not rely on it yet for anything you cannot afford to lose.
+installed from. Nothing is sent anywhere. Each device keeps its own copy: the phone
+and the laptop do not share notes. The only copy outside the device is the backup
+file you save yourself.
+
+## Backup routine
+
+1. More, Backup. Leave "Include photos" ticked unless the file is too large to send.
+2. Tap Prepare backup, then Save backup file. The iPhone share sheet opens.
+3. Tap Save to Files and choose iCloud Drive, or On My iPhone when there is no signal.
+4. Do this after every repair, after typing in verified values, and before any iOS update.
+5. When you next have signal, check the file has reached iCloud Drive, or send it to
+   yourself by email.
+6. Once a month, open the newest backup with "Choose a backup file" and read the
+   counts. Tap Cancel. That proves the file can be read without changing anything.
+
+Home shows a notice when something has changed and no backup has been saved for 3 days.
+
+The backup file can hold your VIN and your notes. Do not upload it to the public
+GitHub folder.
+
+To restore, or to copy your records to another device: More, Backup, Choose a backup
+file, then "Add to what is on this device". "Replace everything on this device" is
+for a new or wiped device and asks twice.
 
 ## Licences
 

@@ -30,6 +30,21 @@ async function readJson(name) {
   }
 }
 
+/* The name a fault or job of your own goes by in the content check. */
+export function customFileName(record) {
+  return `Your own ${record.kind}: ${record.data && record.data.title ? record.data.title : record.id}`;
+}
+
+/* Faults and jobs you added with the in-app form. A fresh copy each time, because checking adds to it. */
+async function customFiles() {
+  let records = [];
+  try { records = await db.all('customContent'); } catch (e) { records = []; }
+  return records
+    .filter((record) => record && typeof record.id === 'string' && record.data && typeof record.data === 'object')
+    .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0))
+    .map((record) => ({ name: customFileName(record), data: JSON.parse(JSON.stringify(record.data)), custom: true }));
+}
+
 async function load() {
   const index = await readJson('content/index.json');
   const problems = [];
@@ -39,7 +54,7 @@ async function load() {
   } else {
     files = await Promise.all(index.data.files.map(readJson));
   }
-  const built = buildKnowledgeBase(files);
+  const built = buildKnowledgeBase([...files, ...(await customFiles())]);
   return {
     kb: built.kb,
     problems: [...problems, ...built.problems],
@@ -51,6 +66,12 @@ async function load() {
 /* The checked knowledge base. Loaded once, then reused. */
 export function getContent() {
   if (!loading) loading = load();
+  return loading;
+}
+
+/* Read everything again. Used after you add, change or delete a fault or job of your own. */
+export function reloadContent() {
+  loading = load();
   return loading;
 }
 

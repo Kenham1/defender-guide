@@ -6,7 +6,7 @@
 import { esc, icon } from './ui.js';
 import { itemInfo } from './content.js';
 import { rich } from './values.js';
-import { statusOf, stepText } from './kb.js';
+import { statusOf, stepText, figureIds } from './kb.js';
 
 export const DIFFICULTY = ['', 'Very easy', 'Easy', 'Moderate', 'Hard', 'Specialist'];
 
@@ -23,10 +23,47 @@ export function effort(difficulty, minutes) {
 }
 
 export function statusTag(kb, id) {
+  const [kind, key] = id.split('/');
+  const entry = kind === 'job' ? kb.jobs.get(key) : kb.faults.get(key);
+  if (entry && entry.custom) return '<span class="tag tag-muted">My own entry</span>';
   const status = statusOf(kb, id);
   return status === 'reviewed'
     ? '<span class="tag tag-ok">Reviewed</span>'
     : '<span class="tag tag-review">General knowledge - needs my review</span>';
+}
+
+/*
+  A fold listing every figure used in a step, a cause or a job, each with a
+  link to the screen where you type it in from your paper manual.
+    node   the step, cause or job
+    from   the address to come back to afterwards, e.g. "jobs/fuel-filter/step/3"
+*/
+export function figuresFold(kb, user, node, from, what = 'on this screen') {
+  const ids = figureIds(node).filter((id) => kb.values.has(id));
+  if (!ids.length) return '';
+  const isDone = (id) => { const mine = user && user.verified.get(id); return !!mine && String(mine.value ?? '').trim() !== ''; };
+  const done = ids.filter(isDone).length;
+  return `
+    <details class="fold">
+      <summary>Figures ${esc(what)}: ${done} of ${ids.length} verified</summary>
+      <div class="fold-body">
+        <p class="hint">Look each one up in your paper manual and type it in. It then shows as VERIFIED everywhere it is used.</p>
+        <ul class="link-list">
+          ${ids.map((id) => {
+            const entry = kb.values.get(id);
+            const mine = user.verified.get(id);
+            return `
+              <li><a class="row-link" href="#/values/${encodeURIComponent(id)}?from=${encodeURIComponent(from)}">
+                <span>
+                  <span class="row-label">${esc(entry.label)}</span>
+                  <span class="row-note">${isDone(id) ? `Verified: ${esc(mine.value)}${mine.unit || entry.unit ? ' ' + esc(mine.unit || entry.unit) : ''}` : 'UNVERIFIED. Tap to enter it'}</span>
+                </span>
+                ${icon('chevron-right', 20)}
+              </a></li>`;
+          }).join('')}
+        </ul>
+      </div>
+    </details>`;
 }
 
 export function stepsList(kb, user, steps) {

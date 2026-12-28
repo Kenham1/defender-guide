@@ -125,6 +125,12 @@ function ifStopNotice(kb, user, view) {
     </section>`;
 }
 
+/* Ways out of the stuck screens that do not depend on the Back link: the job overview and the step list. */
+function navRow(view) {
+  if (!view.nav || !view.nav.length) return '';
+  return `<div class="inline-actions">${view.nav.map((link) => `<a class="btn btn-small btn-secondary" href="${link.href}">${esc(link.label)}</a>`).join('')}</div>`;
+}
+
 export function stuckMenu(view) {
   const { kb, user } = view;
   const general = kb.stuckGeneral ? kb.stuckGeneral.general : null;
@@ -146,6 +152,7 @@ export function stuckMenu(view) {
     <a class="back-link" href="${view.backHref}">${icon('chevron-left', 20)} ${esc(view.backLabel)}</a>
     <h1>${esc(view.heading)}</h1>
     <p class="lede">${esc(view.title)}</p>
+    ${navRow(view)}
 
     ${view.blocked ? `
       <section class="notice notice-bad">
@@ -263,6 +270,12 @@ function deadEnd(view, option) {
           <button type="button" class="btn btn-small btn-secondary" data-copy-garage>Copy this wording</button>
         </div>
       </details>` : ''}
+    ${view.notesHref ? `
+      <section class="card">
+        <p class="hint">Ask for help when you have signal</p>
+        <p>Write down what you found, then copy the job summary and paste it into an AI chat or a message to a mechanic.</p>
+        <a class="btn btn-small" href="${view.notesHref}">Notes and job summary</a>
+      </section>` : ''}
     ${view.extra || ''}
     <button type="button" class="btn btn-secondary" data-unblock>I got past it after all</button>`;
 }
@@ -277,7 +290,7 @@ export function stuckOption(view, option) {
     <a class="back-link" href="${view.base}">${icon('chevron-left', 20)} Stuck: other problems</a>
     <h1>${esc(known.label)}</h1>
     <p class="lede">${esc(view.title)}</p>`;
-  const foot = `<a class="btn btn-secondary" href="${view.backHref}">${esc(view.backLabel)}</a>`;
+  const foot = `<a class="btn btn-secondary" href="${view.backHref}">${esc(view.backLabel)}</a>${navRow(view)}`;
 
   if (option === 'dont-understand') {
     const stopped = view.blocked === option;

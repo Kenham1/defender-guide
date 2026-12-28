@@ -49,11 +49,33 @@ export default {
       <h2>4. Publish a change you made</h2>
       <ol class="steps">
         <li>Edit the file on the laptop.</li>
-        <li>Open <span class="mono">sw.js</span> and change the VERSION number at the top, for example from 0.9.0 to 0.9.1. Without this, phones will not notice the change.</li>
+        <li>Open <span class="mono">sw.js</span> and change the VERSION number at the top, for example from 1.0.0 to 1.0.1. Without this, phones will not notice the change.</li>
         <li>If you added a content file, list it in <span class="mono">content/index.json</span>.</li>
         <li>How to write a fault, a job or a drawing is in <span class="mono">docs/CONTENT-FORMAT.md</span>. After uploading, look at More, Content check: it lists any mistake in plain words.</li>
         <li>Upload the changed files to GitHub the same way as before.</li>
         <li>Wait up to 10 minutes, then open the guide online and tap Update now.</li>
-      </ol>`;
+      </ol>
+
+      <h2>5. Back up what you have typed</h2>
+      <p>Your notes, photos, service log, verified values and own entries live only on this device. An update does not touch them, but a lost phone or cleared data does.</p>
+      <ol class="steps">
+        <li>Open More, then <strong>Backup: export and import</strong>.</li>
+        <li>Tap <strong>Prepare backup</strong>. Wait for the file name and size to show.</li>
+        <li>Tap <strong>Save backup file</strong>. The share sheet opens.</li>
+        <li>Tap <strong>Save to Files</strong>, pick iCloud Drive or On My iPhone, then tap Save.</li>
+        <li>If the share sheet does not open, tap <strong>Download instead</strong>, or <strong>Copy as text instead</strong> and paste it into a note or an email to yourself.</li>
+        <li>Keep a second copy off the phone when you can: email it to yourself or copy it to the laptop.</li>
+      </ol>
+      <p class="hint">The backup can hold your VIN and your notes. Do not upload it to the public GitHub folder.</p>
+
+      <h2>6. Get it back, or copy it to another device</h2>
+      <ol class="steps">
+        <li>On the device that needs the data, open More, then Backup.</li>
+        <li>Under Import, tap <strong>Choose a backup file</strong> and pick the file from Files.</li>
+        <li>The guide checks the file and shows what is in it. Nothing changes yet.</li>
+        <li>Tap <strong>Add to what is on this device</strong> to keep what is here (where a record is in both, the one changed most recently is kept), or <strong>Replace everything on this device</strong> to make this device match the file.</li>
+      </ol>
+      <p class="hint">The phone and the laptop each keep their own data. Export and Import is the only way to move it between them.</p>
+      <a class="btn btn-secondary" href="#/backup">Open Backup</a>`;
   }
 };

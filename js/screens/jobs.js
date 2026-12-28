@@ -14,7 +14,7 @@
 import { esc, icon, toast, formatDate } from '../ui.js';
 import { getContent, getUserData, itemInfo } from '../content.js';
 import { rich } from '../values.js';
-import { effort, statusTag, bushBlock, diagramBlock, DIFFICULTY, minutesText } from '../render.js';
+import { effort, statusTag, bushBlock, diagramBlock, figuresFold, DIFFICULTY, minutesText } from '../render.js';
 import * as run from '../jobrun.js';
 import { getProgress, saveProgress, clearProgress, allProgress } from '../jobstore.js';
 import { optionLabel } from '../stuck.js';
@@ -69,7 +69,7 @@ function renderMenu(kb, progressMap, errorCount) {
     return `
       <li><a class="row-link" href="${jobHref(job)}">
         <span><span class="row-label">${job.number ? job.number + '. ' : ''}${esc(job.title)}</span>
-        <span class="row-note">${esc(effort(job.difficulty, job.minutes))} · ${esc(state)}</span></span>
+        <span class="row-note">${job.custom ? 'My own entry · ' : ''}${esc(effort(job.difficulty, job.minutes))} · ${esc(state)}</span></span>
         ${icon('chevron-right', 20)}
       </a></li>`;
   };
@@ -105,7 +105,8 @@ function renderMenu(kb, progressMap, errorCount) {
              <a class="btn btn-small btn-secondary" href="#/content">Content check</a>
            </section>`
         : '<section class="card"><p>No jobs are in the content folder yet.</p></section>'}
-    <p class="hint">${jobs.length} of ${TOTAL_JOBS_PLANNED} jobs loaded.${jobs.length >= TOTAL_JOBS_PLANNED ? '' : ' The rest arrive in the content batches.'}</p>`;
+    <p class="hint">${jobs.length - kb.own.jobs} of ${TOTAL_JOBS_PLANNED} jobs loaded${kb.own.jobs ? `, plus ${kb.own.jobs} of your own` : ''}.${jobs.length - kb.own.jobs >= TOTAL_JOBS_PLANNED ? '' : ' The rest arrive in the content batches.'}</p>
+    <a class="row-link" href="#/mine"><span><span class="row-label">Add a job of my own</span><span class="row-note">A form, no laptop needed</span></span>${icon('chevron-right', 20)}</a>`;
 }
 
 /* ---------- view 2: before you start ---------- */
@@ -227,6 +228,9 @@ function renderOverview(kb, user, job, progress, ctx) {
     <a class="row-link" href="${jobHref(job, '/steps')}">
       <span>See all ${job.steps.length} steps</span>${icon('chevron-right', 20)}
     </a>
+    <a class="row-link" href="#/notes/job/${encodeURIComponent(job.id)}">
+      <span><span class="row-label">Notes and job summary</span><span class="row-note">What you found, photos, and a summary to ask for help</span></span>${icon('chevron-right', 20)}
+    </a>
 
     <h2 id="job-safety">Safety</h2>
     <section class="notice notice-warn">
@@ -249,6 +253,8 @@ function renderOverview(kb, user, job, progress, ctx) {
     <h2>If you cannot do the full job</h2>
     ${bush}
     ${garage}
+
+    ${figuresFold(kb, user, job, 'jobs/' + encodeURIComponent(job.id), 'in this job')}
 
     ${startBar(job, progress)}`;
 }
@@ -449,6 +455,11 @@ function renderStep(kb, user, job, progress, ctx) {
         <button type="button" class="btn btn-small btn-secondary" data-skip>${state === 'skipped' ? 'Skipped. Go to the next step' : 'Skip this step'}</button>
       </section>` : ''}
 
+    ${figuresFold(kb, user, step, `jobs/${encodeURIComponent(job.id)}/step/${index + 1}`, 'in this step')}
+    <a class="row-link" href="#/notes/job/${encodeURIComponent(job.id)}?step=${index + 1}">
+      <span><span class="row-label">Notes and photos</span><span class="row-note">Add a note or a photo to this step</span></span>${icon('chevron-right', 20)}
+    </a>
+
     ${state !== 'todo' ? '<button type="button" class="btn btn-quiet btn-small" data-untick>Untick this step</button>' : ''}
 
     <div class="sticky-bar step-nav">
@@ -528,14 +539,19 @@ function stuckViewFor(kb, user, job, progress, index) {
     tried: run.triedOn(job, progress, index),
     blocked: progress.blocked && progress.blocked.step === step.id ? progress.blocked.option : null,
     ifStop: step.stuck.ifStop,
-    garage: job.garage
+    garage: job.garage,
+    nav: [
+      { href: jobHref(job), label: 'Job overview' },
+      { href: jobHref(job, '/steps'), label: 'All steps' }
+    ],
+    notesHref: `#/notes/job/${encodeURIComponent(job.id)}?step=${index + 1}`
   };
 }
 
 function noteForm(placeholder) {
   return `
     <form class="form stack" id="stuck-form">
-      <label for="stuck-text">Write down what you are stuck on. It is saved with this job, and stage 7 adds it to the job summary you can paste into an AI chat when you have signal.</label>
+      <label for="stuck-text">Write down what you are stuck on. It is saved with this job and goes into the job summary, which you can copy from Notes and paste into an AI chat when you have signal.</label>
       <textarea id="stuck-text" rows="4" placeholder="${esc(placeholder)}">${esc(noteDraft)}</textarea>
       <button type="submit" class="btn btn-secondary">Save this note</button>
     </form>`;
@@ -701,10 +717,12 @@ function renderFinish(kb, user, job, progress) {
     ${progress.finishedAt ? `
       <section class="notice notice-good">
         <p class="notice-title">Job finished ${esc(formatDate(progress.finishedAt))}</p>
-        <p>The date is kept on this device. The service log, with mileage and "due next", is built in stage 7.</p>
+        <p>Add it to the service log with the odometer reading, and set when it is due next.</p>
       </section>
       <div class="button-stack">
-        <a class="btn" href="#/jobs">Back to Jobs</a>
+        <a class="btn" href="#/log/new?job=${encodeURIComponent(job.id)}">Add to the service log</a>
+        <a class="btn btn-secondary" href="#/notes/job/${encodeURIComponent(job.id)}">Notes and job summary</a>
+        <a class="btn btn-secondary" href="#/jobs">Back to Jobs</a>
         <a class="btn btn-secondary" href="${jobHref(job)}">Job overview</a>
       </div>` : `
       <div class="button-stack">

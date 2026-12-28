@@ -1,5 +1,6 @@
 import * as db from '../db.js';
 import { esc, toast } from '../ui.js';
+import { markChanged } from '../userdata.js';
 
 async function loadProfile() {
   const response = await fetch('content/vehicle.json');
@@ -82,6 +83,7 @@ export default {
       };
       try {
         await db.put('vehicle', record);
+        await markChanged();
         form.elements.vin.value = record.vin;
         toast(db.storageState.mode === 'indexeddb' ? 'Saved on this device.' : 'Held for now, but this view cannot keep it.');
       } catch (e) {

@@ -6,9 +6,11 @@ const LINKS = [
   { route: 'vehicle', label: 'Vehicle profile', note: 'What is fitted to this Defender' },
   { route: 'help', label: 'Hosting, install and updates', note: 'Step-by-step help' },
   { route: 'content', label: 'Content check', note: 'Files loaded, review status, unverified figures' },
-  { route: 'values', label: 'Verified values', note: 'Stage 7' },
-  { route: 'log', label: 'Service log', note: 'Stage 7' },
-  { route: 'backup', label: 'Backup: export and import', note: 'Stage 7' },
+  { route: 'values', label: 'Verified values', note: 'Figures typed in from your paper manual' },
+  { route: 'log', label: 'Service log', note: 'Work done, odometer reading, what is due next' },
+  { route: 'backup', label: 'Backup: export and import', note: 'Save everything you typed as one file' },
+  { route: 'notes', label: 'Job notes', note: 'Notes, photos and the job summary' },
+  { route: 'mine', label: 'My own faults and jobs', note: 'Add an entry with a form' },
   { route: 'glossary', label: 'Glossary', note: 'Plain-English meanings of workshop words' }
 ];
 

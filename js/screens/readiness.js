@@ -54,6 +54,7 @@ export default {
         <button type="button" class="btn" id="test-offline">Test offline</button>
         <button type="button" class="btn btn-secondary" id="recheck">Re-check</button>
         <button type="button" class="btn btn-secondary" id="check-update">Check for update</button>
+        <a class="btn btn-secondary" href="#/backup">Backup</a>
       </div>
       <p class="hint" id="test-progress" aria-live="polite"></p>
       ${testResult()}

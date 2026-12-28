@@ -13,9 +13,10 @@ import { esc, icon, toast } from '../ui.js';
 import { getContent, getUserData, itemInfo } from '../content.js';
 import { rank, usableSymptoms, effectiveSymptoms, causeKey, tokens } from '../diagnose.js';
 import { getSession, saveSession, resetSession, sessionInUse } from '../session.js';
+import { freezeDiagnosisNote } from './notes.js';
 import { rich } from '../values.js';
 import { statusOf, stepText } from '../kb.js';
-import { effort, statusTag, stepsList, haveList, bushBlock } from '../render.js';
+import { effort, statusTag, stepsList, haveList, bushBlock, figuresFold } from '../render.js';
 import { optionLabel } from '../stuck.js';
 import { explainBlock, explainClick, explainReveal, stuckMenu, stuckOption, stuckClick, allTried, resetStuckView } from '../stuckview.js';
 
@@ -111,7 +112,7 @@ function renderStart(kb, session, content) {
         ${symptoms.map((s) => `<button type="button" class="chip" data-symptom="${esc(s.id)}" aria-pressed="${session.symptoms.includes(s.id)}">${esc(s.label)}</button>`).join('')}
       </div>`).join('')}
 
-    <p class="hint">${kb.faults.size >= TOTAL_FAULTS_PLANNED ? `All ${kb.faults.size} faults are loaded.` : `Only symptoms covered by the faults loaded so far are shown: ${kb.faults.size} of ${TOTAL_FAULTS_PLANNED} faults.`} ${content.errors.length ? 'Some content files have problems.' : ''}</p>
+    <p class="hint">${kb.faults.size >= TOTAL_FAULTS_PLANNED ? `All ${kb.faults.size - kb.own.faults} faults are loaded${kb.own.faults ? `, plus ${kb.own.faults} of your own` : ''}.` : `Only symptoms covered by the faults loaded so far are shown: ${kb.faults.size} of ${TOTAL_FAULTS_PLANNED} faults.`} ${content.errors.length ? 'Some content files have problems.' : ''}</p>
     <a class="row-link" href="#/diagnose/faults"><span>Browse the faults loaded</span>${icon('chevron-right', 20)}</a>
     ${!inProgress && sessionInUse(session) ? '<button type="button" class="btn btn-quiet" id="dx-reset">Clear and start again</button>' : ''}
 
@@ -162,6 +163,7 @@ function mountStart(screen, ctx, kb, session) {
       return;
     }
     if (event.target.closest('#dx-reset')) {
+      await freezeDiagnosisNote(kb, session); // keep what was found with its note
       await resetSession();
       toast('Cleared. Start a new diagnosis.');
       ctx.rerender();
@@ -315,8 +317,12 @@ function renderResults(kb, user, session, ctx) {
           </li>`).join('')}
       </ul>` : ''}
 
+    <a class="row-link" href="#/notes/dx/now">
+      <span><span class="row-label">Notes and job summary</span><span class="row-note">Write down what you found, add photos, copy a summary to ask for help</span></span>${icon('chevron-right', 20)}
+    </a>
     <p class="hint">How the list is ordered: causes are grouped as Likely, Possible or Unlikely from your symptoms and answers. Inside each group the easiest, quickest check comes first.</p>
-    <button type="button" class="btn btn-quiet" id="dx-reset">Start a new diagnosis</button>`;
+    <button type="button" class="btn btn-quiet" id="dx-reset">Start a new diagnosis</button>
+    <p class="hint">Starting a new diagnosis keeps the notes of this one: they stay under Notes.</p>`;
 }
 
 function mountResults(screen, ctx, kb, session) {
@@ -346,6 +352,7 @@ function mountResults(screen, ctx, kb, session) {
       return;
     }
     if (event.target.closest('#dx-reset')) {
+      await freezeDiagnosisNote(kb, session); // keep what was found with its note
       await resetSession();
       ctx.navigate('diagnose');
     }
@@ -436,6 +443,7 @@ function stuckViewFor(kb, user, session, fault, cause) {
     blocked: state.blocked,
     ifStop: cause.stuck.ifStop || 'A quick test changes nothing on the vehicle. Put back anything you loosened or unplugged, then it is as it was before the test.',
     garage: cause.workshop.garage,
+    notesHref: sessionInUse(session) ? '#/notes/dx/now' : '',
     extra: next ? `
       <section class="card">
         <p class="hint">Next-best cause from your symptoms</p>
@@ -597,7 +605,13 @@ function renderCause(kb, user, session, ctx) {
       </section>` : ''}
     ${cause.seeFault ? (linked
       ? `<a class="row-link" href="#/diagnose/fault/${esc(linked.id)}"><span><span class="row-label">More on this</span><span class="row-note">${esc(linked.title)}</span></span>${icon('chevron-right', 20)}</a>`
-      : '<p class="hint">A fuller entry for this cause is planned in a later content batch and is not loaded yet.</p>') : ''}`;
+      : '<p class="hint">A fuller entry for this cause is planned in a later content batch and is not loaded yet.</p>') : ''}
+
+    ${figuresFold(kb, user, cause, `diagnose/cause/${encodeURIComponent(fault.id)}/${encodeURIComponent(cause.id)}`, 'for this cause')}
+    ${sessionInUse(session) ? `
+      <a class="row-link" href="#/notes/dx/now">
+        <span><span class="row-label">Notes and job summary</span><span class="row-note">For this diagnosis</span></span>${icon('chevron-right', 20)}
+      </a>` : ''}`;
 }
 
 function mountCause(screen, ctx, kb, user, session) {
@@ -645,12 +659,12 @@ function renderFaults(kb) {
   return `
     <a class="back-link" href="#/diagnose">${icon('chevron-left', 20)} Diagnose</a>
     <h1>Faults loaded</h1>
-    <p class="lede">${faults.length} of ${TOTAL_FAULTS_PLANNED}.${faults.length >= TOTAL_FAULTS_PLANNED ? '' : ' The rest arrive in the content batches.'}</p>
+    <p class="lede">${faults.length - kb.own.faults} of ${TOTAL_FAULTS_PLANNED}${kb.own.faults ? `, plus ${kb.own.faults} of your own` : ''}.${faults.length - kb.own.faults >= TOTAL_FAULTS_PLANNED ? '' : ' The rest arrive in the content batches.'}</p>
     <ul class="link-list">
       ${faults.map((f) => `
         <li><a class="row-link" href="#/diagnose/fault/${esc(f.id)}">
           <span><span class="row-label">${f.number ? f.number + '. ' : ''}${esc(f.title)}</span>
-          <span class="row-note">${f.causes.length} causes · ${esc(statusOf(kb, 'fault/' + f.id))}</span></span>
+          <span class="row-note">${f.causes.length} ${f.causes.length === 1 ? 'cause' : 'causes'} · ${f.custom ? 'my own entry' : esc(statusOf(kb, 'fault/' + f.id))}</span></span>
           ${icon('chevron-right', 20)}
         </a></li>`).join('')}
     </ul>`;
