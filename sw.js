@@ -9,7 +9,7 @@
   - A new version is only switched on when you tap "Update now" in the app.
 
   WHEN YOU EDIT ANYTHING (app code or content):
-  1. Change VERSION below (for example 0.5.0 -> 0.5.1).
+  1. Change VERSION below (for example 0.6.0 -> 0.6.1).
   2. If you added a new app file, add it to SHELL below.
      If you added a new content file, add it to content/index.json instead.
   3. Run:  node tools/check.mjs   (optional but recommended)
@@ -20,7 +20,7 @@
   working. A typo cannot break the installed app.
 */
 
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 
 /* SHELL-START */
 const SHELL = [

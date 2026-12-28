@@ -612,7 +612,10 @@
       "keywords": [
         "slave cylinder leak",
         "fluid under bell housing",
-        "clutch fluid drip under"
+        "clutch fluid drip under",
+        "dripping from bell housing",
+        "fluid from bellhousing",
+        "drip from bell housing drain"
       ]
     },
     {
@@ -781,6 +784,19 @@
         "pedal stays down",
         "clutch pedal dead",
         "lost the clutch"
+      ]
+    },
+    {
+      "id": "clutch-pedal-solid",
+      "label": "Clutch pedal goes solid part-way down",
+      "group": "clutch",
+      "keywords": [
+        "clutch pedal solid",
+        "pedal goes solid",
+        "pedal goes hard",
+        "pedal hits a stop",
+        "pedal will not go down",
+        "clutch pedal blocked"
       ]
     },
     {

@@ -1,0 +1,1556 @@
+{
+  "schema": "fault/1",
+  "id": "clutch",
+  "number": 17,
+  "title": "Clutch hydraulics and clutch fork or pivot failure",
+  "system": "clutch",
+  "summary": "The clutch is worked by fluid: the pedal pushes a master cylinder, which pushes a slave cylinder on the bell housing, which moves a release fork inside. This fault helps you decide between four things: low fluid or air (bleed it), a leaking or failed slave cylinder, a leaking or failed master cylinder, or a mechanical fault inside the bell housing (fork, pivot or the clutch itself). Three checks separate them: where the fluid has gone, what the pedal feels like, and what the slave push rod does.",
+  "vehicleNote": "You carry a spare clutch master cylinder, slave cylinder and flexible hose, DOT 4 fluid and two copper sealing washers, so every hydraulic fault here can be repaired in the field. You do not carry a bleed tube, a rigid clutch pipe, pedal bushes or any clutch or fork parts. An earlier note for this vehicle records fluid dripping down the clutch pedal with the reservoir about half full, which points to the master cylinder: check whether that has been repaired. The reservoir cap is marked DOT 3. Check the fluid specification in the manual before mixing: [[clutch-fluid-spec]]. This vehicle was built from a kit, so compare the spare cylinders with the ones fitted before taking anything apart.",
+  "keywords": [
+    "clutch",
+    "clutch pedal",
+    "clutch fluid",
+    "clutch hydraulics",
+    "cannot change gear",
+    "no clutch",
+    "clutch fork"
+  ],
+  "safety": [
+    "Clutch fluid is brake fluid. It strips paint within minutes and harms skin and eyes. Wear gloves and eye protection, and wash any splash off paint with plenty of water at once.",
+    "Use only new fluid from a sealed container: [[clutch-fluid-spec]]. Never reuse fluid that has been bled out, and never put any oil, diesel or other liquid in the reservoir. Mineral oil ruins every rubber seal in the system.",
+    "Catch all old fluid in a container and take it away. It is poisonous to animals and pollutes water.",
+    "Work on level ground with the handbrake on, the gearbox in neutral and a wheel chocked front and back. The handbrake works on the transmission, so rely on the chocks.",
+    "The exhaust is close to the bell housing and stays hot for a long time. Let it cool before reaching in.",
+    "Keep the key out of the ignition while anyone is under the vehicle.",
+    "For the final gear check the engine runs with the vehicle in gear and the pedal down. Do it on open, level ground with nobody in front or behind, the handbrake on, and be ready to switch off.",
+    "Clutch dust is harmful to breathe. Do not blow out the bell housing. Wear the mask if you are working at the drain hole."
+  ],
+  "causes": [
+    {
+      "id": "low-fluid-air",
+      "title": "Low fluid or air in the clutch hydraulics",
+      "commonness": "very common",
+      "fits": {
+        "clutch-pedal-soft": "hallmark",
+        "clutch-bite-low": "often",
+        "clutch-fluid-low": "often",
+        "gear-crunch": "often",
+        "clutch-pedal-floor": "often",
+        "no-gears-running": "sometimes"
+      },
+      "keywords": [
+        "air in clutch",
+        "clutch needs bleeding",
+        "low clutch fluid",
+        "spongy clutch pedal",
+        "pump the clutch"
+      ],
+      "why": "The pedal moves the clutch through a column of fluid. Fluid cannot be squashed, but air can. If the level has dropped far enough for air to be drawn in, part of each pedal stroke is wasted squeezing the air, so the clutch releases late or not at all. The pedal feels soft and often improves for a moment when pumped. Air does not get in by itself: a low level means there is a leak somewhere, even a slow one.",
+      "quickTest": {
+        "steps": [
+          "Wipe the clutch reservoir cap clean and take it off. Check the level: [[clutch-fluid-level]].",
+          "Look at the small vent hole in the cap and make sure it is clear.",
+          "Where to look for fluid: up the clutch pedal arm inside, along the pipe and hose down the bulkhead, and at the slave cylinder and the bottom of the bell housing.",
+          "Pedal feel: press the pedal slowly by hand. Note where the resistance starts and whether it feels firm or springy.",
+          "Pump the pedal quickly six times and press again. Note whether it has become firmer or higher.",
+          "Slave push rod: if you can see into the bell housing drain hole with a torch, have a helper press the pedal. The release fork should move as soon as the pedal has taken up its free play, and hold still while the pedal is held."
+        ],
+        "pass": "The level is correct, the pedal is firm from near the top of its travel and feels the same on every stroke, and the fork moves at once and holds.",
+        "fail": "The level is low, or the pedal is soft and springy, or it gets firmer when pumped, or the fork moves late and only a little.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch",
+          "A helper for the pedal"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets a soft or low clutch working well enough to drive on, by topping up and pumping, until you can bleed it properly and fix the leak.",
+        "steps": [
+          "Top up the reservoir with new fluid to the correct level: [[clutch-fluid-level]].",
+          "If the pedal is soft, pump it ten or more times. If it does not firm up, bleed the system: open the Clutch hydraulic bleed job.",
+          "Use the clutch as little as possible. Change gear without it once rolling if you are able to, and keep it for moving off and stopping.",
+          "Do not sit with the pedal held down. Go into neutral and release it.",
+          "Check the level at every stop and top up. Never let the reservoir run empty: air gets in and the pedal goes.",
+          "Wipe up leaked fluid each time. It strips paint and makes the pedals slippery."
+        ],
+        "lastsFor": "From hours to weeks. A weeping seal can last a long time with topping up. A seal that has let go completely lasts no time at all.",
+        "risks": [
+          "The leak can turn into a complete failure with no warning, leaving you with no clutch in traffic or on a hill.",
+          "Fluid on the pedal rubber or the floor makes your foot slip.",
+          "Each top-up uses fluid you may need for the repair and the bleed afterwards."
+        ],
+        "maxSpeed": "Normal speeds for the road. The limit is on stops and starts, not on speed.",
+        "maxDistance": "To the place where you will fit the new part. Check the level after the first 20 km (12 miles), then at every stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "dot4"
+        ]
+      },
+      "workshop": {
+        "summary": "Find and fix the reason the level dropped, then refill with new fluid and bleed the system at the slave cylinder until no air comes out. Check the pedal settings and that gears select cleanly.",
+        "steps": [
+          "Find where the fluid went before bleeding. Check the pedal arm, the pipe and hose, and the slave cylinder.",
+          "Repair the leak. See the master cylinder, slave cylinder and hose causes in this fault.",
+          "Refill with new fluid: [[clutch-fluid-spec]].",
+          "Bleed at the slave cylinder bleed screw: open the Clutch hydraulic bleed job.",
+          "Check the pedal height and free play: [[clutch-pedal-height]], [[clutch-pedal-free-play]].",
+          "Check that all gears select cleanly with the engine running and the vehicle stationary."
+        ],
+        "parts": [
+          "dot4"
+        ],
+        "tools": [
+          "spanner-set",
+          "bleed-hose"
+        ],
+        "also": [
+          "Clean jar",
+          "A helper for the pedal"
+        ],
+        "garage": "The clutch pedal is soft and the fluid was low. Please find the leak, repair it, and bleed the clutch with new fluid. I carry a spare master cylinder, slave cylinder, flexible hose and DOT 4 fluid.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "job": "clutch-bleed",
+      "explain": {
+        "simpler": [
+          "Look at the fluid level in the small clutch reservoir. Then press the pedal by hand. Soft and springy, or better after pumping, means air is in the system.",
+          "Is the reservoir low? Is the pedal squashy? Does pumping help? Yes to any of these means low fluid or air."
+        ],
+        "breakdown": [
+          "Open the bonnet. Find the small reservoir on the bulkhead in line with the clutch pedal. It is separate from the larger brake reservoir.",
+          "Wipe the cap, unscrew it and look at the level.",
+          "Check the tiny hole in the cap is not blocked with dirt.",
+          "Refit the cap.",
+          "Sit in the seat and press the clutch pedal slowly with your hand.",
+          "Feel whether it pushes back firmly, or sinks softly like a sponge.",
+          "Pump it six times quickly and feel again."
+        ],
+        "why": "Fluid passes the push of the pedal to the slave cylinder exactly, because it does not compress. An air bubble acts like a spring in the line: it soaks up pedal travel. Pumping squeezes the bubble for a moment, which is why the pedal briefly improves. A blocked cap vent can also stop fluid from feeding the cylinder properly."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. Refit the reservoir cap and the vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not put anything else in the reservoir. Engine oil, gear oil, diesel or water will ruin the seals in both cylinders and the hose.",
+              "Drive without the clutch if you must move: see the bush fix for this cause."
+            ],
+            "unsafe": "Any mineral oil in the system swells the rubber seals. Both cylinders and the hose then need replacing and the pipes need flushing."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The level is correct but the pedal is still soft",
+            "steps": [
+              "Air can still be trapped even with a full reservoir, so bleed first.",
+              "If bleeding brings out no air and the pedal is still soft or sinks, the master cylinder seals are the next suspect."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "master-internal"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The fluid is dark, cloudy or has black bits in it",
+            "steps": [
+              "Dark fluid is old and has taken in water. Black specks are rubber from a seal that is breaking up.",
+              "Change the fluid by bleeding until clean fluid comes out.",
+              "Expect the seals in one of the cylinders to fail soon. Check the level daily."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The level is low but I cannot find any leak",
+            "steps": [
+              "A slave cylinder can leak into the bell housing where you cannot see it.",
+              "A wading plug in the bell housing drain hole keeps the fluid inside. Take the plug out and see what runs out."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "slave-leak"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "master-leak-external",
+      "title": "Master cylinder leaking at the pedal end (fluid down the pedal)",
+      "commonness": "common",
+      "fits": {
+        "clutch-fluid-pedal": "hallmark",
+        "clutch-fluid-low": "often",
+        "clutch-pedal-soft": "sometimes",
+        "clutch-bite-low": "sometimes"
+      },
+      "keywords": [
+        "master cylinder leaking",
+        "fluid down clutch pedal",
+        "wet clutch pedal",
+        "clutch master seal"
+      ],
+      "why": "The master cylinder sits on the pedal box, and its open end faces the pedal. When the rear seal wears, fluid creeps past it, out round the push rod and its rubber boot, and runs down the pedal arm into the footwell. The pedal usually keeps working for a while, because the leak is on the low-pressure side, but the reservoir slowly empties. When it gets low enough, air is drawn in and the clutch stops releasing.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: with a torch, look up the clutch pedal arm to where the push rod enters the master cylinder. Feel the pedal arm and the rubber boot for wetness.",
+          "Look for blistered or softened paint on the pedal, the pedal box and the bulkhead below the cylinder.",
+          "In the engine bay, wipe the reservoir, its cap and the pipe union dry, so that a spill or a weeping union is not mistaken for a seal leak.",
+          "Pedal feel: usually normal at first. Note whether it is getting softer or biting lower from day to day.",
+          "Mark the fluid level on the reservoir with tape or a pen. Check it again after a day of driving.",
+          "Slave push rod: it should still move fully and hold while the pedal is held, until the level gets low enough to let air in."
+        ],
+        "pass": "The pedal arm, boot and bulkhead are dry, and the level does not move.",
+        "fail": "Fresh fluid on the pedal arm or at the boot, or paint lifting below the cylinder, and the level falls.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "masking-tape"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps a weeping master cylinder working by topping up, until you can fit the spare cylinder you carry.",
+        "steps": [
+          "Wipe the pedal arm dry and wrap a strip of rag round it below the leak, held with a zip tie, to catch the drip. Change it when wet.",
+          "Top up the reservoir with new fluid to the correct level: [[clutch-fluid-level]].",
+          "If the pedal is soft, pump it ten or more times. If it does not firm up, bleed the system: open the Clutch hydraulic bleed job.",
+          "Use the clutch as little as possible. Change gear without it once rolling if you are able to, and keep it for moving off and stopping.",
+          "Do not sit with the pedal held down. Go into neutral and release it.",
+          "Check the level at every stop and top up. Never let the reservoir run empty: air gets in and the pedal goes.",
+          "Wipe up leaked fluid each time. It strips paint and makes the pedals slippery."
+        ],
+        "lastsFor": "From hours to weeks. A weeping seal can last a long time with topping up. A seal that has let go completely lasts no time at all.",
+        "risks": [
+          "The leak can turn into a complete failure with no warning, leaving you with no clutch in traffic or on a hill.",
+          "Fluid on the pedal rubber or the floor makes your foot slip.",
+          "Each top-up uses fluid you may need for the repair and the bleed afterwards."
+        ],
+        "maxSpeed": "Normal speeds for the road. The limit is on stops and starts, not on speed.",
+        "maxDistance": "To the place where you will fit the new part. Check the level after the first 20 km (12 miles), then at every stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "dot4"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the clutch master cylinder, bleed the system and set the pedal. You carry the cylinder and the fluid. Seal kits exist, but a new cylinder is the reliable repair.",
+        "steps": [
+          "Protect the paint and the footwell. Drain the system and disconnect the pipe from the master cylinder. Plug the pipe and the port.",
+          "On a right-hand drive vehicle the manual moves the air cleaner aside first.",
+          "Inside, remove the trim panel above the pedals, then the bolts holding the pedal box to the bulkhead, and lift the pedal box out with the cylinder on it.",
+          "Remove the pedal box top cover. Undo the push rod from the pedal trunnion and the two fixings holding the cylinder, and withdraw the cylinder.",
+          "Fit the new cylinder, refit the pedal box with sealant on its bulkhead face, and reconnect the pipe: [[clutch-pipe-union-torque]].",
+          "Fill with new fluid and bleed at the slave cylinder.",
+          "Set the pedal height, the push rod free play and check the pedal free play: [[clutch-pedal-height]], [[clutch-pushrod-free-play]], [[clutch-pedal-free-play]].",
+          "Check for leaks and that all gears select cleanly with the engine running and the vehicle stationary.",
+          "The full procedure is in the Clutch master cylinder replacement job."
+        ],
+        "parts": [
+          "clutch-master",
+          "dot4"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "screwdriver-set",
+          "pliers-medium",
+          "tape-measure",
+          "bleed-hose"
+        ],
+        "also": [
+          "Clean jar",
+          "A helper for the pedal and for lifting the pedal box out"
+        ],
+        "garage": "The clutch master cylinder is leaking down the pedal. Please replace it, bleed the clutch with new fluid, and set the pedal height and push rod free play to the manual. I have a new master cylinder with me.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "job": "clutch-master",
+      "explain": {
+        "simpler": [
+          "Shine a torch up the clutch pedal. If the top of the pedal arm is wet with thin, slippery fluid, the master cylinder is leaking.",
+          "Wet pedal arm and a falling reservoir level means the master cylinder seal is leaking."
+        ],
+        "breakdown": [
+          "Kneel at the driver door with a torch.",
+          "Follow the clutch pedal arm upwards to where it disappears behind the trim.",
+          "Wipe a finger along the arm. Brake fluid feels thin and slippery and has almost no smell.",
+          "Look at the paint on the pedal and bulkhead. Brake fluid makes paint wrinkle and lift.",
+          "Under the bonnet, dry the reservoir and the pipe joint with blue roll.",
+          "Stick a piece of tape on the reservoir at the fluid level.",
+          "Look again after a day. A lower level and a wet pedal settle it."
+        ],
+        "why": "The seal at the pedal end of the cylinder only has to hold back fluid from the reservoir, not the working pressure. That is why this leak drips slowly and the clutch keeps working until the reservoir is nearly empty. Drying the outside first matters because fluid spilt when topping up runs down the same way and looks the same."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. Refit the reservoir cap and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The pedal is wet but the reservoir level is not falling",
+            "steps": [
+              "Dry everything and check again after a day.",
+              "Fluid spilt while topping up, or a loose reservoir cap, can run down the bulkhead and reach the pedal.",
+              "If the wetness comes back with no drop in level, look higher: rain water from the vent flap or windscreen seal is also common on this bulkhead. Water is not slippery and does not lift paint."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The pedal is dry but the level is falling",
+            "steps": [
+              "Then the fluid is going somewhere else.",
+              "Check the slave cylinder and the bell housing drain hole next, then the pipe and hose."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "slave-leak"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "Fluid has soaked the footwell or lifted paint",
+            "steps": [
+              "Wash the area with plenty of clean water and dry it.",
+              "Bare steel on the bulkhead and footwell rusts quickly. Paint or grease it when you can.",
+              "Clean the pedal rubber so that your foot does not slip."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "master-internal",
+      "title": "Master cylinder seals worn inside (no leak to see)",
+      "commonness": "common",
+      "fits": {
+        "clutch-pedal-floor": "often",
+        "gear-crunch": "often",
+        "no-gears-running": "often",
+        "clutch-bite-low": "sometimes",
+        "clutch-pedal-soft": "sometimes"
+      },
+      "keywords": [
+        "master cylinder failed",
+        "clutch pedal sinks",
+        "clutch creeps pedal down",
+        "seals bypassing",
+        "no leak but no clutch"
+      ],
+      "why": "The seal on the master cylinder piston can let fluid slip back past it into the reservoir instead of pushing it down the pipe. Nothing leaks out, and the level stays where it was. The pedal goes down with little resistance, or holds for a moment and then sinks, and the clutch re-engages by itself while you are still holding the pedal down. It is often worse when hot and when the pedal is pressed slowly.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: there is none to find. Check that the level is correct and that the pedal arm, pipe, hose and slave cylinder are all dry.",
+          "Take the reservoir cap off. Have a helper press the pedal slowly while you watch the fluid. A swirl or a rise in the level as the pedal goes down means fluid is coming back past the seal.",
+          "Pedal feel: press slowly, then quickly. A worn seal often works on a fast stroke and fades on a slow one.",
+          "Hold the pedal firmly down for half a minute. Feel whether it sinks further under your foot.",
+          "On open, level ground with the foot brake on: engine idling, pedal down, select first gear and hold the pedal down for half a minute. Feel whether the vehicle begins to pull.",
+          "Slave push rod: watched through the bell housing drain hole, the fork moves out when the pedal is pressed, then creeps back while the pedal is still held."
+        ],
+        "pass": "No swirl in the reservoir, the pedal holds firm for half a minute, and the vehicle does not pull.",
+        "fail": "The level is correct and nothing leaks, but the pedal sinks or the clutch creeps back while the pedal is held.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch",
+          "A helper for the pedal",
+          "Open, level ground"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the vehicle to a place where you can fit the spare master cylinder, when the pedal no longer releases the clutch.",
+        "steps": [
+          "First try fast, full strokes of the pedal. A worn master cylinder often still works on a quick stroke. If it does, use that and drive normally with care, and go into neutral at every stop.",
+          "Use this only when the clutch cannot be made to release. Plan a route with as few stops as possible: no towns, no queues, no steep hills.",
+          "To move off: engine stopped, transfer box in low range, main gearbox in first or second gear, handbrake off, the way ahead clear. Use the glow plugs if cold, then turn the key and hold it. The starter moves the vehicle, the engine fires, and you drive away.",
+          "Use the starter for a few seconds only. If the engine has not fired, stop, wait a minute and try again.",
+          "To change up: accelerate, then ease the throttle until the gearbox is neither driving nor being driven. The lever slides into neutral with one finger. Let the revs fall, rest the lever lightly against the next gear, and it drops in when the speeds match.",
+          "To change down: ease into neutral the same way, raise the revs a little, and rest the lever lightly against the lower gear until it slides in.",
+          "Never force the lever. If it grates, go back to neutral and try again at different revs.",
+          "To stop: ease into neutral while still rolling and brake to a stop. If you cannot find neutral, brake firmly and let the engine stall, then switch off.",
+          "Change between high and low range only at a standstill with the engine stopped.",
+          "Once you are rolling in high range it is usually simplest to stay in one middle gear and adjust speed with the throttle."
+        ],
+        "lastsFor": "As long as the starter, the battery and the gearbox put up with it. Treat it as a way to reach help, not a way to carry on travelling.",
+        "risks": [
+          "You cannot disconnect the engine from the wheels. Every stop is either a clean neutral or a stall, so stopping distances and reactions are worse.",
+          "Each start on the starter loads the starter motor, the battery and the ring gear heavily. They can overheat or fail.",
+          "A forced change chips gear teeth and wears the synchromesh. Damage inside the gearbox is a garage repair.",
+          "A stall in the wrong place, such as a junction, a river crossing or a railway crossing, is dangerous."
+        ],
+        "maxSpeed": "About 50 km/h (30 mph), and slower wherever you may have to stop. Guidance only.",
+        "maxDistance": "To the nearest place where the repair can be done, by the route with the fewest stops. Let the starter cool between starts. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 4,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Bleed the system first, because trapped air gives a similar pedal. If no air comes out and the pedal still sinks, replace the master cylinder, bleed and set the pedal. You carry the cylinder and the fluid.",
+        "steps": [
+          "Bleed the system first: open the Clutch hydraulic bleed job. Air gives a similar feel and costs nothing to rule out.",
+          "Protect the paint and the footwell. Drain the system and disconnect the pipe from the master cylinder. Plug the pipe and the port.",
+          "On a right-hand drive vehicle the manual moves the air cleaner aside first.",
+          "Inside, remove the trim panel above the pedals, then the bolts holding the pedal box to the bulkhead, and lift the pedal box out with the cylinder on it.",
+          "Remove the pedal box top cover. Undo the push rod from the pedal trunnion and the two fixings holding the cylinder, and withdraw the cylinder.",
+          "Fit the new cylinder, refit the pedal box with sealant on its bulkhead face, and reconnect the pipe: [[clutch-pipe-union-torque]].",
+          "Fill with new fluid and bleed at the slave cylinder.",
+          "Set the pedal height, the push rod free play and check the pedal free play: [[clutch-pedal-height]], [[clutch-pushrod-free-play]], [[clutch-pedal-free-play]].",
+          "Check for leaks and that all gears select cleanly with the engine running and the vehicle stationary.",
+          "The full procedure is in the Clutch master cylinder replacement job."
+        ],
+        "parts": [
+          "clutch-master",
+          "dot4"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "screwdriver-set",
+          "pliers-medium",
+          "tape-measure",
+          "bleed-hose"
+        ],
+        "also": [
+          "Clean jar",
+          "A helper for the pedal and for lifting the pedal box out"
+        ],
+        "garage": "The clutch pedal sinks and the clutch creeps with the pedal held down. There are no leaks and the level is correct. I think the master cylinder seals are passing. Please bleed it first, and if that does not cure it, fit the new master cylinder I have with me and set the pedal to the manual.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "job": "clutch-master",
+      "explain": {
+        "simpler": [
+          "Nothing is leaking and the reservoir is full, but the pedal sinks when you hold it down and the clutch starts to bite again on its own. That is a worn seal inside the master cylinder.",
+          "Full reservoir, no leaks, pedal sinks when held: the master cylinder is worn inside."
+        ],
+        "breakdown": [
+          "Check the reservoir is at the right level.",
+          "Check there is no fluid on the pedal, the pipe or the slave cylinder.",
+          "Take the reservoir cap off and watch the fluid while a helper presses the pedal slowly.",
+          "Refit the cap.",
+          "Press the pedal to the floor and hold it for a slow count of thirty.",
+          "Feel whether the pedal keeps sinking.",
+          "In an open space, with the foot brake on, repeat with the engine running and first gear selected. If the vehicle starts to pull, the clutch is re-engaging by itself."
+        ],
+        "why": "With the pedal held down, a sound system is a sealed column of fluid and nothing can move. If the clutch creeps back, the fluid must be going somewhere. With no leak outside, the only place is back past the master cylinder piston seal into the reservoir, which is why you may see the fluid swirl."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. Refit the reservoir cap and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pedal holds firm but the gears still crunch",
+            "steps": [
+              "Then the hydraulics are probably doing their job and the fault is inside the bell housing.",
+              "Check the release fork next."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "fork-failed"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot tell whether it is air or the master cylinder",
+            "steps": [
+              "Bleed the system. It is the cheaper test.",
+              "Air comes out as bubbles and the pedal improves and stays improved.",
+              "If no bubbles come out and the pedal still sinks, it is the master cylinder."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "slave-leak",
+      "title": "Slave cylinder leaking or seized",
+      "commonness": "common",
+      "fits": {
+        "clutch-fluid-bell": "hallmark",
+        "clutch-fluid-low": "often",
+        "clutch-pedal-floor": "often",
+        "clutch-pedal-soft": "sometimes",
+        "no-gears-running": "sometimes",
+        "gear-crunch": "sometimes"
+      },
+      "keywords": [
+        "slave cylinder leaking",
+        "slave cylinder failed",
+        "fluid from bell housing",
+        "clutch went suddenly",
+        "lost clutch suddenly"
+      ],
+      "why": "The slave cylinder is bolted to the side of the bell housing and pushes the release fork. Its seal works at full pressure, so when it fails the fluid goes quickly, and a sudden loss of the clutch is more often a cylinder than anything mechanical. The fluid runs into the bell housing and drips from the drain hole at the bottom, unless a wading plug is fitted, in which case it stays inside and you see nothing. A slave piston can also stick with rust, which makes the pedal heavy and slow to return.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: follow the pipe from the bulkhead down to the cylinder on the side of the bell housing. Feel round the body, the bleed screw and the pipe joint.",
+          "Look at the bottom of the bell housing. If a wading plug is fitted in the drain hole, take it out and see whether fluid runs out.",
+          "Tell the fluids apart: brake fluid is thin, clear to light brown, and has almost no smell. Engine oil is black. Gearbox oil smells strongly.",
+          "Check the reservoir level and mark it.",
+          "Pedal feel: it goes soft, then to the floor with little resistance once the fluid has gone. A seized piston gives a heavy pedal that comes back slowly.",
+          "Slave push rod: with a helper pressing the pedal, watch the cylinder. Fluid appearing at the bell housing joint or the drain hole on each stroke confirms it."
+        ],
+        "pass": "The slave cylinder and the bell housing drain are dry, and the level holds.",
+        "fail": "Brake fluid on or under the slave cylinder or from the bell housing drain, and the level falls.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "also": [
+          "Torch",
+          "A helper for the pedal"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the vehicle to a place where you can fit the spare slave cylinder, when the fluid is escaping too fast to top up.",
+        "steps": [
+          "If the leak is slow, top up and use the clutch sparingly instead: that is easier on the vehicle than clutchless driving. Check the level at every stop.",
+          "Use this only when the clutch cannot be made to release. Plan a route with as few stops as possible: no towns, no queues, no steep hills.",
+          "To move off: engine stopped, transfer box in low range, main gearbox in first or second gear, handbrake off, the way ahead clear. Use the glow plugs if cold, then turn the key and hold it. The starter moves the vehicle, the engine fires, and you drive away.",
+          "Use the starter for a few seconds only. If the engine has not fired, stop, wait a minute and try again.",
+          "To change up: accelerate, then ease the throttle until the gearbox is neither driving nor being driven. The lever slides into neutral with one finger. Let the revs fall, rest the lever lightly against the next gear, and it drops in when the speeds match.",
+          "To change down: ease into neutral the same way, raise the revs a little, and rest the lever lightly against the lower gear until it slides in.",
+          "Never force the lever. If it grates, go back to neutral and try again at different revs.",
+          "To stop: ease into neutral while still rolling and brake to a stop. If you cannot find neutral, brake firmly and let the engine stall, then switch off.",
+          "Change between high and low range only at a standstill with the engine stopped.",
+          "Once you are rolling in high range it is usually simplest to stay in one middle gear and adjust speed with the throttle."
+        ],
+        "lastsFor": "As long as the starter, the battery and the gearbox put up with it. Treat it as a way to reach help, not a way to carry on travelling.",
+        "risks": [
+          "You cannot disconnect the engine from the wheels. Every stop is either a clean neutral or a stall, so stopping distances and reactions are worse.",
+          "Each start on the starter loads the starter motor, the battery and the ring gear heavily. They can overheat or fail.",
+          "A forced change chips gear teeth and wears the synchromesh. Damage inside the gearbox is a garage repair.",
+          "A stall in the wrong place, such as a junction, a river crossing or a railway crossing, is dangerous."
+        ],
+        "maxSpeed": "About 50 km/h (30 mph), and slower wherever you may have to stop. Guidance only.",
+        "maxDistance": "To the nearest place where the repair can be done, by the route with the fewest stops. Let the starter cool between starts. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 4,
+        "minutes": 5,
+        "parts": [
+          "dot4"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the slave cylinder, bleed the system and check the pedal. You carry the cylinder and the fluid. The push rod stays clipped to the release fork inside the bell housing.",
+        "steps": [
+          "Protect the paint. Drain the system at the slave bleed screw.",
+          "Disconnect the pipe from the cylinder and plug the pipe.",
+          "Remove the two bolts and withdraw the cylinder and its backing plate.",
+          "Leave the push rod and its clip on the release fork inside the bell housing. The manual warns against detaching them with the gearbox in place.",
+          "Fit the new cylinder with jointing compound on both sides of the backing plate, the push rod through the centre of the dust cover, and the bleed screw uppermost: [[clutch-slave-bolt-torque]].",
+          "Reconnect the pipe: [[clutch-pipe-union-torque]].",
+          "Fill with new fluid and bleed. Check for leaks with the pedal pressed and at rest.",
+          "Check that all gears select cleanly with the engine running and the vehicle stationary.",
+          "The full procedure is in the Clutch slave cylinder replacement job."
+        ],
+        "parts": [
+          "clutch-slave",
+          "dot4",
+          "gasket-maker"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "bleed-hose"
+        ],
+        "also": [
+          "Clean jar",
+          "A helper for the pedal"
+        ],
+        "garage": "The clutch slave cylinder is leaking. Please replace it, leaving the push rod clipped to the release fork, bleed the clutch with new fluid, and check for leaks with the pedal pressed and released. I have a new slave cylinder with me. While it is off, please look at the release fork.",
+        "difficulty": 2,
+        "minutes": 90
+      },
+      "job": "clutch-slave",
+      "explain": {
+        "simpler": [
+          "Look at the small cylinder bolted to the side of the bell housing, between the engine and the gearbox, and at the ground under it. Thin, clear fluid there means the slave cylinder is leaking.",
+          "Thin fluid on the slave cylinder or dripping under the bell housing means the slave cylinder has failed."
+        ],
+        "breakdown": [
+          "Chock the wheels. The vehicle stays on the ground.",
+          "From the bulkhead, follow the thin clutch pipe down to the flexible hose and then to the cylinder on the bell housing.",
+          "Wipe the cylinder with blue roll and look at what comes off.",
+          "Look under the bell housing for a drip or a wet patch on the ground.",
+          "If there is a plug screwed into the bottom of the bell housing, take it out.",
+          "Have a helper press the pedal while you watch the cylinder and the drain hole."
+        ],
+        "why": "The slave seal sees the full working pressure on every stroke, so once it starts to leak it gets worse quickly. The dust cover faces into the bell housing, so the fluid collects there and runs to the lowest point, which is the drain hole."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. Refit the reservoir cap and the vehicle is as it was.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The pedal is heavy and comes back slowly",
+            "steps": [
+              "A slave piston can stick with rust after wading or long standing.",
+              "Check the pedal pivot first: have a helper work the pedal while you watch and listen at the pedal box.",
+              "If the pivot moves freely, replace the slave cylinder."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is oil at the bell housing drain, but it is not brake fluid",
+            "steps": [
+              "Black oil is engine oil from the crankshaft rear seal. Strong-smelling oil is gearbox oil from the gearbox front seal.",
+              "Either one can get onto the clutch plate and make it slip or judder.",
+              "Neither is a hydraulic fault. Note it, check both oil levels, and carry on with the other checks."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The slave is dry but the level is still falling",
+            "steps": [
+              "Check the flexible hose and every pipe joint between the two cylinders next."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "hose-pipe"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "A wading plug is fitted and I cannot get it out",
+            "steps": [
+              "Leave it. Judge by the reservoir level instead.",
+              "A level that falls with a dry pedal, dry pipe and dry hose points to the slave cylinder."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hose-pipe",
+      "title": "Flexible hose, pipe or union leaking or swollen",
+      "commonness": "occasional",
+      "fits": {
+        "clutch-fluid-low": "often",
+        "clutch-pedal-soft": "often",
+        "clutch-fluid-bell": "sometimes",
+        "clutch-bite-low": "sometimes"
+      },
+      "keywords": [
+        "clutch hose",
+        "clutch pipe leaking",
+        "hose ballooning",
+        "union weeping",
+        "flexible hose perished"
+      ],
+      "why": "Between the two cylinders there is a rigid pipe and a short flexible hose. A union can weep, the pipe can chafe through or corrode, and an old hose can crack or go soft. A soft hose swells like a balloon each time the pedal is pressed, which uses up pedal travel and feels just like air in the system. A hose that has broken up inside can also act as a valve and stop the pedal from returning properly.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: wipe the whole run dry, from the master cylinder union, down the bulkhead and chassis, to the hose and the slave cylinder.",
+          "Look for a wet joint, a rubbed or rusty patch on the pipe, and cracks in the hose where it bends.",
+          "Have a helper press and hold the pedal hard.",
+          "Pedal feel: soft or springy, even after a good bleed.",
+          "Watch and feel the hose while the pedal is pressed. A sound hose does not change shape.",
+          "Slave push rod: it moves less than it should, because the hose is taking up the travel."
+        ],
+        "pass": "Every joint is dry, the pipe is clean and unworn, and the hose stays the same shape under pressure.",
+        "fail": "A wet joint, a damp pipe or hose, or a hose that swells or bulges when the pedal is pressed.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "also": [
+          "Torch",
+          "A helper for the pedal"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the vehicle to a place where the hose or pipe can be replaced, when fluid is escaping too fast to top up.",
+        "steps": [
+          "If it is only a weep, nip the union, top up, and use the clutch sparingly. Check the level at every stop.",
+          "Use this only when the clutch cannot be made to release. Plan a route with as few stops as possible: no towns, no queues, no steep hills.",
+          "To move off: engine stopped, transfer box in low range, main gearbox in first or second gear, handbrake off, the way ahead clear. Use the glow plugs if cold, then turn the key and hold it. The starter moves the vehicle, the engine fires, and you drive away.",
+          "Use the starter for a few seconds only. If the engine has not fired, stop, wait a minute and try again.",
+          "To change up: accelerate, then ease the throttle until the gearbox is neither driving nor being driven. The lever slides into neutral with one finger. Let the revs fall, rest the lever lightly against the next gear, and it drops in when the speeds match.",
+          "To change down: ease into neutral the same way, raise the revs a little, and rest the lever lightly against the lower gear until it slides in.",
+          "Never force the lever. If it grates, go back to neutral and try again at different revs.",
+          "To stop: ease into neutral while still rolling and brake to a stop. If you cannot find neutral, brake firmly and let the engine stall, then switch off.",
+          "Change between high and low range only at a standstill with the engine stopped.",
+          "Once you are rolling in high range it is usually simplest to stay in one middle gear and adjust speed with the throttle."
+        ],
+        "lastsFor": "As long as the starter, the battery and the gearbox put up with it. Treat it as a way to reach help, not a way to carry on travelling.",
+        "risks": [
+          "You cannot disconnect the engine from the wheels. Every stop is either a clean neutral or a stall, so stopping distances and reactions are worse.",
+          "Each start on the starter loads the starter motor, the battery and the ring gear heavily. They can overheat or fail.",
+          "A forced change chips gear teeth and wears the synchromesh. Damage inside the gearbox is a garage repair.",
+          "A stall in the wrong place, such as a junction, a river crossing or a railway crossing, is dangerous."
+        ],
+        "maxSpeed": "About 50 km/h (30 mph), and slower wherever you may have to stop. Guidance only.",
+        "maxDistance": "To the nearest place where the repair can be done, by the route with the fewest stops. Let the starter cool between starts. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 4,
+        "minutes": 5,
+        "parts": [
+          "dot4"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the flexible hose, or remake the leaking joint, then bleed the system. You carry a spare hose and two copper sealing washers. You do not carry a spare rigid pipe.",
+        "steps": [
+          "Protect the paint. Drain the system at the slave bleed screw.",
+          "Hold the hose end with one spanner and turn the union nut with another, so that the pipe is not twisted.",
+          "Fit the new hose without twisting it, and clear of the exhaust and anything that moves: [[clutch-pipe-union-torque]].",
+          "If a joint uses sealing washers, fit new ones.",
+          "A rigid pipe that has corroded or chafed through must be replaced with a new pipe with the correct flared ends.",
+          "Fill with new fluid and bleed: open the Clutch hydraulic bleed job.",
+          "Check every joint for leaks with the pedal pressed hard and at rest."
+        ],
+        "parts": [
+          "clutch-hose",
+          "copper-washer-brake",
+          "dot4"
+        ],
+        "tools": [
+          "spanner-set",
+          "bleed-hose"
+        ],
+        "also": [
+          "Rigid clutch pipe, if that is what has failed (not on your carried list)",
+          "Clean jar",
+          "A helper for the pedal"
+        ],
+        "garage": "The clutch hose or pipe is leaking, or the hose swells under pressure. Please replace it and bleed the clutch with new fluid. I have a new flexible hose with me, but not a rigid pipe.",
+        "difficulty": 2,
+        "minutes": 75
+      },
+      "job": "clutch-bleed",
+      "explain": {
+        "simpler": [
+          "Dry the pipe and hose that run from the pedal end down to the bell housing. Have a helper press the pedal. Look for a wet spot, or a hose that swells.",
+          "Wet joint or swelling hose when the pedal is pressed means the hose or pipe is at fault."
+        ],
+        "breakdown": [
+          "Wipe the thin pipe and the rubber hose dry along their whole length.",
+          "Ask a helper to press the clutch pedal hard and hold it.",
+          "Look at each joint for a bead of fluid.",
+          "Hold the rubber hose lightly. Feel whether it swells or stiffens.",
+          "Bend the hose gently and look for cracks.",
+          "Look where the pipe passes clips and brackets for rubbed, shiny or rusty spots."
+        ],
+        "why": "The hose has to hold full pressure without stretching. When its reinforcement gives up, it stretches a little on every stroke, and that stretch is pedal travel that never reaches the clutch. Bleeding does not cure it, which is the clue."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. Refit the reservoir cap and the vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The rigid pipe has failed and there is no spare",
+            "for": "clutch-pipe",
+            "steps": [
+              "A brake pipe shop can make a pipe to pattern in minutes. Take the old one with you, or measure the length and take both end fittings.",
+              "Until then, drive without the clutch: see the bush fix for this cause.",
+              "Do not try to join a hydraulic pipe with fuel hose and clips. It cannot hold the pressure."
+            ],
+            "risk": "A joint that bursts leaves you with no clutch at once.",
+            "limits": "Clutchless driving only, to the nearest town with a brake pipe or hydraulics shop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A union is weeping",
+            "steps": [
+              "Check that it is tight, using a spanner that fits exactly. Nip it a little, no more.",
+              "If it still weeps, undo it, clean both faces, and remake the joint.",
+              "Never use PTFE tape or sealant on a hydraulic union. It seals on its faces, not on its threads, and shreds of tape block the cylinder ports."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pedal-setting",
+      "title": "Pedal or push rod set wrongly, or the pedal pivot stiff",
+      "commonness": "occasional",
+      "fits": {
+        "clutch-pedal-stiff": "hallmark",
+        "clutch-bite-low": "often",
+        "gear-crunch": "sometimes",
+        "clutch-slip": "sometimes",
+        "clutch-pedal-floor": "sometimes"
+      },
+      "keywords": [
+        "clutch pedal adjustment",
+        "pedal free play",
+        "pedal height",
+        "creaking clutch pedal",
+        "pedal not returning",
+        "push rod adjustment"
+      ],
+      "why": "The master cylinder push rod is adjustable where it joins the pedal. With too much free play, the first part of the pedal stroke does nothing, the bite is low and the gears crunch. With no free play, the piston cannot return fully, pressure stays in the line, and the clutch is held partly released so that it slips. Separately, the pedal pivot can go dry or rusty. The pedal then creaks, feels heavy and may not come back up on its own.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: none is expected. Check the level and that everything is dry, to rule out a leak.",
+          "Pedal feel: press the pedal gently by hand from the top. There should be a small, light movement before firm resistance starts: [[clutch-pedal-free-play]].",
+          "Let the pedal go from half-way down. It should snap back to its stop on its own.",
+          "Work the pedal slowly and listen at the pedal box for creaks or clicks. Feel for notches.",
+          "Measure the pedal height if you have the figure: [[clutch-pedal-height]].",
+          "Slave push rod: with the right free play it starts to move just after the pedal does, and returns fully when the pedal is released."
+        ],
+        "pass": "A little free play, a smooth quiet stroke, and the pedal returns to its stop by itself.",
+        "fail": "No free play at all, or a lot of it, or a pedal that creaks, sticks or has to be lifted back up.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "tape-measure"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Makes a sticking pedal usable and restores a little free play, without the figures from the manual.",
+        "steps": [
+          "Free the pivot with penetrating oil and work the pedal until it returns by itself.",
+          "If the pedal has no free play at all and the clutch slips, take the top cover off the pedal box, slacken the push rod locknuts and turn the push rod until a small free movement can just be felt at the pedal. Tighten the locknuts.",
+          "Do not go further than that by feel. Set it to the figures at the first chance.",
+          "Check that gears select cleanly with the engine running, and that the clutch does not slip in top gear."
+        ],
+        "lastsFor": "Until it can be set properly. Freeing the pivot is a lasting repair.",
+        "risks": [
+          "Too little free play makes the clutch slip and overheat.",
+          "Too much free play makes the gears crunch, which wears the gearbox."
+        ],
+        "maxSpeed": "Normal speeds for the road.",
+        "maxDistance": "No set limit once the pedal returns by itself and the gears select cleanly. Recheck after the first 50 km (30 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "screwdriver-set",
+          "spanner-set",
+          "wd40"
+        ]
+      },
+      "workshop": {
+        "summary": "Set the pedal height, the push rod free play and the pedal free play to the manual, and free and lubricate the pedal pivot. The settings are reached by taking the top cover off the pedal box.",
+        "steps": [
+          "Remove the top cover of the pedal box. On a right-hand drive vehicle the air cleaner may have to be moved aside to reach it.",
+          "Slacken the two locknuts on the master cylinder push rod.",
+          "Check the pedal height from the lower edge of the pedal to the floor, without a mat: [[clutch-pedal-height]]. Adjust at the pedal stop.",
+          "Turn the push rod until the free play between the push rod and the piston is correct: [[clutch-pushrod-free-play]]. Tighten the locknuts.",
+          "Check that there is at least the minimum free play at the pedal before pressure is felt: [[clutch-pedal-free-play]].",
+          "Lubricate the pedal pivot and check the return spring is hooked on at both ends.",
+          "Refit the top cover with its gasket.",
+          "Check that all gears select cleanly with the engine running and the vehicle stationary, and that the clutch does not slip."
+        ],
+        "parts": [
+          "multipurpose-grease"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "spanner-set",
+          "tape-measure"
+        ],
+        "garage": "Please check the clutch pedal height, the master cylinder push rod free play and the pedal free play against the manual, and free off and lubricate the pedal pivot.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "Press the pedal lightly with your hand. It should move a little before it gets firm, and spring back by itself when you let go. If it does not, the pedal needs setting or its pivot needs freeing.",
+          "The pedal needs a little slack at the top and must come back up by itself."
+        ],
+        "breakdown": [
+          "Check the fluid level and look for leaks, to rule those out.",
+          "Press the pedal with two fingers from the top. Feel for a short, easy movement, then firm resistance.",
+          "Press it half-way and let go. Watch it come back.",
+          "Move the pedal slowly up and down and listen.",
+          "Measure from the bottom edge of the pedal to the bare floor.",
+          "Compare with the figure in the manual."
+        ],
+        "why": "The free play is there so that the master cylinder piston always comes fully back and uncovers the port to the reservoir. Without it the system cannot release its pressure or top itself up. Too much of it is simply wasted pedal travel. The setting is lost whenever the pedal or cylinder is disturbed."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The pedal pivot is dry or rusty",
+            "steps": [
+              "Spray penetrating oil onto both ends of the pivot shaft from inside the footwell, and work the pedal fifty times.",
+              "Follow with a little grease or engine oil.",
+              "If it frees off, that is a proper repair. If the bushes are worn oval, the pedal box has to come out to replace them."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The settings are right and the pivot is free, but the bite is still low",
+            "steps": [
+              "Then look for air in the system next, and after that the release fork."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "low-fluid-air"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I do not have the figures",
+            "steps": [
+              "Look them up in the manual, Clutch section, under the pedal and master cylinder setting, and enter them in Verified values.",
+              "Do not copy the old setting if the old cylinder was faulty or the pedal has been apart."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fork-failed",
+      "title": "Release fork worn or punched through at its pivot",
+      "commonness": "occasional",
+      "fits": {
+        "clutch-pedal-solid": "hallmark",
+        "no-gears-running": "sometimes",
+        "gear-crunch": "sometimes",
+        "clutch-bite-low": "sometimes",
+        "clutch-pedal-floor": "sometimes",
+        "clutch-pedal-stiff": "sometimes",
+        "clutch-noise": "sometimes"
+      },
+      "keywords": [
+        "clutch fork",
+        "release fork",
+        "release lever",
+        "pivot punched through",
+        "pedal goes solid",
+        "clutch arm broken"
+      ],
+      "why": "The release fork is a pressed steel lever inside the bell housing. The slave cylinder pushes one end, and the fork rocks on a ball-ended pivot to push the release bearing against the clutch. On the Tdi the pivot ball slowly wears into the fork and in the end punches through it. As it wears, the bite gets lower. When it breaks through, the fork moves the wrong way, the slave cylinder runs to the end of its travel, and the pedal either comes up against something solid part-way down or does not return. The hydraulics are full, dry and free of air, yet the clutch does not release.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: none is expected. Confirm the level is correct and that the pedal arm, pipe, hose and slave cylinder are dry.",
+          "Pedal feel: it starts normally and then goes hard before the floor, or stays down and has to be lifted. It is not soft or springy, and pumping does not help.",
+          "If no wading plug is fitted, shine a torch up through the drain hole at the bottom of the bell housing and look at the fork while a helper presses the pedal.",
+          {
+            "text": "Slave push rod, with the cylinder unbolted: remove the two bolts and ease the cylinder back, pipe still connected. Leave the push rod clipped to the fork. Push the rod in by hand. A sound fork resists firmly after a short movement and springs back. A failed fork lets the rod travel a long way with little resistance, or rattles. If the pipe does not let the cylinder move far enough to reach the rod, do not bend the pipe: the check can be done with the pipe off, as part of the slave cylinder job.",
+            "checkManual": true
+          },
+          "Do not press the pedal while the cylinder is unbolted: the piston can be pushed out of the cylinder.",
+          "Refit the cylinder with the push rod in the centre of the dust cover and the bleed screw uppermost."
+        ],
+        "pass": "The fork moves smoothly with the pedal, the push rod meets firm resistance after a short travel, and the pedal has a normal feel.",
+        "fail": "The hydraulics are full, dry and bled, but the pedal goes solid or stays down, and the push rod goes in a long way with nothing firm behind it.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 3,
+        "minutes": 40,
+        "tools": [
+          "socket-set",
+          "spanner-set"
+        ],
+        "also": [
+          "Torch",
+          "A helper for the pedal"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Gets the vehicle to a workshop that can take the gearbox out. Nothing can be done to the fork from outside.",
+        "steps": [
+          "Use this only when the clutch cannot be made to release. Plan a route with as few stops as possible: no towns, no queues, no steep hills.",
+          "To move off: engine stopped, transfer box in low range, main gearbox in first or second gear, handbrake off, the way ahead clear. Use the glow plugs if cold, then turn the key and hold it. The starter moves the vehicle, the engine fires, and you drive away.",
+          "Use the starter for a few seconds only. If the engine has not fired, stop, wait a minute and try again.",
+          "To change up: accelerate, then ease the throttle until the gearbox is neither driving nor being driven. The lever slides into neutral with one finger. Let the revs fall, rest the lever lightly against the next gear, and it drops in when the speeds match.",
+          "To change down: ease into neutral the same way, raise the revs a little, and rest the lever lightly against the lower gear until it slides in.",
+          "Never force the lever. If it grates, go back to neutral and try again at different revs.",
+          "To stop: ease into neutral while still rolling and brake to a stop. If you cannot find neutral, brake firmly and let the engine stall, then switch off.",
+          "Change between high and low range only at a standstill with the engine stopped.",
+          "Once you are rolling in high range it is usually simplest to stay in one middle gear and adjust speed with the throttle."
+        ],
+        "lastsFor": "As long as the starter, the battery and the gearbox put up with it. Treat it as a way to reach help, not a way to carry on travelling.",
+        "risks": [
+          "You cannot disconnect the engine from the wheels. Every stop is either a clean neutral or a stall, so stopping distances and reactions are worse.",
+          "Each start on the starter loads the starter motor, the battery and the ring gear heavily. They can overheat or fail.",
+          "A forced change chips gear teeth and wears the synchromesh. Damage inside the gearbox is a garage repair.",
+          "A stall in the wrong place, such as a junction, a river crossing or a railway crossing, is dangerous."
+        ],
+        "maxSpeed": "About 50 km/h (30 mph), and slower wherever you may have to stop. Guidance only.",
+        "maxDistance": "To the nearest place where the repair can be done, by the route with the fewest stops. Let the starter cool between starts. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 4,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "The gearbox has to come out to replace the release fork. Fit a strengthened fork, with a new pivot, release bearing and clips, and inspect the clutch while it is apart. The gearbox and transfer box come out together as one very heavy unit. That needs a transmission jack or a hoist, a hard level floor and at least one helper. It is a garage job on this trip.",
+        "steps": [
+          "Confirm the hydraulics first: correct level, no leaks, no air.",
+          "Remove the gearbox and transfer box as the manual describes.",
+          "Replace the release fork, the pivot, the clips and the release bearing. A strengthened fork is sold for this engine: [[clutch-fork-part-number]].",
+          "Inspect the clutch plate, cover and flywheel. It is false economy to refit a worn clutch.",
+          "If the clutch cover is removed, tighten its bolts evenly: [[clutch-cover-bolt-torque]].",
+          "Refit the gearbox, bleed the clutch, and check the pedal settings."
+        ],
+        "specialTools": [
+          "Transmission jack or hoist",
+          "Clutch alignment tool, if the clutch cover is removed"
+        ],
+        "also": [
+          "Strengthened release fork, pivot, clip and release bearing (not on your carried list)",
+          "Clutch kit, if the plate is worn (not on your carried list)"
+        ],
+        "garage": "I think the clutch release fork has worn through at its pivot. The hydraulics are full and bled. Please remove the gearbox, fit a strengthened release fork with a new pivot, clip and release bearing, and inspect the clutch plate, cover and flywheel while it is out. Please show me the old fork.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "stop": "Do not force a pedal that has gone solid, and do not keep pumping it. The slave cylinder is at the end of its travel, and forcing it can push the piston out or bend the push rod.",
+      "explain": {
+        "simpler": [
+          "The fluid is full, nothing leaks and there is no air, but the pedal goes hard part-way or stays down, and the gears will not go in. The lever inside the bell housing that works the clutch has probably broken through.",
+          "Good fluid, no leaks, hard or stuck pedal, no gears: the fork inside has failed. Garage job."
+        ],
+        "breakdown": [
+          "Check the reservoir level.",
+          "Check for leaks at the pedal, the pipe and the slave cylinder.",
+          "Press the pedal and feel for a hard stop before the floor.",
+          "See whether the pedal comes back by itself.",
+          "Look up through the hole in the bottom of the bell housing with a torch, if it is open.",
+          "If you are confident with spanners, unbolt the slave cylinder, leave the rod in place and push the rod by hand.",
+          "Bolt the cylinder back with its bleed screw at the top."
+        ],
+        "why": "When the pivot ball breaks through the fork, the fork no longer has a fixed point to rock on. The slave cylinder then pushes the fork without the fork pushing the clutch, until the piston reaches the end of its bore. That is the hard stop you feel. Bleeding or new cylinders cannot fix it, which is why the hydraulics are checked first."
+      },
+      "stuck": {
+        "ifStop": "If the slave cylinder was unbolted, refit it with the push rod in the centre of the dust cover and the bleed screw uppermost, and tighten both bolts. The pipe was not opened, so no bleeding is needed.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot see the fork through the drain hole",
+            "steps": [
+              "What can be seen through the hole varies, and a wading plug may be in the way.",
+              "Rely on the pedal feel and the push rod test instead.",
+              "A phone camera with its light on, held at the hole, often shows more than the eye."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The push rod feels firm and the pedal is normal, but gears still will not go in",
+            "steps": [
+              "Then the fork is probably sound and the clutch plate is not coming free.",
+              "Check for a stuck plate next."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "plate-stuck"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The push rod has come out of its clip or dropped inside the bell housing",
+            "steps": [
+              "Do not start the engine.",
+              "Try to guide the rod back into the cup on the fork through the cylinder opening, with a torch and long-nosed pliers.",
+              "If it cannot be seated, the gearbox has to come out."
+            ],
+            "unsafe": "A loose push rod inside a turning clutch can be thrown into the flywheel and smash the bell housing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "release-bearing",
+      "title": "Release bearing worn or noisy",
+      "commonness": "occasional",
+      "fits": {
+        "clutch-noise": "hallmark",
+        "clutch-judder": "sometimes",
+        "clutch-pedal-stiff": "sometimes"
+      },
+      "keywords": [
+        "release bearing",
+        "thrust bearing",
+        "clutch bearing noise",
+        "squeal with pedal down",
+        "whirring clutch"
+      ],
+      "why": "The release bearing is the part the fork pushes against the spinning clutch. It only turns while the pedal is pressed. When its grease has gone, it whirrs, squeals or grinds as the pedal goes down and falls quiet when the pedal is released. A rattle that stops when the pedal is pressed is different: that is a loose fork clip or the clutch itself. A noise in neutral that stops when the pedal is pressed comes from the gearbox input bearings, not the clutch.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: none is expected. This is a mechanical fault.",
+          "Engine idling, gearbox in neutral, handbrake on. Listen with the pedal up.",
+          "Press the pedal slowly to the floor and listen for the noise to start, change or stop.",
+          "Pedal feel: normal, though a rough bearing can sometimes be felt as a faint buzz through the pedal.",
+          "Slave push rod: moves normally. The clutch still releases."
+        ],
+        "pass": "No change in noise as the pedal is pressed and released.",
+        "fail": "A whirr, squeal or grinding that starts as the pedal goes down and stops when it comes up.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Makes a noisy release bearing last longer by using it as little as possible.",
+        "steps": [
+          "Keep your foot off the pedal except when changing gear.",
+          "At every stop go into neutral and release the pedal. Never wait with the pedal held down.",
+          "Change gear as few times as the road allows.",
+          "Stop driving if the noise turns into a harsh grinding, the pedal starts to vibrate, or the clutch stops releasing."
+        ],
+        "lastsFor": "From days to thousands of kilometres. A bearing that only whirrs can last a long time. One that grinds is near the end.",
+        "risks": [
+          "If the bearing breaks up, the clutch will not release, and the pieces can damage the clutch cover and the fork.",
+          "A seized bearing wears through the clutch cover fingers quickly."
+        ],
+        "maxSpeed": "Normal speeds for the road. The limit is on pedal use, not speed.",
+        "maxDistance": "To the next workshop that can take the gearbox out, at a time you choose. Listen at every start. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 1
+      },
+      "workshop": {
+        "summary": "The gearbox has to come out to replace the release bearing. The fork, pivot and clutch are inspected, and usually replaced, at the same time. The gearbox and transfer box come out together as one very heavy unit. That needs a transmission jack or a hoist, a hard level floor and at least one helper. It is a garage job on this trip.",
+        "steps": [
+          "Remove the gearbox and transfer box as the manual describes.",
+          "Replace the release bearing, and fit a strengthened release fork, pivot and clips while it is apart.",
+          "Inspect the clutch plate, cover and flywheel.",
+          "Refit, bleed the clutch and check the pedal settings."
+        ],
+        "specialTools": [
+          "Transmission jack or hoist"
+        ],
+        "also": [
+          "Release bearing, release fork and clips (not on your carried list)"
+        ],
+        "garage": "There is a noise from the clutch that starts when the pedal is pressed and stops when it is released. I think it is the release bearing. When the gearbox is out, please also fit a strengthened release fork and inspect the clutch.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "Let the engine idle in neutral and press the clutch pedal. A noise that starts when the pedal goes down and stops when it comes up is the release bearing.",
+          "Noise only when the pedal is down: release bearing."
+        ],
+        "breakdown": [
+          "Park, handbrake on, gearbox in neutral.",
+          "Start the engine and listen with the pedal up.",
+          "Press the pedal down slowly and hold it.",
+          "Listen for a new whirr, squeal or grinding.",
+          "Let the pedal up and listen for it to stop."
+        ],
+        "why": "The release bearing stands still with the pedal up and spins with the pedal down, so it can only make a noise when the pedal is pressed. The gearbox input shaft does the opposite: it stops when the pedal is down. That difference tells the two apart."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The noise stops when the pedal is pressed",
+            "steps": [
+              "A rattle at idle that stops with the pedal down is usually the fork clip or the clutch cover.",
+              "A rumble or whine in neutral that stops with the pedal down comes from the gearbox input bearings. Check the gearbox oil level.",
+              "Neither is the release bearing."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The noise came with a change in the pedal",
+            "steps": [
+              "A new noise together with a lower bite or a harder pedal points to the release fork."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "fork-failed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "clutch-worn-or-oiled",
+      "title": "Clutch plate worn out or contaminated with oil",
+      "commonness": "common",
+      "fits": {
+        "clutch-slip": "hallmark",
+        "clutch-judder": "often",
+        "clutch-bite-low": "sometimes"
+      },
+      "keywords": [
+        "clutch worn",
+        "clutch slipping",
+        "oil on clutch",
+        "clutch plate",
+        "burning smell hill",
+        "new clutch needed"
+      ],
+      "why": "The clutch plate is a friction disc, like a brake pad. When its lining is worn thin, the springs can no longer clamp it hard enough, and under load the engine revs rise without the speed rising. Oil does the same thing sooner: oil from the crankshaft rear seal or the gearbox front seal gets onto the lining, which then slips, grabs and judders, often with a burning smell. A worn clutch usually bites high. Slip shows first in the high gears, on hills and when towing.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: look at the bell housing drain hole. Black engine oil or strong-smelling gearbox oil there means a leaking seal is feeding the clutch.",
+          "Pedal feel: check that there is free play at the top of the pedal: [[clutch-pedal-free-play]]. With none, the clutch is being held partly released and will slip for that reason alone.",
+          "Slave push rod: it should return fully when the pedal is released.",
+          "On an open road in top gear at moderate speed, press the throttle firmly. Watch whether the revs rise before the speed does.",
+          "Note any burning smell after a hill or a hard pull.",
+          "Do not do the old test of stalling the engine against the handbrake. It overheats the clutch and strains the transmission brake."
+        ],
+        "pass": "The revs and the speed rise together, with no smell, and the pedal has free play.",
+        "fail": "The revs rise ahead of the speed in the high gears, or there is a hot, burnt smell, with the pedal free play correct.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Nurses a slipping clutch to a workshop by asking as little of it as possible.",
+        "steps": [
+          "Check the pedal free play first and restore a little if there is none.",
+          "Lighten the vehicle if you can, and do not tow.",
+          "Use low range for hills, sand and rough ground, so that the clutch carries less pull.",
+          "Accelerate gently. If the revs flare, ease off at once and change down.",
+          "Let the clutch cool after any slip. A hot clutch slips more.",
+          "Do not spray or pour anything into the bell housing to try to clean the plate."
+        ],
+        "lastsFor": "From a few kilometres to a few hundred. Slip always gets worse, and faster once it has started.",
+        "risks": [
+          "A slipping clutch overheats, which can crack the flywheel face and the clutch cover.",
+          "It can fail completely on a hill or in soft ground, with no drive at all."
+        ],
+        "maxSpeed": "Whatever speed it holds without the revs flaring, usually well under normal cruising speed.",
+        "maxDistance": "To the nearest workshop that can take the gearbox out. Avoid routes with long climbs or deep sand. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "workshop": {
+        "summary": "The gearbox has to come out to replace the clutch plate, cover and release bearing, fit a strengthened release fork, and replace whichever oil seal is leaking. The gearbox and transfer box come out together as one very heavy unit. That needs a transmission jack or a hoist, a hard level floor and at least one helper. It is a garage job on this trip.",
+        "steps": [
+          "Check the pedal free play first: [[clutch-pedal-free-play]]. A push rod with no free play causes slip with a perfectly good clutch.",
+          "Remove the gearbox and transfer box as the manual describes.",
+          "Replace the clutch plate and cover as a set, the release bearing and the release fork.",
+          "Find and cure the source of any oil before fitting the new plate.",
+          "Tighten the clutch cover bolts evenly: [[clutch-cover-bolt-torque]].",
+          "Refit, bleed the clutch and check the pedal settings."
+        ],
+        "specialTools": [
+          "Transmission jack or hoist",
+          "Clutch alignment tool"
+        ],
+        "also": [
+          "Clutch kit: plate, cover and release bearing (not on your carried list)",
+          "Crankshaft rear seal or gearbox front seal, if leaking (check your seal kits)"
+        ],
+        "garage": "The clutch is slipping under load and the pedal free play is correct. Please remove the gearbox, replace the clutch plate, cover and release bearing, fit a strengthened release fork, and replace the crankshaft rear seal or gearbox front seal if either has been leaking onto the clutch.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "In top gear, press the throttle hard. If the engine speeds up but the vehicle does not, the clutch is slipping. First make sure the pedal has a little slack at the top.",
+          "Engine revs up, vehicle does not speed up: the clutch is slipping."
+        ],
+        "breakdown": [
+          "Check that the pedal has a little free movement at the top before it goes firm.",
+          "Look under the bell housing for oil.",
+          "Drive on an open road in top gear.",
+          "Press the throttle firmly.",
+          "Watch the rev counter, or listen to the engine, against the speedometer.",
+          "Sniff for a hot, burnt smell afterwards."
+        ],
+        "why": "The clutch can only pass on as much pull as its grip allows. High gears and hills ask for the most pull at the clutch, so that is where slip shows first. Free play is checked first because a pedal with none presses on the clutch all the time, and that looks exactly like a worn plate."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "It slips and the pedal has no free play",
+            "steps": [
+              "Set the push rod free play before blaming the clutch."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "pedal-setting"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "It judders but does not slip",
+            "steps": [
+              "Judder on take-up, worst in reverse, is often oil on the plate or worn engine and gearbox mountings.",
+              "Check the mountings for split rubber, and the bell housing drain for oil.",
+              "Judder alone does not stop the vehicle. Take up drive gently and note it for the next workshop visit."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "plate-stuck",
+      "title": "Clutch plate stuck to the flywheel or dragging",
+      "commonness": "rare",
+      "fits": {
+        "no-gears-running": "often",
+        "gear-crunch": "sometimes"
+      },
+      "keywords": [
+        "clutch stuck",
+        "clutch seized on",
+        "clutch rusted to flywheel",
+        "stood for months",
+        "after wading no gears"
+      ],
+      "why": "After standing for weeks, or after wading with water in the bell housing, the clutch plate can rust onto the flywheel. The pedal feels normal, the hydraulics work, the fork moves, but the plate does not come free, so the gearbox keeps turning and no gear can be selected with the engine running. With the engine stopped, the gears go in normally. A plate with a bent or broken centre drags in the same way.",
+      "quickTest": {
+        "steps": [
+          "Where to look for fluid: none is expected. Check the level and that everything is dry.",
+          "Pedal feel: normal, firm, with the usual free play.",
+          "Slave push rod: moves fully and holds. The hydraulics are working.",
+          "Engine stopped: select each gear with the pedal down. They should all go in.",
+          "Engine idling, pedal held down for ten seconds: try first gear gently. Do not force it.",
+          "Think about whether the vehicle has stood for a long time or waded deeply since it last drove normally."
+        ],
+        "pass": "Gears select with the engine running.",
+        "fail": "A normal pedal and working hydraulics, gears select with the engine stopped, but not with it running.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Breaks a rusted-on clutch plate free, using the weight of the vehicle. If it works, the clutch is back to normal.",
+        "steps": [
+          "Find open, level ground with a long clear run and nobody near.",
+          "Warm the engine in neutral for ten minutes, then stop it.",
+          "Select low range and second gear. Start the engine in gear on the starter, as in clutchless driving.",
+          "Once moving, press the clutch pedal to the floor and keep it there.",
+          "With the pedal held down, press the throttle and then lift off sharply, several times. A firm dab of the foot brake while the throttle is on helps.",
+          "When the plate lets go, the engine suddenly runs free of the wheels. Stop, and check that gears now select normally.",
+          "If it has not freed after a few minutes, stop. Do not use more and more force."
+        ],
+        "lastsFor": "If it frees, it is a full cure, provided the vehicle is driven regularly.",
+        "risks": [
+          "Until the plate frees, you have no way of disconnecting the engine. Keep a hand ready to switch off.",
+          "Shock loading strains the gearbox, propshafts and axles.",
+          "A plate that was dragging for another reason will not be cured by this."
+        ],
+        "maxSpeed": "Walking pace, in low range, while freeing it.",
+        "maxDistance": "A few hundred metres of clear ground. This is done on the spot, not on the road. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 3,
+        "minutes": 20
+      },
+      "workshop": {
+        "summary": "Free the plate if it has only rusted on. If it will not come free, or it drags after being freed, the gearbox has to come out to replace the clutch. The gearbox and transfer box come out together as one very heavy unit. That needs a transmission jack or a hoist, a hard level floor and at least one helper. It is a garage job on this trip.",
+        "steps": [
+          "Confirm the hydraulics and the fork first.",
+          {
+            "text": "Free a rusted plate with the method in the bush fix. It is field practice and is not in the workshop manual.",
+            "checkManual": true
+          },
+          "If it drags after being freed, remove the gearbox and replace the clutch plate, cover, release bearing and fork."
+        ],
+        "specialTools": [
+          "Transmission jack or hoist"
+        ],
+        "also": [
+          "Clutch kit (not on your carried list)"
+        ],
+        "garage": "The clutch will not release although the pedal and hydraulics are normal. The vehicle has been standing or wading. I think the clutch plate is stuck to the flywheel. If it cannot be freed, please remove the gearbox and inspect the clutch.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The pedal feels right and nothing leaks, but with the engine running no gear will go in. With the engine off they all go in. The clutch plate has stuck to the flywheel.",
+          "Normal pedal, gears go in only with the engine off: the plate is stuck."
+        ],
+        "breakdown": [
+          "Check the fluid level and the pedal feel.",
+          "With the engine off, press the pedal and select each gear in turn.",
+          "Go back to neutral and start the engine.",
+          "Press the pedal fully and wait ten seconds.",
+          "Try first gear with a light hand.",
+          "If it grates and will not go in, stop trying."
+        ],
+        "why": "A stuck plate turns with the flywheel whatever the pedal does, so the gearbox input never stops and the gears cannot mesh. With the engine stopped nothing turns, so they slide in. That contrast separates a stuck plate from a hydraulic fault, where the pedal feel is wrong."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Gears are also stiff with the engine stopped",
+            "steps": [
+              "Then the fault is in the gear lever or the gearbox, not the clutch.",
+              "Check the gearbox oil level, and that nothing is fouling the gear lever."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The pedal does not feel normal after all",
+            "steps": [
+              "Go back to the hydraulic checks: level, leaks and air."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "low-fluid-air"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "clutch-reservoir-low",
+      "text": "Is the fluid in the clutch reservoir below its proper level?",
+      "help": "The clutch reservoir is on top of the clutch master cylinder, on the bulkhead in front of the driver. It is separate from the brake reservoir. Wipe the cap before opening it. The level: [[clutch-fluid-level]].",
+      "skipIfSymptom": [
+        "clutch-fluid-low"
+      ],
+      "yes": {
+        "low-fluid-air": "supports",
+        "master-leak-external": "supports",
+        "slave-leak": "supports",
+        "hose-pipe": "supports",
+        "master-internal": "weakens",
+        "fork-failed": "weakens",
+        "plate-stuck": "weakens"
+      },
+      "no": {
+        "low-fluid-air": "weakens",
+        "master-leak-external": "weakens",
+        "slave-leak": "weakens",
+        "hose-pipe": "weakens",
+        "master-internal": "supports",
+        "fork-failed": "supports"
+      }
+    },
+    {
+      "id": "fluid-on-pedal",
+      "text": "Is there fluid on the clutch pedal arm, or under the dash above the pedal?",
+      "help": "Look and feel up the pedal arm with a torch. Brake fluid is thin, clear to light brown and slippery, and it softens paint. Look also for blistered paint on the bulkhead below the master cylinder.",
+      "skipIfSymptom": [
+        "clutch-fluid-pedal"
+      ],
+      "yes": {
+        "master-leak-external": "confirms"
+      },
+      "no": {
+        "master-leak-external": "weakens"
+      }
+    },
+    {
+      "id": "fluid-at-bell",
+      "text": "Is there thin, clear to brown fluid on the slave cylinder or dripping from the bottom of the bell housing?",
+      "help": "Follow the clutch pipe down from the bulkhead to the cylinder bolted to the side of the bell housing, between the engine and the gearbox. Engine oil there is black and gearbox oil smells strongly. Brake fluid is thin and has almost no smell.",
+      "skipIfSymptom": [
+        "clutch-fluid-bell"
+      ],
+      "yes": {
+        "slave-leak": "confirms"
+      },
+      "no": {
+        "slave-leak": "weakens"
+      }
+    },
+    {
+      "id": "pedal-pumps-up",
+      "text": "Does pumping the pedal quickly several times make the clutch work better for a moment?",
+      "help": "Try it at a standstill with the engine running and the handbrake on: pump five or six times, then try to select first gear.",
+      "yes": {
+        "low-fluid-air": "supports",
+        "master-internal": "supports",
+        "hose-pipe": "supports",
+        "fork-failed": "weakens",
+        "plate-stuck": "weakens"
+      },
+      "no": {
+        "low-fluid-air": "weakens",
+        "fork-failed": "supports"
+      }
+    },
+    {
+      "id": "pedal-solid",
+      "text": "Does the pedal go hard part-way down, or stay down and have to be lifted back up?",
+      "help": "A pedal that feels normal at first and then comes up against something solid, or that will not come back up on its own, is different from one that is soft all the way.",
+      "skipIfSymptom": [
+        "clutch-pedal-solid"
+      ],
+      "yes": {
+        "fork-failed": "supports",
+        "pedal-setting": "supports",
+        "low-fluid-air": "weakens",
+        "master-internal": "weakens"
+      },
+      "no": {
+        "fork-failed": "weakens"
+      }
+    },
+    {
+      "id": "clutch-creeps-held",
+      "text": "With the pedal held to the floor in first gear for half a minute, does the vehicle start to pull, or does the pedal sink under your foot?",
+      "help": "Do this on open, level ground with nobody in front, the foot brake on, and be ready to switch off.",
+      "yes": {
+        "master-internal": "supports",
+        "fork-failed": "weakens",
+        "plate-stuck": "weakens"
+      },
+      "no": {
+        "master-internal": "weakens"
+      }
+    },
+    {
+      "id": "recent-clutch-work",
+      "text": "Has anything been done to the clutch hydraulics or the pedal recently, or has the reservoir run empty?",
+      "help": "Check the Service log. Air gets in whenever a pipe is opened or the reservoir runs dry, and a pedal that has been taken off needs setting again.",
+      "yes": {
+        "low-fluid-air": "supports",
+        "pedal-setting": "supports"
+      },
+      "no": {
+        "pedal-setting": "weakens"
+      }
+    },
+    {
+      "id": "noise-when-pressed",
+      "text": "With the engine idling in neutral, does a noise start or change when the pedal is pressed?",
+      "help": "Listen with the window down or with a helper pressing the pedal. Note whether the noise comes when the pedal goes down, or goes away when it goes down.",
+      "skipIfSymptom": [
+        "clutch-noise"
+      ],
+      "yes": {
+        "release-bearing": "supports",
+        "fork-failed": "supports"
+      },
+      "no": {
+        "release-bearing": "weakens"
+      }
+    }
+  ]
+}

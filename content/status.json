@@ -41,6 +41,26 @@
       "id": "job/front-wheel-bearing",
       "status": "general knowledge - needs my review",
       "note": "Stage 5 draft. Step order follows the workshop manual front hub remove, overhaul and refit procedures for the two-nut hub. Confirm the hub nut type and the swivel housing lubricant on the vehicle."
+    },
+    {
+      "id": "job/clutch-bleed",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. The bleed method follows the workshop manual: bleed hydraulic system. Bleeding alone, bleeding without a tube and bleeding at a union are field practice, not from the manual."
+    },
+    {
+      "id": "job/clutch-slave",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. Step order follows the workshop manual: slave cylinder remove and refit, then bleed hydraulic system. The hand test of the release fork through the cylinder opening is field practice, not from the manual. Confirm the pipe joint type and the backing plate on the vehicle."
+    },
+    {
+      "id": "fault/clutch",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The fault-finding order follows the workshop manual clutch fault diagnosis. Clutchless driving, the push rod test by hand and freeing a stuck plate are field practice, not from the manual."
+    },
+    {
+      "id": "job/clutch-master",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. Step order follows the workshop manual: master cylinder remove and refit for right-hand drive, bleed hydraulic system, then clutch pedal and master cylinder setting. Confirm on the vehicle how the air cleaner, trim and pedal box are arranged, and the type of push rod fixing."
     }
   ]
 }

@@ -13,12 +13,18 @@
     "content/faults/head-gasket.json",
     "content/faults/cracked-head.json",
     "content/faults/timing-drive.json",
+    "content/faults/clutch.json",
     "content/jobs/fuel-filter-bleed.json",
     "content/jobs/engine-oil.json",
     "content/jobs/front-wheel-bearing.json",
+    "content/jobs/clutch-bleed.json",
+    "content/jobs/clutch-slave.json",
+    "content/jobs/clutch-master.json",
     "content/diagrams/fuel-filter.svg",
     "content/diagrams/lift-pump.svg",
     "content/diagrams/oil-change.svg",
-    "content/diagrams/front-hub.svg"
+    "content/diagrams/front-hub.svg",
+    "content/diagrams/clutch-hydraulics.svg",
+    "content/diagrams/clutch-pedal-box.svg"
   ]
 }

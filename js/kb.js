@@ -280,6 +280,9 @@ export function buildKnowledgeBase(files) {
       for (const causeId of targets) {
         if (!causeIds.has(causeId)) error(name, `${where}: names cause "${causeId}", which is not in this file`);
       }
+      for (const symptomId of question.skipIfSymptom || []) {
+        if (!kb.symptoms.has(symptomId)) error(name, `${where}: "skipIfSymptom" names symptom "${symptomId}", which is not in content/symptoms.json`);
+      }
       // The same question may appear in two faults. It is then asked once, so the wording must match.
       const seen = questionText.get(question.id);
       if (seen && seen.text !== question.text) {

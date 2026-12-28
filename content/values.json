@@ -331,6 +331,109 @@
       "value": null,
       "manual": "Likely the Front axle and final drive section: 'Swivel pin housing' overhaul",
       "note": "Set with shims under the top swivel pin."
+    },
+    {
+      "id": "clutch-fluid-spec",
+      "label": "Clutch fluid specification",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids. Also printed on the reservoir cap",
+      "note": "The cap on this vehicle is marked DOT 3, and you carry DOT 4. Check in the manual that the two may be mixed before relying on it."
+    },
+    {
+      "id": "clutch-fluid-level",
+      "label": "Clutch fluid level in the reservoir",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Maintenance section: 'Check/top up clutch fluid reservoir'"
+    },
+    {
+      "id": "clutch-pipe-union-torque",
+      "label": "Clutch hose and pipe union torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Clutch section: the note at the start of 'Master cylinder' and 'Slave cylinder'"
+    },
+    {
+      "id": "clutch-slave-bolt-torque",
+      "label": "Slave cylinder to bell housing bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Clutch section, or the torque values in the Manual gearbox section"
+    },
+    {
+      "id": "clutch-bleed-screw-torque",
+      "label": "Slave cylinder bleed screw torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Clutch section, or its torque values. May not be given",
+      "note": "A small, hollow screw. It snaps if overtightened."
+    },
+    {
+      "id": "clutch-pedal-height",
+      "label": "Clutch pedal height: lower edge of the pedal to the floor, without a mat",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the Clutch section: 'Clutch pedal and master cylinder setting'"
+    },
+    {
+      "id": "clutch-pushrod-free-play",
+      "label": "Free play between the master cylinder push rod and piston",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the Clutch section: 'Clutch pedal and master cylinder setting'"
+    },
+    {
+      "id": "clutch-pedal-free-play",
+      "label": "Minimum free play at the clutch pedal before pressure is felt",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the Clutch section: 'Clutch pedal and master cylinder setting'"
+    },
+    {
+      "id": "clutch-cover-bolt-torque",
+      "label": "Clutch pressure plate (cover) bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Clutch section: 'Clutch assembly'"
+    },
+    {
+      "id": "clutch-master-part-number",
+      "label": "Clutch master cylinder part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, clutch section. Not in the workshop manual",
+      "note": "Order against the VIN and gearbox."
+    },
+    {
+      "id": "clutch-slave-part-number",
+      "label": "Clutch slave cylinder part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, clutch section. Not in the workshop manual",
+      "note": "The 300Tdi and Td5 slave cylinders for the R380 are listed separately. Order against the VIN and gearbox."
+    },
+    {
+      "id": "clutch-hose-part-number",
+      "label": "Clutch flexible hose part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, clutch section. Not in the workshop manual"
+    },
+    {
+      "id": "clutch-fork-part-number",
+      "label": "Clutch release fork (release lever) part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, clutch section. Not in the workshop manual",
+      "note": "A strengthened fork is sold for this engine. Ask for it by description."
     }
   ]
 }

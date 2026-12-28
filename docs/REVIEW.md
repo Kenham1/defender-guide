@@ -4,10 +4,10 @@ Everything in the guide that still needs checking against the paper workshop man
 or on the vehicle. Made by `node tools/review.mjs`. Do not edit by hand: it is rewritten
 each time the script runs.
 
-- Faults and jobs loaded: 8
-- Still marked "general knowledge - needs my review": 8
-- Steps and options marked CHECK AGAINST MANUAL: 67
-- Figures used and still unverified: 39 (of 42 listed in content/values.json)
+- Faults and jobs loaded: 12
+- Still marked "general knowledge - needs my review": 12
+- Steps and options marked CHECK AGAINST MANUAL: 95
+- Figures used and still unverified: 51 (of 55 listed in content/values.json)
 
 How to clear an item:
 
@@ -183,6 +183,44 @@ How to clear an item:
 - Lift pump fixing torque. Likely section 19, Fuel system (lift pump), or section 06, Torque values
 - Engine oil capacity with filter. Likely section 09, Lubricants, fluids and capacities
 
+## Fault 17: Clutch hydraulics and clutch fork or pivot failure
+
+- File: `content/faults/clutch.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The fault-finding order follows the workshop manual clutch fault diagnosis. Clutchless driving, the push rod test by hand and freeing a stuck plate are field practice, not from the manual.
+
+### Causes
+
+1. Low fluid or air in the clutch hydraulics (bush fix given; 4 unverified figures)
+2. Master cylinder leaking at the pedal end (fluid down the pedal) (bush fix given; 5 unverified figures)
+3. Master cylinder seals worn inside (no leak to see) (bush fix given; 4 unverified figures)
+4. Slave cylinder leaking or seized (bush fix given; 2 unverified figures)
+5. Flexible hose, pipe or union leaking or swollen (bush fix given; 1 unverified figure)
+6. Pedal or push rod set wrongly, or the pedal pivot stiff (bush fix given; 1 to check against the manual; 3 unverified figures)
+7. Release fork worn or punched through at its pivot (bush fix given; 1 to check against the manual; 2 unverified figures)
+8. Release bearing worn or noisy (bush fix given)
+9. Clutch plate worn out or contaminated with oil (bush fix given; 2 unverified figures)
+10. Clutch plate stuck to the flywheel or dragging (bush fix given; 2 to check against the manual)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 6: I do not have the figures
+- Cause 7: Slave push rod, with the cylinder unbolted: remove the two bolts and ease the cylinder back, pipe still connected. Leave the push rod clipped to the...
+- Cause 10: Clutch plate stuck to the flywheel or dragging
+- Cause 10: Free a rusted plate with the method in the bush fix. It is field practice and is not in the workshop manual.
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Clutch fluid level in the reservoir. Likely the Maintenance section: 'Check/top up clutch fluid reservoir'
+- Clutch fluid specification. Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids. Also printed on the reservoir cap
+- Clutch pedal height: lower edge of the pedal to the floor, without a mat. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Minimum free play at the clutch pedal before pressure is felt. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Clutch hose and pipe union torque. Likely the Clutch section: the note at the start of 'Master cylinder' and 'Slave cylinder'
+- Free play between the master cylinder push rod and piston. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Slave cylinder to bell housing bolt torque. Likely the Clutch section, or the torque values in the Manual gearbox section
+- Clutch release fork (release lever) part number. Parts catalogue, clutch section. Not in the workshop manual
+- Clutch pressure plate (cover) bolt torque. Likely the Clutch section: 'Clutch assembly'
+
 ## Job 1: Engine oil and filter
 
 - File: `content/jobs/engine-oil.json`
@@ -344,4 +382,143 @@ How to clear an item:
 - Road wheel nut torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values. Differs between steel, alloy and heavy duty wheels
 - Hub wheel bearing part number. Parts catalogue, front axle section. Not in the workshop manual
 - Hub grease seal part number. Parts catalogue, front axle section. Not in the workshop manual
+
+## Job 8: Clutch hydraulic bleed
+
+- File: `content/jobs/clutch-bleed.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. The bleed method follows the workshop manual: bleed hydraulic system. Bleeding alone, bleeding without a tube and bleeding at a union are field practice, not from the manual.
+- Manual section: Likely the Clutch section: 'Bleed hydraulic system'. The pedal figures are under 'Clutch pedal and master cylinder setting' in the same section.
+
+### Steps
+
+1. Park, chock and protect the paint
+2. Check the fluid and top up the reservoir (1 to check against the manual; 2 unverified figures)
+3. Find out why it needs bleeding
+4. Fit the tube and jar to the bleed screw
+5. Bleed until no air comes out
+6. Close the bleed screw and top up (2 unverified figures)
+7. Check for leaks with the pedal pressed and at rest
+8. Check the pedal height and free play (1 to check against the manual; 2 unverified figures)
+9. Check that the gears select cleanly, engine running, vehicle stationary
+10. Clean up, dispose of the old fluid and log the job
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: The cap is marked with a different fluid type from the one I carry
+- Step 8: I do not have the figures
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Clutch fluid specification. Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids. Also printed on the reservoir cap
+- Clutch fluid level in the reservoir. Likely the Maintenance section: 'Check/top up clutch fluid reservoir'
+- Slave cylinder bleed screw torque. Likely the Clutch section, or its torque values. May not be given
+- Minimum free play at the clutch pedal before pressure is felt. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Clutch pedal height: lower edge of the pedal to the floor, without a mat. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+
+## Job 9: Clutch slave cylinder replacement
+
+- File: `content/jobs/clutch-slave.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. Step order follows the workshop manual: slave cylinder remove and refit, then bleed hydraulic system. The hand test of the release fork through the cylinder opening is field practice, not from the manual. Confirm the pipe joint type and the backing plate on the vehicle.
+- Manual section: Likely the Clutch section: 'Slave cylinder' (remove and refit) and 'Bleed hydraulic system'. The pedal figures are under 'Clutch pedal and master cylinder setting'.
+
+### Steps
+
+1. Park, chock and protect the paint
+2. Find the slave cylinder and compare the new one with it (1 to check against the manual; 1 unverified figure)
+3. Drain the fluid at the bleed screw
+4. Disconnect the pipe and plug it (1 to check against the manual)
+5. Unbolt the cylinder and withdraw it (1 to check against the manual)
+6. Look at what came off, and at the release fork (1 to check against the manual)
+7. Fit the new cylinder (1 to check against the manual; 1 unverified figure)
+8. Reconnect the pipe (1 unverified figure)
+9. Check the fluid and top up the reservoir (1 to check against the manual; 2 unverified figures)
+10. Fit the tube and jar to the bleed screw
+11. Bleed until no air comes out
+12. Close the bleed screw and top up (2 unverified figures)
+13. Check for leaks with the pedal pressed and at rest
+14. Check the pedal height and free play (1 to check against the manual; 2 unverified figures)
+15. Check that the gears select cleanly, engine running, vehicle stationary
+16. Clean up, dispose of the old fluid and log the job
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: I cannot see a backing plate
+- Step 4: A banjo bolt holds the pipe, not a union nut
+- Step 5: The push rod came out with the cylinder
+- Step 6: Look at what came off, and at the release fork
+- Step 7: The bolts only fit with the bleed screw pointing down
+- Step 9: The cap is marked with a different fluid type from the one I carry
+- Step 14: I do not have the figures
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Clutch slave cylinder part number. Parts catalogue, clutch section. Not in the workshop manual
+- Slave cylinder to bell housing bolt torque. Likely the Clutch section, or the torque values in the Manual gearbox section
+- Clutch hose and pipe union torque. Likely the Clutch section: the note at the start of 'Master cylinder' and 'Slave cylinder'
+- Clutch fluid specification. Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids. Also printed on the reservoir cap
+- Clutch fluid level in the reservoir. Likely the Maintenance section: 'Check/top up clutch fluid reservoir'
+- Slave cylinder bleed screw torque. Likely the Clutch section, or its torque values. May not be given
+- Minimum free play at the clutch pedal before pressure is felt. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Clutch pedal height: lower edge of the pedal to the floor, without a mat. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+
+## Job 10: Clutch master cylinder replacement
+
+- File: `content/jobs/clutch-master.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. Step order follows the workshop manual: master cylinder remove and refit for right-hand drive, bleed hydraulic system, then clutch pedal and master cylinder setting. Confirm on the vehicle how the air cleaner, trim and pedal box are arranged, and the type of push rod fixing.
+- Manual section: Likely the Clutch section: 'Master cylinder' (remove and refit), 'Clutch pedal and master cylinder setting' and 'Bleed hydraulic system'.
+
+### Steps
+
+1. Park, chock and protect the paint
+2. Find the master cylinder and compare the new one with it (1 to check against the manual; 1 unverified figure)
+3. Drain the fluid
+4. Disconnect the pipe from the master cylinder and plug both
+5. Clear the way: air cleaner and footwell trim (2 to check against the manual)
+6. Unbolt the pedal box and lift it out (1 to check against the manual)
+7. Take the old cylinder off the pedal box (1 to check against the manual)
+8. Check the pedal pivot, bushes and spring (1 to check against the manual)
+9. Fit the new cylinder to the pedal box (1 to check against the manual)
+10. Refit the pedal box and reconnect the pipe (1 unverified figure)
+11. Check the fluid and top up the reservoir (1 to check against the manual; 2 unverified figures)
+12. Fit the tube and jar to the bleed screw
+13. Bleed until no air comes out
+14. Close the bleed screw and top up (2 unverified figures)
+15. Set the pedal height and push rod free play (3 to check against the manual; 3 unverified figures)
+16. Refit the top cover, air cleaner and trim
+17. Check for leaks with the pedal pressed and at rest
+18. Check the pedal height and free play (1 to check against the manual; 1 unverified figure)
+19. Check that the gears select cleanly, engine running, vehicle stationary
+20. Clean up, dispose of the old fluid and log the job
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: The layout does not match the description
+- Step 5: Clear the way: air cleaner and footwell trim
+- Step 5: There is no trim panel, or it is fixed differently
+- Step 6: Unbolt the pedal box and lift it out
+- Step 7: The push rod is fixed differently from this
+- Step 8: The return spring is broken or missing
+- Step 9: The new push rod is a different length or thread
+- Step 11: The cap is marked with a different fluid type from the one I carry
+- Step 15: Set the pedal height and push rod free play
+- Step 15: I do not have the figures
+- Step 15: I cannot find a pedal stop
+- Step 18: I do not have the figures
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Clutch master cylinder part number. Parts catalogue, clutch section. Not in the workshop manual
+- Clutch hose and pipe union torque. Likely the Clutch section: the note at the start of 'Master cylinder' and 'Slave cylinder'
+- Clutch fluid specification. Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids. Also printed on the reservoir cap
+- Clutch fluid level in the reservoir. Likely the Maintenance section: 'Check/top up clutch fluid reservoir'
+- Slave cylinder bleed screw torque. Likely the Clutch section, or its torque values. May not be given
+- Clutch pedal height: lower edge of the pedal to the floor, without a mat. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Free play between the master cylinder push rod and piston. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+- Minimum free play at the clutch pedal before pressure is felt. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
 

@@ -1,0 +1,1485 @@
+{
+  "schema": "job/1",
+  "id": "clutch-slave",
+  "number": 9,
+  "title": "Clutch slave cylinder replacement",
+  "system": "clutch",
+  "summary": "Replace the slave cylinder on the side of the bell housing, leaving its push rod clipped to the release fork. Then fill, bleed, check for leaks, check the pedal, and confirm that gears select cleanly with the engine running.",
+  "vehicleNote": "You carry a spare slave cylinder, DOT 4 fluid, gasket maker and two copper washers. You do not carry a bleed tube. The slave cylinders listed for the 300Tdi and the Td5 are different, and this vehicle was built from a kit, so compare the spare with the one fitted before undoing anything. The reservoir cap is marked DOT 3: check the fluid specification in the manual: [[clutch-fluid-spec]].",
+  "manual": "Likely the Clutch section: 'Slave cylinder' (remove and refit) and 'Bleed hydraulic system'. The pedal figures are under 'Clutch pedal and master cylinder setting'.",
+  "minutes": 90,
+  "difficulty": 2,
+  "safety": [
+    "Clutch fluid is brake fluid. It strips paint within minutes and harms skin and eyes. Wear gloves and eye protection, and wash any splash off paint with plenty of water at once.",
+    "Use only new fluid from a sealed container: [[clutch-fluid-spec]]. Never reuse fluid that has been bled out, and never put any oil, diesel or other liquid in the reservoir. Mineral oil ruins every rubber seal in the system.",
+    "Catch all old fluid in a container and take it away. It is poisonous to animals and pollutes water.",
+    "Work on level ground with the handbrake on, the gearbox in neutral and a wheel chocked front and back. The handbrake works on the transmission, so rely on the chocks.",
+    "The exhaust is close to the bell housing and stays hot for a long time. Let it cool before reaching in.",
+    "Keep the key out of the ignition while anyone is under the vehicle.",
+    "For the final gear check the engine runs with the vehicle in gear and the pedal down. Do it on open, level ground with nobody in front or behind, the handbrake on, and be ready to switch off.",
+    "Do not press the clutch pedal while the slave cylinder is off or the pipe is disconnected.",
+    "Clutch dust is harmful to breathe. Do not blow out the bell housing. Wear the mask when looking into the opening."
+  ],
+  "tools": [
+    "spanner-set",
+    "socket-set",
+    "torque-wrench",
+    "bleed-hose",
+    "tape-measure",
+    "safety-glasses",
+    "face-mask"
+  ],
+  "parts": [
+    "clutch-slave",
+    "copper-washer-brake"
+  ],
+  "consumables": [
+    "dot4",
+    "gasket-maker",
+    "brake-cleaner",
+    "blue-roll",
+    "gloves-soft",
+    "wd40",
+    "zip-ties"
+  ],
+  "also": [
+    "Clean glass jar or clear bottle",
+    "A helper for the pedal",
+    "Clean water and rags, for spills",
+    "Small clean plastic bags, to plug the pipe and cover the opening",
+    "Wheel chocks, rocks or timber",
+    "Torch",
+    "Bottle with a lid, for the old fluid"
+  ],
+  "before": [
+    "Be sure that the slave cylinder is the fault: fluid on it or from the bell housing drain, with the pedal arm dry.",
+    "Check that you have enough new fluid to fill the whole system and bleed it.",
+    "Find a tube that fits the bleed nipple tightly. You do not carry a bleed tube.",
+    "Read the bolt and union torques and the pedal figures from the manual into Verified values, so that they show in the steps.",
+    "Let the exhaust cool. It runs close to where you will be working."
+  ],
+  "steps": [
+    {
+      "id": "make-safe",
+      "title": "Park, chock and protect the paint",
+      "do": [
+        "Park on firm, level ground. Handbrake on, gearbox in neutral, engine off, key out.",
+        "Chock a wheel front and back.",
+        "Open the bonnet. Lay wet rags or a sheet over the wing and the bulkhead around the clutch reservoir.",
+        "Put a container of clean water and a rag within reach, for washing off any spilt fluid at once.",
+        "Put on gloves and eye protection.",
+        "Most of this job is done from underneath, at the side of the bell housing. The vehicle stays on its wheels."
+      ],
+      "needs": [
+        "gloves-soft",
+        "safety-glasses"
+      ],
+      "expect": "The vehicle cannot roll, the paint near the reservoir is covered, and water is to hand.",
+      "mistake": "Starting without water nearby. Brake fluid lifts paint within minutes, and wiping it only spreads it. It has to be flooded off.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground, handbrake on, block a wheel. Cover the paint near the clutch fluid bottle with wet rags. Keep a bottle of water next to you in case fluid spills.",
+          "Flat ground. Wheel blocked. Paint covered. Water ready. Gloves and glasses on."
+        ],
+        "breakdown": [
+          "Choose flat, firm ground and park.",
+          "Pull the handbrake on and leave the gearbox in neutral.",
+          "Take the key out and put it in your pocket.",
+          "Put a chock, rock or block against a wheel, front and back.",
+          "Open the bonnet and find the small clutch reservoir on the bulkhead.",
+          "Cover the paint around and below it with wet rags.",
+          "Stand a bottle of clean water beside you.",
+          "Put on gloves and safety glasses."
+        ],
+        "why": "Brake fluid is a strong paint stripper and it irritates skin and eyes. Water dilutes it at once, which is why water is the first aid for a spill on paint, skin or in an eye. The chocks matter because the handbrake on this vehicle works on the transmission, and part of this job is done underneath."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no level ground",
+            "steps": [
+              "The job can be done on a slope if the wheels are well chocked on the downhill side.",
+              "Park so that the bleed screw end of the slave cylinder is not lower than the rest of the cylinder, if you can tell. Air rises to the highest point."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I have no spare water",
+            "steps": [
+              "Do not start until you have a full drinking bottle of water set aside for spills.",
+              "Drinking water is fine."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-parts",
+      "title": "Find the slave cylinder and compare the new one with it",
+      "do": [
+        "Follow the clutch pipe and flexible hose down to the cylinder bolted to the side of the bell housing.",
+        "Clean the cylinder and the area round it with a brush and brake cleaner, so that dirt cannot fall into the open pipe later.",
+        "Hold the new cylinder beside the old one. Compare the body shape, the spacing of the two bolt holes, the pipe port and the bleed screw: [[clutch-slave-part-number]].",
+        "Check that the bleed screw on the new cylinder turns freely, then close it lightly.",
+        "Check which spanners fit the pipe union, the two bolts and the bleed screw exactly.",
+        "Look for a backing plate between the cylinder and the bell housing. It comes off with the cylinder and is reused."
+      ],
+      "needs": [
+        "clutch-slave",
+        "brake-cleaner",
+        "spanner-set"
+      ],
+      "diagram": {
+        "id": "clutch-hydraulics",
+        "caption": "The slave cylinder (6) bolts to the side of the bell housing. Its push rod (8) stays inside when the cylinder comes off.",
+        "labels": [
+          "Reservoir and cap, on top of the master cylinder",
+          "Master cylinder, bolted to the pedal box on the bulkhead",
+          "Clutch pedal and push rod",
+          "Rigid pipe from the master cylinder",
+          "Flexible hose",
+          "Slave cylinder, bolted to the side of the bell housing",
+          "Bleed screw, at the top of the slave cylinder",
+          "Slave push rod, inside a rubber dust cover",
+          "Release fork and its pivot, inside the bell housing",
+          "Release bearing and clutch",
+          "Drain hole at the bottom of the bell housing. A wading plug may be screwed into it"
+        ]
+      },
+      "expect": "The new cylinder matches the old one, and you have a spanner that fits each fixing with no slack.",
+      "mistake": "Taking the old cylinder off before finding out that the new one is different. The slave cylinders for the 300Tdi and the Td5 look alike but are not the same.",
+      "explain": {
+        "simpler": [
+          "Find the small cylinder on the side of the bell housing. Clean it. Hold your new cylinder next to it and check they are the same before undoing anything.",
+          "Find it. Clean it. Check the new one matches."
+        ],
+        "breakdown": [
+          "Get under the vehicle beside the bell housing, between the engine and the gearbox.",
+          "Find the cylinder with the pipe going into it.",
+          "Brush off the mud and wipe it clean.",
+          "Hold the new cylinder beside it.",
+          "Compare the two bolt holes, the place where the pipe screws in, and the bleed screw.",
+          "Try your spanners on the pipe nut and the two bolts."
+        ],
+        "why": "Once the old cylinder is off and the pipe is open, the vehicle cannot be driven on the clutch. Checking the new part first means you never end up with the system apart and a part that does not fit. Cleaning first keeps grit out of the hydraulics."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The new cylinder does not match",
+            "steps": [
+              "Do not take the old one off.",
+              "Keep using the old cylinder with topping up, or drive without the clutch: see the Bush fix for this job.",
+              "Take both part numbers and the VIN to a parts supplier."
+            ],
+            "unsafe": "A cylinder with the wrong bore or stroke may not release the clutch, or may overtravel and damage the clutch cover or release fork."
+          },
+          {
+            "kind": "method",
+            "title": "I cannot see a backing plate",
+            "steps": [
+              "It may be stuck to the bell housing with old sealant, or it may not be fitted on this vehicle.",
+              "Look again when the cylinder is off, and check the drawing in the manual."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "drain",
+      "title": "Drain the fluid at the bleed screw",
+      "do": [
+        "Fit a ring spanner and a tube to the bleed screw on the old cylinder, with the tube leading into a jar.",
+        "Open the bleed screw.",
+        "Have a helper pump the pedal slowly until no more fluid comes out. Or leave it to drain under gravity with the reservoir cap off.",
+        "Close the bleed screw.",
+        "Refit the reservoir cap."
+      ],
+      "needs": [
+        "spanner-set",
+        "bleed-hose"
+      ],
+      "expect": "The reservoir is empty and fluid has stopped coming from the tube.",
+      "mistake": "Skipping the drain. When the pipe is undone, the whole contents of the reservoir then run down your arm and over the chassis.",
+      "explain": {
+        "simpler": [
+          "Let the old fluid out before undoing the pipe. Put a tube on the small screw, open it, and have a helper pump the pedal until nothing more comes out.",
+          "Tube on the screw. Open it. Pump the pedal until the fluid stops."
+        ],
+        "breakdown": [
+          "Put the ring spanner on the bleed screw.",
+          "Push the tube onto the nipple and put its end in the jar.",
+          "Open the screw half a turn.",
+          "Ask the helper to pump the pedal slowly.",
+          "Watch the jar until only air comes out.",
+          "Close the screw."
+        ],
+        "why": "Draining through the bleed screw puts the old fluid in the jar instead of on the vehicle. The manual drains the system this way before the pipe is disconnected."
+      },
+      "stuck": {
+        "ifStop": "The system is empty and will need filling and bleeding. Nothing is disconnected. Keep the reservoir cap on.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The bleed screw is seized or rounded",
+            "steps": [
+              "Leave it. This cylinder is being replaced.",
+              "Soak the fluid out of the reservoir from the top with clean blue roll, or draw it out with a clean tube.",
+              "Then undo the pipe union slowly over a container, with rags packed round it, and let the rest drain there."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I have no tube",
+            "steps": [
+              "Hold a container tightly under the bleed screw and wrap a rag round it.",
+              "Open the screw and let it drain under gravity with the reservoir cap off."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "disconnect-pipe",
+      "title": "Disconnect the pipe and plug it",
+      "do": [
+        "Pack rags under the pipe joint and hold a container below it.",
+        "Undo the pipe union at the slave cylinder with a spanner that fits exactly. If the hose screws into the cylinder, hold the hose end with a second spanner so that it does not twist.",
+        "Note whether there are sealing washers at the joint, and keep them in order.",
+        "Ease the pipe clear without bending it sharply.",
+        "Plug the open end of the pipe at once: a clean plastic bag over it, held with a zip tie or tape, is enough.",
+        "Wash off any fluid with water."
+      ],
+      "warning": "Brake fluid will drip. Protect your eyes and keep it off paint.",
+      "needs": [
+        "spanner-set",
+        "zip-ties",
+        "blue-roll",
+        "wd40"
+      ],
+      "expect": "The pipe is free of the cylinder, plugged, and tied up out of the way. Very little fluid has been lost.",
+      "mistake": "Rounding the union nut with an open spanner that is slightly loose. The other one: leaving the pipe end open, so that dirt and damp get in.",
+      "explain": {
+        "simpler": [
+          "Undo the pipe where it joins the cylinder, using a spanner that fits well. Cover the open end of the pipe with a clean plastic bag straight away.",
+          "Undo the pipe nut. Cover the open pipe end."
+        ],
+        "breakdown": [
+          "Put rags under the joint.",
+          "Fit the spanner squarely on the pipe nut.",
+          "Turn it anticlockwise, steadily.",
+          "Unscrew it the rest of the way with your fingers.",
+          "Pull the pipe gently out of the cylinder.",
+          "Put a small clean plastic bag over the pipe end and fasten it with a zip tie.",
+          "Rinse spilt fluid away with water."
+        ],
+        "why": "The union nut is small and made of soft metal, and it has usually been there for years, so it rounds easily. Plugging matters because brake fluid absorbs water from the air and any grit will end up in the new cylinder."
+      },
+      "stuck": {
+        "ifStop": "The system is open or has air in it. The clutch will not work until it is filled and bled. Keep the reservoir cap on and the open ends plugged so that dirt and damp stay out. The vehicle can be pushed or towed in neutral.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The union nut will not move",
+            "steps": [
+              "Soak it with penetrating oil and wait.",
+              "Use a ring spanner with a slot cut for the pipe, if you have one, or a six-point socket slid over the pipe end if it can reach.",
+              "Tighten a hair first to break the rust, then undo.",
+              "If the nut turns but twists the pipe with it, stop: free the pipe in the nut with penetrating oil and gentle back-and-forth movement."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The nut has rounded",
+            "steps": [
+              "Grip it with locking pliers as close to the cylinder as possible, or file two flats and use a smaller spanner.",
+              "The old cylinder is scrap, so damage to it does not matter. Protect the pipe and its nut as far as you can.",
+              "If the nut or pipe is ruined, undo the other end and fit the spare flexible hose, if that is the part that joins the cylinder."
+            ],
+            "risk": "A twisted or kinked rigid pipe will crack. You do not carry a spare rigid pipe."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A banjo bolt holds the pipe, not a union nut",
+            "steps": [
+              "Some hoses end in a ring fitting held by a hollow bolt, with a copper washer on each side.",
+              "Undo the bolt and keep the order of the parts.",
+              "Fit new copper washers on reassembly. You carry two for brake pipes: check that they are the right size."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "The rigid pipe has kinked or cracked",
+            "for": "clutch-pipe",
+            "steps": [
+              "A cracked hydraulic pipe cannot be repaired with tape, hose or sealant.",
+              "A brake pipe shop can make a new one to pattern. Take the old one with both end fittings.",
+              "Until then the clutch cannot be used: see the Bush fix for this job."
+            ],
+            "risk": "A patched pipe bursts under pressure and you lose the clutch at once.",
+            "limits": "Clutchless driving only, to the nearest place that can make a brake pipe."
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-cylinder",
+      "title": "Unbolt the cylinder and withdraw it",
+      "do": [
+        "Remove the two bolts that hold the cylinder to the bell housing.",
+        "Pull the cylinder straight off, away from the bell housing, together with its backing plate if one is fitted.",
+        "The push rod stays behind, inside the rubber dust cover, clipped to the release fork. Leave it there.",
+        "If the dust cover comes away with the cylinder, slide it off and keep it.",
+        "Do not press the clutch pedal from now on."
+      ],
+      "needs": [
+        "socket-set",
+        "spanner-set"
+      ],
+      "expect": "The cylinder is in your hand. The push rod is still in the bell housing, pointing out through the dust cover.",
+      "mistake": "Pulling the push rod out with the cylinder. Its clip is inside the bell housing and cannot be refitted with the gearbox in place.",
+      "explain": {
+        "simpler": [
+          "Undo the two bolts and pull the cylinder off. A rod stays sticking out of the bell housing. Do not pull that rod out.",
+          "Two bolts out. Cylinder off. Leave the rod where it is."
+        ],
+        "breakdown": [
+          "Fit the socket or spanner on the first bolt and undo it.",
+          "Undo the second bolt, supporting the cylinder with your other hand.",
+          "Draw the cylinder straight back off the rod.",
+          "Peel off the backing plate if it is stuck, without bending it.",
+          "Look at the rod and the rubber cover left behind.",
+          "Leave both in place."
+        ],
+        "why": "The push rod is held to the release fork by a clip inside the bell housing. The manual warns not to detach the rod and clip with the gearbox fitted, because they cannot be put back from outside. The cylinder simply slides off the end of the rod."
+      },
+      "stuck": {
+        "ifStop": "The system is open or has air in it. The clutch will not work until it is filled and bled. Keep the reservoir cap on and the open ends plugged so that dirt and damp stay out. The vehicle can be pushed or towed in neutral. The slave cylinder is off. Tape a clean plastic bag over the opening in the bell housing to keep dirt out.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A bolt will not undo",
+            "steps": [
+              "Soak with penetrating oil. Use a six-point socket.",
+              "Tighten slightly first, then undo. Work it back and forth as it moves.",
+              "These bolts screw into the aluminium bell housing. If one feels as if it is stretching or stripping, stop and soak it again."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "A bolt has sheared",
+            "steps": [
+              "With the cylinder off, some of the bolt usually stands proud. Grip it with locking pliers after soaking, or use the bolt extractor set.",
+              "If it cannot be removed, the cylinder can be held by one bolt and a strong zip tie or wire as a get-you-home measure only."
+            ],
+            "risk": "A cylinder on one bolt can twist under load and leak or jam."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The push rod came out with the cylinder",
+            "steps": [
+              "Look into the opening with a torch and find the cup on the end of the release fork.",
+              "Guide the rod back so that its end sits in the cup, using long-nosed pliers.",
+              "If the clip has stayed on the fork, the rod may push back into it. If it will not stay, the new cylinder holds the rod in place once fitted, but check with the manual drawing that it is seated.",
+              "Do not start the engine until you are sure the rod is located."
+            ],
+            "unsafe": "A rod that is not seated in the fork can drop into the turning clutch.",
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The cylinder will not come off the housing",
+            "steps": [
+              "Old sealant is holding it. Tap the side of the body with a soft mallet and rock it.",
+              "Do not lever against the bell housing face with anything sharp."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspect",
+      "title": "Look at what came off, and at the release fork",
+      "do": [
+        "Look inside the dust cover end of the old cylinder. Wet fluid there confirms that its seal was leaking.",
+        "Look at the push rod: it should be straight, with a smooth rounded end.",
+        "Shine a torch into the opening and look at the release fork where the rod meets it.",
+        "Push the rod in by hand. A sound fork resists firmly after a short movement and springs back. A rod that goes in a long way with little resistance, or rattles, means the fork has failed.",
+        "Wipe the mounting face on the bell housing clean and dry, and clean both sides of the backing plate.",
+        "Look for brake fluid lying in the bottom of the bell housing. Do not blow dust out."
+      ],
+      "checkManual": true,
+      "needs": [
+        "brake-cleaner",
+        "blue-roll",
+        "face-mask"
+      ],
+      "expect": "A wet old cylinder, a straight push rod, and a fork that resists firmly when the rod is pushed.",
+      "mistake": "Fitting the new cylinder without checking the fork. This is the only time you can test it by hand without removing the gearbox.",
+      "explain": {
+        "simpler": [
+          "Look at the old cylinder: is it wet inside the end? Look at the rod: is it straight? Push the rod in with your hand. It should push back firmly.",
+          "Old cylinder wet? Rod straight? Rod pushes back firmly?"
+        ],
+        "breakdown": [
+          "Turn the old cylinder so that you can see into its open end.",
+          "Look for wetness or sludge.",
+          "Check the rod in the bell housing is straight.",
+          "Push the rod inwards with your palm.",
+          "Feel for firm, springy resistance after a short movement.",
+          "Let it return.",
+          "Clean the flat face where the cylinder bolts on."
+        ],
+        "why": "The push rod bears on the release fork, and the fork on the clutch springs, so pushing the rod by hand tests the whole mechanism behind it. A sound one feels firm and springy. A fork that has worn through at its pivot gives no firm resistance. Knowing this now tells you whether a new cylinder will actually cure the fault."
+      },
+      "stuck": {
+        "ifStop": "The system is open or has air in it. The clutch will not work until it is filled and bled. Keep the reservoir cap on and the open ends plugged so that dirt and damp stay out. The vehicle can be pushed or towed in neutral. The slave cylinder is off. Cover the opening in the bell housing.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The rod goes in a long way with no firm resistance, or rattles",
+            "steps": [
+              "The release fork has probably failed. A new slave cylinder will not cure it.",
+              "Fit the cylinder anyway to seal the system, and plan for a garage to remove the gearbox."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "fork-failed"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The old cylinder is completely dry inside",
+            "steps": [
+              "Then it may not have been the fault. Think again about where the fluid went, or whether the master cylinder is passing.",
+              "Fitting the new slave does no harm, and keeps the old one as a known-good spare."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "master-internal"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The push rod is bent or its end is worn",
+            "steps": [
+              "It cannot be changed with the gearbox in place.",
+              "A slightly worn end is usable. A bent rod will wear the new cylinder: note it for the next time the gearbox is out."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-cylinder",
+      "title": "Fit the new cylinder",
+      "do": [
+        "Smear a thin film of jointing compound on both sides of the backing plate, and place it on the bell housing face.",
+        "Check that the rubber dust cover is in place and undamaged.",
+        "Hold the new cylinder with its bleed screw uppermost.",
+        "Slide it on so that the push rod passes through the centre of the dust cover and into the piston.",
+        "Fit both bolts by hand, then tighten them evenly: [[clutch-slave-bolt-torque]].",
+        "Check once more that the bleed screw is at the top."
+      ],
+      "needs": [
+        "clutch-slave",
+        "gasket-maker",
+        "socket-set",
+        "torque-wrench"
+      ],
+      "diagram": {
+        "id": "clutch-hydraulics",
+        "caption": "The bleed screw (7) must be at the top. The push rod (8) passes through the dust cover into the cylinder.",
+        "labels": [
+          "Reservoir and cap, on top of the master cylinder",
+          "Master cylinder, bolted to the pedal box on the bulkhead",
+          "Clutch pedal and push rod",
+          "Rigid pipe from the master cylinder",
+          "Flexible hose",
+          "Slave cylinder, bolted to the side of the bell housing",
+          "Bleed screw, at the top of the slave cylinder",
+          "Slave push rod, inside a rubber dust cover",
+          "Release fork and its pivot, inside the bell housing",
+          "Release bearing and clutch",
+          "Drain hole at the bottom of the bell housing. A wading plug may be screwed into it"
+        ]
+      },
+      "expect": "The cylinder sits flat against the bell housing, both bolts are tight, the bleed screw is at the highest point, and the push rod is inside the cylinder.",
+      "mistake": "Fitting the cylinder with the bleed screw at the bottom. It can then never be bled, because the air sits at the top.",
+      "explain": {
+        "simpler": [
+          "Put a little sealant on both sides of the thin plate. Slide the new cylinder over the rod, with its small bleed screw at the top. Do up the two bolts.",
+          "Sealant on the plate. Cylinder over the rod, small screw at the top. Two bolts tight."
+        ],
+        "breakdown": [
+          "Squeeze a thin smear of gasket maker onto each side of the backing plate.",
+          "Hold the plate against the bell housing with its holes lined up.",
+          "Turn the new cylinder so that the bleed screw points up.",
+          "Guide the open end of the cylinder over the push rod.",
+          "Push the cylinder up to the plate.",
+          "Start both bolts with your fingers.",
+          "Tighten them a little at a time, in turn."
+        ],
+        "why": "The backing plate and sealant keep water and dirt out of the bell housing. The bleed screw has to be at the top because air rises: bleeding only works if the outlet is at the highest point. The bolts go into aluminium, so they are tightened evenly and to the figure, not by force."
+      },
+      "stuck": {
+        "ifStop": "The system is open or has air in it. The clutch will not work until it is filled and bled. Keep the reservoir cap on and the open ends plugged so that dirt and damp stay out. The vehicle can be pushed or towed in neutral. The new cylinder is on, but the pipe is not connected.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench: tighten the bolts by feel",
+            "for": "torque-wrench",
+            "steps": [
+              "Use a short spanner or ratchet with one hand.",
+              "Tighten firmly and evenly, and stop. The thread is in aluminium and strips easily.",
+              "Check them again after the first drive."
+            ],
+            "risk": "Too tight strips the thread in the bell housing. Too loose lets the cylinder move and leak."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No gasket maker",
+            "for": "gasket-maker",
+            "steps": [
+              "Fit the backing plate clean and dry.",
+              "It will still work. Water can get into the bell housing more easily when wading, so add sealant when you can."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The cylinder will not push fully home",
+            "steps": [
+              "The piston is meeting the push rod. Press the cylinder on steadily: the piston slides back into the bore.",
+              "If it still stops short, the rod is not lined up with the piston. Pull back, look, and guide the rod into the centre.",
+              "Never pull it home with the bolts."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The bolts only fit with the bleed screw pointing down",
+            "steps": [
+              "Then it is the wrong cylinder, or it is for the other side. Compare it with the old one again.",
+              "Do not fit it that way round."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "connect-pipe",
+      "title": "Reconnect the pipe",
+      "do": [
+        "Take the plug off the pipe and check that the end is clean.",
+        "If the joint uses sealing washers, fit new ones.",
+        "Start the union nut by hand. It must turn easily for several turns before you use a spanner.",
+        "Tighten it: [[clutch-pipe-union-torque]].",
+        "Check that the hose is not twisted, and that the pipe and hose are clear of the exhaust and of anything that moves.",
+        "Do not use PTFE tape or sealant on the union."
+      ],
+      "needs": [
+        "spanner-set",
+        "copper-washer-brake",
+        "blue-roll"
+      ],
+      "expect": "The nut ran in by hand, is now tight, and the hose hangs in a smooth curve clear of the exhaust.",
+      "mistake": "Cross-threading the union by starting it with a spanner. The new cylinder is then scrap.",
+      "explain": {
+        "simpler": [
+          "Uncover the pipe end. Screw the pipe nut into the new cylinder with your fingers first, then tighten it with a spanner.",
+          "Pipe nut in by hand first. Then tighten."
+        ],
+        "breakdown": [
+          "Remove the plastic bag from the pipe end.",
+          "Wipe the end with clean blue roll.",
+          "Line the pipe up straight with the hole in the cylinder.",
+          "Turn the nut with your fingers. If it binds, back it out and start again.",
+          "Run it in until it stops.",
+          "Tighten with the spanner.",
+          "Look along the hose for twists."
+        ],
+        "why": "A hydraulic union seals where the flared end of the pipe is squeezed against a seat, not on its threads. That is why tape does nothing useful, and why the nut must go in straight: a crossed thread never pulls the flare down onto its seat."
+      },
+      "stuck": {
+        "ifStop": "The system is open or has air in it. The clutch will not work until it is filled and bled. Keep the reservoir cap on and the open ends plugged so that dirt and damp stay out. The vehicle can be pushed or towed in neutral. Everything is connected, but the system is empty.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench that fits a pipe union",
+            "for": "torque-wrench",
+            "steps": [
+              "A torque wrench cannot go on a pipe nut without a special adaptor. Most people tighten these by feel.",
+              "Tighten until it stops, then nip it a little further with a normal spanner.",
+              "Check for weeps under pressure and nip again if needed."
+            ],
+            "risk": "Overtightening crushes the flare or strips the nut."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The nut will not start by hand",
+            "steps": [
+              "The pipe is not lined up. Slacken the cylinder bolts a turn so that the cylinder can move, start the nut, then tighten the bolts again.",
+              "Check that the thread in the new cylinder is the same as the old one.",
+              "Clean the nut thread with a brush."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-fluid",
+      "title": "Check the fluid and top up the reservoir",
+      "do": [
+        "The system is empty, so this fill takes more fluid than a top-up.",
+        "Wipe the clutch reservoir cap and the area round it clean before opening it.",
+        "Unscrew the cap and lay it on clean blue roll, seal side up.",
+        "Look at the fluid. New fluid is clear to pale yellow. Dark brown, cloudy or gritty fluid needs changing completely.",
+        "Check the small vent hole in the cap is clear.",
+        "Check the new fluid is the right type and from a sealed container: [[clutch-fluid-spec]].",
+        "Top up to the correct level: [[clutch-fluid-level]]. Refit the cap loosely to keep dirt out."
+      ],
+      "needs": [
+        "dot4",
+        "blue-roll"
+      ],
+      "expect": "A clean reservoir, filled with new fluid, with the cap resting on it.",
+      "mistake": "Opening a dirty cap. Grit that falls in goes straight to the cylinder seals and scores them.",
+      "explain": {
+        "simpler": [
+          "Clean the cap of the clutch fluid bottle before opening it. Look at the fluid, then fill the bottle with new fluid.",
+          "Wipe the cap. Open it. Fill up with new fluid. Rest the cap back on."
+        ],
+        "breakdown": [
+          "Wipe the cap and the top of the reservoir with clean blue roll.",
+          "Unscrew the cap and put it down on a clean surface.",
+          "Look at the colour of the fluid.",
+          "Read the label on your new fluid and check the seal on its container is unbroken, or that it has been kept tightly closed.",
+          "Pour slowly up to the level mark.",
+          "Rest the cap back on without tightening it."
+        ],
+        "why": "The reservoir feeds the whole system during bleeding, so it has to start full and clean. Brake fluid absorbs water from the air, which is why it comes in sealed containers and why an old, opened one should not be trusted. Water in the fluid rusts the cylinders from inside."
+      },
+      "stuck": {
+        "ifStop": "Refit the cap. Nothing else has been opened.",
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "Not enough new fluid to fill and bleed",
+            "for": "dot4",
+            "steps": [
+              "Do not start. A bleed that runs out of fluid part-way leaves the system worse than before.",
+              "Never top up with old fluid, oil, diesel or water."
+            ],
+            "unsafe": "The wrong liquid ruins every seal in the system. Running the reservoir dry draws in air."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The cap is marked with a different fluid type from the one I carry",
+            "steps": [
+              "Look up the fluid specification in the manual, in the lubricants and fluids section, and enter it in Verified values.",
+              "The usual glycol brake fluids of neighbouring grades are made to mix with each other, but silicone fluid and mineral hydraulic oil must never be mixed with them.",
+              "If you cannot confirm it, change the fluid completely during the bleed, so that the system holds only one type."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "There are black specks or sludge in the reservoir",
+            "steps": [
+              "Soak the old fluid out of the reservoir with clean blue roll before topping up, so that the dirt is not drawn into the cylinder.",
+              "Black specks are rubber from a seal that is breaking up. Expect a cylinder to need replacing soon."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-tube",
+      "title": "Fit the tube and jar to the bleed screw",
+      "do": [
+        "Find the bleed screw on the slave cylinder, on the side of the bell housing. It is a small hollow screw with a nipple on top, often under a rubber cap.",
+        "Pull off the cap and clean the screw and the area round it. Spray it with penetrating oil if it looks rusty.",
+        "Put a ring spanner on the hexagon of the screw first.",
+        "Push the tube firmly over the nipple.",
+        "Put the other end of the tube in a clean jar with enough new fluid in it to cover the end of the tube.",
+        "Stand the jar where it cannot be kicked over. Keep the end of the tube under the fluid from now on."
+      ],
+      "needs": [
+        "spanner-set",
+        "bleed-hose",
+        "dot4",
+        "wd40"
+      ],
+      "diagram": {
+        "id": "clutch-hydraulics",
+        "caption": "The bleed screw is at the top of the slave cylinder.",
+        "labels": [
+          "Reservoir and cap, on top of the master cylinder",
+          "Master cylinder, bolted to the pedal box on the bulkhead",
+          "Clutch pedal and push rod",
+          "Rigid pipe from the master cylinder",
+          "Flexible hose",
+          "Slave cylinder, bolted to the side of the bell housing",
+          "Bleed screw, at the top of the slave cylinder",
+          "Slave push rod, inside a rubber dust cover",
+          "Release fork and its pivot, inside the bell housing",
+          "Release bearing and clutch",
+          "Drain hole at the bottom of the bell housing. A wading plug may be screwed into it"
+        ]
+      },
+      "expect": "The spanner is on the screw, the tube is a tight fit on the nipple, and its other end is under the surface of the fluid in the jar.",
+      "mistake": "Fitting the tube before the spanner, so that the spanner cannot go on. Or using an open-ended spanner, which rounds the small hexagon.",
+      "explain": {
+        "simpler": [
+          "Under the vehicle, find the small screw with a nipple on the clutch cylinder. Put a ring spanner on it, then push a tube onto the nipple. Put the other end of the tube into a jar with a little new fluid in it.",
+          "Spanner on the small screw. Tube on the nipple. Other end of the tube in a jar of fluid."
+        ],
+        "breakdown": [
+          "Follow the clutch pipe down to the cylinder on the side of the bell housing.",
+          "Find the small screw with a nipple, pointing upwards.",
+          "Pull off its rubber cap, if it has one, and keep it.",
+          "Brush and wipe the dirt away.",
+          "Find the ring spanner that fits the hexagon exactly and slip it on.",
+          "Push the tube over the nipple.",
+          "Pour two fingers of new fluid into a clean jar.",
+          "Put the free end of the tube into the jar, below the surface."
+        ],
+        "why": "The tube and jar let you see the air come out as bubbles, and the fluid covering the end of the tube stops air being sucked back in when the pedal comes up. The ring spanner goes on first because the tube blocks it afterwards."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened yet. Pull the tube off, refit the rubber cap, and the vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No bleed tube: use any tube that grips the nipple",
+            "for": "bleed-hose",
+            "steps": [
+              "Windscreen washer tube, a length cut from a fuel hose offcut, or the tube from a spray bottle can work.",
+              "It must be a tight push fit. Bind it on with a zip tie or wire if it is slack.",
+              "Clear tube is best, because you can see the bubbles. With dark tube, watch for bubbles at the end in the jar."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "No tube at all: bleed with a helper and a rag",
+            "for": "bleed-hose",
+            "steps": [
+              "Wrap a rag round the bleed screw and hold a container under it.",
+              "Helper presses the pedal down and holds it. You open the screw: fluid and air spit out. Close the screw. Only then does the helper let the pedal up.",
+              "Repeat until the fluid comes out with no spitting, topping up the reservoir every three or four strokes.",
+              "Wear eye protection: the fluid squirts."
+            ],
+            "risk": "If the pedal comes up while the screw is open, air is sucked straight back in."
+          },
+          {
+            "kind": "substitute",
+            "title": "No ring spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a six-point socket to crack the screw loose, then tighten it again lightly.",
+              "After that an open-ended spanner is enough to open and close it."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The bleed screw will not move",
+            "steps": [
+              "Soak it with penetrating oil and wait ten minutes.",
+              "Tap the end of the screw squarely a few times with a small hammer to break the rust.",
+              "Use a six-point socket or ring spanner, and try tightening a hair before undoing.",
+              "Do not use heat here: brake fluid and the rubber seals are just behind it."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The bleed screw has rounded or snapped",
+            "steps": [
+              "You can still bleed at the pipe union on the slave cylinder: helper presses and holds the pedal, you slacken the union until fluid and air escape, tighten it, and only then is the pedal released.",
+              "This is slow and messy. Wrap a rag round the union.",
+              "Fit the spare slave cylinder when you can: it has a new bleed screw."
+            ],
+            "risk": "Repeated slackening wears the union. Use a spanner that fits exactly."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot find the bleed screw",
+            "steps": [
+              "It is on the slave cylinder body, at the highest point of the cylinder.",
+              "Follow the flexible hose: it ends at the slave cylinder.",
+              "If the highest point of the cylinder has no screw, the cylinder may have been fitted the wrong way up. It will then never bleed properly: see the slave cylinder job."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The nipple is blocked with dirt or rust",
+            "steps": [
+              "Clear the hole with a piece of thin wire before fitting the tube.",
+              "If nothing comes out when it is opened later, take the screw right out, clear it, and refit it."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bleed",
+      "title": "Bleed until no air comes out",
+      "do": [
+        "Open the bleed screw about half a turn.",
+        "Have a helper press the clutch pedal slowly to the floor, pause there for a moment, and let it come up slowly. Repeat with a pause at the end of each stroke.",
+        "Watch the tube and the jar. Air comes out as bubbles.",
+        "After every three or four strokes, stop and top up the reservoir. Never let it fall below half.",
+        "Carry on until the fluid in the tube is clean and has no bubbles at all for several strokes.",
+        "To change old fluid completely, carry on until clean new fluid comes through."
+      ],
+      "warning": "Never let the reservoir run empty during the bleed. Top it up every three or four strokes.",
+      "needs": [
+        "spanner-set",
+        "bleed-hose",
+        "dot4"
+      ],
+      "diagram": {
+        "id": "clutch-hydraulics",
+        "caption": "Fluid travels from the reservoir, through the master cylinder, pipe and hose, to the slave cylinder and out at the bleed screw.",
+        "labels": [
+          "Reservoir and cap, on top of the master cylinder",
+          "Master cylinder, bolted to the pedal box on the bulkhead",
+          "Clutch pedal and push rod",
+          "Rigid pipe from the master cylinder",
+          "Flexible hose",
+          "Slave cylinder, bolted to the side of the bell housing",
+          "Bleed screw, at the top of the slave cylinder",
+          "Slave push rod, inside a rubber dust cover",
+          "Release fork and its pivot, inside the bell housing",
+          "Release bearing and clutch",
+          "Drain hole at the bottom of the bell housing. A wading plug may be screwed into it"
+        ]
+      },
+      "expect": "Bubbles at first, then a solid stream of clean fluid with no bubbles for at least three full strokes.",
+      "mistake": "Letting the reservoir run empty. Air is drawn in at the top and you have to start again. The other common one: fast, short pedal strokes, which churn the air into foam.",
+      "explain": {
+        "simpler": [
+          "Open the small screw half a turn. A helper pushes the clutch pedal down slowly, waits, and lets it up slowly, again and again. Bubbles come out of the tube. Keep the fluid bottle topped up. Stop when no more bubbles come.",
+          "Screw open. Pedal down slowly, wait, up slowly. Keep the bottle full. Go on until there are no bubbles."
+        ],
+        "breakdown": [
+          "Turn the bleed screw half a turn anticlockwise with the ring spanner.",
+          "Ask the helper to press the pedal all the way down, slowly.",
+          "Helper holds it down for a second or two.",
+          "Helper lets it come up slowly.",
+          "Watch for bubbles in the tube and in the jar.",
+          "After three or four strokes, go and look at the reservoir. Top it up.",
+          "Repeat until no bubbles appear for three strokes in a row."
+        ],
+        "why": "Each downstroke pushes fluid, and the air with it, out through the tube. The pause lets the cylinder refill from the reservoir. Slow strokes keep the air in large bubbles that move along the pipe. The reservoir is small, so it empties in a few strokes, and the moment it does the pump is pumping air."
+      },
+      "stuck": {
+        "ifStop": "The system is open or has air in it. The clutch will not work until it is filled and bled. Keep the reservoir cap on and the open ends plugged so that dirt and damp stay out. The vehicle can be pushed or towed in neutral. To pause, hold the pedal down, tighten the bleed screw, and top up.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "No fluid comes out at all",
+            "steps": [
+              "Check that the screw is really open: half a turn to a full turn.",
+              "Check that the reservoir is full and its cap vent is clear.",
+              "Take the tube off and clear the nipple with thin wire.",
+              "Leave the screw open with the reservoir full for a few minutes. Fluid should start to drip under gravity.",
+              "If a new master cylinder has been fitted and nothing comes through, see the branch about a master cylinder that will not prime."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "A new or emptied master cylinder will not prime",
+            "steps": [
+              "Slacken the pipe union at the master cylinder half a turn, with a rag round it.",
+              "Have the helper press the pedal slowly and hold it down. Tighten the union, then release the pedal.",
+              "Repeat until fluid, not air, comes out at the union. Then bleed at the slave cylinder as normal.",
+              "Wash the area with water afterwards."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The bubbles never stop",
+            "steps": [
+              "Check that the tube is tight on the nipple. Air drawn in past the nipple or the screw threads shows as bubbles but is not in the system.",
+              "Close the screw a little, so that it is only just open.",
+              "Check the reservoir has not run low.",
+              "Check every union between the two cylinders for wetness. A joint that lets fluid out lets air in.",
+              "Check the bleed screw is at the highest point of the slave cylinder."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I am on my own",
+            "steps": [
+              "With the end of the tube kept under fluid in the jar, you can open the screw and work the pedal yourself, slowly, a few strokes at a time.",
+              "Check the jar and the reservoir after every three strokes.",
+              "For the last stroke, wedge the pedal down with a length of wood against the seat base, then tighten the screw.",
+              "Or let gravity do it: open the screw with the tube and jar in place, keep the reservoir full, and wait until fluid without bubbles drips steadily. It is slow, but it works on this system because the master cylinder is well above the slave."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "close-up",
+      "title": "Close the bleed screw and top up",
+      "do": [
+        "Have the helper press the pedal to the floor and hold it there.",
+        "Tighten the bleed screw while the pedal is held down: [[clutch-bleed-screw-torque]]. It is small and hollow. Firm with a short spanner is enough.",
+        "Tell the helper to release the pedal.",
+        "Pull off the tube, holding a rag under it. Wipe the screw dry and refit its rubber cap.",
+        "Top up the reservoir to the correct level: [[clutch-fluid-level]]. Refit the cap and tighten it.",
+        "Wash any fluid off the cylinder, the chassis and your hands with water."
+      ],
+      "needs": [
+        "spanner-set",
+        "dot4",
+        "blue-roll"
+      ],
+      "expect": "The screw is closed and dry, the reservoir is full with its cap on, and the pedal feels firm from near the top of its travel.",
+      "mistake": "Releasing the pedal before the screw is tight. Air is drawn back in. The other one: overtightening the screw, which snaps it off in the cylinder.",
+      "explain": {
+        "simpler": [
+          "Helper holds the pedal on the floor. You tighten the small screw. Then the helper lets go. Take the tube off, fill up the fluid bottle and screw its cap on.",
+          "Pedal held down. Tighten the screw. Pedal up. Tube off. Fill the bottle. Cap on."
+        ],
+        "breakdown": [
+          "Ask the helper to press the pedal right down and keep it there.",
+          "Turn the bleed screw clockwise until it is firmly closed.",
+          "Tell the helper to let the pedal up.",
+          "Hold a rag under the nipple and pull the tube off.",
+          "Wipe the screw and push its rubber cap back on.",
+          "Fill the reservoir to the mark.",
+          "Screw the reservoir cap on.",
+          "Pour water over any spilt fluid."
+        ],
+        "why": "Closing the screw with the pedal down means the system is under slight pressure at that moment, so nothing can be sucked in. The screw seals on a small cone at its tip, not on its thread, so it needs very little force. The rubber cap keeps dirt and water out of the hollow screw."
+      },
+      "stuck": {
+        "ifStop": "If the bleed screw is closed and the reservoir is full, the vehicle can be driven as it is, with whatever pedal you now have. Finish the checks before relying on it.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The pedal is still soft after bleeding",
+            "steps": [
+              "Bleed again. Air often collects and moves after the first attempt, especially if the vehicle is driven a short way and left to stand.",
+              "Tap the slave cylinder and the pipe lightly with a spanner handle while bleeding, to shift bubbles.",
+              "If two more bleeds bring no air and the pedal is still soft, look for a swelling hose or a worn master cylinder."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The pedal is firm but sinks when held",
+            "steps": [
+              "That is not air. The master cylinder seals are passing."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "master-internal"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The bleed screw weeps after tightening",
+            "steps": [
+              "Open it, let a little fluid flush through to clear any grit from its seat, and close it again.",
+              "If it still weeps, the seat is damaged. Fit the rubber cap, watch the level, and replace the cylinder when you can."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The bleed screw has snapped off",
+            "steps": [
+              "If it snapped closed and is not leaking, the system is sealed and usable. Do not disturb it.",
+              "If it leaks, the slave cylinder must be replaced before driving on the clutch."
+            ],
+            "unsafe": "A leaking bleed screw empties the reservoir and you lose the clutch."
+          }
+        ]
+      }
+    },
+    {
+      "id": "leak-check",
+      "title": "Check for leaks with the pedal pressed and at rest",
+      "do": [
+        "Wipe every joint that was touched completely dry, and the bleed screw.",
+        "Have a helper press the pedal hard and hold it for half a minute.",
+        "Look and feel at each joint, the bleed screw, the slave cylinder body and the master cylinder union.",
+        "Release the pedal and look again after a minute.",
+        "Look up the pedal arm inside for fluid."
+      ],
+      "needs": [
+        "blue-roll"
+      ],
+      "expect": "Everything stays dry, with the pedal pressed and with it released.",
+      "mistake": "Checking only with the pedal released. Some joints weep only under pressure, and some seals only at rest.",
+      "explain": {
+        "simpler": [
+          "Dry everything you touched. A helper presses the pedal hard and holds it. Look for any wetness. Look again with the pedal up.",
+          "Dry it all. Pedal held down: look. Pedal up: look. No wet anywhere."
+        ],
+        "breakdown": [
+          "Wipe the bleed screw, the pipe joints and both cylinders dry with blue roll.",
+          "Ask the helper to press the pedal hard and hold it.",
+          "Run a dry finger round each joint.",
+          "Ask the helper to let the pedal up.",
+          "Wait a minute and check each joint again.",
+          "Check the top of the pedal arm inside."
+        ],
+        "why": "The manual checks for leaks both ways because the two conditions load the seals differently: full pressure with the pedal down, and only the weight of the fluid with it up. A dry finger finds a weep that the eye misses."
+      },
+      "stuck": {
+        "ifStop": "If the bleed screw is closed and the reservoir is full, the vehicle can be driven as it is, with whatever pedal you now have. Finish the checks before relying on it.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A union weeps",
+            "steps": [
+              "Nip it a little with a spanner that fits exactly.",
+              "If it still weeps, undo it, check the faces for dirt or damage, and remake it. Then bleed again.",
+              "Never use PTFE tape or sealant on a hydraulic union."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Fluid appears at the slave cylinder dust cover or the bell housing",
+            "steps": [
+              "The slave cylinder seal is leaking."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "slave-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Fluid appears on the pedal arm",
+            "steps": [
+              "The master cylinder is leaking at the pedal end."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "master-leak-external"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pedal-check",
+      "title": "Check the pedal height and free play",
+      "do": [
+        "Press the pedal by hand from the top. Feel for the small free movement before firm resistance: [[clutch-pedal-free-play]].",
+        "Measure the pedal height from the lower edge of the pedal to the bare floor, without a mat: [[clutch-pedal-height]].",
+        "Let the pedal go from half-way. It must return to its stop by itself.",
+        "Press the pedal fully several times. It should feel firm and the same on every stroke.",
+        "If the height or the free play is wrong, they are set at the push rod and the pedal stop, under the top cover of the pedal box. The Clutch master cylinder replacement job has that step."
+      ],
+      "needs": [
+        "tape-measure"
+      ],
+      "expect": "A little free play at the top, firm resistance after it, the same feel on every stroke, and the pedal returns by itself.",
+      "mistake": "No free play at all. The clutch is then held slightly released, it slips and overheats, and the fluid cannot return to the reservoir.",
+      "explain": {
+        "simpler": [
+          "Press the pedal gently with your hand. It should move a little before it goes firm. Let it go: it should spring back up by itself.",
+          "A little slack at the top. Firm after that. Springs back by itself."
+        ],
+        "breakdown": [
+          "Sit so that you can press the pedal with your hand.",
+          "Press lightly from the very top. Feel a short, easy movement.",
+          "Feel the point where it becomes firm.",
+          "Measure from the bottom edge of the pedal straight down to the floor.",
+          "Press half-way and let go. Watch it return.",
+          "Press it right down five times and feel that each stroke is the same."
+        ],
+        "why": "The free play proves that the master cylinder piston comes fully back, which opens the small port to the reservoir. That port lets the system top itself up and release its pressure. The height sets how much stroke is available to release the clutch."
+      },
+      "stuck": {
+        "ifStop": "If the bleed screw is closed and the reservoir is full, the vehicle can be driven as it is, with whatever pedal you now have. Finish the checks before relying on it.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I do not have the figures",
+            "steps": [
+              "Look them up in the manual, Clutch section, pedal and master cylinder setting, and enter them in Verified values.",
+              "Until then: there must be some free play that you can clearly feel, and the pedal must return fully."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The pedal does not return by itself",
+            "steps": [
+              "Check the pedal pivot and the return spring."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "pedal-setting"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The pedal goes hard part-way down",
+            "steps": [
+              "Do not force it. Check the release fork."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "fork-failed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gear-check",
+      "title": "Check that the gears select cleanly, engine running, vehicle stationary",
+      "do": [
+        "Make sure nobody is in front of or behind the vehicle. Remove the chocks only after this step.",
+        "Handbrake on, gearbox in neutral. Start the engine and let it idle.",
+        "Press the pedal fully and wait three seconds.",
+        "Select first gear. It should go in quietly. Go back to neutral.",
+        "Select reverse the same way. Reverse is the best test: it has no synchromesh, so any drag shows as a grating noise.",
+        "Select first again, hold the pedal down for half a minute and feel whether the vehicle tries to pull.",
+        "With the foot brake on, let the pedal up slowly until the engine note drops, and note where the clutch bites. Press it down again and return to neutral."
+      ],
+      "warning": "The engine is running and a gear is selected. Keep the handbrake on, keep everyone clear, and be ready to switch off.",
+      "expect": "Every gear goes in quietly, the vehicle does not creep with the pedal held down, and the clutch bites around the middle of the pedal travel.",
+      "mistake": "Forcing a gear that grates. The clutch is not releasing fully, and forcing it damages the gearbox.",
+      "explain": {
+        "simpler": [
+          "Start the engine with the handbrake on. Press the clutch pedal, wait, and put it in first, then in reverse. The gears should go in quietly and the vehicle should not try to move.",
+          "Engine running. Pedal down. First gear: quiet. Reverse: quiet. No creeping."
+        ],
+        "breakdown": [
+          "Check that the way ahead and behind is clear.",
+          "Handbrake on hard, gear lever in neutral.",
+          "Start the engine.",
+          "Press the clutch pedal to the floor and count to three.",
+          "Move the lever into first. Listen and feel.",
+          "Move it back to neutral.",
+          "Do the same with reverse.",
+          "Select first again and hold the pedal down for thirty seconds.",
+          "With your other foot on the brake, let the clutch pedal up slowly until the engine slows, then press it down again."
+        ],
+        "why": "With the engine running and the pedal down, a clutch that releases fully lets the gearbox shaft stop, so the gears slide in silently. If the plate still drags, the shaft keeps turning and the gears grate, worst of all in reverse. Holding the pedal for half a minute shows whether the pressure is leaking away."
+      },
+      "stuck": {
+        "ifStop": "If the bleed screw is closed and the reservoir is full, the vehicle can be driven as it is, with whatever pedal you now have. Finish the checks before relying on it.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Reverse grates slightly, first is fine",
+            "steps": [
+              "Wait longer with the pedal down before selecting reverse: five seconds.",
+              "If it is then quiet, the clutch is releasing and the shaft just needed time to stop.",
+              "If it always grates, the clutch is not releasing fully. Bleed again and recheck the pedal free play."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The vehicle creeps with the pedal held down",
+            "steps": [
+              "The pressure is not holding. Bleed again first, then suspect the master cylinder."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "master-internal"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "No gear will go in, although the pedal feels right",
+            "steps": [
+              "The fault is probably inside the bell housing. Check the release fork next."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "fork-failed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-up",
+      "title": "Clean up, dispose of the old fluid and log the job",
+      "do": [
+        "Wash every place where fluid has been with plenty of water: bulkhead, wing, chassis, pedal and floor. Dry the pedal rubber.",
+        "Pour the old fluid from the jar into a container with a lid and label it. Do not reuse it and do not pour it on the ground.",
+        "Close the new fluid container tightly. Note how much is left.",
+        "Remove the rags and the chocks.",
+        "Drive a short distance and use every gear. Then look again at the level and at each joint.",
+        "Write the job in the Service log, with the date and mileage."
+      ],
+      "needs": [
+        "blue-roll"
+      ],
+      "expect": "No fluid left on paint, a dry pedal, the old fluid in a closed container, and the level unchanged after a short drive.",
+      "mistake": "Keeping the bled fluid to use again. It is full of air, water and dirt.",
+      "explain": {
+        "simpler": [
+          "Wash off any spilt fluid with water. Put the old fluid in a closed bottle to throw away properly. Take a short drive, then check the fluid level again.",
+          "Wash. Bottle the old fluid. Short drive. Check the level again."
+        ],
+        "breakdown": [
+          "Pour water over anywhere fluid has touched.",
+          "Dry the clutch pedal rubber.",
+          "Tip the jar of old fluid into a bottle with a lid.",
+          "Close the new fluid container tightly.",
+          "Take away the rags and the wheel chocks.",
+          "Drive a few hundred metres using all the gears.",
+          "Look at the reservoir level and the joints once more.",
+          "Open the Service log and record the job."
+        ],
+        "why": "A short drive moves any last small bubbles and shows up a leak that static checks missed. Old brake fluid is poisonous and tastes sweet to animals, so it goes in a closed container to a garage or a waste point."
+      },
+      "stuck": {
+        "ifStop": "The job is finished apart from tidying. The vehicle can be driven.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The level has dropped after the drive",
+            "steps": [
+              "A small drop straight after a bleed can be the last air working out. Top up and check again after the next drive.",
+              "A drop that continues means a leak. Dry everything and find it."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Nowhere to dispose of old fluid",
+            "steps": [
+              "Keep it in a closed, labelled container until you reach a garage or fuel station that takes waste oil.",
+              "Never burn it or bury it."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "The pedal is firm from near the top of its travel and feels the same on every stroke.",
+      "The slave cylinder, its pipe joint and the bleed screw are dry with the pedal pressed and released.",
+      "Nothing drips from the bell housing drain.",
+      "First and reverse select quietly with the engine running and the vehicle stationary.",
+      "The vehicle does not creep with the pedal held down for half a minute.",
+      "The reservoir level has not moved after the first drive and the next morning."
+    ],
+    "ifNot": "A soft pedal means air is still in: bleed again, and check that the bleed screw is at the top of the cylinder. A firm pedal with gears that still grate, or a pedal that goes solid, points to the release fork: the hand test in the inspection step shows it. A falling level with a dry slave points to the master cylinder or the hose. Open Diagnose and choose the clutch symptoms that fit."
+  },
+  "bush": {
+    "achieves": "Gets the vehicle moving when the slave cylinder has failed and cannot be replaced yet.",
+    "steps": [
+      "If the leak is slow, top up and use the clutch sparingly instead. That is easier on the vehicle than clutchless driving. Check the level at every stop.",
+      "Use this only when the clutch cannot be made to release. Plan a route with as few stops as possible: no towns, no queues, no steep hills.",
+      "To move off: engine stopped, transfer box in low range, main gearbox in first or second gear, handbrake off, the way ahead clear. Use the glow plugs if cold, then turn the key and hold it. The starter moves the vehicle, the engine fires, and you drive away.",
+      "Use the starter for a few seconds only. If the engine has not fired, stop, wait a minute and try again.",
+      "To change up: accelerate, then ease the throttle until the gearbox is neither driving nor being driven. The lever slides into neutral with one finger. Let the revs fall, rest the lever lightly against the next gear, and it drops in when the speeds match.",
+      "To change down: ease into neutral the same way, raise the revs a little, and rest the lever lightly against the lower gear until it slides in.",
+      "Never force the lever. If it grates, go back to neutral and try again at different revs.",
+      "To stop: ease into neutral while still rolling and brake to a stop. If you cannot find neutral, brake firmly and let the engine stall, then switch off.",
+      "Change between high and low range only at a standstill with the engine stopped.",
+      "Once you are rolling in high range it is usually simplest to stay in one middle gear and adjust speed with the throttle."
+    ],
+    "lastsFor": "As long as the starter, the battery and the gearbox put up with it. Treat it as a way to reach help, not a way to carry on travelling.",
+    "risks": [
+      "You cannot disconnect the engine from the wheels. Every stop is either a clean neutral or a stall, so stopping distances and reactions are worse.",
+      "Each start on the starter loads the starter motor, the battery and the ring gear heavily. They can overheat or fail.",
+      "A forced change chips gear teeth and wears the synchromesh. Damage inside the gearbox is a garage repair.",
+      "A stall in the wrong place, such as a junction, a river crossing or a railway crossing, is dangerous."
+    ],
+    "maxSpeed": "About 50 km/h (30 mph), and slower wherever you may have to stop. Guidance only.",
+    "maxDistance": "To the nearest place where the repair can be done, by the route with the fewest stops. Let the starter cool between starts. This is a cautious checking interval, not a guaranteed safe distance."
+  },
+  "garage": "Please replace the clutch slave cylinder, leaving the push rod clipped to the release fork, bleed the clutch with new fluid, and check for leaks with the pedal pressed and released. Please look at the release fork while the cylinder is off. I have a new slave cylinder and DOT 4 fluid with me.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Work bare-handed and rinse your hands with water every time fluid touches them.",
+          "Keep fluid away from cuts and your eyes."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing.",
+          "Keep your face to one side of the bleed screw and any union when it is opened."
+        ],
+        "risk": "Brake fluid in the eye needs washing out with a lot of clean water for several minutes, at once."
+      },
+      {
+        "kind": "substitute",
+        "title": "No blue roll",
+        "for": "blue-roll",
+        "steps": [
+          "Use clean cotton cloth that does not shed threads.",
+          "Keep cloth and fluff out of the reservoir and the open pipe ends."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No penetrating oil",
+        "for": "wd40",
+        "steps": [
+          "A few drops of diesel or thin oil on the thread, left to soak, does the same job more slowly.",
+          "Keep oil and diesel well away from the reservoir and any open pipe."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No tape measure",
+        "for": "tape-measure",
+        "steps": [
+          "Mark the height on a straight stick, and measure the stick when you have a ruler."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No face mask",
+        "for": "face-mask",
+        "steps": [
+          "Tie a damp cloth over your nose and mouth while looking into the bell housing.",
+          "Do not blow or brush dust out of it."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No sockets",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "A ring spanner does the two cylinder bolts. Access is tighter, so take small swings."
+        ]
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "stop",
+        "title": "No new fluid of the right type",
+        "for": "dot4",
+        "steps": [
+          "Do not open the system.",
+          "If you must move the vehicle, see the Bush fix for this job."
+        ],
+        "unsafe": "Oil, diesel or water in the system ruins the seals in both cylinders and the hose."
+      },
+      {
+        "kind": "bush",
+        "title": "No new slave cylinder",
+        "for": "clutch-slave",
+        "steps": [
+          "Leave the old one on. Top up and use the clutch sparingly if the leak is slow.",
+          "If the clutch has gone completely, drive without it: see the Bush fix for this job.",
+          "A seal kit, if you can buy one, lets you rebuild the old cylinder: strip it, clean it with new brake fluid only, and fit the new seal the same way round as the old one. This only works if the bore is smooth and unpitted."
+        ],
+        "risk": "A slow leak can become a total loss of the clutch without warning.",
+        "limits": "Top up at every stop. Get a new cylinder at the first chance."
+      },
+      {
+        "kind": "substitute",
+        "title": "No brake cleaner",
+        "for": "brake-cleaner",
+        "steps": [
+          "Brush and wipe the outside clean, and wash with soapy water. Dry it well before opening anything.",
+          "Never clean hydraulic parts with petrol, diesel or paraffin."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No zip ties to hold the plug on",
+        "for": "zip-ties",
+        "steps": [
+          "Use tape, string or a rubber band."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "No new copper washers",
+        "for": "copper-washer-brake",
+        "steps": [
+          "Only needed if the joint uses a banjo bolt.",
+          "Old copper washers can be softened: heat to dull red with the blow torch, well away from the vehicle and the fluid, and let them cool. Rub the faces smooth.",
+          "Replace them with new ones when you can."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was assembled from a kit and may have parts from different years.",
+          "Stop before disconnecting anything, and compare with the drawings in the Clutch section of the workshop manual."
+        ],
+        "checkManual": true
+      }
+    ],
+    "damage": [
+      {
+        "kind": "method",
+        "title": "Fluid has got onto paint",
+        "steps": [
+          "Flood it with water at once. Do not wipe first.",
+          "Then wash with soapy water and dry."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Fluid in an eye or on skin",
+        "steps": [
+          "Eye: wash with a gentle stream of clean water for at least ten minutes, holding the eyelid open. Get medical help if it stays sore or vision is affected.",
+          "Skin: wash with soap and water."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "A thread in the bell housing has stripped",
+        "steps": [
+          "Do not drive on a cylinder held by one bolt, except as a last resort and slowly.",
+          "The thread needs a thread insert, which is a workshop repair.",
+          "A longer bolt may reach undamaged thread deeper in the hole: check the depth of the hole first."
+        ],
+        "unsafe": "A loose slave cylinder can twist off its push rod and leave you with no clutch."
+      }
+    ]
+  }
+}

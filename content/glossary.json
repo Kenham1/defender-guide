@@ -54,7 +54,7 @@
     {
       "id": "bleed-screw",
       "term": "Bleed screw",
-      "means": "A small screw or nipple at a high point, made to be loosened so that air can be let out. On the fuel filter head it is the small screw on its own, with no pipe attached.",
+      "means": "A small screw or nipple at a high point, made to be loosened so that air can be let out. On the fuel filter head it is the small screw on its own, with no pipe attached. On the clutch it is the small hollow screw at the top of the slave cylinder.",
       "also": [
         "bleed nipple"
       ],
@@ -662,7 +662,8 @@
         "slack"
       ],
       "see": [
-        "end-float"
+        "end-float",
+        "biting-point"
       ]
     },
     {
@@ -692,7 +693,9 @@
       "means": "The cylinder worked by the pedal. It pushes fluid down the pipe when you press the pedal. The brakes have one and the clutch has one.",
       "see": [
         "slave-cylinder",
-        "dot4"
+        "dot4",
+        "pedal-box",
+        "reservoir"
       ]
     },
     {
@@ -701,19 +704,23 @@
       "means": "The cylinder at the far end of the clutch pipe, on the gearbox bell housing. Fluid from the master cylinder pushes its rod out, and the rod moves the clutch fork.",
       "see": [
         "master-cylinder",
-        "clutch-fork"
+        "clutch-fork",
+        "bell-housing",
+        "bleed-screw"
       ]
     },
     {
       "id": "clutch-fork",
       "term": "Clutch fork",
-      "means": "The lever inside the bell housing that the slave cylinder pushes. It presses on the clutch to release it.",
+      "means": "The pressed steel lever inside the bell housing that the slave cylinder pushes. It rocks on a ball-ended pivot and presses the release bearing against the clutch. On the Tdi the pivot can wear through the fork.",
       "also": [
         "release fork",
         "release lever"
       ],
       "see": [
-        "slave-cylinder"
+        "slave-cylinder",
+        "release-bearing",
+        "bell-housing"
       ]
     },
     {
@@ -1346,6 +1353,274 @@
       ],
       "see": [
         "swivel-housing"
+      ]
+    },
+    {
+      "id": "bell-housing",
+      "term": "Bell housing",
+      "means": "The bell-shaped casing between the engine and the gearbox. The clutch is inside it. The slave cylinder bolts to its side, and there is a drain hole at the bottom.",
+      "also": [
+        "bellhousing",
+        "clutch housing"
+      ],
+      "see": [
+        "slave-cylinder",
+        "clutch-fork",
+        "wading-plug"
+      ]
+    },
+    {
+      "id": "wading-plug",
+      "term": "Wading plug",
+      "means": "A small screw-in plug for the drain hole at the bottom of the bell housing. It is fitted before deep water and taken out afterwards. If it is left in, leaking oil or clutch fluid stays hidden inside.",
+      "also": [
+        "drain plug bell housing"
+      ],
+      "see": [
+        "bell-housing"
+      ]
+    },
+    {
+      "id": "release-bearing",
+      "term": "Release bearing",
+      "means": "The bearing that the clutch fork pushes against the spinning clutch to release it. It only turns while the pedal is pressed, so a worn one is noisy only then.",
+      "also": [
+        "thrust bearing",
+        "throw-out bearing"
+      ],
+      "see": [
+        "clutch-fork",
+        "clutch-plate"
+      ]
+    },
+    {
+      "id": "clutch-plate",
+      "term": "Clutch plate",
+      "means": "The friction disc clamped between the flywheel and the clutch cover. It passes the pull of the engine to the gearbox. When it is worn or oily it slips.",
+      "also": [
+        "friction plate",
+        "driven plate",
+        "clutch disc"
+      ],
+      "see": [
+        "clutch-cover",
+        "flywheel",
+        "biting-point"
+      ]
+    },
+    {
+      "id": "clutch-cover",
+      "term": "Clutch cover",
+      "means": "The sprung steel assembly bolted to the flywheel that clamps the clutch plate. Pressing the pedal pushes on its spring fingers and lets the plate go.",
+      "also": [
+        "pressure plate"
+      ],
+      "see": [
+        "clutch-plate",
+        "release-bearing"
+      ]
+    },
+    {
+      "id": "flywheel",
+      "term": "Flywheel",
+      "means": "The heavy steel disc on the back of the engine. The clutch bolts to it, and the starter motor turns the engine by the ring of teeth round its edge.",
+      "see": [
+        "clutch-plate",
+        "ring-gear"
+      ]
+    },
+    {
+      "id": "ring-gear",
+      "term": "Ring gear",
+      "means": "The ring of teeth round the edge of the flywheel that the starter motor engages.",
+      "also": [
+        "starter ring"
+      ],
+      "see": [
+        "flywheel"
+      ]
+    },
+    {
+      "id": "biting-point",
+      "term": "Biting point",
+      "means": "The place in the pedal travel where the clutch starts to grip as you let the pedal up. A bite very near the floor means the clutch is only just releasing.",
+      "also": [
+        "bite point",
+        "bite"
+      ],
+      "see": [
+        "free-play",
+        "clutch-plate"
+      ]
+    },
+    {
+      "id": "pedal-box",
+      "term": "Pedal box",
+      "means": "The steel bracket bolted to the bulkhead that carries the clutch pedal, its pivot and the clutch master cylinder. On the Defender it comes out as one piece.",
+      "also": [
+        "pedal bracket"
+      ],
+      "see": [
+        "master-cylinder",
+        "trunnion",
+        "bulkhead"
+      ]
+    },
+    {
+      "id": "trunnion",
+      "term": "Trunnion",
+      "means": "A small pivoting block on the pedal with a hole through it. The master cylinder push rod passes through it and is held by a nut on each side.",
+      "see": [
+        "push-rod",
+        "pedal-box",
+        "locknut"
+      ]
+    },
+    {
+      "id": "push-rod",
+      "term": "Push rod (clutch)",
+      "means": "A short rod that passes a push from one part to the next. The clutch has two: one from the pedal into the master cylinder, and one from the slave cylinder to the clutch fork. Not the same thing as an engine pushrod.",
+      "also": [
+        "pushrod clutch",
+        "operating rod"
+      ],
+      "see": [
+        "master-cylinder",
+        "slave-cylinder",
+        "trunnion"
+      ]
+    },
+    {
+      "id": "bulkhead",
+      "term": "Bulkhead",
+      "means": "The steel wall between the engine bay and the cab. The pedal boxes, the reservoirs and the heater are mounted on it.",
+      "also": [
+        "firewall"
+      ],
+      "see": [
+        "pedal-box"
+      ]
+    },
+    {
+      "id": "reservoir",
+      "term": "Reservoir",
+      "means": "The small tank that holds spare fluid for a hydraulic system. The clutch has its own, on top of the clutch master cylinder, separate from the brake reservoir.",
+      "also": [
+        "fluid reservoir",
+        "fluid bottle"
+      ],
+      "see": [
+        "master-cylinder",
+        "dot4"
+      ]
+    },
+    {
+      "id": "dust-cover",
+      "term": "Dust cover",
+      "means": "A rubber boot over the open end of a cylinder, where the rod comes out. It keeps dirt and water away from the seal.",
+      "also": [
+        "dust boot",
+        "rubber boot",
+        "gaiter"
+      ],
+      "see": [
+        "slave-cylinder",
+        "master-cylinder"
+      ]
+    },
+    {
+      "id": "flexible-hose",
+      "term": "Flexible hose",
+      "means": "A short reinforced rubber hose in a hydraulic line, fitted where the pipe has to bend with movement. An old one can crack, or swell under pressure.",
+      "also": [
+        "flexi hose",
+        "flexi"
+      ],
+      "see": [
+        "union"
+      ]
+    },
+    {
+      "id": "flare",
+      "term": "Flare",
+      "means": "The shaped, widened end of a rigid hydraulic pipe. The union nut squeezes it against a seat to make the seal. It cannot be improvised.",
+      "also": [
+        "flared end"
+      ],
+      "see": [
+        "union"
+      ]
+    },
+    {
+      "id": "clutch-drag",
+      "term": "Clutch drag",
+      "means": "When the clutch does not release fully with the pedal down. The gearbox keeps turning, so gears grate or will not go in, and the vehicle may creep.",
+      "also": [
+        "dragging clutch",
+        "not clearing"
+      ],
+      "see": [
+        "biting-point",
+        "clutch-plate"
+      ]
+    },
+    {
+      "id": "clutch-slip",
+      "term": "Clutch slip",
+      "means": "When the clutch cannot grip hard enough to pass on the pull of the engine. The revs rise but the speed does not.",
+      "also": [
+        "slipping clutch"
+      ],
+      "see": [
+        "clutch-plate",
+        "free-play"
+      ]
+    },
+    {
+      "id": "synchromesh",
+      "term": "Synchromesh",
+      "means": "The parts inside the gearbox that match the speed of two gears before they engage, so that they go in quietly. Reverse usually has none.",
+      "also": [
+        "synchro"
+      ],
+      "see": [
+        "r380"
+      ]
+    },
+    {
+      "id": "low-range",
+      "term": "Low range",
+      "means": "The lower set of gears in the transfer box, chosen with the small lever. Everything happens more slowly and with more pull.",
+      "also": [
+        "low box",
+        "low ratio"
+      ],
+      "see": [
+        "lt230"
+      ]
+    },
+    {
+      "id": "rev-matching",
+      "term": "Rev matching",
+      "means": "Bringing the engine to the speed that the next gear needs, so that the gear slides in without the clutch.",
+      "also": [
+        "clutchless change",
+        "matching revs"
+      ],
+      "see": [
+        "synchromesh"
+      ]
+    },
+    {
+      "id": "jointing-compound",
+      "term": "Jointing compound",
+      "means": "A sealing paste spread thinly on metal faces before they are bolted together. Gasket maker does the same job.",
+      "also": [
+        "sealant",
+        "gasket maker"
+      ],
+      "see": [
+        "gasket"
       ]
     }
   ]

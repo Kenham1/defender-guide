@@ -6,10 +6,11 @@ Land Rover Defender 110 300Tdi (R380, LT230, Salisbury rear axle, Zeus timing ge
 It is a Progressive Web App written in plain HTML, CSS and JavaScript. There is no
 build step, no framework, no account, no API and no network use once it is installed.
 
-Current stage: 5 of 7. Built so far: the offline shell, the content checker, the
+Current stage: 6 of 7, in progress. Built so far: the offline shell, the content checker, the
 diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
-the three explanation layers on every step and quick test, the glossary, and the first
-batch of content: faults 1 to 5 and jobs 1 to 3. Every fault and job is a draft that
+the three explanation layers on every step and quick test, the glossary, the first
+batch of content (faults 1 to 5 and jobs 1 to 3) and the clutch batch (fault 17 and
+jobs 8, 9 and 10). Every fault and job is a draft that
 needs your review: see `docs/REVIEW.md`. The remaining faults and jobs, notes, log,
 verified values and backup arrive in later stages and show as "Not built yet" in the app.
 
@@ -186,6 +187,34 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.
 15. More, Content check: no errors, and counts shown for stuck help, explanation layers
     and glossary.
 
+## Clutch batch checklist (stage 6, first batch)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.6.0.
+Have the paper workshop manual (Clutch section) and `docs/REVIEW.md` to hand.
+
+1. Home shows version 0.6.0. Stage 6 is not ticked yet: only the clutch batch is loaded.
+2. More, Content check: no errors, 6 faults and 6 jobs, all listed as needing your review.
+3. Diagnose: tap "Fluid on the clutch pedal or in the footwell". The master cylinder
+   leaking at the pedal end is listed first, with a link to job 10. The guide does not
+   ask again whether there is fluid on the pedal.
+4. Diagnose: start again and tap "Clutch pedal goes to the floor or stays down". Low fluid
+   or air comes first. Answer "no" to a low reservoir and "yes" to the pedal sinking when
+   held: the master cylinder seals move to the top.
+5. Diagnose: start again and tap "Clutch pedal goes solid part-way down". The release
+   fork is listed first, with a red stop warning. In Bush mode it shows clutchless driving
+   with its risks, speed and distance.
+6. Open any clutch cause and read the quick test. Each one says where to look for fluid,
+   what the pedal feels like and what the slave push rod does.
+7. Jobs: open "Clutch hydraulic bleed" (10 steps), "Clutch slave cylinder replacement"
+   (16 steps) and "Clutch master cylinder replacement" (20 steps). Check the two drawings.
+8. On the bleed step, tap Stuck, then "A tool is missing". You do not carry a bleed tube,
+   so the stand-ins for it are listed.
+9. Read each against the Clutch section of the manual: "Bleed hydraulic system",
+   "Slave cylinder", "Master cylinder" and "Clutch pedal and master cylinder setting".
+   Note anything that does not match your vehicle, above all how the air cleaner, trim
+   and pedal box are arranged, and the type of pipe joint at the slave cylinder.
+10. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 3 and 7.
+
 ## Content review checklist (stage 5)
 
 Do this on the iPhone, from the Home Screen icon, after updating to version 0.5.0.
@@ -214,7 +243,7 @@ Have the paper workshop manual and `docs/REVIEW.md` to hand.
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.5.0` to `0.5.1`. Without this, phones will not notice the change.
+   `0.6.0` to `0.6.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`

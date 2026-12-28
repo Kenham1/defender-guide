@@ -737,8 +737,12 @@ const top = (extra) => likely(extra).causes[0].key;
 test('the first batch is loaded: faults 1 to 5 and jobs 1 to 3', () => {
   for (const id of ['head-gasket', 'cracked-head', 'timing-drive', 'air-in-fuel', 'lift-pump']) ok(kb.faults.has(id), 'fault ' + id);
   for (const id of ['engine-oil', 'fuel-filter-bleed', 'front-wheel-bearing']) ok(kb.jobs.has(id), 'job ' + id);
-  equal([...kb.faults.values()].map((f) => f.number).sort(), [1, 2, 3, 4, 5]);
-  equal([...kb.jobs.values()].map((j) => j.number).sort(), [1, 2, 3]);
+  const faultNumbers = [...kb.faults.values()].map((f) => f.number);
+  const jobNumbers = [...kb.jobs.values()].map((j) => j.number);
+  for (const n of [1, 2, 3, 4, 5]) ok(faultNumbers.includes(n), 'fault number ' + n);
+  for (const n of [1, 2, 3]) ok(jobNumbers.includes(n), 'job number ' + n);
+  equal(new Set(faultNumbers).size, faultNumbers.length, 'fault numbers repeat');
+  equal(new Set(jobNumbers).size, jobNumbers.length, 'job numbers repeat');
 });
 
 test('every fault and job in the batch is marked as needing review', () => {
@@ -852,6 +856,168 @@ test('each drawing named by a step is loaded and has a pin for every label', () 
   }
   ok(seen >= 8, 'steps with drawings: ' + seen);
   for (const id of ['oil-change', 'front-hub']) ok(kb.diagrams.has(id), id);
+});
+
+/* ---------- stage 6, clutch batch: fault 17 and jobs 8, 9 and 10 ---------- */
+
+const CLUTCH = (cause) => 'clutch/' + cause;
+const bandOf = (result, cause) => (result.causes.find((c) => c.key === CLUTCH(cause)) || {}).band;
+
+test('the clutch batch is loaded: fault 17 and jobs 8, 9 and 10', () => {
+  equal(kb.faults.get('clutch').number, 17);
+  equal(kb.jobs.get('clutch-bleed').number, 8);
+  equal(kb.jobs.get('clutch-slave').number, 9);
+  equal(kb.jobs.get('clutch-master').number, 10);
+  for (const id of ['clutch-hydraulics', 'clutch-pedal-box']) ok(kb.diagrams.has(id), id);
+});
+
+test('the clutch fault separates bleed, slave cylinder, master cylinder and mechanical causes, and links the three jobs', () => {
+  const causes = new Map(kb.faults.get('clutch').causes.map((c) => [c.id, c]));
+  equal(causes.get('low-fluid-air').job, 'clutch-bleed');
+  equal(causes.get('slave-leak').job, 'clutch-slave');
+  equal(causes.get('master-leak-external').job, 'clutch-master');
+  equal(causes.get('master-internal').job, 'clutch-master');
+  for (const id of ['fork-failed', 'release-bearing', 'clutch-worn-or-oiled']) ok(causes.get(id).workshop.garageOnly, id + ' is a garage job');
+});
+
+test('every clutch cause test says where to look for fluid, what the pedal feels like and what the slave push rod does', () => {
+  for (const cause of kb.faults.get('clutch').causes) {
+    const text = cause.quickTest.steps.map((s) => (typeof s === 'string' ? s : s.text)).join(' ');
+    ok(/Where to look for fluid/.test(text), cause.id + ': where to look for fluid');
+    ok(/Pedal feel/.test(text), cause.id + ': pedal feel');
+    ok(/Slave push rod/.test(text), cause.id + ': slave push rod');
+  }
+});
+
+test('fluid on the clutch pedal puts the master cylinder first', () => {
+  equal(top({ symptoms: ['clutch-fluid-pedal'] }), CLUTCH('master-leak-external'));
+  equal(top({ symptoms: ['clutch-fluid-pedal', 'clutch-fluid-low', 'clutch-pedal-soft'] }), CLUTCH('master-leak-external'));
+});
+
+test('fluid at the bell housing puts the slave cylinder first, and seeing it confirms it', () => {
+  equal(top({ symptoms: ['clutch-fluid-bell'] }), CLUTCH('slave-leak'));
+  const r = likely({ symptoms: ['clutch-pedal-floor'], answers: { 'fluid-at-bell': 'yes' } });
+  equal(r.causes[0].key, CLUTCH('slave-leak'));
+  ok(r.causes[0].confirmed, 'confirmed');
+});
+
+test('a soft pedal puts low fluid or air first', () => {
+  equal(top({ symptoms: ['clutch-pedal-soft'] }), CLUTCH('low-fluid-air'));
+});
+
+test('a full reservoir with a pedal that sinks when held points to the master cylinder seals', () => {
+  const r = likely({ symptoms: ['clutch-pedal-floor', 'no-gears-running'], answers: { 'clutch-reservoir-low': 'no', 'clutch-creeps-held': 'yes' } });
+  equal(r.causes[0].key, CLUTCH('master-internal'));
+  ok(['possible', 'unlikely'].includes(bandOf(r, 'low-fluid-air')), 'air drops');
+});
+
+test('a pedal that goes solid points to the release fork and raises a stop warning', () => {
+  const r = likely({ symptoms: ['clutch-pedal-solid', 'no-gears-running'] });
+  equal(r.causes[0].key, CLUTCH('fork-failed'));
+  ok(r.stops.some((s) => /solid/.test(s.text)), 'stop warning');
+});
+
+test('the release fork is not called likely for one common clutch symptom', () => {
+  for (const id of ['clutch-pedal-floor', 'gear-crunch', 'no-gears-running', 'clutch-bite-low']) {
+    const r = likely({ symptoms: [id] });
+    ok(bandOf(r, 'fork-failed') !== 'likely', id);
+    equal(r.stops.length, 0, id + ': no stop warning');
+  }
+});
+
+test('clutch slip and clutch noise go to the mechanical causes', () => {
+  equal(top({ symptoms: ['clutch-slip'] }), CLUTCH('clutch-worn-or-oiled'));
+  equal(top({ symptoms: ['clutch-noise'] }), CLUTCH('release-bearing'));
+  equal(top({ symptoms: ['clutch-pedal-stiff'] }), CLUTCH('pedal-setting'));
+});
+
+test('a follow-up question is not asked when its symptom chip is already picked', () => {
+  const withChip = likely({ symptoms: ['clutch-fluid-pedal', 'clutch-pedal-soft'] });
+  ok(withChip.question && withChip.question.id !== 'fluid-on-pedal', 'not asked again');
+  let r = withChip;
+  const answers = {};
+  for (let i = 0; i < 12 && r.question; i += 1) {
+    ok(r.question.id !== 'fluid-on-pedal', 'never asked');
+    answers[r.question.id] = 'unsure';
+    r = likely({ symptoms: ['clutch-fluid-pedal', 'clutch-pedal-soft'], answers });
+  }
+  const without = likely({ symptoms: ['clutch-pedal-floor'], answers: { 'clutch-reservoir-low': 'yes' } });
+  const ids = [];
+  let q = without;
+  const a = { 'clutch-reservoir-low': 'yes' };
+  for (let i = 0; i < 12 && q.question; i += 1) { ids.push(q.question.id); a[q.question.id] = 'unsure'; q = likely({ symptoms: ['clutch-pedal-floor'], answers: a }); }
+  ok(ids.includes('fluid-on-pedal'), 'still asked without the chip: ' + ids.join(', '));
+});
+
+test('a skipIfSymptom that names an unknown symptom is an error', () => {
+  const errors = errorsFor(realFiles().map((f) => {
+    if (f.name !== 'content/faults/clutch.json') return f;
+    const data = clone(f.data);
+    data.questions[0].skipIfSymptom = ['no-such-symptom'];
+    return { name: f.name, data };
+  }));
+  ok(errors.some((e) => /no-such-symptom/.test(e.message)), 'reported');
+});
+
+test('typed clutch descriptions find the right chips', () => {
+  const found = (text) => detectSymptoms(kb, text).map((d) => d.id);
+  ok(found('fluid dripping down the clutch pedal').includes('clutch-fluid-pedal'));
+  ok(found('pedal goes solid half way down').includes('clutch-pedal-solid'));
+  ok(found('fluid dripping from bell housing').includes('clutch-fluid-bell'));
+  ok(found('spongy clutch needs pumping').includes('clutch-pedal-soft'));
+});
+
+test('the failed-hydraulics bush fix is clutchless driving, with risks, a speed and a distance', () => {
+  const causes = new Map(kb.faults.get('clutch').causes.map((c) => [c.id, c]));
+  for (const id of ['master-internal', 'slave-leak', 'hose-pipe', 'fork-failed']) {
+    const bush = causes.get(id).bush;
+    ok(bush.steps.some((s) => /low range/.test(typeof s === 'string' ? s : s.text)), id + ': start in low range');
+    ok(bush.risks.length >= 3 && bush.maxSpeed && bush.maxDistance && bush.lastsFor, id + ': limits');
+  }
+  ok(/spare clutch master cylinder, slave cylinder and flexible hose/.test(kb.faults.get('clutch').vehicleNote), 'carried spares named');
+});
+
+test('each clutch job has the fluid warnings, plugs the pipe, bleeds, checks the pedal and ends with the gear check', () => {
+  for (const id of ['clutch-bleed', 'clutch-slave', 'clutch-master']) {
+    const j = kb.jobs.get(id);
+    ok(j.safety.some((s) => /strips paint/.test(s)), id + ': paint warning');
+    ok(j.safety.some((s) => /Never reuse fluid/.test(s)), id + ': reuse warning');
+    const ids = j.steps.map((s) => s.id);
+    for (const need of ['make-safe', 'check-fluid', 'fit-tube', 'bleed', 'close-up', 'leak-check', 'pedal-check', 'gear-check', 'clean-up']) ok(ids.includes(need), id + ': step ' + need);
+    ok(ids.indexOf('bleed') < ids.indexOf('leak-check') && ids.indexOf('pedal-check') < ids.indexOf('gear-check'), id + ': order');
+    const pedal = j.steps.find((s) => s.id === 'pedal-check').do.join(' ');
+    ok(/\[\[clutch-pedal-free-play\]\]/.test(pedal), id + ': free play figure');
+    const all = j.steps.map((s) => s.do.join(' ')).join(' ');
+    ok(/\[\[clutch-pedal-height\]\]/.test(all), id + ': pedal height figure');
+    ok(/engine running/i.test(j.steps.find((s) => s.id === 'gear-check').title), id + ': gear check');
+  }
+  for (const id of ['clutch-slave', 'clutch-master']) {
+    const step = kb.jobs.get(id).steps.find((s) => s.id === 'disconnect-pipe');
+    ok(/Plug/.test(step.do.join(' ')), id + ': plug the pipe');
+  }
+});
+
+test('the slave cylinder job leaves the push rod in the bell housing and puts the bleed screw uppermost', () => {
+  const j = kb.jobs.get('clutch-slave');
+  ok(/Leave it there/.test(j.steps.find((s) => s.id === 'remove-cylinder').do.join(' ')));
+  ok(/bleed screw uppermost/.test(j.steps.find((s) => s.id === 'fit-cylinder').do.join(' ')));
+});
+
+test('the master cylinder job sets the pedal after bleeding and before the cover goes back', () => {
+  const ids = kb.jobs.get('clutch-master').steps.map((s) => s.id);
+  ok(ids.indexOf('bleed') < ids.indexOf('set-pedal'), 'bleed first');
+  ok(ids.indexOf('set-pedal') < ids.indexOf('close-box'), 'cover after setting');
+  const set = kb.jobs.get('clutch-master').steps.find((s) => s.id === 'set-pedal');
+  ok(set.checkManual, 'flagged');
+  for (const v of ['clutch-pedal-height', 'clutch-pushrod-free-play', 'clutch-pedal-free-play']) ok(set.do.join(' ').includes('[[' + v + ']]'), v);
+});
+
+test('a job step that needs the bleed tube offers a way forward without one', () => {
+  for (const id of ['clutch-bleed', 'clutch-slave', 'clutch-master']) {
+    const step = kb.jobs.get(id).steps.find((s) => s.id === 'fit-tube');
+    ok((step.stuck['missing-tool'] || []).some((b) => b.for === 'bleed-hose'), id);
+  }
+  equal(kb.inventory.get('bleed-hose').carried, false);
 });
 
 /* ---------- report ---------- */

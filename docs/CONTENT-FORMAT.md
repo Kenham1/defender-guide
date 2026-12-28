@@ -128,6 +128,11 @@ cautious checking interval, not as a guaranteed safe distance.
 }
 ```
 
+`skipIfSymptom` is optional: a list of symptom ids. If one of those chips is already picked,
+the question is not asked, because the chip has already answered it. For example
+`"skipIfSymptom": ["clutch-fluid-pedal"]` on the question "Is there fluid on the clutch pedal arm?".
+
+
 Each answer maps cause ids to one of `confirms`, `supports`, `weakens` or `rulesOut`.
 
 ## How causes are ranked

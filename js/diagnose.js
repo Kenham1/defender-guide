@@ -276,6 +276,8 @@ export function rank(kb, session) {
   }
   for (const [faultId, causes] of liveByFault) {
     for (const question of kb.faults.get(faultId).questions) {
+      /* A question that only repeats a chip you have already picked is not asked. */
+      if (!session.answers[question.id] && (question.skipIfSymptom || []).some((id) => symptomIds.includes(id))) continue;
       let impact = 0;
       let strong = false;
       const touched = new Set();

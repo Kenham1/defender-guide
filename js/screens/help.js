@@ -49,7 +49,7 @@ export default {
       <h2>4. Publish a change you made</h2>
       <ol class="steps">
         <li>Edit the file on the laptop.</li>
-        <li>Open <span class="mono">sw.js</span> and change the VERSION number at the top, for example from 0.5.0 to 0.5.1. Without this, phones will not notice the change.</li>
+        <li>Open <span class="mono">sw.js</span> and change the VERSION number at the top, for example from 0.6.0 to 0.6.1. Without this, phones will not notice the change.</li>
         <li>If you added a content file, list it in <span class="mono">content/index.json</span>.</li>
         <li>How to write a fault, a job or a drawing is in <span class="mono">docs/CONTENT-FORMAT.md</span>. After uploading, look at More, Content check: it lists any mistake in plain words.</li>
         <li>Upload the changed files to GitHub the same way as before.</li>

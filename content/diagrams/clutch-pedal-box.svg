@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250">
+  <!-- Simplified side view of the clutch pedal box and master cylinder. Original drawing for this guide. Not to scale. -->
+  <!-- bulkhead and floor -->
+  <path class="d-line" d="M120 14 V240"/>
+  <path class="d-thin" d="M30 240 H120"/>
+  <!-- pedal box -->
+  <rect class="d-body" x="120" y="50" width="80" height="70" rx="3"/>
+  <!-- top cover and its screws -->
+  <rect class="d-hi" x="118" y="42" width="84" height="8" rx="2"/>
+  <path class="d-thin" d="M130 38 V42 M160 38 V42 M190 38 V42"/>
+  <!-- bulkhead bolts -->
+  <rect class="d-thin" x="112" y="56" width="14" height="5"/>
+  <rect class="d-thin" x="112" y="108" width="14" height="5"/>
+  <!-- master cylinder, reservoir, union and pipe -->
+  <rect class="d-body" x="200" y="74" width="62" height="20" rx="3"/>
+  <rect class="d-body" x="216" y="48" width="28" height="26" rx="3"/>
+  <rect class="d-thin" x="220" y="42" width="20" height="6" rx="2"/>
+  <rect class="d-hi" x="262" y="80" width="8" height="8" rx="1"/>
+  <path class="d-line" d="M270 84 H296 V132"/>
+  <!-- pedal pivot, arm and pad -->
+  <path class="d-line" d="M150 66 L140 120 L96 214"/>
+  <circle class="d-hi" cx="150" cy="66" r="5"/>
+  <rect class="d-body" x="78" y="212" width="26" height="8" rx="2"/>
+  <!-- push rod, trunnion and locknuts -->
+  <path class="d-line" d="M132 84 H200"/>
+  <rect class="d-hi" x="141" y="79" width="10" height="10" rx="2"/>
+  <rect class="d-thin" x="134" y="80" width="5" height="8"/>
+  <rect class="d-thin" x="153" y="80" width="5" height="8"/>
+  <!-- pedal stop -->
+  <rect class="d-hi" x="124" y="99" width="17" height="5" rx="1"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M160 33 V42"/>
+  <path class="d-lead" d="M71 52 L145 65"/>
+  <path class="d-lead" d="M71 90 L141 85"/>
+  <path class="d-lead" d="M176 139 V86"/>
+  <path class="d-lead" d="M236 117 L232 96"/>
+  <path class="d-lead" d="M292 64 L270 80"/>
+  <path class="d-lead" d="M71 128 L124 103"/>
+  <path class="d-lead" d="M100 32 L116 55"/>
+  <path class="d-lead" d="M141 195 L114 182"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="160" cy="22" r="11"/><text x="160" y="22">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="60" cy="50" r="11"/><text x="60" y="50">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="60" cy="90" r="11"/><text x="60" y="90">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="176" cy="150" r="11"/><text x="176" y="150">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="236" cy="128" r="11"/><text x="236" y="128">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="300" cy="56" r="11"/><text x="300" y="56">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="60" cy="132" r="11"/><text x="60" y="132">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="94" cy="22" r="11"/><text x="94" y="22">8</text></g>
+  <g class="d-pin" data-pin="9"><circle cx="151" cy="200" r="11"/><text x="151" y="200">9</text></g>
+</svg>

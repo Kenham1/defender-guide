@@ -219,6 +219,7 @@ const QUESTION = {
     id: ID,
     text: TEXT,
     help: TEXT,
+    skipIfSymptom: ID_LIST,                             // not asked if one of these symptom chips is already picked
     yes: EFFECT_MAP,
     no: EFFECT_MAP
   }
