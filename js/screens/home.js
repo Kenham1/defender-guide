@@ -1,6 +1,7 @@
 import * as db from '../db.js';
 import { esc, icon } from '../ui.js';
 import { runChecks, swState, isInstalled, isAppleTouchDevice } from '../offline.js';
+import { getContent } from '../content.js';
 
 const STAGES = [
   'Offline shell: install, offline store, readiness checks',
@@ -11,7 +12,7 @@ const STAGES = [
   'Remaining faults and jobs',
   'Job notes, service log, verified values, backup, job summary'
 ];
-const STAGES_DONE = 1;
+const STAGES_DONE = 2;
 
 function statusCard(result) {
   if (result.offlineReady) {
@@ -45,9 +46,17 @@ function statusCard(result) {
     </section>`;
 }
 
-function notices(ctx, result) {
+function notices(ctx, result, content) {
   const { state } = ctx;
   const items = [];
+  if (content.errors.length) {
+    items.push(`
+      <section class="notice notice-bad">
+        <p class="notice-title">${content.errors.length} content ${content.errors.length === 1 ? 'problem' : 'problems'}</p>
+        <p>A content file has a mistake in it and has been left out. The rest of the guide works.</p>
+        <a class="btn btn-small btn-secondary" href="#/content">See what is wrong</a>
+      </section>`);
+  }
   if (state.dataClearedNotice) {
     items.push(`
       <section class="notice notice-bad">
@@ -91,6 +100,8 @@ export default {
       daysSinceOpened: ctx.state.daysSinceOpened,
       staleAfterDays: ctx.state.staleAfterDays
     });
+    const content = await getContent();
+    const faultCount = content.kb.faults.size;
     const modeLine = ctx.state.mode === 'bush'
       ? 'Bush mode is on: minimum-tool temporary fixes are shown first.'
       : 'Workshop mode is on: the full correct repair is shown first.';
@@ -104,14 +115,14 @@ export default {
         <span>Offline readiness and test</span>${icon('chevron-right', 20)}
       </a>
 
-      ${notices(ctx, result)}
+      ${notices(ctx, result, content)}
 
       <h2>Start</h2>
       <div class="tiles">
         <a class="tile" href="#/diagnose">
           <span class="tile-icon">${icon('stethoscope', 28)}</span>
           <span class="tile-title">Diagnose a fault</span>
-          <span class="tile-note">Not built yet · stage 2</span>
+          <span class="tile-note">${faultCount} of 20 faults loaded</span>
         </a>
         <a class="tile" href="#/jobs">
           <span class="tile-icon">${icon('wrench', 28)}</span>

@@ -13,6 +13,10 @@
     5. the manifest icons exist
     6. no app file loads anything from another website at run time
     7. no path starts with "/" (that breaks on GitHub Pages sub-folders)
+    8. every content file passes its schema, and every cross-reference
+       (symptom ids, tool and part ids, [[figure]] ids, question targets) exists
+    9. no figure is stored in a content file: every "value" in values.json is empty
+   10. the fault template in docs/ is still valid
 
   Exit code 0 means everything passed.
 */
@@ -20,6 +24,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, dirname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildKnowledgeBase } from '../js/kb.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const results = [];
@@ -27,7 +32,7 @@ const pass = (name, detail = '') => results.push({ ok: true, name, detail });
 const fail = (name, detail = '') => results.push({ ok: false, name, detail });
 
 /* Files that are part of the folder but are not needed by the running app. */
-const NOT_SHIPPED = [/^tools\//, /^README\.md$/, /^LICENSE/, /^\.git/, /^\.nojekyll$/, /^\.DS_Store$/, /\/\.DS_Store$/];
+const NOT_SHIPPED = [/^tools\//, /^docs\//, /^package\.json$/, /^README\.md$/, /^LICENSE/, /^\.git/, /^\.nojekyll$/, /^\.DS_Store$/, /\/\.DS_Store$/];
 
 function walk(dir) {
   const out = [];
@@ -130,10 +135,42 @@ else pass('No run-time loading from other websites');
 if (absoluteHits.length) fail('No paths starting with "/"', absoluteHits.join(', '));
 else pass('No paths starting with "/"');
 
+// 8, 9 and 10. content schema and cross-references
+function readContent(name) {
+  try { return { name, data: JSON.parse(readFileSync(join(root, name), 'utf8')) }; }
+  catch (e) { return { name, error: existsSync(join(root, name)) ? 'this is not valid JSON: ' + e.message : 'the file is missing' }; }
+}
+const contentNotes = [];
+try {
+  const { kb, problems } = buildKnowledgeBase(contentFiles.map(readContent));
+  const errors = problems.filter((p) => p.level === 'error');
+  contentNotes.push(...problems.filter((p) => p.level === 'warning'));
+  if (errors.length) fail('Content passes schema and cross-reference checks', errors.map((p) => `${p.file}: ${p.message}`).join(' | '));
+  else pass('Content passes schema and cross-reference checks', `${kb.faults.size} faults, ${kb.symptoms.size} symptoms, ${kb.values.size} figures, ${kb.inventory.size} inventory items`);
+
+  const filled = [...kb.values.values()].filter((v) => v.value !== null && v.value !== undefined);
+  if (filled.length) fail('No figures stored in content files', 'these must be null in content/values.json: ' + filled.map((v) => v.id).join(', '));
+  else pass('No figures stored in content files', `${kb.values.size} figures, all UNVERIFIED until typed into the app`);
+
+  const templatePath = 'docs/fault-template.json';
+  if (existsSync(join(root, templatePath))) {
+    const withTemplate = buildKnowledgeBase([...contentFiles.map(readContent), readContent(templatePath)]);
+    const templateErrors = withTemplate.problems.filter((p) => p.level === 'error' && p.file === templatePath);
+    if (templateErrors.length) fail('Fault template is valid', templateErrors.map((p) => p.message).join(' | '));
+    else pass('Fault template is valid');
+  }
+} catch (e) {
+  fail('Content passes schema and cross-reference checks', e.message);
+}
+
 // report
 console.log(`\nDefender field guide check, version ${version ?? 'unknown'}\n`);
 for (const r of results) {
   console.log(`${r.ok ? 'PASS' : 'FAIL'}  ${r.name}${r.detail ? '  (' + r.detail + ')' : ''}`);
+}
+if (contentNotes.length) {
+  console.log(`\n${contentNotes.length} content notes (these do not stop the guide working):`);
+  for (const note of contentNotes) console.log(`NOTE  ${note.file}: ${note.message}`);
 }
 const failed = results.filter((r) => !r.ok).length;
 console.log(`\n${results.length - failed} passed, ${failed} failed\n`);

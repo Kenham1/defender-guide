@@ -1,6 +1,12 @@
 {
   "_readme": "Every content file must be listed here, or it will not be stored for offline use. After adding a file, change VERSION at the top of sw.js.",
   "files": [
-    "content/vehicle.json"
+    "content/vehicle.json",
+    "content/symptoms.json",
+    "content/values.json",
+    "content/inventory.json",
+    "content/status.json",
+    "content/faults/air-in-fuel.json",
+    "content/faults/lift-pump.json"
   ]
 }

@@ -1,0 +1,462 @@
+{
+  "schema": "fault/1",
+  "id": "lift-pump",
+  "number": 5,
+  "title": "Failing lift pump",
+  "system": "fuel",
+  "summary": "The lift pump is a small mechanical pump on the side of the engine block, worked by the camshaft. It pulls fuel from the tank and feeds the filter and injection pump. When it wears, the engine runs short of fuel at high revs and on long climbs. When its diaphragm splits, diesel can leak into the engine oil.",
+  "vehicleNote": "A spare lift pump and two gaskets are on your spares list, so the proper repair can be done in the field.",
+  "keywords": [
+    "lift pump",
+    "fuel lift pump",
+    "fuel pump",
+    "primer lever",
+    "hand primer"
+  ],
+  "safety": [
+    "Diesel on a hot exhaust or turbo can catch fire. Let the engine cool, mop up spills, and keep a fire extinguisher within reach.",
+    "Diesel irritates skin and eyes. Wear gloves and eye protection when opening fuel lines.",
+    "If the oil level is well above the maximum mark, do not start the engine. A diesel can run away on its own sump oil.",
+    "Work on a cold engine: the lift pump sits close to hot parts."
+  ],
+  "causes": [
+    {
+      "id": "pump-worn",
+      "title": "Lift pump worn: low fuel delivery",
+      "commonness": "common",
+      "fits": {
+        "power-loss-top": "hallmark",
+        "cuts-out": "often",
+        "surging": "sometimes",
+        "starts-then-dies": "sometimes",
+        "hard-start-cold": "sometimes",
+        "cranks-no-start": "sometimes",
+        "power-loss-general": "sometimes"
+      },
+      "keywords": [
+        "lift pump weak",
+        "runs out of fuel uphill",
+        "fades on long hills",
+        "primer lever no resistance"
+      ],
+      "why": "A worn diaphragm or tired valves still move enough fuel for idling and gentle driving, but not enough when the engine is working hard. Power fades at high revs or on a long climb, often with no smoke, and comes back when you ease off.",
+      "quickTest": {
+        "steps": [
+          "Open the bleed screw on the fuel filter head one turn and hold a rag under it.",
+          "Work the hand lever under the lift pump through full strokes. If it feels dead with no resistance, turn the engine a little on the starter and try again.",
+          "Close the bleed screw while fuel is still flowing."
+        ],
+        "pass": "A strong spurt of fuel with every stroke, and the lever has a firm, springy feel.",
+        "fail": "A weak dribble or nothing, although the tank has fuel and the filter is not blocked.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 10,
+        "tools": [
+          "spanner-set",
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Lets the engine run with a dead lift pump by letting the injection pump draw fuel for itself. Only needed if the spare lift pump is not available.",
+        "steps": [
+          "If the spare lift pump is on board, fit it instead of doing this: see Workshop repair. That is the full fix and needs only the tools you carry.",
+          "Disconnect the fuel pipe that comes from the tank at the lift pump inlet, and the pipe that goes from the lift pump outlet to the filter.",
+          "Join the tank pipe straight to the filter pipe with a short length of fuel hose and two clips, so the lift pump is bypassed. Your list shows no spare fuel hose on board, so this needs hose from elsewhere.",
+          "Plug the open ports of the old lift pump so dirt cannot get in. Leave the pump bolted to the engine so the hole in the block stays sealed.",
+          "Bleed at the filter head. With no lift pump to help, fill the new joint and the filter with clean diesel first, then crank in short bursts until it starts.",
+          {
+            "text": "This bypass is common field practice, not a procedure from the workshop manual.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "Days to weeks of gentle driving. Fit a lift pump as soon as one is available.",
+        "risks": [
+          "Less fuel is available at high revs, so full power will not return.",
+          "Any small air leak now matters more, and bleeding is harder.",
+          "If the old pump's diaphragm is split, bypassing the fuel side stops diesel reaching the sump, but check the oil level before driving."
+        ],
+        "maxSpeed": "Keep to light throttle and moderate speed, about 80 km/h (50 mph) or less. Guidance only.",
+        "maxDistance": "No fixed limit can be given. Re-check after the first 20 to 30 km, then about every 100 km. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 3,
+        "minutes": 45,
+        "tools": [
+          "spanner-set",
+          "screwdriver-set",
+          "blue-roll"
+        ],
+        "parts": [
+          "fuel-hose-spare",
+          "hose-clips"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit the spare lift pump with a new gasket, then bleed the system.",
+        "steps": [
+          "Clean around the pump and its pipe unions so no dirt gets in.",
+          "Undo the inlet and outlet pipe unions and move the pipes aside. Catch the fuel in a rag.",
+          "Undo the pump fixings and lift the pump away from the block. Remove the old gasket and clean both faces.",
+          "Turn the engine a little, if needed, so the cam is not pushing against the new pump's arm as you fit it.",
+          {
+            "text": "Fit the new pump with a new gasket. Make sure its arm sits on the correct side of the cam. Tighten the fixings evenly to [[lift-pump-fixing-torque]].",
+            "checkManual": true
+          },
+          "Refit the pipes, bleed at the filter head with the hand lever, start the engine and check for leaks."
+        ],
+        "parts": [
+          "lift-pump",
+          "lift-pump-gasket"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench",
+          "blue-roll"
+        ],
+        "garage": "Power fades at high revs and the lift pump delivers little fuel on the hand lever. Please fit a new lift pump and gasket and bleed the system.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "checkManual": true
+    },
+    {
+      "id": "diaphragm-split",
+      "title": "Lift pump diaphragm split: diesel leaking into the engine oil",
+      "commonness": "occasional",
+      "fits": {
+        "oil-level-rising": "hallmark",
+        "high-fuel": "often",
+        "power-loss-top": "sometimes",
+        "fuel-leak": "sometimes"
+      },
+      "keywords": [
+        "diesel in oil",
+        "oil level rising",
+        "fuel in sump",
+        "oil smells of diesel",
+        "making oil"
+      ],
+      "why": "The lift pump is bolted to the block, and only its diaphragm separates the fuel from the engine oil. When the diaphragm splits, diesel runs into the sump. The oil level rises instead of falling, and the oil thins and smells of fuel.",
+      "stop": "Do not run the engine if the oil is well over the maximum mark. Thinned oil wears the bearings quickly, and a badly overfilled diesel can run away on its own oil.",
+      "quickTest": {
+        "steps": [
+          "On level ground with the engine stopped for a few minutes, wipe the dipstick, dip again and read it.",
+          "Smell the oil on the dipstick and rub it between finger and thumb."
+        ],
+        "pass": "The level is between the marks and the oil smells and feels like oil.",
+        "fail": "The level is above maximum or higher than last time, or the oil smells of diesel and feels thin.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "tools": [
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Stops more diesel reaching the oil, so the vehicle can be moved carefully to where the oil can be changed.",
+        "steps": [
+          "Fit the spare lift pump and gasket. This stops the leak at its source.",
+          "If the oil level is above the maximum mark, drain oil from the sump plug into a clean container until the level is back between the marks.",
+          "Drive gently to the nearest place where engine oil can be bought, then change the oil and filter before any further travel."
+        ],
+        "lastsFor": "Only as far as the nearest oil. The thinned oil must be changed.",
+        "risks": [
+          "Oil thinned with diesel protects the bearings and the turbo poorly. Hard use on thinned oil can wreck the engine.",
+          "Only a top-up amount of engine oil is carried, not enough for a change."
+        ],
+        "maxSpeed": "Low revs and light throttle only, about 60 km/h (40 mph) or less. Guidance only.",
+        "maxDistance": "As short as possible: only to the nearest place that sells engine oil. Check the dipstick before setting off and again after the first 20 to 30 km. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 3,
+        "minutes": 60,
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "blue-roll"
+        ],
+        "parts": [
+          "lift-pump",
+          "lift-pump-gasket"
+        ],
+        "also": [
+          "A clean container for drained oil"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit a new lift pump and gasket, then change the engine oil and filter. The oil capacity is [[engine-oil-capacity]]. The Zeus timing gear housing shares the engine oil, so fill to the dipstick rather than by volume.",
+        "parts": [
+          "lift-pump",
+          "lift-pump-gasket",
+          "oil-filter",
+          "engine-oil-full"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "garage": "The oil level is rising and smells of diesel. The lift pump diaphragm has probably split. Please fit a new lift pump and change the engine oil and filter.",
+        "difficulty": 2,
+        "minutes": 90
+      },
+      "job": "engine-oil"
+    },
+    {
+      "id": "pump-external-leak",
+      "title": "Lift pump leaking on the outside",
+      "commonness": "occasional",
+      "fits": {
+        "fuel-leak": "often",
+        "oil-leak-top": "sometimes",
+        "bubbles-in-fuel": "sometimes"
+      },
+      "keywords": [
+        "lift pump leaking",
+        "diesel on side of block",
+        "oil leak at lift pump",
+        "wet lift pump"
+      ],
+      "why": "The pump can weep diesel from its body or unions, or engine oil from the gasket where it bolts to the block. A weep on the inlet side can also let air in.",
+      "quickTest": {
+        "steps": [
+          "Wipe the pump and the block around it clean and dry.",
+          "Run the engine for a few minutes, stop it, and look and feel for fresh wetness."
+        ],
+        "pass": "The pump and the joint to the block stay dry.",
+        "fail": "Fresh diesel on the pump body or unions, or fresh oil at the joint to the block.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "blue-roll",
+          "brake-cleaner"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops or slows the leak.",
+        "steps": [
+          "Snug up the pipe unions and the pump fixings. Do not force them.",
+          "If oil still weeps at the block joint, remove the pump and refit it with one of the spare gaskets.",
+          "If the pump body itself leaks diesel, fit the spare pump."
+        ],
+        "lastsFor": "A new gasket or the spare pump is a permanent repair.",
+        "risks": [
+          "Diesel on a hot exhaust or turbo can catch fire. Let the engine cool, mop up spills, and keep a fire extinguisher within reach.",
+          "Over-tightening can strip the threads in the block."
+        ],
+        "maxSpeed": "No limit once dry.",
+        "maxDistance": "No fixed limit can be given. Re-check after the first 20 to 30 km, then about every 100 km. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 40,
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "blue-roll"
+        ],
+        "parts": [
+          "lift-pump-gasket",
+          "lift-pump"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the gasket, or the pump if its body leaks. Tighten the fixings to [[lift-pump-fixing-torque]].",
+        "parts": [
+          "lift-pump-gasket",
+          "lift-pump"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "garage": "The lift pump is leaking externally. Please renew the gasket or the pump.",
+        "difficulty": 2,
+        "minutes": 45
+      }
+    },
+    {
+      "id": "filter-not-pump",
+      "title": "Blocked fuel filter, not the pump",
+      "commonness": "common",
+      "fits": {
+        "power-loss-top": "often",
+        "power-loss-general": "often",
+        "cuts-out": "sometimes",
+        "surging": "sometimes"
+      },
+      "keywords": [
+        "blocked filter",
+        "dirty fuel"
+      ],
+      "why": "A clogged filter starves the engine at high revs in exactly the same way as a weak lift pump. It is cheaper and quicker to check, so rule it out first.",
+      "quickTest": {
+        "steps": [
+          "Drain a little fuel from the tap at the bottom of the filter into a clear jar and look for water or dirt.",
+          "If in doubt, fit a spare filter and see whether the power comes back."
+        ],
+        "pass": "Clean fuel, and a new filter makes no difference.",
+        "fail": "Water or dirt in the jar, or power returns with a new filter.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "blue-roll"
+        ],
+        "also": [
+          "A clean clear jar or cut-down bottle"
+        ]
+      },
+      "fieldFix": "yes",
+      "noSafeBush": "No bush fix is needed: the spare filter is the repair. See Hard starting and air in the fuel system.",
+      "workshop": {
+        "summary": "Renew the fuel filter and bleed.",
+        "parts": [
+          "fuel-filter"
+        ],
+        "garage": "Please renew the fuel filter and check the tank for water and dirt.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "job": "fuel-filter-bleed",
+      "seeFault": "air-in-fuel"
+    },
+    {
+      "id": "boost-leak-not-fuel",
+      "title": "Boost leak or turbo fault, not fuel",
+      "commonness": "common",
+      "fits": {
+        "power-loss-general": "often",
+        "black-smoke": "hallmark",
+        "whistle": "often",
+        "oil-in-intake": "sometimes",
+        "power-loss-top": "sometimes"
+      },
+      "keywords": [
+        "boost leak",
+        "split intercooler hose",
+        "hose blown off",
+        "turbo not boosting"
+      ],
+      "why": "Low power with black smoke means the fuel is arriving but the air is not. A split or loose hose between the turbo, intercooler and inlet manifold is the usual reason, and it is quick to check before blaming the lift pump.",
+      "quickTest": {
+        "steps": [
+          "With the engine stopped and cool, squeeze and twist each large hose between the turbo, the intercooler and the inlet manifold.",
+          "Look for splits, oily patches where air has been escaping, and loose clips."
+        ],
+        "pass": "Every hose is sound, firmly clipped and dry.",
+        "fail": "A hose is split, soft and oily, or has slipped off its stub.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Seals a split or loose boost hose well enough to restore most of the power.",
+        "steps": [
+          "Clean the oil off the hose and stub with brake cleaner so the hose will grip.",
+          "Push the hose fully home and tighten the clip.",
+          "Bind a split tightly with tape, then put hose clips over each end of the binding to hold it."
+        ],
+        "lastsFor": "A re-seated hose can last indefinitely. A taped split may last hours to days.",
+        "risks": [
+          "A taped hose can blow off again under full boost.",
+          "Running for long with a boost leak makes the engine smoke and run hot."
+        ],
+        "maxSpeed": "Keep to light throttle while a taped hose is fitted. Guidance only.",
+        "maxDistance": "No fixed limit can be given. Re-check after the first 20 to 30 km, then about every 100 km. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "parts": [
+          "hose-clips",
+          "electrical-tape"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the damaged hose and clips. If the hoses are sound, the turbo and its wastegate need checking.",
+        "garage": "Low power with black smoke. Please check the intercooler hoses for leaks and test the boost pressure.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "seeFault": "turbo-boost"
+    }
+  ],
+  "questions": [
+    {
+      "id": "oil-level-high",
+      "text": "Is the engine oil above the maximum mark, or does the dipstick smell of diesel?",
+      "help": "Check on level ground with the engine stopped for a few minutes. Wipe the dipstick, dip again and read it. Smell the oil on the stick: diesel has a sharp fuel smell and makes the oil feel thin.",
+      "yes": {
+        "diaphragm-split": "confirms"
+      },
+      "no": {
+        "diaphragm-split": "rulesOut"
+      }
+    },
+    {
+      "id": "black-smoke-with-power-loss",
+      "text": "When the power drops, is there black smoke from the exhaust?",
+      "help": "Ask a passenger to watch the mirror, or look behind on a climb. Black smoke means fuel is arriving but there is not enough air. No smoke with low power means the engine is short of fuel.",
+      "yes": {
+        "boost-leak-not-fuel": "supports",
+        "pump-worn": "weakens",
+        "filter-not-pump": "weakens"
+      },
+      "no": {
+        "pump-worn": "supports",
+        "filter-not-pump": "supports",
+        "boost-leak-not-fuel": "weakens"
+      }
+    },
+    {
+      "id": "primer-flow",
+      "text": "With the bleed screw on the fuel filter head open, does the hand primer on the lift pump push out a strong, steady flow of fuel?",
+      "help": "Loosen the bleed screw on top of the fuel filter head by about one turn. Work the small lever under the lift pump up and down. If the lever feels dead with no resistance, turn the engine a little on the starter and try again: the pump arm may be resting on the high point of its cam. Catch the fuel in a rag.",
+      "yes": {
+        "pump-worn": "weakens"
+      },
+      "no": {
+        "pump-worn": "supports",
+        "filter-not-pump": "supports"
+      }
+    },
+    {
+      "id": "power-returns-after-easing",
+      "text": "After the power fades, does it come back if you ease off or stop for a minute?",
+      "help": "Easing off lets a weak pump or a partly blocked filter catch up with what the engine needs.",
+      "yes": {
+        "pump-worn": "supports",
+        "filter-not-pump": "supports"
+      },
+      "no": {
+        "pump-worn": "weakens"
+      }
+    },
+    {
+      "id": "filter-recent",
+      "text": "Was the fuel filter changed recently, and has the fuel come from places you trust?",
+      "yes": {
+        "filter-not-pump": "weakens"
+      },
+      "no": {
+        "filter-not-pump": "supports"
+      }
+    }
+  ]
+}

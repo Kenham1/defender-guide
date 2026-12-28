@@ -1,0 +1,2104 @@
+{
+ "schema": "inventory/1",
+ "_readme": "The tools, parts and consumables this vehicle carries. 'carried' is the starting answer to 'what do you actually have with you?'. Part numbers here are copied from the owner's spares list and are NOT verified against the parts catalogue.",
+ "source": "Owner's spreadsheet 'Car Maintenance, tools & spares', with corrections given in December 2026",
+ "items": [
+  {
+   "id": "grease-gun",
+   "name": "Grease gun",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "oil-fill-bottle-tube",
+   "name": "Bottle and tube for filling gearbox and axle oil",
+   "kind": "tool",
+   "carried": false,
+   "note": "for diff oil service - not taking."
+  },
+  {
+   "id": "blow-torch",
+   "name": "Blow torch (cooking type)",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "Cooking blow torch."
+  },
+  {
+   "id": "butane",
+   "name": "Butane for blow torch",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "Only small amount left."
+  },
+  {
+   "id": "bottle-jack",
+   "name": "Bottle jack",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "jack-stands",
+   "name": "Jack stands (axle stands)",
+   "kind": "tool",
+   "carried": true,
+   "qty": 2
+  },
+  {
+   "id": "oil-siphon-tool",
+   "name": "Oil siphoning tool",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "circlip-pliers",
+   "name": "Circlip pliers",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "bucket",
+   "name": "2.5 litre bucket",
+   "kind": "tool",
+   "carried": false,
+   "note": "Not taking."
+  },
+  {
+   "id": "wire-brush-drill",
+   "name": "Wire brush for drill",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "stanley-knife",
+   "name": "Stanley knife",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "blade-scraper",
+   "name": "Stanley blade scraper",
+   "kind": "tool",
+   "carried": true
+  },
+  {
+   "id": "allen-keys",
+   "name": "Allen key set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "punch-set",
+   "name": "Punch tool set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "centre-punch-set",
+   "name": "Centre punch set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "socket-set",
+   "name": "6-point socket set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "socket-12pt-13",
+   "name": "12-point socket, 13 mm",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "socket-12pt-14",
+   "name": "12-point socket, 14 mm",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "hub-nut-socket",
+   "name": "52 mm hub nut socket",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "breaker-bar",
+   "name": "Adjustable length wrench shaft",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "torque-wrench",
+   "name": "Torque wrench",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "angle-gauge",
+   "name": "Torque wrench angle gauge",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "wrench-set",
+   "name": "Wrench set",
+   "kind": "tool",
+   "carried": true
+  },
+  {
+   "id": "fan-spanner",
+   "name": "Narrow fan wrench (viscous fan spanner)",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "adjustable-spanner",
+   "name": "Adjustable spanner, 200 mm",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "hammer",
+   "name": "Hammer, metal",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "Normal Hammer."
+  },
+  {
+   "id": "rubber-mallet",
+   "name": "Rubber mallet",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "pliers-large",
+   "name": "Pliers, large",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "pliers-medium",
+   "name": "Pliers, medium",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "pliers-small",
+   "name": "Pliers, small",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "side-cutters",
+   "name": "Cutters, medium, handheld",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "pry-bar",
+   "name": "Pry bar, small",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "spanner-set",
+   "name": "Spanner set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "screwdriver-set",
+   "name": "Screwdriver set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "3 philips head and 3 flat head."
+  },
+  {
+   "id": "screwdriver-bits-handle",
+   "name": "Screwdriver with changeable heads",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "consider agetting  ratcheting one."
+  },
+  {
+   "id": "screwdriver-bits",
+   "name": "Mixed heads for changeable screwdriver",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "impact-bits",
+   "name": "Impact driver heads, mixed set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "we have some."
+  },
+  {
+   "id": "bolt-extractors",
+   "name": "Bolt extractor set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "small set of main sizes."
+  },
+  {
+   "id": "screw-extractors",
+   "name": "Screw extractor set",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "small set of main sizes."
+  },
+  {
+   "id": "helicoil-set",
+   "name": "Helicoil thread repair set",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "locking-wheel-nut-key",
+   "name": "Locking wheelnut key",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "locking-nut-key-spare-carrier",
+   "name": "Locking wheel nut key, spare wheel carrier",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "ball-joint-separator",
+   "name": "Ball joint separator",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "pulley-puller",
+   "name": "Pulley puller",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "uj-bolt-tool",
+   "name": "UJ bolt tool",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "gearbox-spline-bit",
+   "name": "Spline bit for gearbox oil plugs",
+   "kind": "tool",
+   "carried": false,
+   "note": "For gear box oil change."
+  },
+  {
+   "id": "hand-saw",
+   "name": "Hand saw",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "hand-saw-blades",
+   "name": "Hand saw blades",
+   "kind": "tool",
+   "carried": true
+  },
+  {
+   "id": "metal-file",
+   "name": "Metal file",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "safety-glasses",
+   "name": "Safety glasses",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "face-mask",
+   "name": "Face mask with filter",
+   "kind": "tool",
+   "carried": true,
+   "qty": 2,
+   "note": "2 different types."
+  },
+  {
+   "id": "tape-measure",
+   "name": "Tape measure",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "impact-driver",
+   "name": "DeWalt impact driver",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "drill",
+   "name": "Drill",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "drill-bit-insert",
+   "name": "Drill bit insert",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "drill-batteries",
+   "name": "DeWalt batteries",
+   "kind": "tool",
+   "carried": true,
+   "qty": 3
+  },
+  {
+   "id": "battery-charger-tools",
+   "name": "DeWalt battery charger",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "drill-bits-steel",
+   "name": "Drill bit set for steel",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "drill-bits-timber",
+   "name": "Drill bit set for timber",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "socket-adapter-impact",
+   "name": "Socket adapter for impact driver",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "multitool",
+   "name": "DeWalt multitool",
+   "kind": "tool",
+   "carried": false,
+   "note": "not taking."
+  },
+  {
+   "id": "multitool-cutters",
+   "name": "DeWalt multitool cutters",
+   "kind": "tool",
+   "carried": false,
+   "note": "not taking."
+  },
+  {
+   "id": "soldering-iron",
+   "name": "Soldering iron",
+   "kind": "tool",
+   "carried": false,
+   "note": "not taking."
+  },
+  {
+   "id": "head-gasket",
+   "name": "Head gasket (3 hole)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR5261"
+  },
+  {
+   "id": "gasket-set-bottom",
+   "name": "Gasket set, bottom end, no rear seal",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "STC2801",
+   "note": "pack is opened, not sure if anything is missing."
+  },
+  {
+   "id": "gasket-set-top",
+   "name": "Head gasket kit, top end",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "STC2802"
+  },
+  {
+   "id": "manifold-gasket",
+   "name": "Manifold gasket",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR3785"
+  },
+  {
+   "id": "rocker-cover-gasket",
+   "name": "Rocker cover gasket",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR2409",
+   "note": "1 used."
+  },
+  {
+   "id": "heater-hose",
+   "name": "Heater water hose",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BTR9617",
+   "note": "Not nsure if we still have or need this. Owned but not packed, per the list."
+  },
+  {
+   "id": "expansion-bleed-hose",
+   "name": "Expansion tank bleed hose",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "PCH117840",
+   "note": "The list says packed but not got. Check."
+  },
+  {
+   "id": "thermostat-housing-gasket",
+   "name": "Thermostat housing gasket",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR3490"
+  },
+  {
+   "id": "lt230-seal-kit",
+   "name": "LT230 transfer box gasket and seal kit",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "RTC3890G (RTC389EAC)"
+  },
+  {
+   "id": "r380-seal-kit",
+   "name": "R380 gearbox gasket and seal kit",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "GGKR380"
+  },
+  {
+   "id": "transfer-sump-gasket",
+   "name": "Transfer box sump gasket",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR1830 / FRC5416"
+  },
+  {
+   "id": "oil-cooler-o-ring",
+   "name": "Oil cooler O-ring",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ESR1594L"
+  },
+  {
+   "id": "selector-nylon-cup",
+   "name": "Gear selector nylon cup (gear yoke)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "FRC5859"
+  },
+  {
+   "id": "p-gasket",
+   "name": "Water pump P-gasket, metal",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "PET100790G",
+   "note": "both are a bit bent."
+  },
+  {
+   "id": "stub-axle-gasket",
+   "name": "Stub axle gasket",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "FTC3650"
+  },
+  {
+   "id": "stub-axle-gasket-6-hole",
+   "name": "Stub axle gasket, 6 holes, larger",
+   "kind": "part",
+   "carried": true,
+   "qty": 3,
+   "partNumber": "571751"
+  },
+  {
+   "id": "gasket-5-hole",
+   "name": "Gasket, 5 holes, smaller",
+   "kind": "part",
+   "carried": true,
+   "qty": 4
+  },
+  {
+   "id": "drive-flange-gasket",
+   "name": "Drive flange gasket",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR3101"
+  },
+  {
+   "id": "water-pump",
+   "name": "Water pump",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "STC1086 / PEB500090"
+  },
+  {
+   "id": "water-pump-gasket",
+   "name": "Water pump gasket",
+   "kind": "part",
+   "carried": true,
+   "qty": 2
+  },
+  {
+   "id": "thermostat",
+   "name": "Thermostat",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "ERR3291",
+   "note": "1 normal used spare, 1 used with holes drilled (ERR3291W seems to be 77/78 thermostat)."
+  },
+  {
+   "id": "temp-sensor-green",
+   "name": "Temperature sensor, green",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "AMR1425",
+   "note": "Not required, think this if for discovery."
+  },
+  {
+   "id": "temp-sensor",
+   "name": "Temperature sensor",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR2081"
+  },
+  {
+   "id": "temp-sensor-black",
+   "name": "Temperature sensor, black",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "AMR3321"
+  },
+  {
+   "id": "coolant-cap",
+   "name": "Coolant reservoir cap",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "NTC7161",
+   "note": "1 new and 1 used."
+  },
+  {
+   "id": "vacuum-pump",
+   "name": "Vacuum pump (brakes)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR3539"
+  },
+  {
+   "id": "turbo-gasket",
+   "name": "Turbocharger gasket",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "PNT100030"
+  },
+  {
+   "id": "a-frame-ball-joint",
+   "name": "A-frame ball joint",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ANR1799A - TC584 - Delphi"
+  },
+  {
+   "id": "uj-rtc3291",
+   "name": "Universal joint GKN (alternative)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "RTC3291GKN - RTC3458",
+   "note": "not bringing - as per TVC100010GKN."
+  },
+  {
+   "id": "uj-75",
+   "name": "Universal joint, 75 mm x 27 mm",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "TVC100010GKN",
+   "note": "Think is is correct one: 75mm x 27mm."
+  },
+  {
+   "id": "uj-82",
+   "name": "Universal joint for larger yokes, 82 mm x 27 mm",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "RTC3346GKN",
+   "note": "For larger yokes: 82mm x 27mm."
+  },
+  {
+   "id": "propshaft-bolts",
+   "name": "Propshaft bolts and nuts",
+   "kind": "part",
+   "carried": true,
+   "qty": 16,
+   "partNumber": "DA1123",
+   "note": "bringing extra nuts (imperial red) - extra 4 bolts at home."
+  },
+  {
+   "id": "uj-wide-td5",
+   "name": "Universal joint, front/wide (Td5 type)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "STC4807G",
+   "note": "These are wider for TD5, dont think needed."
+  },
+  {
+   "id": "wheel-bearing-stc4382",
+   "name": "Wheel bearing (alternative)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "STC4382G",
+   "note": "not bringing - See RTC3429G (STC4382G is same but more expensive)."
+  },
+  {
+   "id": "wheel-bearing",
+   "name": "Wheel bearing",
+   "kind": "part",
+   "carried": true,
+   "qty": 8,
+   "partNumber": "RTC3429G",
+   "note": "full new set and 4 for doing front wheels soon."
+  },
+  {
+   "id": "hub-lock-nut-lipped",
+   "name": "Hub lock nut, threaded with lip",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "RFD100000",
+   "note": "Threaded ones with lip on one side - might be for Puma, not sure needed - also got 6 more at home."
+  },
+  {
+   "id": "hub-nut-black",
+   "name": "Wheel hub nut, black",
+   "kind": "part",
+   "carried": true,
+   "qty": 8
+  },
+  {
+   "id": "hub-key-washer-thick",
+   "name": "Hub key washer, thick",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "FTC5241",
+   "note": "not sure if needed, maybe just for Puma - extra 2no at home."
+  },
+  {
+   "id": "lock-tab-washer",
+   "name": "Lock tab washer, thin re-usable",
+   "kind": "part",
+   "carried": true,
+   "qty": 8,
+   "partNumber": "FTC3179"
+  },
+  {
+   "id": "stub-axle-oil-seal",
+   "name": "Stub axle oil seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR0646 / RTC3511",
+   "note": "We dont need this. This is for wheel bearings greases with oil."
+  },
+  {
+   "id": "inner-stub-seal",
+   "name": "Inner axle stub seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "FTC5268",
+   "note": "dont thik we need this for our axle type."
+  },
+  {
+   "id": "hub-seal",
+   "name": "Hub oil seal",
+   "kind": "part",
+   "carried": true,
+   "qty": 6,
+   "partNumber": "FTC4785G",
+   "note": "full new set and 2 for replacing front wheels soon."
+  },
+  {
+   "id": "pinion-spacer",
+   "name": "Pinion bearing spacer, diff",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR1991 / 539745"
+  },
+  {
+   "id": "brake-pads-front",
+   "name": "Brake pad set, front (used)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "SFP000260AP / L",
+   "note": "only used set as spare."
+  },
+  {
+   "id": "brake-pads-rear",
+   "name": "Brake pad set, rear (used)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "SFP000280AP / G",
+   "note": "only used set as spare."
+  },
+  {
+   "id": "brake-pad-pins",
+   "name": "Brake pad fitting pins",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "SFP000280BMK"
+  },
+  {
+   "id": "servo-non-return-valve",
+   "name": "Brake servo non-return valve",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "STC493"
+  },
+  {
+   "id": "wiper-blades",
+   "name": "Wiper Blades",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "RTC6856 / LR154774F.G",
+   "note": "Owned but not packed, per the list."
+  },
+  {
+   "id": "lift-pump",
+   "name": "Fuel lift pump",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR5057 / HFP502A"
+  },
+  {
+   "id": "lift-pump-gasket",
+   "name": "Fuel lift pump gasket",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "ERR2028G"
+  },
+  {
+   "id": "stop-solenoid-rtc6703",
+   "name": "Injection pump solenoid (thought to be the wrong type)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "RTC6703",
+   "note": "dont think this is correct."
+  },
+  {
+   "id": "stop-solenoid",
+   "name": "Injection pump stop solenoid",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "RTC6702"
+  },
+  {
+   "id": "head-bolts-used",
+   "name": "Head bolts (4 used)",
+   "kind": "part",
+   "carried": true,
+   "qty": 4,
+   "note": "4 used bolts."
+  },
+  {
+   "id": "injector-studs",
+   "name": "Head injector studs",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR1019"
+  },
+  {
+   "id": "clutch-master",
+   "name": "Clutch master cylinder",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "STC500100"
+  },
+  {
+   "id": "clutch-slave",
+   "name": "Clutch slave cylinder",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "FTC5202"
+  },
+  {
+   "id": "track-rod-end-rh",
+   "name": "Track rod end, right hand",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "RTC5869/TRE80R",
+   "note": "with grease nipple."
+  },
+  {
+   "id": "track-rod-end-lh",
+   "name": "Track rod end, left hand",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "RTC5870/TRE80L",
+   "note": "with grease nipple."
+  },
+  {
+   "id": "ball-joint-kit",
+   "name": "Ball joint repair kit",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "RBG000010G"
+  },
+  {
+   "id": "track-rod-boots",
+   "name": "Track rod end boots",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "bonnet-buffer",
+   "name": "Buffer Bonnet",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "391287",
+   "note": "not sure if we have this."
+  },
+  {
+   "id": "bonnet-hinge-bush",
+   "name": "Bonnet Hinge Bush",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "LCZ1001 / 346849"
+  },
+  {
+   "id": "bonnet-bushes-misc",
+   "name": "Bonnet bushes, mixed",
+   "kind": "part",
+   "carried": true,
+   "note": "various old parts."
+  },
+  {
+   "id": "valve-stem-caps",
+   "name": "Valve stem caps (lash caps)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "BP4029 / LJC100270",
+   "note": "Assorted Brand (VW?)."
+  },
+  {
+   "id": "shock-bush",
+   "name": "Bush shock absorber mounting",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "RNF100090L / MRP 2420"
+  },
+  {
+   "id": "shock-bush-donut",
+   "name": "Shock absorber mounting bush (donut)",
+   "kind": "part",
+   "carried": true,
+   "qty": 4,
+   "partNumber": "BR0695/552818/552818PY"
+  },
+  {
+   "id": "shock-bush-top-rear",
+   "name": "Shock absorber top rear bush",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "552819"
+  },
+  {
+   "id": "shock-bush-top-rear-b",
+   "name": "Shock absorber top rear bush (second type)",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "BR1754/NRC5593/NRC5593PY"
+  },
+  {
+   "id": "shock-washer",
+   "name": "Shock absorber washer",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "RYF500200/BR1441"
+  },
+  {
+   "id": "shock-washer-plain",
+   "name": "Shock absorber plain washer",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "243022/BR1082"
+  },
+  {
+   "id": "shock-washer-b",
+   "name": "Shock absorber washer (second type)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "RYF500240/BR1440"
+  },
+  {
+   "id": "nut-half-unf",
+   "name": "Nut, 1/2 UNF",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "NY608042/BR1180"
+  },
+  {
+   "id": "nut-7-16-unf",
+   "name": "Nut, 7/16 UNF",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "NY607041L/BR1179"
+  },
+  {
+   "id": "brake-hose-nut",
+   "name": "Brake hose retaining nut",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "CRC1487"
+  },
+  {
+   "id": "oil-pressure-switch",
+   "name": "Oil pressure switch",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR3602R/PRC6387R"
+  },
+  {
+   "id": "circlips",
+   "name": "Circlips",
+   "kind": "part",
+   "carried": true,
+   "qty": 14
+  },
+  {
+   "id": "hub-lock-nut-thin",
+   "name": "Wheel bearing lock nut, black thinner type",
+   "kind": "part",
+   "carried": true,
+   "qty": 12,
+   "partNumber": "FRC8700/BR0606",
+   "note": "extra 2 at home."
+  },
+  {
+   "id": "hub-lock-nut-thick",
+   "name": "Wheel bearing lock nut, grey thicker type",
+   "kind": "part",
+   "carried": true,
+   "qty": 2
+  },
+  {
+   "id": "tensioner-bearing",
+   "name": "Auxiliary belt tensioner bearing",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "6203-2RSJ"
+  },
+  {
+   "id": "drive-flange",
+   "name": "Drive Flange",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "FTC859R"
+  },
+  {
+   "id": "steering-damper-bush",
+   "name": "Steering damper bush",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "568858"
+  },
+  {
+   "id": "clutch-hose",
+   "name": "Clutch flexible hose",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "NTC9055"
+  },
+  {
+   "id": "clutch-pipe",
+   "name": "Clutch pipe",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "brake-hose",
+   "name": "Brake hose",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "SHB101370"
+  },
+  {
+   "id": "brake-flexi-pipe",
+   "name": "Brake flexible pipe",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "split-pins",
+   "name": "Split pins",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "UYT500030"
+  },
+  {
+   "id": "swivel-seal-kit",
+   "name": "Swivel housing seal kit",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BK015S"
+  },
+  {
+   "id": "swivel-pin-lower",
+   "name": "Swivel pin, lower",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "1: FRC2894/BR3636"
+  },
+  {
+   "id": "swivel-bearing",
+   "name": "Swivel pin housing bearing",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "2: 606666R/BR3185R"
+  },
+  {
+   "id": "swivel-pin-upper",
+   "name": "Swivel pin, upper",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "3: FTC2882R"
+  },
+  {
+   "id": "driveshaft-seal",
+   "name": "Drive shaft seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "4: FTC3276"
+  },
+  {
+   "id": "swivel-seal",
+   "name": "Swivel housing seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "5: LR059968/BR0070"
+  },
+  {
+   "id": "swivel-seal-retainer",
+   "name": "Swivel housing seal retainer",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "6: RRY500180 / 571755"
+  },
+  {
+   "id": "shims",
+   "name": "Shims",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "brake-hose-front",
+   "name": "Brake hose, front",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "radiator-plug-plastic",
+   "name": "Plastic radiator/thermostat plug",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "radiator-plug-brass",
+   "name": "Brass radiator/thermostat plug",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR4686B"
+  },
+  {
+   "id": "radiator-plug-o-ring",
+   "name": "Radiator filler plug O-ring",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "ERR4685"
+  },
+  {
+   "id": "hub-dust-cap",
+   "name": "Hub dust cap",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "FTC943R"
+  },
+  {
+   "id": "valve-stem-cap-oem",
+   "name": "Valve stem cap (Land Rover type)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR1158/LJC100270"
+  },
+  {
+   "id": "oil-cooler-thermostat",
+   "name": "Oil cooler thermostat",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERC5923"
+  },
+  {
+   "id": "rocker-shaft-spring",
+   "name": "Rocker shaft spring",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR2405"
+  },
+  {
+   "id": "rocker-shaft-plug",
+   "name": "Rocker shaft end plug",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR3457"
+  },
+  {
+   "id": "rocker-shaft-studs",
+   "name": "Rocker shaft studs",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR4687"
+  },
+  {
+   "id": "tappet-nut",
+   "name": "Rocker nut (tappet adjuster)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR560"
+  },
+  {
+   "id": "rocker-shaft-spacer",
+   "name": "Rocker shaft spacer",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR2732"
+  },
+  {
+   "id": "push-rod",
+   "name": "Push rod",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR2176/546799"
+  },
+  {
+   "id": "rocker-shaft-clamp",
+   "name": "Rocker Shaft Clamp",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR3779"
+  },
+  {
+   "id": "rockers",
+   "name": "Rockers",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "stub-axle-bearing",
+   "name": "Stub axle housing bearing",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "FTC861R"
+  },
+  {
+   "id": "oil-temp-switch",
+   "name": "Oil temperature switch",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "PRC3505"
+  },
+  {
+   "id": "caliper-bolt",
+   "name": "Brake caliper bolt",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "SYP500090"
+  },
+  {
+   "id": "clutch-pedal-assist-kit",
+   "name": "Clutch pedal assist set (spring and bushes)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "DA1266"
+  },
+  {
+   "id": "clutch-pedal-bush-plastic",
+   "name": "Clutch pedal bush, plastic",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "CLP3180"
+  },
+  {
+   "id": "clutch-pedal-bush-brass",
+   "name": "Clutch pedal bushes, brass",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "BR 0277/272714"
+  },
+  {
+   "id": "brake-pad-pins-vented",
+   "name": "Brake pad fitting pins, vented disc",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "STC8575"
+  },
+  {
+   "id": "camshaft-seal",
+   "name": "Camshaft oil seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR3356C"
+  },
+  {
+   "id": "crank-front-seal",
+   "name": "Crankshaft front oil seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR4575G"
+  },
+  {
+   "id": "crank-o-ring",
+   "name": "Crankshaft O-ring (behind timing gear)",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR4710"
+  },
+  {
+   "id": "timing-belt-bolt-kit",
+   "name": "Timing belt bolt kit",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "STC4096FK",
+   "note": "Do wee need this if we have timing gears installed?."
+  },
+  {
+   "id": "injector-nozzle",
+   "name": "Injector nozzle",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR33391"
+  },
+  {
+   "id": "boost-pin",
+   "name": "Injection pump boost pin",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "headlamp-fixing-kit",
+   "name": "Kit headlamp fixing",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "STC1614"
+  },
+  {
+   "id": "block-t-seal",
+   "name": "Cylinder block T-seal",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERR913 / BR1736G"
+  },
+  {
+   "id": "oil-filter-housing-washer",
+   "name": "Oil filter housing sensor washer",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "AFU1887L"
+  },
+  {
+   "id": "oil-separator-o-ring",
+   "name": "Oil separator O-ring",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "LL01000000"
+  },
+  {
+   "id": "oil-thermostat-o-ring",
+   "name": "Oil thermostat O-ring",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERC5913"
+  },
+  {
+   "id": "o-ring-misc",
+   "name": "O-ring (unidentified)",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ERCS913",
+   "note": "not sure if we have this."
+  },
+  {
+   "id": "glow-plug",
+   "name": "Glow plug",
+   "kind": "part",
+   "carried": false,
+   "partNumber": "ETC8847G"
+  },
+  {
+   "id": "uj-circlips",
+   "name": "Universal joint circlips",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "side-light-bulb-holder",
+   "name": "Front side light",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "RTC5012G"
+  },
+  {
+   "id": "bulb-5w",
+   "name": "12 V 5 W side light bulb",
+   "kind": "part",
+   "carried": false,
+   "note": "?."
+  },
+  {
+   "id": "stop-tail-lamp",
+   "name": "Stop/tail lamp",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "RTC5523G"
+  },
+  {
+   "id": "bulb-21-5w",
+   "name": "12 V 21/5 W stop/tail bulb",
+   "kind": "part",
+   "carried": false,
+   "note": "?."
+  },
+  {
+   "id": "bulb-21w",
+   "name": "12 V 21 W indicator bulb",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "fuel-hose-spare",
+   "name": "Spare fuel hose, 30 cm",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "leak-off-pipe",
+   "name": "Injector leak-off (return) pipes",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "rim-nut-socket",
+   "name": "Lock nut/rim nut key socket",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "hose-clips",
+   "name": "Assorted hose clips",
+   "kind": "part",
+   "carried": true
+  },
+  {
+   "id": "rubber-rings",
+   "name": "Assorted rubber rings",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "brass-rings",
+   "name": "Assorted brass rings",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "bolts-assorted",
+   "name": "Assorted bolts",
+   "kind": "part",
+   "carried": true
+  },
+  {
+   "id": "nuts-assorted",
+   "name": "Assorted nuts",
+   "kind": "part",
+   "carried": true
+  },
+  {
+   "id": "studs-nipples-clips",
+   "name": "Assorted studs, nipples and clips",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "loom-grommet",
+   "name": "Chassis wiring loom grommet",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "589452"
+  },
+  {
+   "id": "flange",
+   "name": "Flange",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "flange-bolts",
+   "name": "Flange bolts",
+   "kind": "part",
+   "carried": true,
+   "qty": 20,
+   "note": "*find size."
+  },
+  {
+   "id": "copper-washer-swivel",
+   "name": "Copper washer, swivel housing drain plug",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "230511",
+   "note": "swivel housing oil drain plug."
+  },
+  {
+   "id": "copper-washer-brake",
+   "name": "Copper washer, brake pipes",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "216914",
+   "note": "washer for brake pipes."
+  },
+  {
+   "id": "exhaust-clamp",
+   "name": "Exhaust U-clamp, 65 mm",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "YEC65"
+  },
+  {
+   "id": "air-intake-cap",
+   "name": "Air intake cap",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "hose-assortment",
+   "name": "Assorted fuel and oil resistant hose",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "bearing-grease-comma",
+   "name": "Comma bearing grease",
+   "kind": "consumable",
+   "carried": false,
+   "note": "Lithiam based, can withstand high temperatures."
+  },
+  {
+   "id": "air-filter",
+   "name": "Air filter",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ESR2623",
+   "note": "OEM."
+  },
+  {
+   "id": "fuel-filter",
+   "name": "Diesel fuel filter",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "FP4935/A AZF090 / AEU2147LM"
+  },
+  {
+   "id": "filter-o-rings",
+   "name": "O-rings for filters",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "aux-belt",
+   "name": "Auxiliary (serpentine) belt",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR5911R / ERR5911G",
+   "note": "plus extra old one at home."
+  },
+  {
+   "id": "oil-filter",
+   "name": "Oil filter",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "ERR3340"
+  },
+  {
+   "id": "grease-uj-steering",
+   "name": "Grease for UJs and steering",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "wheel-bearing-grease",
+   "name": "Wheel bearing grease",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "uj-grease",
+   "name": "UJ grease",
+   "kind": "consumable",
+   "carried": false,
+   "note": "Poly-TFE Ultra Low Friction grease."
+  },
+  {
+   "id": "copper-grease",
+   "name": "Copper grease",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "note": "small 30g tub."
+  },
+  {
+   "id": "swivel-grease",
+   "name": "Swivel housing grease",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "dot4",
+   "name": "DOT 4 brake and clutch fluid",
+   "kind": "consumable",
+   "carried": true,
+   "note": "Carried, confirmed by the owner in December 2026. The list had it as not packed."
+  },
+  {
+   "id": "atf",
+   "name": "ATF for power steering",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "injector-cleaner",
+   "name": "Diesel injector cleaner",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 2,
+   "note": "One bottle has misleading info on bottle."
+  },
+  {
+   "id": "coolant-topup",
+   "name": "Coolant, enough to top up",
+   "kind": "consumable",
+   "carried": true,
+   "note": "Some spare coolant is carried, enough to top up but not for a full change. Confirmed by the owner in December 2026."
+  },
+  {
+   "id": "engine-oil-topup",
+   "name": "Engine oil, enough to top up",
+   "kind": "consumable",
+   "carried": true,
+   "note": "A small amount is carried for topping up. Buy more before a full oil change. Confirmed by the owner in December 2026."
+  },
+  {
+   "id": "transfer-diff-oil",
+   "name": "Transfer box and differential oil",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "gearbox-oil",
+   "name": "Gearbox oil",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "duct-tape",
+   "name": "Duct tape",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "gasket-maker",
+   "name": "Black gasket maker (high temperature silicone)",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "note": "Wynn's silicone sealant, high temp."
+  },
+  {
+   "id": "wd40",
+   "name": "WD40",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "lube-spray",
+   "name": "Lubricant spray, silicone free",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "loctite",
+   "name": "Loctite thread lock",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "note": "Might be Loctite 243?."
+  },
+  {
+   "id": "zip-ties",
+   "name": "Plastic zip ties",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "zip-ties-xl",
+   "name": "Plastic zip ties, extra large",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "zip-ties-steel",
+   "name": "Stainless steel zip ties",
+   "kind": "consumable",
+   "carried": false,
+   "note": "Owned but not packed, per the list."
+  },
+  {
+   "id": "ptfe-tape",
+   "name": "PTFE tape",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 2
+  },
+  {
+   "id": "jubilee-clips",
+   "name": "Jubilee clips, all sizes",
+   "kind": "consumable",
+   "carried": false,
+   "note": "Owned but not packed, per the list."
+  },
+  {
+   "id": "sandpaper",
+   "name": "Sandpaper",
+   "kind": "consumable",
+   "carried": true,
+   "note": "some sheets P80 and some P120."
+  },
+  {
+   "id": "brake-cleaner",
+   "name": "Brake cleaner",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "blue-roll",
+   "name": "Blue roll (paper towel)",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "note": "only small amount left."
+  },
+  {
+   "id": "gloves-heavy",
+   "name": "Heavy gloves",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "gloves-soft",
+   "name": "Gloves, thick, soft",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "note": "Purple gardening gloves. The list says packed but not got. Check."
+  },
+  {
+   "id": "gloves-latex",
+   "name": "Latex gloves",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "masking-tape",
+   "name": "Masking tape",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "graphite-powder",
+   "name": "Graphite powder",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1,
+   "note": "package broken."
+  },
+  {
+   "id": "multimeter",
+   "name": "Multimeter",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1,
+   "note": "Ours is a bit rubbish, consider getting better one."
+  },
+  {
+   "id": "test-light",
+   "name": "Test light",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "wire-strippers",
+   "name": "Wire cutters and stripper",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "solder-seal-large",
+   "name": "Solder seal connectors, large",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "solder-seal-medium",
+   "name": "Solder seal connectors, medium",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "crimp-male",
+   "name": "4 mm crimp connectors, male",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "crimp-female",
+   "name": "4 mm crimp connectors, female",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "crimp-rings",
+   "name": "Mixed crimp ring terminals",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "ring-terminals",
+   "name": "Ring terminals",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "butt-splices",
+   "name": "Butt splices",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "battery-lug-10",
+   "name": "Copper tube terminal, 35 mm2 cable, 10 mm hole",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "battery-lug-8",
+   "name": "Copper tube terminal, 35 mm2 cable, 8 mm hole",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 2
+  },
+  {
+   "id": "electrical-tape",
+   "name": "Electrical tape",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "scissors",
+   "name": "Scissors",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "wire-thin",
+   "name": "Thin red and black electrical wire",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "precision-screwdrivers",
+   "name": "Precision screwdriver set",
+   "kind": "tool",
+   "carried": false,
+   "note": "Owned but not packed, per the list."
+  },
+  {
+   "id": "precision-pliers",
+   "name": "Precision pliers set",
+   "kind": "tool",
+   "carried": false,
+   "note": "Owned but not packed, per the list."
+  },
+  {
+   "id": "electrical-connectors",
+   "name": "Assorted electrical connectors",
+   "kind": "consumable",
+   "carried": true
+  },
+  {
+   "id": "fuses",
+   "name": "Assorted vehicle fuses",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "relays-assorted",
+   "name": "Assorted relays",
+   "kind": "part",
+   "carried": false
+  },
+  {
+   "id": "relay-40a",
+   "name": "40 A relay, yellow type",
+   "kind": "part",
+   "carried": true,
+   "qty": 2,
+   "partNumber": "YWB10027L"
+  },
+  {
+   "id": "fused-cable",
+   "name": "Cable with built-in fuse",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "relay-changeover",
+   "name": "Changeover relay",
+   "kind": "part",
+   "carried": true,
+   "qty": 1,
+   "partNumber": "YWB10032L"
+  },
+  {
+   "id": "heatshrink",
+   "name": "Heatshrink sleeving",
+   "kind": "consumable",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "power-cable",
+   "name": "Assorted 12 V power cable",
+   "kind": "consumable",
+   "carried": false
+  },
+  {
+   "id": "fire-extinguisher",
+   "name": "Fire extinguisher",
+   "kind": "tool",
+   "carried": true,
+   "qty": 2
+  },
+  {
+   "id": "jump-leads",
+   "name": "Jump leads",
+   "kind": "tool",
+   "carried": false,
+   "note": "not bringing."
+  },
+  {
+   "id": "jump-starter",
+   "name": "Jump starter",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "starter-charger",
+   "name": "Starter charger",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "air-compressor",
+   "name": "ARB air compressor",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "tyre-gauge",
+   "name": "Tyre pressure gauge and hose",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "bleed-hose",
+   "name": "Small hose for bleeding brakes and clutch",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "syphon-hose",
+   "name": "Syphon hose",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "funnel-filter",
+   "name": "Funnel with particle filter",
+   "kind": "tool",
+   "carried": false
+  },
+  {
+   "id": "tarp",
+   "name": "Plastic tarp",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "manual-digital",
+   "name": "Digital car manual",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "manual-paper",
+   "name": "Land Rover workshop manual (paper)",
+   "kind": "tool",
+   "carried": true,
+   "qty": 1
+  },
+  {
+   "id": "multipurpose-grease",
+   "name": "Multipurpose grease",
+   "kind": "consumable",
+   "carried": true,
+   "note": "Carried, confirmed by the owner in December 2026. The owner uses it for wheel bearings. The spare bearings are already greased."
+  },
+  {
+   "id": "engine-oil-full",
+   "name": "Engine oil, enough for a full change",
+   "kind": "consumable",
+   "carried": false,
+   "note": "Not carried. The owner buys it before the job."
+  },
+  {
+   "id": "coolant-full",
+   "name": "Coolant, enough for a full change",
+   "kind": "consumable",
+   "carried": false,
+   "note": "Not carried. Only a top-up amount is on board."
+  }
+ ]
+}

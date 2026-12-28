@@ -1,0 +1,945 @@
+{
+  "schema": "symptoms/1",
+  "_readme": "The symptom chips on the Diagnose screen. A chip only shows once at least one fault uses its id. 'keywords' are other ways of saying the same thing, used when you type a description. 'stop' is a warning shown in red when the symptom is chosen.",
+  "groups": [
+    {
+      "id": "starting",
+      "label": "Starting"
+    },
+    {
+      "id": "running",
+      "label": "Running and power"
+    },
+    {
+      "id": "smoke",
+      "label": "Smoke and fumes"
+    },
+    {
+      "id": "noise",
+      "label": "Noises"
+    },
+    {
+      "id": "leaks",
+      "label": "Leaks"
+    },
+    {
+      "id": "temperature",
+      "label": "Temperature and coolant"
+    },
+    {
+      "id": "warnings",
+      "label": "Warning lights and electrics"
+    },
+    {
+      "id": "clutch",
+      "label": "Clutch and gears"
+    },
+    {
+      "id": "driveline",
+      "label": "Wheels, axles and driveline"
+    },
+    {
+      "id": "brakes",
+      "label": "Brakes"
+    }
+  ],
+  "symptoms": [
+    {
+      "id": "no-crank",
+      "label": "Starter does nothing or only clicks",
+      "group": "starting",
+      "keywords": [
+        "starter dead",
+        "starter clicks",
+        "nothing when key turned",
+        "will not turn over",
+        "wont crank",
+        "no crank"
+      ]
+    },
+    {
+      "id": "slow-crank",
+      "label": "Cranks slowly",
+      "group": "starting",
+      "keywords": [
+        "slow cranking",
+        "turns over slowly",
+        "sluggish starter",
+        "laboured cranking",
+        "flat battery"
+      ]
+    },
+    {
+      "id": "cranks-no-start",
+      "label": "Cranks normally but will not start",
+      "group": "starting",
+      "keywords": [
+        "wont start",
+        "will not start",
+        "no start",
+        "turns over but wont fire",
+        "will not fire",
+        "wont fire",
+        "does not fire",
+        "not firing",
+        "refuses to start"
+      ]
+    },
+    {
+      "id": "hard-start-cold",
+      "label": "Hard to start from cold",
+      "group": "starting",
+      "keywords": [
+        "hard starting",
+        "difficult to start in the morning",
+        "long cranking cold",
+        "poor cold start",
+        "takes ages to start"
+      ]
+    },
+    {
+      "id": "hard-start-hot",
+      "label": "Hard to start when hot",
+      "group": "starting",
+      "keywords": [
+        "wont restart hot",
+        "poor hot start",
+        "difficult to restart warm",
+        "hot start problem"
+      ]
+    },
+    {
+      "id": "starts-then-dies",
+      "label": "Starts, then dies",
+      "group": "starting",
+      "keywords": [
+        "starts then stops",
+        "fires then dies",
+        "runs a few seconds then dies",
+        "stalls after starting"
+      ]
+    },
+    {
+      "id": "wont-stop",
+      "label": "Will not switch off with the key",
+      "group": "starting",
+      "keywords": [
+        "keeps running key off",
+        "engine wont stop",
+        "will not turn off",
+        "runs on"
+      ]
+    },
+    {
+      "id": "cuts-out",
+      "label": "Cuts out while driving",
+      "group": "running",
+      "keywords": [
+        "engine stops driving",
+        "dies while driving",
+        "stalls on the road",
+        "engine cut out",
+        "conked out",
+        "died",
+        "engine died",
+        "stopped dead",
+        "just stopped",
+        "engine cuts out",
+        "keeps cutting out",
+        "cuts out on the road"
+      ]
+    },
+    {
+      "id": "power-loss-top",
+      "label": "Loses power at high revs or under load",
+      "group": "running",
+      "keywords": [
+        "no power on hills",
+        "runs out of power",
+        "power fades at speed",
+        "flat at the top end",
+        "will not rev out",
+        "struggles uphill",
+        "loses power uphill",
+        "loses power on hills",
+        "loses power hill",
+        "loses power under load",
+        "no power at high revs",
+        "slows on climbs",
+        "no power above",
+        "power drops off at revs"
+      ]
+    },
+    {
+      "id": "power-loss-general",
+      "label": "Low power everywhere",
+      "group": "running",
+      "keywords": [
+        "down on power",
+        "sluggish",
+        "gutless",
+        "no power",
+        "slow acceleration",
+        "lack of power"
+      ]
+    },
+    {
+      "id": "surging",
+      "label": "Surging or hunting",
+      "group": "running",
+      "keywords": [
+        "revs hunting",
+        "surges",
+        "revs rise and fall",
+        "kangarooing",
+        "hesitation"
+      ]
+    },
+    {
+      "id": "misfire",
+      "label": "Misfire or rough running",
+      "group": "running",
+      "keywords": [
+        "rough idle",
+        "lumpy idle",
+        "running rough",
+        "uneven running",
+        "shaking at idle"
+      ]
+    },
+    {
+      "id": "high-fuel",
+      "label": "Using more fuel than usual",
+      "group": "running",
+      "keywords": [
+        "poor fuel economy",
+        "heavy fuel consumption",
+        "drinking diesel"
+      ]
+    },
+    {
+      "id": "bubbles-in-fuel",
+      "label": "Air bubbles in the fuel line or filter",
+      "group": "running",
+      "keywords": [
+        "air in fuel",
+        "air in diesel",
+        "froth in fuel",
+        "bubbles fuel pipe",
+        "needs bleeding",
+        "air in the fuel",
+        "air lock",
+        "bubbles in filter",
+        "bubbles in the fuel",
+        "air bubbles"
+      ]
+    },
+    {
+      "id": "oil-level-rising",
+      "label": "Engine oil level rising, or oil smells of diesel",
+      "group": "running",
+      "keywords": [
+        "oil level going up",
+        "diesel in the oil",
+        "oil over maximum",
+        "fuel in sump",
+        "oil thin",
+        "fuel in the oil"
+      ],
+      "stop": "Do not run the engine if the oil is well over the maximum mark. A diesel can start burning its own sump oil and race out of control. Thinned oil also wears the bearings quickly."
+    },
+    {
+      "id": "white-smoke-cold",
+      "label": "White smoke on a cold start",
+      "group": "smoke",
+      "keywords": [
+        "white smoke cold",
+        "white smoke on starting",
+        "grey smoke morning",
+        "unburnt diesel smoke"
+      ]
+    },
+    {
+      "id": "white-smoke-hot",
+      "label": "White smoke or steam when warm",
+      "group": "smoke",
+      "keywords": [
+        "steam from exhaust",
+        "white smoke hot",
+        "sweet smelling smoke",
+        "white smoke all the time"
+      ]
+    },
+    {
+      "id": "black-smoke",
+      "label": "Black smoke",
+      "group": "smoke",
+      "keywords": [
+        "black smoke under load",
+        "sooty exhaust",
+        "overfuelling",
+        "smoky when accelerating"
+      ]
+    },
+    {
+      "id": "blue-smoke",
+      "label": "Blue smoke",
+      "group": "smoke",
+      "keywords": [
+        "blue smoke",
+        "burning oil",
+        "oil smoke",
+        "blue haze"
+      ]
+    },
+    {
+      "id": "breather-fumes",
+      "label": "Heavy fumes from the oil filler or breather",
+      "group": "smoke",
+      "keywords": [
+        "blow by",
+        "crankcase pressure",
+        "fumes from filler cap",
+        "smoke from breather",
+        "oil cap puffing"
+      ]
+    },
+    {
+      "id": "chuffing",
+      "label": "Chuffing or puffing from the engine",
+      "group": "noise",
+      "keywords": [
+        "chuffing",
+        "puffing noise",
+        "blowing noise from head",
+        "ticking exhaust leak",
+        "chuff chuff"
+      ]
+    },
+    {
+      "id": "whistle",
+      "label": "Whistle or whoosh under boost",
+      "group": "noise",
+      "keywords": [
+        "turbo whistle",
+        "whooshing",
+        "hissing under boost",
+        "siren noise",
+        "turbo whine"
+      ]
+    },
+    {
+      "id": "belt-squeal",
+      "label": "Squeal from the front of the engine",
+      "group": "noise",
+      "keywords": [
+        "belt squeal",
+        "squealing belt",
+        "screech on start",
+        "squeak from fan belt",
+        "belt slipping"
+      ]
+    },
+    {
+      "id": "front-rumble",
+      "label": "Rumble or grinding from the front of the engine",
+      "group": "noise",
+      "keywords": [
+        "bearing noise front of engine",
+        "tensioner noise",
+        "rumbling pulley",
+        "grinding from belt area",
+        "water pump noise"
+      ]
+    },
+    {
+      "id": "timing-noise",
+      "label": "Whine or rattle from the timing cover",
+      "group": "noise",
+      "keywords": [
+        "timing gear whine",
+        "timing gear rattle",
+        "rattle from timing case",
+        "whine from front cover",
+        "timing belt noise"
+      ]
+    },
+    {
+      "id": "engine-knock",
+      "label": "Knocking from the engine",
+      "group": "noise",
+      "keywords": [
+        "knocking",
+        "diesel knock",
+        "hammering",
+        "heavy knock",
+        "tapping from engine"
+      ]
+    },
+    {
+      "id": "clunk-takeup",
+      "label": "Clunk when taking up drive",
+      "group": "noise",
+      "keywords": [
+        "clunk pulling away",
+        "clunk on and off throttle",
+        "clonk when changing gear",
+        "knock when drive taken up",
+        "backlash clunk"
+      ]
+    },
+    {
+      "id": "wheel-rumble",
+      "label": "Rumble or drone from a wheel that changes with speed",
+      "group": "noise",
+      "keywords": [
+        "wheel bearing noise",
+        "droning wheel",
+        "humming from wheel",
+        "rumble changes on corners",
+        "growling hub"
+      ]
+    },
+    {
+      "id": "speed-squeak",
+      "label": "Squeak or chirp that rises with road speed",
+      "group": "noise",
+      "keywords": [
+        "squeak from propshaft",
+        "chirping under vehicle",
+        "squeaking uj",
+        "cyclic squeak"
+      ]
+    },
+    {
+      "id": "transfer-noise",
+      "label": "Whine or rattle from the transfer box",
+      "group": "noise",
+      "keywords": [
+        "transfer box whine",
+        "transfer box rattle",
+        "gear whine under seats",
+        "rattle at idle in neutral"
+      ]
+    },
+    {
+      "id": "clutch-noise",
+      "label": "Noise when the clutch pedal is pressed",
+      "group": "noise",
+      "keywords": [
+        "squeal when clutch pressed",
+        "release bearing noise",
+        "grinding clutch pedal down",
+        "rattle clutch"
+      ]
+    },
+    {
+      "id": "coolant-loss",
+      "label": "Losing coolant",
+      "group": "leaks",
+      "keywords": [
+        "coolant level dropping",
+        "topping up coolant",
+        "water loss",
+        "coolant disappearing",
+        "low coolant"
+      ]
+    },
+    {
+      "id": "coolant-leak-front",
+      "label": "Coolant dripping at the front of the engine",
+      "group": "leaks",
+      "keywords": [
+        "water pump leak",
+        "coolant drip behind pulley",
+        "p gasket leak",
+        "pink crust front of engine",
+        "coolant on timing cover"
+      ]
+    },
+    {
+      "id": "head-joint-weep",
+      "label": "Oil or coolant weeping at the head joint",
+      "group": "leaks",
+      "keywords": [
+        "oil from head gasket",
+        "weep between head and block",
+        "leak at head joint",
+        "oil down side of block",
+        "pushrod side leak"
+      ]
+    },
+    {
+      "id": "oil-leak-top",
+      "label": "Oil on the top or side of the engine",
+      "group": "leaks",
+      "keywords": [
+        "rocker cover leak",
+        "oil on top of engine",
+        "oil around injectors",
+        "oily engine",
+        "oil on manifold side"
+      ]
+    },
+    {
+      "id": "oil-leak-timing",
+      "label": "Oil from the timing cover",
+      "group": "leaks",
+      "keywords": [
+        "timing case leak",
+        "oil at front of engine",
+        "front cover oil leak",
+        "crank seal leak",
+        "oil behind crank pulley"
+      ]
+    },
+    {
+      "id": "fuel-leak-pump",
+      "label": "Diesel wet around the injection pump",
+      "group": "leaks",
+      "keywords": [
+        "injection pump leaking",
+        "diesel on pump",
+        "pump seal leak",
+        "wet injection pump",
+        "throttle shaft leak"
+      ]
+    },
+    {
+      "id": "fuel-leak",
+      "label": "Diesel smell or drips",
+      "group": "leaks",
+      "keywords": [
+        "diesel leak",
+        "smell of diesel",
+        "fuel dripping",
+        "wet with diesel",
+        "fuel on injectors",
+        "leaking diesel",
+        "diesel dripping"
+      ]
+    },
+    {
+      "id": "oil-in-intake",
+      "label": "Oil in the intercooler hoses",
+      "group": "leaks",
+      "keywords": [
+        "oil in boost pipes",
+        "oily intercooler",
+        "oil in turbo hose",
+        "oil from intake hose"
+      ]
+    },
+    {
+      "id": "oil-under-middle",
+      "label": "Oil dripping under the middle of the vehicle",
+      "group": "leaks",
+      "keywords": [
+        "transfer box leak",
+        "gearbox leak",
+        "oil under gearbox",
+        "oil from bell housing",
+        "drip under seats"
+      ]
+    },
+    {
+      "id": "handbrake-oily",
+      "label": "Oil on the handbrake drum, or handbrake weak",
+      "group": "leaks",
+      "keywords": [
+        "handbrake not holding",
+        "oily handbrake",
+        "handbrake drum contaminated",
+        "transmission brake slipping"
+      ]
+    },
+    {
+      "id": "hub-leak",
+      "label": "Oil or grease on the inside of a wheel",
+      "group": "leaks",
+      "keywords": [
+        "hub seal leak",
+        "oil on wheel rim",
+        "grease flung on wheel",
+        "oil on brake disc"
+      ]
+    },
+    {
+      "id": "swivel-leak",
+      "label": "Oil or grease on a front swivel ball",
+      "group": "leaks",
+      "keywords": [
+        "swivel seal leak",
+        "leaking swivel",
+        "oily chrome ball",
+        "swivel housing leak"
+      ]
+    },
+    {
+      "id": "diff-leak",
+      "label": "Oil on an axle differential or pinion",
+      "group": "leaks",
+      "keywords": [
+        "diff leak",
+        "pinion seal leak",
+        "oil on diff",
+        "axle oil leak"
+      ]
+    },
+    {
+      "id": "clutch-fluid-pedal",
+      "label": "Fluid on the clutch pedal or in the footwell",
+      "group": "leaks",
+      "keywords": [
+        "fluid down clutch pedal",
+        "drip from clutch pedal",
+        "wet footwell",
+        "master cylinder leak"
+      ]
+    },
+    {
+      "id": "clutch-fluid-bell",
+      "label": "Fluid dripping from the bell housing or slave cylinder",
+      "group": "leaks",
+      "keywords": [
+        "slave cylinder leak",
+        "fluid under bell housing",
+        "clutch fluid drip under"
+      ]
+    },
+    {
+      "id": "clutch-fluid-low",
+      "label": "Clutch fluid level dropping",
+      "group": "leaks",
+      "keywords": [
+        "clutch reservoir low",
+        "topping up clutch fluid",
+        "clutch fluid loss"
+      ]
+    },
+    {
+      "id": "overheating",
+      "label": "Temperature gauge high or in the red",
+      "group": "temperature",
+      "keywords": [
+        "overheating",
+        "running hot",
+        "temperature gauge red",
+        "engine too hot",
+        "boiling"
+      ],
+      "stop": "Stop as soon as it is safe and let the engine cool. Never open the coolant cap while it is hot: scalding coolant can spray out. Driving on while overheating can crack the cylinder head."
+    },
+    {
+      "id": "hot-under-load",
+      "label": "Runs hot on hills or when working hard",
+      "group": "temperature",
+      "keywords": [
+        "hot on hills",
+        "temperature climbs under load",
+        "hot when towing",
+        "hot in sand"
+      ]
+    },
+    {
+      "id": "hot-at-idle",
+      "label": "Runs hot at low speed or when idling",
+      "group": "temperature",
+      "keywords": [
+        "hot in traffic",
+        "hot at idle",
+        "temperature climbs when stopped"
+      ]
+    },
+    {
+      "id": "runs-cold",
+      "label": "Slow to warm up or runs cold",
+      "group": "temperature",
+      "keywords": [
+        "never warms up",
+        "gauge stays low",
+        "running cold",
+        "thermostat stuck open"
+      ]
+    },
+    {
+      "id": "hoses-hard",
+      "label": "Coolant hoses rock hard, or coolant pushed out of the tank",
+      "group": "temperature",
+      "keywords": [
+        "pressurised hoses",
+        "coolant blown out",
+        "expansion tank overflowing",
+        "hard top hose",
+        "coolant forced out"
+      ]
+    },
+    {
+      "id": "coolant-bubbles",
+      "label": "Bubbles in the expansion tank",
+      "group": "temperature",
+      "keywords": [
+        "bubbling coolant",
+        "gas in coolant",
+        "air in coolant",
+        "bubbles in header tank"
+      ]
+    },
+    {
+      "id": "heater-cold",
+      "label": "Heater blows cold",
+      "group": "temperature",
+      "keywords": [
+        "no heat from heater",
+        "heater not working",
+        "cold heater"
+      ]
+    },
+    {
+      "id": "oil-coolant-mix",
+      "label": "Oil in the coolant, or milky engine oil",
+      "group": "temperature",
+      "keywords": [
+        "mayonnaise under oil cap",
+        "milky oil",
+        "oil in water",
+        "water in oil",
+        "sludge in coolant"
+      ],
+      "stop": "Do not keep running the engine with coolant in the oil. It destroys the bearings."
+    },
+    {
+      "id": "oil-light-flicker",
+      "label": "Oil light flickers at hot idle",
+      "group": "warnings",
+      "keywords": [
+        "oil pressure light flickering",
+        "oil light at tickover",
+        "oil light when hot"
+      ]
+    },
+    {
+      "id": "oil-light-on",
+      "label": "Oil light on while driving",
+      "group": "warnings",
+      "keywords": [
+        "oil pressure light on",
+        "no oil pressure",
+        "oil warning light stays on"
+      ],
+      "stop": "Stop the engine now. Running with no oil pressure destroys the engine in a very short time. Check the oil level before anything else."
+    },
+    {
+      "id": "charge-light",
+      "label": "Charge light on or glowing",
+      "group": "warnings",
+      "keywords": [
+        "battery light on",
+        "alternator light",
+        "not charging",
+        "ignition light glowing"
+      ]
+    },
+    {
+      "id": "battery-flat",
+      "label": "Battery keeps going flat",
+      "group": "warnings",
+      "keywords": [
+        "flat battery",
+        "battery drains",
+        "battery wont hold charge",
+        "dead battery in the morning"
+      ]
+    },
+    {
+      "id": "glow-light",
+      "label": "Glow plug light not behaving normally",
+      "group": "warnings",
+      "keywords": [
+        "glow plug light not coming on",
+        "glow light stays on",
+        "preheat light"
+      ]
+    },
+    {
+      "id": "clutch-pedal-floor",
+      "label": "Clutch pedal goes to the floor or stays down",
+      "group": "clutch",
+      "keywords": [
+        "clutch pedal on the floor",
+        "no clutch",
+        "pedal stays down",
+        "clutch pedal dead",
+        "lost the clutch"
+      ]
+    },
+    {
+      "id": "clutch-pedal-soft",
+      "label": "Clutch pedal soft or spongy",
+      "group": "clutch",
+      "keywords": [
+        "spongy clutch",
+        "soft clutch pedal",
+        "clutch needs pumping",
+        "pedal feels light"
+      ]
+    },
+    {
+      "id": "clutch-bite-low",
+      "label": "Clutch bites very low",
+      "group": "clutch",
+      "keywords": [
+        "biting point at the floor",
+        "bite point low",
+        "clutch only just releases"
+      ]
+    },
+    {
+      "id": "no-gears-running",
+      "label": "Cannot select gears with the engine running",
+      "group": "clutch",
+      "keywords": [
+        "cant get into gear",
+        "wont go into gear engine running",
+        "gears blocked",
+        "cannot engage first"
+      ]
+    },
+    {
+      "id": "gear-crunch",
+      "label": "Gears crunch, clutch dragging",
+      "group": "clutch",
+      "keywords": [
+        "crunching gears",
+        "clutch drag",
+        "grinds going into reverse",
+        "creeps with clutch down"
+      ]
+    },
+    {
+      "id": "clutch-slip",
+      "label": "Clutch slipping: revs rise without speed",
+      "group": "clutch",
+      "keywords": [
+        "clutch slip",
+        "revs rise no drive",
+        "slipping in high gear",
+        "burning smell clutch"
+      ]
+    },
+    {
+      "id": "clutch-judder",
+      "label": "Judder on take-up",
+      "group": "clutch",
+      "keywords": [
+        "clutch judder",
+        "shudder pulling away",
+        "juddering in reverse"
+      ]
+    },
+    {
+      "id": "clutch-pedal-stiff",
+      "label": "Clutch pedal heavy, notchy or creaking",
+      "group": "clutch",
+      "keywords": [
+        "stiff clutch pedal",
+        "creaking clutch",
+        "heavy clutch",
+        "notchy pedal",
+        "pedal clicks"
+      ]
+    },
+    {
+      "id": "jumps-out",
+      "label": "Transfer box jumps out of gear",
+      "group": "clutch",
+      "keywords": [
+        "jumps out of low range",
+        "pops out of high",
+        "transfer lever jumps to neutral",
+        "slips out of gear"
+      ]
+    },
+    {
+      "id": "difflock-fault",
+      "label": "Diff lock will not engage or release",
+      "group": "clutch",
+      "keywords": [
+        "diff lock stuck",
+        "diff lock light stays on",
+        "difflock wont disengage",
+        "centre diff lock problem"
+      ]
+    },
+    {
+      "id": "wheel-play",
+      "label": "Play at a wheel when rocked",
+      "group": "driveline",
+      "keywords": [
+        "loose wheel",
+        "wheel wobbles when jacked",
+        "play in hub",
+        "wheel bearing play",
+        "rocking wheel top and bottom"
+      ]
+    },
+    {
+      "id": "steering-wobble",
+      "label": "Steering wobble or shimmy",
+      "group": "driveline",
+      "keywords": [
+        "death wobble",
+        "steering shake",
+        "shimmy at speed",
+        "wheel wobble",
+        "steering vibration"
+      ]
+    },
+    {
+      "id": "vibration-speed",
+      "label": "Vibration through the vehicle at speed",
+      "group": "driveline",
+      "keywords": [
+        "propshaft vibration",
+        "vibration at speed",
+        "drone through floor",
+        "shudder at motorway speed"
+      ]
+    },
+    {
+      "id": "drive-slack",
+      "label": "Slack in the drive, jerky on and off the throttle",
+      "group": "driveline",
+      "keywords": [
+        "backlash",
+        "driveline slop",
+        "jerky drive",
+        "lash in transmission"
+      ]
+    },
+    {
+      "id": "hub-hot",
+      "label": "A wheel hub running hot",
+      "group": "driveline",
+      "keywords": [
+        "hot hub",
+        "hot wheel",
+        "hub too hot to touch",
+        "smell from wheel"
+      ],
+      "stop": "A very hot hub means a bearing or brake is failing. A seized bearing can lock or shed a wheel. Do not carry on at speed."
+    },
+    {
+      "id": "brake-pedal-hard",
+      "label": "Brake pedal hard, needing much more force",
+      "group": "brakes",
+      "keywords": [
+        "hard brake pedal",
+        "no servo assistance",
+        "heavy brakes",
+        "brakes need a big push"
+      ],
+      "stop": "Braking distances are much longer without servo help. Slow right down and leave a big gap until it is fixed."
+    }
+  ]
+}

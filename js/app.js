@@ -15,6 +15,8 @@ import more from './screens/more.js';
 import readiness from './screens/readiness.js';
 import vehicle from './screens/vehicle.js';
 import help from './screens/help.js';
+import diagnose from './screens/diagnose.js';
+import contentcheck from './screens/contentcheck.js';
 import { placeholder } from './screens/placeholder.js';
 
 const STALE_AFTER_DAYS = 21;
@@ -25,15 +27,8 @@ const ROUTES = {
   ready: readiness,
   vehicle,
   help,
-  diagnose: placeholder({
-    title: 'Diagnose', tab: 'diagnose', stage: 2,
-    summary: 'Tap symptoms or type what you see, and get a ranked list of probable causes with the cheapest and easiest check first.',
-    points: [
-      'Symptom chips and free-text matching',
-      'Yes/no follow-up questions that re-rank the causes',
-      '"Test this first" and "Start repair" on every cause'
-    ]
-  }),
+  diagnose,
+  content: contentcheck,
   jobs: placeholder({
     title: 'Jobs', tab: 'jobs', stage: 3,
     summary: 'Pick a job and work through it one step at a time, with Next, Back and Stuck buttons.',
@@ -88,45 +83,79 @@ let renderToken = 0;
 
 const ctx = {
   state,
+  params: [],   // the parts of the address after the screen name, e.g. #/diagnose/cause/a/b -> ['cause', 'a', 'b']
+  query: {},    // anything after "?" in the address
+  fresh: true,  // true when the address has changed since the last draw
   rerender: () => render(),
   navigate: (route) => {
     try { window.location.hash = '#/' + route; } catch (e) { render(route); }
   }
 };
 
-function currentRoute() {
+function safeDecode(part) {
+  try { return decodeURIComponent(part); } catch (e) { return part; }
+}
+
+/* Reads the address, e.g. "#/diagnose/cause/air-in-fuel/main-tank-empty?go=test". */
+function parseAddress(forcedRoute) {
   let hash = '';
   try { hash = window.location.hash || ''; } catch (e) { hash = ''; }
-  const name = hash.replace(/^#\/?/, '').split('?')[0];
-  return ROUTES[name] ? name : 'home';
+  if (forcedRoute) hash = '#/' + forcedRoute;
+  const [path, queryString = ''] = hash.replace(/^#\/?/, '').split('?');
+  const parts = path.split('/').filter(Boolean).map(safeDecode);
+  const known = !!ROUTES[parts[0]];
+  const query = {};
+  for (const pair of queryString.split('&').filter(Boolean)) {
+    const [key, value = ''] = pair.split('=');
+    query[safeDecode(key)] = safeDecode(value);
+  }
+  return { name: known ? parts[0] : 'home', params: known ? parts.slice(1) : [], query, path: known ? parts.join('/') : 'home' };
+}
+
+function currentRoute() {
+  return parseAddress().name;
 }
 
 async function render(forcedRoute) {
-  const route = forcedRoute || currentRoute();
-  const screen = ROUTES[route];
+  const address = parseAddress(forcedRoute);
+  const screen = ROUTES[address.name];
   const token = ++renderToken;
+  ctx.params = address.params;
+  ctx.query = address.query;
+  ctx.fresh = address.path !== lastPath;
   let markup;
   try {
     markup = await screen.render(ctx);
   } catch (e) {
+    console.error(e);
     markup = `<h1>Something went wrong</h1>
       <p>This screen could not be shown. The rest of the guide still works.</p>
-      <p class="mono">${String(e && e.message || e).replace(/</g, '&lt;')}</p>`;
+      <p class="mono">${String(e && e.message || e).replace(/</g, '&lt;')}</p>
+      <a class="btn btn-secondary" href="#/home">Back to Home</a>`;
   }
   if (token !== renderToken) return; // a newer render has started
   main.innerHTML = `<div class="screen">${markup}</div>`;
+  if (ctx.fresh) main.scrollTop = 0;
+  lastPath = address.path;
   if (screen.mount) {
-    try { screen.mount(main, ctx); } catch (e) { console.error(e); }
+    try { await screen.mount(main, ctx); } catch (e) { console.error(e); }
   }
   document.title = screen.title + ' · Defender 110 Field Guide';
   for (const link of document.querySelectorAll('.tabbar a')) {
     if (link.dataset.tab === screen.tab) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  if (route !== lastRoute) main.scrollTop = 0;
-  lastRoute = route;
 }
-let lastRoute = null;
+let lastPath = null;
+
+/* True when the screen on show has a box you may be typing in. */
+function typingScreen() {
+  const screen = ROUTES[currentRoute()];
+  const address = parseAddress();
+  return typeof screen.hasForm === 'function'
+    ? screen.hasForm({ ...ctx, params: address.params, query: address.query })
+    : !!screen.hasForm;
+}
 
 /* ---------- repair mode ---------- */
 
@@ -145,7 +174,7 @@ async function setMode(mode) {
   toast(mode === 'bush'
     ? 'Bush mode: minimum-tool temporary fixes.'
     : 'Workshop mode: the full correct repair.');
-  if (!ROUTES[currentRoute()].hasForm) render(); // never wipe a form you are typing in
+  if (!typingScreen()) render(); // never wipe a form you are typing in
 }
 
 /* ---------- theme ---------- */

@@ -1,0 +1,54 @@
+{
+  "schema": "values/1",
+  "_readme": "Every figure the guide refers to. 'value' must stay null here: the real figure is typed into the Verified values screen from the paper manual. In fault and job text, refer to a figure as [[its-id]]. 'manual' names the likely section of the Land Rover workshop manual.",
+  "values": [
+    {
+      "id": "stop-solenoid-torque",
+      "label": "Stop solenoid tightening torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely section 19, Fuel system (injection pump), or section 06, Torque values"
+    },
+    {
+      "id": "lift-pump-fixing-torque",
+      "label": "Lift pump fixing torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely section 19, Fuel system (lift pump), or section 06, Torque values"
+    },
+    {
+      "id": "injector-pipe-union-torque",
+      "label": "Injector pipe union torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely section 19, Fuel system (injectors and pipes), or section 06, Torque values"
+    },
+    {
+      "id": "glow-plug-resistance",
+      "label": "Glow plug resistance when good",
+      "kind": "specification",
+      "unit": "ohm",
+      "value": null,
+      "manual": "Likely section 19, Fuel system (glow plugs), or section 86, Electrical"
+    },
+    {
+      "id": "engine-oil-capacity",
+      "label": "Engine oil capacity with filter",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Likely section 09, Lubricants, fluids and capacities",
+      "note": "The Zeus timing gear housing shares the engine oil, so the amount needed may differ from the book figure. Fill to the dipstick."
+    },
+    {
+      "id": "leak-off-pipe-part-number",
+      "label": "Injector leak-off pipe part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, fuel injection section. Not in the workshop manual"
+    }
+  ]
+}

@@ -22,15 +22,32 @@ defender-guide/
   js/offline.js           Offline engine checks, "Test offline", update handling
   js/ui.js                Small shared helpers
   js/icons.js             Icons, stored in the app (Lucide, ISC licence)
+  js/validate.js          The checker that tests a content file against its schema
+  js/schema.js            The schemas: which fields each kind of content file must have
+  js/kb.js                Builds the knowledge base from the content files and cross-checks it
+  js/diagnose.js          The diagnosis engine: word matching, ranking, follow-up questions
+  js/content.js           Loads the content files into the app
+  js/values.js            Shows figures as UNVERIFIED or VERIFIED (my manual)
+  js/session.js           Saves the diagnosis in progress
   js/screens/             One file per screen
   content/index.json      List of every content file. Add new files here
   content/vehicle.json    Facts about this vehicle
+  content/symptoms.json   The symptom chips
+  content/values.json     Every figure the guide refers to. All empty: you enter them from your manual
+  content/inventory.json  Tools, parts and consumables carried, from your spreadsheet
+  content/status.json     Review status of every fault and job
+  content/faults/         One file per fault
+  docs/CONTENT-FORMAT.md  How to write and edit content. Not part of the running app
+  docs/fault-template.json  A fault to copy. Not part of the running app
   icons/                  App icons
   tools/check.mjs         Pre-upload check. Not part of the running app
+  tools/test.mjs          Tests for the checker and the diagnosis engine. Not part of the running app
+  package.json            Lets Node.js run the two tools. Nothing to install
   README.md               This file. Not part of the running app
 ```
 
 Content (the `content` folder) is kept apart from the app code (`js`, `css`).
+See `docs/CONTENT-FORMAT.md` for how to edit or add content.
 
 ## Host it free on GitHub Pages
 
@@ -89,15 +106,26 @@ Do this on the iPhone, from the Home Screen icon.
 
 The update test needs a new version to be uploaded. See below.
 
+## Diagnose test checklist (stage 2)
+
+1. Diagnose: type "wont start in the morning". Chips appear under "Understood from your words".
+2. Tap one or two symptom chips, then Show likely causes.
+3. Answer the question card. The list re-orders and shows Moved up and Moved down.
+4. Tap Test this first on a cause, read the quick test, and tap Looked OK or Fault found.
+5. Go back to the list. The cause is now ruled out or confirmed.
+6. Switch between Bush and Workshop. The repair section on a cause swaps which fix is open.
+7. Close the guide fully, turn on Aeroplane Mode, reopen it. Diagnose should offer to continue.
+8. More, Content check: no errors.
+
 ## Edit and publish a change
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.1.0` to `0.1.1`. Without this, phones will not notice the change.
+   `0.2.0` to `0.2.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`
-   from the guide folder. It should end with "0 failed".
+   and `node tools/test.mjs` from the guide folder. Both should end with "0 failed".
 5. Upload the changed files to GitHub the same way as before.
 6. Wait up to 10 minutes, open the guide online, and tap Update now when the
    "Update available" bar appears. Your notes are not touched.

@@ -5,6 +5,7 @@ const LINKS = [
   { route: 'ready', label: 'Offline readiness', note: 'Checks and the offline test' },
   { route: 'vehicle', label: 'Vehicle profile', note: 'What is fitted to this Defender' },
   { route: 'help', label: 'Hosting, install and updates', note: 'Step-by-step help' },
+  { route: 'content', label: 'Content check', note: 'Files loaded, review status, unverified figures' },
   { route: 'values', label: 'Verified values', note: 'Stage 7' },
   { route: 'log', label: 'Service log', note: 'Stage 7' },
   { route: 'backup', label: 'Backup: export and import', note: 'Stage 7' },

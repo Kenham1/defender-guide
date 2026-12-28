@@ -1,0 +1,95 @@
+{
+  "schema": "fault/1",
+  "id": "example-fault",
+  "title": "Example fault: copy this file and rewrite it",
+  "system": "fuel",
+  "summary": "One or two plain sentences saying what this fault is.",
+  "vehicleNote": "Optional. Anything particular to this vehicle.",
+  "keywords": ["other words someone might type for this fault"],
+  "safety": [
+    "At least one safety warning. For example: let the engine cool before opening fuel lines."
+  ],
+  "causes": [
+    {
+      "id": "example-cause",
+      "title": "Short name of the cause",
+      "commonness": "common",
+      "fits": {
+        "cranks-no-start": "hallmark",
+        "cuts-out": "sometimes"
+      },
+      "keywords": ["words that point straight at this cause"],
+      "why": "Why this cause produces these symptoms, in plain English.",
+      "quickTest": {
+        "steps": [
+          "First thing to do.",
+          { "text": "A step you are not sure of. Tighten to [[stop-solenoid-torque]].", "checkManual": true }
+        ],
+        "pass": "What you see if this part is fine.",
+        "fail": "What you see if this part is at fault.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": ["spanner-set"],
+        "also": ["Anything needed that is not on the carried list"]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "What the improvised fix gets you.",
+        "steps": ["First step.", "Second step."],
+        "lastsFor": "How long it should hold.",
+        "risks": ["What can go wrong."],
+        "maxSpeed": "A cautious speed, in km/h with mph in brackets, marked as guidance only.",
+        "maxDistance": "A cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": ["spanner-set"],
+        "parts": ["hose-clips"]
+      },
+      "workshop": {
+        "summary": "The full correct repair in a sentence or two.",
+        "steps": ["Optional. Leave this list out if a guided job covers it."],
+        "parts": ["fuel-filter"],
+        "tools": ["spanner-set", "torque-wrench"],
+        "specialTools": ["Any special tool, described in words"],
+        "garage": "What to say to a garage if you are not doing it yourself.",
+        "garageOnly": false,
+        "difficulty": 3,
+        "minutes": 60
+      }
+    },
+    {
+      "id": "example-garage-only-cause",
+      "title": "A cause with no safe bush fix",
+      "commonness": "rare",
+      "fits": { "cuts-out": "often" },
+      "why": "Why it fits.",
+      "quickTest": {
+        "steps": ["What to check."],
+        "pass": "Looks fine.",
+        "fail": "Fault found.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 15
+      },
+      "fieldFix": "no",
+      "noSafeBush": "No safe bush option. Say plainly why, and what to do instead.",
+      "workshop": {
+        "summary": "What the garage has to do.",
+        "garage": "What to tell them.",
+        "garageOnly": true
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "example-question",
+      "text": "A yes or no question that separates the causes?",
+      "help": "Optional. How to find the answer.",
+      "yes": { "example-cause": "supports" },
+      "no": { "example-cause": "rulesOut", "example-garage-only-cause": "supports" }
+    }
+  ]
+}

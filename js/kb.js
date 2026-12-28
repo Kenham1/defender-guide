@@ -1,0 +1,216 @@
+/*
+  Builds the knowledge base from the content files and checks it.
+
+  Input:  a list of { name, data } or { name, error } (one per content file)
+  Output: { kb, problems }
+
+  A file with an ERROR is left out, and the rest of the guide carries on working.
+  A WARNING is shown on the Content check screen but the file is still used.
+
+  Shared by the app (js/content.js) and by tools/check.mjs. No browser features here.
+*/
+
+import { validate } from './validate.js';
+import { SCHEMAS } from './schema.js';
+
+export const TOKEN = /\[\[([^\[\]]+)\]\]/g;
+
+/* Figures that must never be typed straight into the text. They belong in
+   content/values.json as an UNVERIFIED entry, referred to as [[value-id]]. */
+const FIGURE_RULES = [
+  { name: 'a torque figure', rule: /\b\d+(?:\.\d+)?\s*(?:Nm|N\.m|N·m|lbf\.?\s?ft|lb\.?\s?ft|ft\.?\s?lbs?|kgf\.?\s?m)\b/i },
+  { name: 'a pressure figure', rule: /\b\d+(?:\.\d+)?\s*(?:bar|psi|kPa|kgf\/cm2)\b/i },
+  { name: 'a capacity figure', rule: /\b\d+(?:\.\d+)?\s*(?:litres?|liters?|pints?|ml|cc)\b/i },
+  { name: 'a clearance figure', rule: /\b\d+\.\d+\s*(?:mm|in|inch|inches)\b|\b\d+(?:\.\d+)?\s*thou\b/i },
+  { name: 'a timing figure', rule: /\b\d+(?:\.\d+)?\s*(?:°|degrees?)\s*(?:BTDC|ATDC)\b/i },
+  { name: 'what looks like a part number', rule: /\b[A-Z]{2,4}\d{3,6}[A-Z]{0,3}\b/ }
+];
+
+/* Names that look like part numbers but are not. */
+const NOT_PART_NUMBERS = /\b(?:LT230|LT77|LT85|DOT4|WD40)\b/g;
+
+function eachString(node, visit, path = '') {
+  if (typeof node === 'string') { visit(node, path); return; }
+  if (Array.isArray(node)) { node.forEach((item, i) => eachString(item, visit, `${path}[${i + 1}]`)); return; }
+  if (node && typeof node === 'object') {
+    for (const [key, value] of Object.entries(node)) {
+      if (key.startsWith('_') || key === 'id' || key === 'schema') continue;
+      eachString(value, visit, path ? `${path}.${key}` : key);
+    }
+  }
+}
+
+export function stepText(step) {
+  return typeof step === 'string' ? step : step.text;
+}
+
+export function buildKnowledgeBase(files) {
+  const problems = [];
+  const error = (file, message) => problems.push({ level: 'error', file, message });
+  const warn = (file, message) => problems.push({ level: 'warning', file, message });
+
+  const kb = {
+    groups: [],
+    symptoms: new Map(),
+    faults: new Map(),
+    values: new Map(),
+    inventory: new Map(),
+    inventorySource: '',
+    status: new Map(),
+    vehicle: null,
+    files: { listed: files.length, used: 0 }
+  };
+
+  const good = [];
+  for (const file of files) {
+    if (file.error) { error(file.name, file.error); continue; }
+    const data = file.data;
+    const kind = data && typeof data === 'object' ? data.schema : null;
+    if (!kind || !SCHEMAS[kind]) {
+      error(file.name, `the "schema" field is ${kind ? `"${kind}", which is not known` : 'missing'}. It must be one of: ${Object.keys(SCHEMAS).join(', ')}`);
+      continue;
+    }
+    const issues = validate(data, SCHEMAS[kind]);
+    if (issues.length) {
+      for (const issue of issues.slice(0, 12)) error(file.name, issue);
+      if (issues.length > 12) error(file.name, `and ${issues.length - 12} more problems`);
+      continue;
+    }
+    good.push({ name: file.name, kind, data });
+  }
+
+  /* Pass 1: the reference lists that faults point at. */
+  for (const { name, kind, data } of good) {
+    if (kind === 'symptoms/1') {
+      const groupIds = new Set(data.groups.map((g) => g.id));
+      kb.groups.push(...data.groups);
+      for (const symptom of data.symptoms) {
+        if (kb.symptoms.has(symptom.id)) { error(name, `symptom id "${symptom.id}" is used twice`); continue; }
+        if (!groupIds.has(symptom.group)) { error(name, `symptom "${symptom.id}" is in group "${symptom.group}", which is not in the groups list`); continue; }
+        kb.symptoms.set(symptom.id, symptom);
+      }
+      kb.files.used += 1;
+    } else if (kind === 'values/1') {
+      for (const value of data.values) {
+        if (kb.values.has(value.id)) { error(name, `value id "${value.id}" is used twice`); continue; }
+        kb.values.set(value.id, value);
+      }
+      kb.files.used += 1;
+    } else if (kind === 'inventory/1') {
+      kb.inventorySource = data.source || '';
+      for (const item of data.items) {
+        if (kb.inventory.has(item.id)) { error(name, `inventory id "${item.id}" is used twice`); continue; }
+        kb.inventory.set(item.id, item);
+      }
+      kb.files.used += 1;
+    } else if (kind === 'status/1') {
+      for (const entry of data.entries) kb.status.set(entry.id, entry);
+      kb.files.used += 1;
+    } else if (kind === 'vehicle/1') {
+      kb.vehicle = data;
+      kb.files.used += 1;
+    }
+  }
+
+  /* Pass 2: faults, checked against the reference lists. */
+  const questionText = new Map();
+  for (const { name, kind, data } of good) {
+    if (kind !== 'fault/1') continue;
+    const fault = data;
+    const errorsBefore = problems.filter((p) => p.level === 'error').length;
+
+    if (kb.faults.has(fault.id)) { error(name, `fault id "${fault.id}" is already used by another file`); continue; }
+
+    const causeIds = new Set();
+    for (const cause of fault.causes) {
+      const where = `cause "${cause.id}"`;
+      if (causeIds.has(cause.id)) error(name, `${where}: this id is used twice in the file`);
+      causeIds.add(cause.id);
+
+      for (const symptomId of Object.keys(cause.fits)) {
+        if (!kb.symptoms.has(symptomId)) error(name, `${where}: "fits" names symptom "${symptomId}", which is not in content/symptoms.json`);
+      }
+      if (!Object.keys(cause.fits).length && !(cause.keywords || []).length) {
+        error(name, `${where}: needs at least one symptom in "fits" or one keyword, or it can never be found`);
+      }
+      const lists = [
+        ['quickTest.tools', cause.quickTest.tools],
+        ['bush.tools', cause.bush && cause.bush.tools],
+        ['bush.parts', cause.bush && cause.bush.parts],
+        ['workshop.tools', cause.workshop.tools],
+        ['workshop.parts', cause.workshop.parts]
+      ];
+      for (const [label, list] of lists) {
+        for (const itemId of list || []) {
+          if (!kb.inventory.has(itemId)) error(name, `${where}: ${label} names "${itemId}", which is not in content/inventory.json`);
+        }
+      }
+      if (cause.fieldFix === 'no' && cause.bush) {
+        warn(name, `${where}: "fieldFix" is "no" but a bush fix is given. Use "temporary" if the bush fix gets you moving`);
+      }
+      if (cause.fieldFix !== 'no' && cause.noSafeBush && !cause.job && !cause.seeFault && !(cause.workshop.steps || []).length) {
+        warn(name, `${where}: "fieldFix" is "${cause.fieldFix}" but there is no bush fix, no workshop steps, no linked job and no linked fault`);
+      }
+    }
+
+    const questionIds = new Set();
+    for (const question of fault.questions) {
+      const where = `question "${question.id}"`;
+      if (questionIds.has(question.id)) error(name, `${where}: this id is used twice in the file`);
+      questionIds.add(question.id);
+      const targets = [...Object.keys(question.yes), ...Object.keys(question.no)];
+      if (!targets.length) error(name, `${where}: must change at least one cause under "yes" or "no"`);
+      for (const causeId of targets) {
+        if (!causeIds.has(causeId)) error(name, `${where}: names cause "${causeId}", which is not in this file`);
+      }
+      // The same question may appear in two faults. It is then asked once, so the wording must match.
+      const seen = questionText.get(question.id);
+      if (seen && seen.text !== question.text) {
+        error(name, `${where}: is also in ${seen.file} with different wording. Make the text identical or change the id`);
+      } else if (!seen) {
+        questionText.set(question.id, { text: question.text, file: name });
+      }
+    }
+
+    eachString(fault, (text, path) => {
+      for (const match of text.matchAll(TOKEN)) {
+        if (!kb.values.has(match[1])) error(name, `${path}: [[${match[1]}]] is not in content/values.json`);
+      }
+      const plain = text.replace(TOKEN, '').replace(NOT_PART_NUMBERS, '');
+      for (const { name: what, rule } of FIGURE_RULES) {
+        const hit = plain.match(rule);
+        if (hit) warn(name, `${path}: contains ${what} ("${hit[0]}"). Put it in content/values.json as UNVERIFIED and refer to it as [[its-id]]`);
+      }
+    });
+
+    const errorsAfter = problems.filter((p) => p.level === 'error').length;
+    if (errorsAfter > errorsBefore) continue; // leave a broken fault out
+    fault.file = name;
+    kb.faults.set(fault.id, fault);
+    kb.files.used += 1;
+  }
+
+  /* Pass 3: links between faults, and the content-status list. */
+  for (const fault of kb.faults.values()) {
+    for (const cause of fault.causes) {
+      if (cause.seeFault && !kb.faults.has(cause.seeFault)) {
+        warn(fault.file, `cause "${cause.id}": links to fault "${cause.seeFault}", which is not written yet`);
+      }
+    }
+    if (!kb.status.has('fault/' + fault.id)) {
+      warn(fault.file, `no entry for "fault/${fault.id}" in content/status.json. It is treated as "general knowledge - needs my review"`);
+    }
+  }
+  for (const id of kb.status.keys()) {
+    const [kind, key] = id.split('/');
+    if (kind === 'fault' && !kb.faults.has(key)) warn('content/status.json', `"${id}" is listed but no such fault is loaded`);
+  }
+  if (!kb.symptoms.size) error('content/symptoms.json', 'no symptom list was loaded, so Diagnose cannot work');
+
+  return { kb, problems };
+}
+
+export function statusOf(kb, id) {
+  const entry = kb.status.get(id);
+  return entry ? entry.status : 'general knowledge - needs my review';
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "status/1",
+  "_readme": "One entry for every fault and job. Change 'status' to \"reviewed\" and add 'reviewedOn' once you have checked the entry against your manual and your own experience.",
+  "entries": [
+    {
+      "id": "fault/air-in-fuel",
+      "status": "general knowledge - needs my review",
+      "note": "Draft written to test the diagnosis engine. Stuck branches and explain-simpler layers are added in stages 4 and 5."
+    },
+    {
+      "id": "fault/lift-pump",
+      "status": "general knowledge - needs my review",
+      "note": "Draft written to test the diagnosis engine. Stuck branches and explain-simpler layers are added in stages 4 and 5."
+    }
+  ]
+}

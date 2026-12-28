@@ -1,0 +1,10 @@
+{
+  "name": "defender-guide",
+  "private": true,
+  "type": "module",
+  "description": "Only tells Node.js how to read the .js files when you run the scripts in tools/. There is nothing to install and no build step.",
+  "scripts": {
+    "check": "node tools/check.mjs",
+    "test": "node tools/test.mjs"
+  }
+}

@@ -1,0 +1,814 @@
+{
+  "schema": "fault/1",
+  "id": "air-in-fuel",
+  "number": 4,
+  "title": "Hard starting and air in the fuel system",
+  "system": "fuel",
+  "summary": "The engine needs clean fuel with no air in it, delivered to the injection pump. Most hard-starting and cutting-out faults on this engine come from an empty tank, air being drawn in, a blocked filter, or the stop solenoid not opening.",
+  "vehicleNote": "This vehicle has a main tank and a secondary tank that pumps across to the main tank. The engine only draws from the main tank.",
+  "keywords": [
+    "fuel problem",
+    "fuel starvation",
+    "air lock",
+    "needs bleeding",
+    "diesel not getting through"
+  ],
+  "safety": [
+    "Diesel on a hot exhaust or turbo can catch fire. Let the engine cool, mop up spills, and keep a fire extinguisher within reach.",
+    "Diesel irritates skin and eyes. Wear gloves and eye protection when opening fuel lines.",
+    "Keep hands, sleeves, rags and tools away from the belt and fan when the engine is cranked or running.",
+    "Do not crank the starter in long bursts. Give it rests so it does not overheat."
+  ],
+  "causes": [
+    {
+      "id": "main-tank-empty",
+      "title": "Main tank low or empty",
+      "commonness": "common",
+      "fits": {
+        "cranks-no-start": "often",
+        "cuts-out": "often",
+        "starts-then-dies": "sometimes",
+        "surging": "sometimes",
+        "power-loss-top": "sometimes",
+        "bubbles-in-fuel": "often"
+      },
+      "keywords": [
+        "ran out of fuel",
+        "out of diesel",
+        "tank empty",
+        "forgot to transfer",
+        "fuel gauge"
+      ],
+      "why": "The engine draws only from the main tank. If fuel has not been pumped across from the secondary tank, or the gauge reads wrong, the pick-up pipe starts drawing air. On a slope or rough ground this happens earlier, because the fuel moves away from the pick-up.",
+      "quickTest": {
+        "steps": [
+          "Do not trust the gauge. Open the main tank filler and look in with a torch, or dip it with a clean stick.",
+          "Run the transfer pump from the secondary tank and listen for it working."
+        ],
+        "pass": "There is plenty of fuel in the main tank.",
+        "fail": "The main tank is empty or nearly empty.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "also": [
+          "Torch",
+          "Clean stick"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets fuel back to the pick-up and clears the air that was drawn in. This is the full repair, not a temporary one.",
+        "steps": [
+          "Pump fuel across from the secondary tank, or add fuel to the main tank.",
+          "Loosen the bleed screw on top of the fuel filter head by about one turn.",
+          "Work the hand lever under the lift pump until fuel with no bubbles comes out of the bleed screw. If the lever feels dead, turn the engine a little on the starter and try again.",
+          "Tighten the bleed screw while fuel is still coming out.",
+          "Crank the engine in short bursts with rests until it starts. It may run roughly for a moment while the last air clears.",
+          {
+            "text": "If it will not start after several tries, the injection pump itself has air in it. The manual gives the full bleed procedure, including loosening the injector pipe unions.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "Permanent, as long as the tank is kept above empty.",
+        "risks": [
+          "Long cranking overheats the starter and flattens the battery.",
+          "If the tank ran dry because of a leak, the fault will come back."
+        ],
+        "maxSpeed": "No limit once it runs cleanly.",
+        "maxDistance": "No limit.",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "blue-roll"
+        ]
+      },
+      "workshop": {
+        "summary": "Refuel, bleed the system fully as the manual describes, and find out why it ran dry: gauge sender, transfer pump, or a leak.",
+        "garage": "The main tank ran dry. Please bleed the fuel system and check the gauge sender and the transfer pump from the secondary tank.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "spanner-set"
+        ]
+      },
+      "job": "fuel-filter-bleed"
+    },
+    {
+      "id": "suction-air-leak",
+      "title": "Air being drawn into the fuel line",
+      "commonness": "common",
+      "fits": {
+        "hard-start-cold": "hallmark",
+        "bubbles-in-fuel": "hallmark",
+        "starts-then-dies": "often",
+        "surging": "often",
+        "cuts-out": "sometimes",
+        "power-loss-top": "sometimes",
+        "cranks-no-start": "sometimes",
+        "fuel-leak": "sometimes"
+      },
+      "keywords": [
+        "air leak",
+        "sucking air",
+        "fuel drains back",
+        "loose fuel pipe",
+        "filter seal",
+        "bleed screw leaking",
+        "changed fuel filter",
+        "new fuel filter",
+        "fuel pipe disturbed"
+      ],
+      "why": "Between the tank and the injection pump the fuel is under suction, so a loose joint lets air in rather than letting fuel out. Overnight the fuel drains back to the tank and the engine has to pull it all the way up again. The usual places are the filter seal, the bleed screw, hose joints and clips, and the sedimenter if one is fitted.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold and stopped, look and feel along the fuel line from the tank to the filter and on to the injection pump for damp, dirty joints.",
+          "Check that the filter is tight and its seal is not pinched, and that the bleed screw and drain tap are closed.",
+          "Open the bleed screw one turn and work the hand lever under the lift pump for a full minute. Watch what comes out."
+        ],
+        "pass": "After a few strokes the fuel comes out solid, with no bubbles, and stays that way.",
+        "fail": "The fuel stays frothy or keeps spitting bubbles however long you pump, or you find a joint that is loose or damp.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "tools": [
+          "spanner-set",
+          "screwdriver-set",
+          "blue-roll"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Seals the joint that is letting air in, well enough to start and run normally.",
+        "steps": [
+          "Tighten every hose clip and union between the tank and the injection pump. Snug, not forced.",
+          "If a hose end is split or hard, cut the bad end off square, push the hose back on and clip it. Only do this if the hose is still long enough to reach without strain.",
+          "If the bleed screw or drain tap weeps, wrap its thread with PTFE tape and refit it.",
+          "If the filter seal is suspect, fit one of the spare filters with its new seal. Smear the seal with clean diesel first.",
+          "Bleed the system at the filter head with the hand lever, then start the engine."
+        ],
+        "lastsFor": "Tightened joints and a new filter are permanent. A shortened hose or taped thread should be replaced at the next town.",
+        "risks": [
+          "Over-tightening can crack a plastic pipe end or strip a thread in the filter head.",
+          "A hose that is now too short can pull off or chafe through.",
+          "If the leak is somewhere you cannot reach, such as the pick-up pipe in the tank, this will not cure it."
+        ],
+        "maxSpeed": "No limit if the engine runs cleanly.",
+        "maxDistance": "No fixed limit can be given. Re-check after the first 20 to 30 km, then about every 100 km. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 40,
+        "tools": [
+          "spanner-set",
+          "screwdriver-set",
+          "stanley-knife",
+          "ptfe-tape",
+          "blue-roll"
+        ],
+        "parts": [
+          "hose-clips",
+          "fuel-filter"
+        ]
+      },
+      "workshop": {
+        "summary": "Find the leaking joint and renew the part: filter and seals, hose, clips, sealing washers on the banjo unions, or the pick-up pipe in the tank. A length of clear hose fitted for a test shows exactly where the bubbles start.",
+        "parts": [
+          "fuel-filter",
+          "hose-clips",
+          "fuel-hose-spare"
+        ],
+        "tools": [
+          "spanner-set",
+          "screwdriver-set"
+        ],
+        "also": [
+          "New sealing washers for any banjo union that is disturbed"
+        ],
+        "garage": "Air is getting into the fuel on the suction side. Fuel drains back overnight and there are bubbles at the filter. Please find the leak between the tank pick-up and the injection pump and renew the hose, seals or washers.",
+        "difficulty": 3,
+        "minutes": 90
+      },
+      "job": "fuel-filter-bleed"
+    },
+    {
+      "id": "filter-blocked",
+      "title": "Fuel filter blocked, or water in the fuel",
+      "commonness": "common",
+      "fits": {
+        "power-loss-top": "often",
+        "power-loss-general": "often",
+        "cuts-out": "sometimes",
+        "surging": "sometimes",
+        "cranks-no-start": "sometimes",
+        "misfire": "sometimes",
+        "hard-start-cold": "sometimes"
+      },
+      "keywords": [
+        "dirty fuel",
+        "bad diesel",
+        "water in diesel",
+        "blocked filter",
+        "clogged filter",
+        "contaminated fuel",
+        "sedimenter"
+      ],
+      "why": "Dirty fuel clogs the filter, and water collects in the bottom of it. The engine then gets enough fuel to idle but not enough to pull hard, and it fades at high revs or on long climbs. A slug of water reaching the injection pump can stop the engine.",
+      "quickTest": {
+        "steps": [
+          "Hold a clear jar under the fuel filter and open the drain tap at the bottom. Let a little run out, then close the tap.",
+          "Let the jar stand for a minute and look at it against the light.",
+          "If a sedimenter is fitted on the chassis near the rear tank, drain that in the same way."
+        ],
+        "pass": "Clean, clear diesel with nothing settling out.",
+        "fail": "Water beads or a separate layer at the bottom, cloudiness, or black or brown dirt.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "blue-roll"
+        ],
+        "also": [
+          "A clean clear jar or cut-down bottle"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Removes the water and restores fuel flow. With a new filter fitted this is the full repair.",
+        "steps": [
+          "Drain the filter at its tap until clean fuel runs.",
+          "If power is still low, fit one of the spare filters. Smear the new seal with clean diesel and tighten by hand only.",
+          "Bleed at the filter head with the hand lever until the fuel has no bubbles, then start the engine.",
+          "If no spare filter is left: remove the old one, tip it out, rinse it by shaking with clean diesel, and refit it. This is a last resort."
+        ],
+        "lastsFor": "A new filter is permanent. A rinsed old filter may only last a short time, and less if the fuel in the tank is still dirty.",
+        "risks": [
+          "If the tank holds dirty fuel or water, the new filter will block again.",
+          "Running without a filter, or with a damaged one, lets dirt and water into the injection pump. That damage needs a pump specialist."
+        ],
+        "maxSpeed": "No limit if full power has returned. If power is still down, keep to light throttle.",
+        "maxDistance": "No fixed limit can be given. Re-check after the first 20 to 30 km, then about every 100 km. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "blue-roll"
+        ],
+        "parts": [
+          "fuel-filter"
+        ],
+        "also": [
+          "A clean clear jar or cut-down bottle"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the filter, drain the sedimenter if fitted, and bleed. If water or dirt keeps coming, the tank needs draining and cleaning.",
+        "parts": [
+          "fuel-filter"
+        ],
+        "garage": "The fuel filter was blocked or had water in it. Please check the tank and sedimenter for water and dirt and clean them out if needed.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "job": "fuel-filter-bleed"
+    },
+    {
+      "id": "stop-solenoid-closed",
+      "title": "Stop solenoid not opening",
+      "commonness": "occasional",
+      "fits": {
+        "cranks-no-start": "hallmark",
+        "cuts-out": "often",
+        "starts-then-dies": "sometimes"
+      },
+      "keywords": [
+        "stop solenoid",
+        "fuel cut off solenoid",
+        "shut off solenoid",
+        "solenoid not clicking",
+        "no click from pump",
+        "cut out suddenly like the key was turned off"
+      ],
+      "why": "The stop solenoid on the injection pump is a small electric valve. With the ignition on it pulls open and lets fuel in. With no power, a broken wire or a failed solenoid, it stays shut and the engine gets no fuel at all, although it cranks normally. If it loses power while driving, the engine stops as if the key had been turned off.",
+      "quickTest": {
+        "steps": [
+          "Find the solenoid: a cylinder with a single wire, screwed into the injection pump.",
+          "With the engine stopped, have someone switch the ignition on and off while you listen and hold a finger on the solenoid.",
+          "If there is no click, connect the test light between the solenoid terminal and a clean earth on the engine, and switch the ignition on."
+        ],
+        "pass": "A clear click each time the ignition is switched on, and the test light is bright.",
+        "fail": "No click. If the test light stays off, the supply wire or fuse is at fault. If the light is bright but there is no click, the solenoid has failed.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "test-light",
+          "multimeter"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets fuel flowing again when the solenoid or its supply has failed.",
+        "steps": [
+          "If the test light shows no supply: run a temporary wire with a fuse in it from the battery positive terminal to the solenoid terminal. Route it clear of the belt, fan and exhaust.",
+          "With a temporary wire the key will not stop the engine. To stop, pull the wire off the solenoid.",
+          {
+            "text": "If the solenoid itself has failed, fit the spare. Clean around it first so no dirt falls into the pump. Tighten to [[stop-solenoid-torque]].",
+            "checkManual": true
+          },
+          "Last resort with no working spare: unscrew the solenoid, take out the small plunger and spring, keep them safe, and refit the solenoid body. Fuel can then always flow.",
+          "With the plunger removed the engine cannot be stopped with the key. Stop it by stalling: foot hard on the brake, top gear, and let the clutch up at idle."
+        ],
+        "lastsFor": "A temporary wire or a removed plunger will run until a proper repair is made. Fitting the spare solenoid is permanent.",
+        "risks": [
+          "With the plunger out or a temporary wire fitted you lose the normal way of stopping the engine. Everyone who drives must know how to stop it.",
+          "A temporary wire without a fuse can burn out if it chafes through.",
+          "Dirt dropped into the solenoid hole goes straight into the injection pump."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit from the fix itself. Make the proper repair at the next town, because the engine cannot be stopped normally.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "test-light",
+          "blue-roll"
+        ],
+        "parts": [
+          "stop-solenoid",
+          "fused-cable",
+          "wire-thin",
+          "electrical-connectors"
+        ]
+      },
+      "workshop": {
+        "summary": "Trace the supply from the ignition switch to the solenoid and repair the wire, connector or fuse. If the supply is good, renew the solenoid with its sealing ring.",
+        "parts": [
+          "stop-solenoid"
+        ],
+        "tools": [
+          "spanner-set",
+          "multimeter",
+          "torque-wrench"
+        ],
+        "garage": "The engine cranks but gets no fuel and the stop solenoid does not click. Please check for battery voltage at the solenoid with the ignition on, and renew the solenoid if the supply is good.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "seeFault": "injection-pump",
+      "checkManual": true
+    },
+    {
+      "id": "leak-off-pipes",
+      "title": "Injector leak-off pipes perished",
+      "commonness": "common",
+      "fits": {
+        "hard-start-cold": "often",
+        "fuel-leak": "hallmark",
+        "bubbles-in-fuel": "sometimes",
+        "starts-then-dies": "sometimes"
+      },
+      "keywords": [
+        "leak off pipes",
+        "spill pipes",
+        "return pipes",
+        "diesel around injectors",
+        "wet injectors",
+        "smell of diesel under bonnet"
+      ],
+      "why": "Short rubber pipes link the tops of the injectors and carry spare fuel back to the pump. They harden and crack with heat and age. A cracked one drips diesel over the engine and lets the fuel drain back when the engine is stopped, so it is slow to start the next morning.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold and stopped, look at the small rubber pipes joining the injectors, and the blanking cap on the end injector.",
+          "Bend each pipe gently and look for cracks. Feel underneath for wet diesel.",
+          "Start the engine and look again from a safe distance for a drip or fine spray."
+        ],
+        "pass": "Pipes are soft, dry and tight on their stubs.",
+        "fail": "A pipe is cracked, hard, loose or wet with diesel.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "blue-roll"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Stops the drip and the drain-back until proper leak-off pipe can be fitted.",
+        "steps": [
+          "If the pipe is only split at the end, cut the split end off square and push the pipe back on, provided it still reaches without strain.",
+          "If it is too short, replace it with any small-bore fuel-proof hose that is a tight push fit on the injector stubs. Your list shows no spare fuel hose on board.",
+          "Wipe the area dry so a new leak shows up, then run the engine and check."
+        ],
+        "lastsFor": "Days to weeks. Old pipe that has cracked once will crack again nearby.",
+        "risks": [
+          "Diesel on a hot exhaust or turbo can catch fire. Let the engine cool, mop up spills, and keep a fire extinguisher within reach.",
+          "Hose that is not fuel-proof will swell and split quickly.",
+          "A pipe that is too short can pull off with engine movement."
+        ],
+        "maxSpeed": "No limit if the joint is dry.",
+        "maxDistance": "Check the repair for wetness at every fuel stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "stanley-knife",
+          "blue-roll"
+        ],
+        "parts": [
+          "leak-off-pipe"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew all the leak-off pipes together and the end blanking cap, because they age at the same rate. Part number: [[leak-off-pipe-part-number]].",
+        "parts": [
+          "leak-off-pipe"
+        ],
+        "garage": "The injector leak-off pipes are perished and leaking. Please renew all of them and the blanking cap.",
+        "difficulty": 1,
+        "minutes": 30
+      }
+    },
+    {
+      "id": "glow-plugs-dead",
+      "title": "Glow plugs not heating",
+      "commonness": "occasional",
+      "fits": {
+        "hard-start-cold": "often",
+        "white-smoke-cold": "hallmark",
+        "glow-light": "often",
+        "misfire": "sometimes"
+      },
+      "keywords": [
+        "glow plugs",
+        "heater plugs",
+        "preheat not working",
+        "no preheat"
+      ],
+      "why": "Glow plugs warm the cylinders before a cold start. If they or their supply have failed, the engine cranks for a long time when cold, starts roughly on some cylinders and blows white smoke, then clears as it warms. In hot weather the engine usually starts without them, so this matters most on cold mornings and at altitude.",
+      "quickTest": {
+        "steps": [
+          "Pull the feed wire off the glow plugs so they are no longer joined to the supply.",
+          "Clip the test light lead to the battery positive terminal.",
+          "Touch the probe on the terminal of each glow plug in turn."
+        ],
+        "pass": "The test light is bright on every plug: each heating element is unbroken.",
+        "fail": "The light stays off on one or more plugs. Those plugs have failed. If every plug passes but starting is still poor, the supply relay or wiring is suspect.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "tools": [
+          "test-light",
+          "spanner-set"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Gets the engine started without working glow plugs.",
+        "steps": [
+          "Wait for the warmest part of the day, or park so the morning sun reaches the engine.",
+          "Crank in short bursts with rests between them. Expect white smoke and rough running for the first minute.",
+          "If the starter slows, connect the jump starter rather than running the main battery flat."
+        ],
+        "lastsFor": "Until the glow plugs are renewed. The engine itself is not harmed.",
+        "risks": [
+          "Long cranking overheats the starter and flattens the battery.",
+          "Do not spray starting fluid into the intake of this engine. It can cause damaging detonation."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "jump-starter"
+        ]
+      },
+      "workshop": {
+        "summary": "Test each plug and renew the failed ones, then check the supply relay and wiring. The resistance of a good plug is [[glow-plug-resistance]].",
+        "parts": [
+          "glow-plug"
+        ],
+        "tools": [
+          "multimeter",
+          "socket-set"
+        ],
+        "garage": "Poor cold starting with white smoke. Please test the glow plugs and their supply and renew any that have failed.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "seeFault": "glow-plugs"
+    },
+    {
+      "id": "slow-cranking",
+      "title": "Engine cranking too slowly to fire",
+      "commonness": "common",
+      "fits": {
+        "slow-crank": "hallmark",
+        "hard-start-cold": "sometimes",
+        "cranks-no-start": "sometimes",
+        "battery-flat": "often"
+      },
+      "keywords": [
+        "weak battery",
+        "battery low",
+        "starter slow",
+        "bad earth",
+        "corroded terminals"
+      ],
+      "why": "A diesel fires by compression heat, so it must be spun fast. A tired battery, a loose or corroded terminal, or a poor earth strap makes the starter turn slowly and the engine will not catch, although nothing is wrong with the fuel.",
+      "quickTest": {
+        "steps": [
+          "Listen to the starter. Compare it with how it normally sounds.",
+          "Check that both battery terminals and the engine earth strap are clean and tight.",
+          "Connect the jump starter and try again."
+        ],
+        "pass": "The engine spins at its usual brisk speed, with or without the jump starter, and still will not start.",
+        "fail": "It spins clearly faster with the jump starter and then starts, or a terminal was loose.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "jump-starter",
+          "spanner-set"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the engine spinning fast enough to start.",
+        "steps": [
+          "Clean and tighten the battery terminals and the earth strap.",
+          "Start with the jump starter connected.",
+          "Once running, check that the charge light goes out."
+        ],
+        "lastsFor": "Until the cause is found: a failing battery, poor charging, or something draining it.",
+        "risks": [
+          "If the alternator is not charging, the engine will still run but the battery will not recover."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit while the charge light stays out.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "jump-starter",
+          "spanner-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Test the battery, the charging voltage and the starter circuit, and clean or renew cables and earth straps.",
+        "tools": [
+          "multimeter",
+          "spanner-set"
+        ],
+        "garage": "The engine cranks slowly. Please test the battery, charging system and starter cables.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "seeFault": "starter-charging"
+    },
+    {
+      "id": "pump-worn-hot-start",
+      "title": "Injection pump worn",
+      "commonness": "occasional",
+      "fits": {
+        "hard-start-hot": "hallmark",
+        "power-loss-general": "sometimes",
+        "surging": "sometimes",
+        "fuel-leak-pump": "sometimes"
+      },
+      "keywords": [
+        "wont restart when hot",
+        "hot start",
+        "worn injection pump",
+        "pump needs rebuild"
+      ],
+      "why": "As the injection pump wears, hot thin fuel leaks past its internal parts at cranking speed and too little reaches the injectors. The engine starts well cold, but after a hot stop it cranks and cranks until it has cooled down.",
+      "quickTest": {
+        "steps": [
+          "Wait for a hot engine that refuses to restart.",
+          "Pour cold water slowly over the body of the injection pump for a minute, keeping it off electrical parts. A wet rag laid on the pump also works.",
+          "Try the starter again."
+        ],
+        "pass": "Cooling the pump makes no difference.",
+        "fail": "The engine starts readily once the pump has been cooled.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "A bottle of cold water",
+          "Rag"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you restart a hot engine until the pump can be rebuilt.",
+        "steps": [
+          "Before a hot restart, cool the injection pump body with water or a wet rag.",
+          "On short stops, leave the engine idling instead of switching off, if it is safe to do so.",
+          "Plan overnight stops so the first start of the day is a cold one."
+        ],
+        "lastsFor": "Weeks to months, but the wear gets steadily worse.",
+        "risks": [
+          "One day it may not restart hot at all.",
+          "Wear that causes hot-start trouble also reduces power and can lead to leaks."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No fixed limit. Arrange a pump rebuild at the next place with a diesel injection specialist.",
+        "difficulty": 1,
+        "minutes": 5,
+        "also": [
+          "A bottle of water kept in the cab"
+        ]
+      },
+      "workshop": {
+        "summary": "The pump must come off and go to a diesel injection specialist for rebuild or exchange. This is not a roadside job. On this vehicle the pump is driven by Zeus timing gears, so removing and re-timing it needs someone who has the Zeus instructions.",
+        "specialTools": [
+          "Injection pump timing pin",
+          "Pump test bench (specialist only)"
+        ],
+        "garage": "Starts well cold but will not restart hot unless the injection pump is cooled with water. Please arrange a pump rebuild. Note that this engine has Zeus timing gears, not a belt, so pump removal and timing differ from the standard procedure.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 480
+      },
+      "seeFault": "injection-pump",
+      "checkManual": true
+    },
+    {
+      "id": "lift-pump-weak",
+      "title": "Lift pump weak or failed",
+      "commonness": "common",
+      "fits": {
+        "power-loss-top": "often",
+        "cuts-out": "sometimes",
+        "cranks-no-start": "sometimes",
+        "hard-start-cold": "sometimes",
+        "oil-level-rising": "often"
+      },
+      "keywords": [
+        "lift pump",
+        "fuel pump weak",
+        "primer lever"
+      ],
+      "why": "The lift pump pulls fuel from the tank and pushes it through the filter. When it weakens, the filter and injection pump are left short of fuel, and air is harder to bleed out.",
+      "quickTest": {
+        "steps": [
+          "Open the bleed screw on the fuel filter head one turn.",
+          "Work the hand lever under the lift pump. If it feels dead, turn the engine a little on the starter and try again."
+        ],
+        "pass": "Each stroke pushes a strong spurt of fuel from the bleed screw.",
+        "fail": "Little or no fuel however long you pump, although the tank has fuel in it.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 10,
+        "tools": [
+          "spanner-set",
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "yes",
+      "noSafeBush": "See the Failing lift pump fault for the bush fix and for fitting the spare pump.",
+      "workshop": {
+        "summary": "Fit a new lift pump and gasket, then bleed.",
+        "parts": [
+          "lift-pump",
+          "lift-pump-gasket"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ],
+        "garage": "The lift pump delivers little or no fuel on the hand lever. Please renew it.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "seeFault": "lift-pump"
+    }
+  ],
+  "questions": [
+    {
+      "id": "cranks-normal-speed",
+      "text": "Does the starter spin the engine at its normal, brisk speed?",
+      "help": "Compare with how it usually sounds. A slow, laboured groan is not normal.",
+      "yes": {
+        "slow-cranking": "rulesOut"
+      },
+      "no": {
+        "slow-cranking": "confirms"
+      }
+    },
+    {
+      "id": "smoke-while-cranking",
+      "text": "While it is cranking, does white or grey smoke come out of the exhaust?",
+      "help": "Have someone watch the tailpipe while you crank. Smoke means fuel is being injected but not burning. No smoke at all means no fuel is reaching the cylinders.",
+      "yes": {
+        "stop-solenoid-closed": "rulesOut",
+        "main-tank-empty": "weakens",
+        "glow-plugs-dead": "supports",
+        "slow-cranking": "supports"
+      },
+      "no": {
+        "stop-solenoid-closed": "supports",
+        "main-tank-empty": "supports",
+        "suction-air-leak": "supports",
+        "filter-blocked": "supports",
+        "lift-pump-weak": "supports",
+        "glow-plugs-dead": "weakens"
+      }
+    },
+    {
+      "id": "only-after-standing",
+      "text": "Is it only hard to start after standing for hours, and fine for the rest of the day?",
+      "help": "For example a long crank first thing in the morning, then instant starts after short stops.",
+      "yes": {
+        "suction-air-leak": "supports",
+        "leak-off-pipes": "supports",
+        "glow-plugs-dead": "supports",
+        "stop-solenoid-closed": "weakens",
+        "main-tank-empty": "weakens",
+        "pump-worn-hot-start": "rulesOut"
+      },
+      "no": {
+        "leak-off-pipes": "weakens",
+        "glow-plugs-dead": "weakens"
+      }
+    },
+    {
+      "id": "worse-when-hot",
+      "text": "Does it start well from cold but badly after a hot stop?",
+      "help": "For example it starts first time in the morning but will not restart after stopping for fuel.",
+      "yes": {
+        "pump-worn-hot-start": "supports",
+        "glow-plugs-dead": "rulesOut",
+        "suction-air-leak": "weakens",
+        "leak-off-pipes": "weakens"
+      },
+      "no": {
+        "pump-worn-hot-start": "rulesOut"
+      }
+    },
+    {
+      "id": "solenoid-clicks",
+      "text": "With the engine stopped, does the stop solenoid on the injection pump click when the ignition is switched on?",
+      "help": "The solenoid is a small cylinder with one wire, screwed into the injection pump. Rest a finger on it while someone turns the key on and off.",
+      "yes": {
+        "stop-solenoid-closed": "weakens"
+      },
+      "no": {
+        "stop-solenoid-closed": "confirms"
+      }
+    },
+    {
+      "id": "fuel-system-opened",
+      "text": "Has the fuel filter been changed, or any fuel pipe disturbed, since it last ran well?",
+      "yes": {
+        "suction-air-leak": "supports"
+      },
+      "no": {}
+    },
+    {
+      "id": "tank-could-be-low",
+      "text": "Could the main tank be low, for example after a long run without pumping fuel across from the secondary tank?",
+      "yes": {
+        "main-tank-empty": "supports"
+      },
+      "no": {
+        "main-tank-empty": "weakens"
+      }
+    },
+    {
+      "id": "primer-flow",
+      "text": "With the bleed screw on the fuel filter head open, does the hand primer on the lift pump push out a strong, steady flow of fuel?",
+      "help": "Loosen the bleed screw on top of the fuel filter head by about one turn. Work the small lever under the lift pump up and down. If the lever feels dead with no resistance, turn the engine a little on the starter and try again: the pump arm may be resting on the high point of its cam. Catch the fuel in a rag.",
+      "yes": {
+        "lift-pump-weak": "weakens",
+        "main-tank-empty": "rulesOut"
+      },
+      "no": {
+        "lift-pump-weak": "supports",
+        "main-tank-empty": "supports",
+        "suction-air-leak": "supports",
+        "filter-blocked": "supports"
+      }
+    },
+    {
+      "id": "oil-level-high",
+      "text": "Is the engine oil above the maximum mark, or does the dipstick smell of diesel?",
+      "help": "Check on level ground with the engine stopped for a few minutes. Wipe the dipstick, dip again and read it. Smell the oil on the stick: diesel has a sharp fuel smell and makes the oil feel thin.",
+      "yes": {
+        "lift-pump-weak": "confirms"
+      },
+      "no": {}
+    }
+  ]
+}
