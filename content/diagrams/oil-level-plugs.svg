@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280">
+  <!-- How a filler and level plug and a drain plug work on a gearbox or axle casing. A principle only: not the shape or plug positions of any unit on the vehicle. Original drawing for this guide. Not to scale. -->
+  <path class="d-body" d="M70 70 H230 Q250 70 250 90 V180 Q250 200 230 200 H70 Q50 200 50 180 V90 Q50 70 70 70 Z"/>
+  <path class="d-flow" d="M54 140 H246"/>
+  <path class="d-thin" d="M70 156 h18 M110 170 h18 M150 156 h18 M190 170 h18 M90 186 h18 M170 186 h18"/>
+  <path class="d-line" d="M150 70 V54 M142 54 H158 M144 48 H156"/>
+  <path class="d-hi" d="M250 132 V148"/>
+  <rect class="d-body" x="262" y="96" width="16" height="12" rx="2"/>
+  <path class="d-thin" d="M278 102 h8"/>
+  <path class="d-line" d="M236 138 H262 Q284 138 290 118 L300 84"/>
+  <path class="d-body" d="M292 40 H316 V78 H306 L302 86 H298 L296 78 H292 Z"/>
+  <path class="d-flow" d="M252 146 Q258 150 258 160 V176"/>
+  <circle class="d-flow-head" cx="258" cy="184" r="3"/>
+  <rect class="d-hi" x="112" y="198" width="20" height="10" rx="2"/>
+  <path class="d-line" d="M116 208 V214 H128 V208"/>
+  <path class="d-line" d="M70 236 L78 258 H186 L194 236"/>
+  <path class="d-thin" d="M82 248 H182"/>
+  <path class="d-lead" d="M222 112 L248 134"/>
+  <path class="d-lead" d="M96 112 L96 138"/>
+  <path class="d-lead" d="M84 222 L112 206"/>
+  <path class="d-lead" d="M44 250 L74 248"/>
+  <path class="d-lead" d="M318 112 L296 122"/>
+  <path class="d-lead" d="M300 196 L262 178"/>
+  <path class="d-lead" d="M200 36 L160 52"/>
+  <g class="d-pin" data-pin="1"><circle cx="214" cy="104" r="11"/><text x="214" y="104">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="96" cy="101" r="11"/><text x="96" y="101">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="74" cy="224" r="11"/><text x="74" y="224">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="34" cy="250" r="11"/><text x="34" y="250">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="326" cy="120" r="11"/><text x="326" y="120">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="308" cy="204" r="11"/><text x="308" y="204">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="210" cy="32" r="11"/><text x="210" y="32">7</text></g>
+</svg>

@@ -100,7 +100,7 @@
     {
       "id": "fault/vacuum-pump",
       "status": "general knowledge - needs my review",
-      "note": "Stage 6 draft from general knowledge. Vacuum pump and servo non-return valve removal follow the workshop manual. Which side of the engine the pump sits on was not stated. The thumb suction test, the servo tests, the listening stick, taped hoses and binding a loose pump body are field practice, not from the manual. The servo removal page was not read."
+      "note": "Stage 6 draft from general knowledge. Vacuum pump and servo non-return valve removal follow the workshop manual. Which side of the engine the pump sits on was not stated. The thumb suction test, the servo tests, the listening stick, taped hoses and binding a loose pump body are field practice, not from the manual. The servo removal page was not read. A cause for a soft or sinking pedal (air or fluid loss) was added in the last batch from general knowledge: the pedal tests in it are field practice."
     },
     {
       "id": "fault/aux-belt",
@@ -126,6 +126,41 @@
       "id": "fault/starter-charging",
       "status": "general knowledge - needs my review",
       "note": "Stage 6 draft from general knowledge. Starter removal, the charging checks, the voltage-drop tests and the warning about disconnecting with the engine running follow the workshop manual. Tapping and bridging the solenoid, the temporary start lead, bump starting, the test-light drain test and driving without an alternator are field practice, not from the manual. Whether an immobiliser or starter relay is fitted is not known."
+    },
+    {
+      "id": "fault/takeup-clunk",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The rear suspension layout, the lower link and upper link procedures and the propshaft fixing follow the workshop manual pages read. The rock test, pry bar tests, the transfer-neutral clutch test, the rear cover plate inspection, the cross-drilled input gear and all spline wear advice are field practice, not from the manual. The A-frame ball joint renewal page and the front radius arm refit were not read in full."
+    },
+    {
+      "id": "fault/lt230",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The leak-finding order, the output seal and cover plate procedures, the test for a leak between the two gearboxes, the oil level check and the handbrake adjustment follow the workshop manual pages read. The output flange nut and its washers, the intermediate shaft seal, the linkage adjustment, the diff lock switch, the raised-wheel test, wind-up release and all advice on jumping out of range are field practice or general knowledge, not from the manual pages read. The LT230 overhaul manual was not read."
+    },
+    {
+      "id": "job/rear-wheel-bearing",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft, built from the front hub job. The order of removal and refitting, the caliper and brake pipe handling, the hub parts, the adjusting sequence, the seal position and the new joint washer follow the workshop manual rear hub pages read. The manual bleeds the brakes at refitting; this guide bleeds only if a pipe was opened, which needs your review. Whether your axle has a stub axle oil seal is not known. Bearing inspection, race fitting by hand, the bush fix and the road test checks are field practice."
+    },
+    {
+      "id": "job/propshaft-uj",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The description of the shafts, the grease nipples, the sliding splines and gaiter, and the deliberately out-of-line front shaft follow the workshop manual description page. No overhaul page for the universal joint was found in the manual index used, so the whole removal and fitting method (sockets and hammer, circlips, guiding the cross into the cups, freeing the joint) is field practice and needs checking against your manual. Which spare joint fits is not known."
+    },
+    {
+      "id": "job/driveline-oils",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. The order of work for the main gearbox, transfer box and axles, the sealant on the transfer box plugs, filling until oil runs from the filler hole and the note on grease-filled swivel housings follow the workshop manual maintenance pages read. Loosening the filler plug first on every unit, the oil inspection, the breather check and the top-up advice are field practice. Plug positions and tools for your ARB rear cover and for the gearbox are not known. No oil grade or capacity is given: enter them from the manual."
+    },
+    {
+      "id": "job/brakes",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. Pad removal and fitting, cleaning the pistons with new brake fluid, pressing them back while watching the reservoir, the new split pins, the bleed order (master cylinder, front driver's side, other front, rears), closing the screw with the pedal held down and the fluid precautions follow the workshop manual pages read. Pressing pistons back with a lever and an old pad (the manual uses a piston clamp), copper grease on the pad edges, the pedal hold test, bedding in and the bush advice are field practice. The front and rear disc pages were not read. Your used spare pads have not been measured."
+    },
+    {
+      "id": "fault/wheel-bearing-swivel-uj",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The hub layout, the oil leak diagnosis and breather check, the stub axle oil seal, the propeller shaft description (including the deliberately out-of-line front shaft) and the vibration checks follow the workshop manual pages read. The rock test with the brake applied, the swivel preload reset, the constant velocity joint, steering joint renewal, brake binding checks and driving on one propeller shaft are field practice or general knowledge. The front swivel pin housing, steering linkage and wheel balancing pages were not read."
     }
   ]
 }

@@ -1,0 +1,2000 @@
+{
+  "schema": "fault/1",
+  "id": "lt230",
+  "number": 19,
+  "title": "LT230 transfer box leaks and wear",
+  "system": "transmission",
+  "summary": "The transfer box sits behind the main gearbox and sends the drive to both axles. Nearly all of them leak, and the leak matters only when the level falls or the oil reaches the handbrake. Start with the oil level, the plugs and the breather. Then find the leak by cleaning the box and looking again after a short drive. Output seals and cover plates can be dealt with at the roadside and you carry a seal kit. A seal between the two gearboxes, worn bearings, worn range teeth and a worn centre differential all mean the box has to come out.",
+  "vehicleNote": "You carry an LT230 gasket and seal kit, gasket maker, thread lock and PTFE tape. You do not carry transfer box oil, handbrake shoes or a filling bottle: buy oil before draining anything. The handbrake is the standard drum on the rear output. The main gearbox is the R380 and takes a different oil from the transfer box.",
+  "keywords": [
+    "lt230",
+    "transfer box",
+    "transfer case",
+    "handbrake",
+    "diff lock",
+    "low range"
+  ],
+  "safety": [
+    "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+    "If you have to go underneath, support the vehicle on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack.",
+    "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+    "Never go under the vehicle with the engine running in gear and a wheel off the ground.",
+    "Keep hands, hair and clothing away from the propeller shafts and the handbrake drum whenever the engine is running.",
+    "Brake dust is harmful to breathe. Never blow it off. Wipe it away damp or use brake cleaner, and wear the mask.",
+    "Used gear oil irritates skin. Wear gloves, wash afterwards, and take the old oil to a workshop or fuel station."
+  ],
+  "causes": [
+    {
+      "id": "oil-low-breather",
+      "title": "Transfer box oil low, plugs loose or breather blocked",
+      "commonness": "very common",
+      "fits": {
+        "oil-under-middle": "often",
+        "transfer-noise": "often",
+        "handbrake-oily": "sometimes"
+      },
+      "keywords": [
+        "transfer box oil level",
+        "breather blocked",
+        "transfer box low on oil"
+      ],
+      "why": "The transfer box holds a small quantity of oil and most of them weep. A low level is what turns a harmless leak into a worn box, so the level is the first check for any transfer box complaint. The manual also says to check that the drain and level plugs are tight and that the breather pipe is clear: a blocked breather lets pressure build as the box warms, and that pressure pushes oil out past sound seals.",
+      "quickTest": {
+        "steps": [
+          "Park on level ground. Let the box cool if you have just driven.",
+          "Find the filler/level plug on the side of the transfer box, the box behind the main gearbox. Clean round it.",
+          "Remove the plug. Oil should be level with the bottom of the hole, or just dribble out.",
+          "Feel with a fingertip: if you cannot reach oil, it is low. Look at the oil on your finger for a grey metallic sheen, milkiness, or a thin red colour.",
+          "Check that the drain plug underneath is tight and dry.",
+          "Follow the thin breather pipe up from the top of the box towards the engine bay. Check that it is not kinked, crushed or off, and that its end is open."
+        ],
+        "pass": "Oil at the bottom of the hole and of normal colour, both plugs tight, breather pipe clear.",
+        "fail": "Oil below the hole, oil that is metallic, milky or thin and red, a loose plug, or a blocked or missing breather.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Torch",
+          "Rag"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the box lubricated until the leak is found.",
+        "steps": [
+          "Top up to the level hole with the nearest suitable gear oil.",
+          "Check the transfer box oil level every morning until the leak is cured: oil should reach the bottom of the filler hole with the vehicle level."
+        ],
+        "lastsFor": "As long as the level is kept up.",
+        "risks": [
+          "A box run low wears its bearings and gears. The damage is not reversible."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level daily.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ],
+        "parts": [
+          "transfer-diff-oil"
+        ]
+      },
+      "workshop": {
+        "summary": "Top up or change the oil, seal the plugs and clear the breather.",
+        "steps": [
+          "Top up through the filler hole until oil runs out, let the excess drain and wipe clean: [[transfer-oil-grade]].",
+          "The manual seals the plug threads with sealant. Clean the threads and refit: [[transfer-plug-torque]].",
+          "Blow through the breather pipe by mouth, away from the box, to prove that it is clear. Refit it with its end high and pointing down.",
+          "If the oil is dirty, milky or metallic, change it. Open Gearbox, transfer box and axle oil changes."
+        ],
+        "parts": [
+          "transfer-diff-oil",
+          "ptfe-tape"
+        ],
+        "tools": [
+          "socket-set",
+          "oil-fill-bottle-tube",
+          "torque-wrench"
+        ],
+        "garage": "Transfer box oil was low. Please find the leak, check the breather and change the oil.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "job": "driveline-oils",
+      "explain": {
+        "simpler": [
+          "The box behind the gearbox has its own oil. Most of them leak a little. If the oil gets low the gears wear and whine. Take out the plug on its side: oil should be up to the hole.",
+          "Check the oil in the box behind the gearbox. It should reach the plug hole on its side."
+        ],
+        "breakdown": [
+          "Park on flat ground.",
+          "Find the box behind the main gearbox, under the seats.",
+          "Find the plug half way up its side and clean round it.",
+          "Take the plug out.",
+          "Put a finger in: oil should be at the bottom of the hole."
+        ],
+        "why": "The box warms up in use and the air inside expands. The breather lets that air out. If it cannot escape, it pressurises the case and the oil leaves by the weakest seal. The manual lists the breather as a check to make before any seal is condemned."
+      },
+      "stuck": {
+        "ifStop": "Refit the filler plug before driving.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The filler plug will not undo",
+            "steps": [
+              "Never remove the drain plug until the filler plug has been loosened. A box that is drained and cannot be refilled cannot be driven.",
+              "Clean the plug recess fully, so that the tool seats to its full depth.",
+              "Shock it with a hammer blow on the tool, then pull steadily."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No PTFE tape",
+            "for": "ptfe-tape",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "A thin smear of gasket maker on a clean, dry plug thread seals it. Keep it off the first two threads so that none is pushed inside."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The level is too high, or the oil is thin and red",
+            "steps": [
+              "Oil from the main gearbox may be getting into the transfer box. Check the main gearbox level as well."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "input-seal-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The oil is milky",
+            "steps": [
+              "Water has got in, usually by wading with a blocked or low breather. Change the oil soon."
+            ],
+            "see": {
+              "job": "driveline-oils"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "output-seal-leak",
+      "title": "Front or rear output shaft seal leaking",
+      "commonness": "very common",
+      "fits": {
+        "oil-under-middle": "often",
+        "handbrake-oily": "hallmark"
+      },
+      "keywords": [
+        "output seal",
+        "rear output seal",
+        "oil in handbrake"
+      ],
+      "why": "A seal runs on each output flange, where the front and rear propeller shafts bolt on. The rear one sits inside the handbrake drum, so when it leaks the oil is thrown into the drum, soaks the shoes and the handbrake stops holding. The front one drips from the front output housing. A groove worn in the flange where the seal runs will make a new seal leak as well.",
+      "quickTest": {
+        "steps": [
+          "Check the level first and top up if needed.",
+          "Wash the whole box with brake cleaner or soapy water and dry it.",
+          "Drive for ten minutes and look again with a torch. Fresh oil shows where the leak starts: oil runs back and down, so the true source is the highest and furthest forward wet point.",
+          "Rear: look at the back plate and the rim of the handbrake drum for oil running out of the drum.",
+          "Front: look at the housing where the front propeller shaft leaves the box.",
+          "Grip each output flange and try to lift it. Play means worn bearings, which will spoil any new seal."
+        ],
+        "pass": "Both output housings are dry and the handbrake drum is clean and dry.",
+        "fail": "Fresh oil at an output flange, or oil coming out of the handbrake drum.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Torch",
+          "Brake cleaner and rag",
+          "Wheel chocks"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the box full and the handbrake usable until the seal is changed.",
+        "steps": [
+          "Top up the transfer box and check it daily.",
+          "Park in gear and chock the wheels. Do not trust an oily handbrake.",
+          "Wash the drum out with brake cleaner through its openings when it is cold."
+        ],
+        "lastsFor": "As long as the level is kept up.",
+        "risks": [
+          "An oily handbrake does not hold. The vehicle can roll away.",
+          "Oil-soaked shoes do not recover fully."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level daily.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "socket-set"
+        ],
+        "parts": [
+          "transfer-diff-oil",
+          "brake-cleaner"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the leaking output seal, and the flange if its seal track is grooved.",
+        "steps": [
+          "Chock the wheels front and back: the handbrake will be out of action. Drain the transfer box oil, or accept some loss and park nose down for the rear seal.",
+          "Mark the propeller shaft flange against the output flange, undo the four nuts and tie the shaft to one side.",
+          "Rear only: slacken the drum adjuster, remove the single screw and pull the handbrake drum off.",
+          {
+            "text": "Undo the large nut in the centre of the output flange and note the washers under it. Pull the flange off its splines.",
+            "checkManual": true
+          },
+          "Look at the polished band on the flange where the seal ran. The manual says to renew the flange if the track is damaged.",
+          "Lever out the old seal without scoring its bore. Remove any sharp edges from the bore.",
+          "Oil the new seal and tap it in squarely with a block of wood, the same way round as the old one.",
+          {
+            "text": "Refit the flange, washers and nut: [[transfer-output-flange-nut-torque]]. The manual pages read do not say whether the nut must be new.",
+            "checkManual": true
+          },
+          "Rear: clean the drum and shoes, refit the drum, and adjust the handbrake as in the handbrake cause.",
+          "Refit the shaft to the marks: [[propshaft-flange-bolt-torque]]. Refill to the level hole."
+        ],
+        "parts": [
+          "lt230-seal-kit",
+          "transfer-diff-oil",
+          "brake-cleaner",
+          "loctite"
+        ],
+        "tools": [
+          "jack-stands",
+          "bottle-jack",
+          "uj-bolt-tool",
+          "spanner-set",
+          "socket-set",
+          "breaker-bar",
+          "screwdriver-set",
+          "pry-bar",
+          "hammer",
+          "torque-wrench",
+          "oil-fill-bottle-tube"
+        ],
+        "also": [
+          "A socket large enough for the flange nut: check that you have one before starting",
+          "Drain tray"
+        ],
+        "garage": "Oil is leaking from the transfer box rear (or front) output seal into the handbrake drum. Please renew the seal, check the flange seal track and the output bearing, and clean or renew the handbrake shoes.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Where each drive shaft leaves the box there is a rubber ring that keeps the oil in. The back one sits inside the handbrake drum. When it leaks, oil gets into the handbrake and it stops holding. The ring can be changed at the roadside, and you carry a kit of them.",
+          "Oil coming out of the handbrake drum: the rubber seal behind it is leaking. You carry a seal kit."
+        ],
+        "breakdown": [
+          "Clean the box and the handbrake drum.",
+          "Drive for ten minutes.",
+          "Look at the drum behind the box for fresh oil.",
+          "Look at the front of the box where the front shaft comes out.",
+          "Fresh oil at either place: that seal is leaking."
+        ],
+        "why": "A lip seal relies on a smooth, round, true-running track. A worn bearing lets the flange run out of true and a grooved track gives the oil a path, which is why the manual has you inspect the flange and not just change the seal."
+      },
+      "stuck": {
+        "ifStop": "If the propeller shaft is off, do not rely on the handbrake: chock the wheels. Refit the shaft and refill the box before driving.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "substitute",
+            "title": "No propshaft bolt tool",
+            "for": "uj-bolt-tool",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "The nuts sit close to the yoke, where a normal socket will not go on.",
+              "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+              "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No breaker bar",
+            "for": "breaker-bar",
+            "steps": [
+              "Slide a length of steel tube over the ratchet handle for more leverage.",
+              "Pull steadily. A ratchet can break if it is jerked."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits",
+            "for": "screwdriver-set",
+            "steps": [
+              "Use a bit from the screwdriver bit set in its handle.",
+              "For light levering only, the tip of the small pry bar will do."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No hammer",
+            "for": "hammer",
+            "needs": [
+              "rubber-mallet"
+            ],
+            "steps": [
+              "Use the mallet, the wheel brace or a stout piece of hardwood."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The flange nut will not undo",
+            "steps": [
+              "Stop the flange turning with a bar bolted across two of its holes and resting on the ground or the chassis.",
+              "Use the breaker bar, with a steady pull.",
+              "If you have no socket that fits, stop here and refit everything: this is then a workshop job."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The drum will not come off",
+            "steps": [
+              "Check that the handbrake lever is fully off and the adjuster slackened.",
+              "Tap round the rim of the drum with the mallet and pull evenly."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The seal I need is not in the kit",
+            "for": "lt230-seal-kit",
+            "steps": [
+              "Compare the old seal with every seal in the kit before deciding: size is marked on the seal.",
+              "If there is no match, refit the flange on the old seal, keep the oil topped up and check the level daily.",
+              "A bearing and seal supplier in any large town can match a seal from its size markings."
+            ],
+            "limits": "A leaking seal left in place is safe as long as the level is kept up and oil is kept off the handbrake."
+          },
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No thread lock",
+            "for": "loctite",
+            "steps": [
+              "Clean the thread dry and tighten the fixing fully.",
+              "Paint a line across the bolt head and onto the part, so that any movement shows."
+            ],
+            "risk": "Check the paint line daily for the first week."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The flange has a groove where the seal ran",
+            "steps": [
+              "A new seal on a grooved track will leak again.",
+              "If the seal can be seated a little deeper or shallower in its bore, so that the lip runs on fresh metal, do that.",
+              "Otherwise fit it, keep the level up and have a new flange fitted later."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The flange lifts or wobbles",
+            "steps": [
+              "The output bearing is worn. A new seal will not last. That is a workshop job."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "input-gear-bearings"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "handbrake-contaminated",
+      "title": "Handbrake shoes oily, worn or out of adjustment",
+      "commonness": "common",
+      "fits": {
+        "handbrake-oily": "often"
+      },
+      "keywords": [
+        "handbrake adjust",
+        "handbrake shoes",
+        "transmission brake"
+      ],
+      "why": "The handbrake is a single drum brake on the back of the transfer box, worked by a cable. It holds the vehicle through the rear propeller shaft. It goes weak for three reasons: oil from the output seal on the shoes, shoes out of adjustment, or shoes worn out. It is a parking brake only: using it to slow a moving vehicle puts a violent load through the drive and can break a half shaft.",
+      "quickTest": {
+        "steps": [
+          "On level ground, chock the wheels.",
+          "Pull the lever and count the notches until it is fully on: [[handbrake-lever-notches]].",
+          "Look at the drum behind the transfer box for oil.",
+          "On a gentle slope with the chocks a little clear, engine running, try to pull away gently in first with the handbrake on. It should hold the vehicle against a light pull.",
+          "If there is no oil and the lever travel is long, the shoes need adjusting."
+        ],
+        "pass": "The lever comes on in the stated number of notches, the drum is dry and the vehicle is held.",
+        "fail": "Long lever travel, an oily drum, or a handbrake that does not hold.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Wheel chocks"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores some hold until proper shoes are fitted.",
+        "steps": [
+          "Adjust at the drum as the manual describes.",
+          "Clean oily shoes and the drum with brake cleaner.",
+          "Park in low range first gear, engine off, with a wheel chocked."
+        ],
+        "lastsFor": "Adjustment is a full repair if the shoes are dry and not worn out. Cleaned shoes are temporary.",
+        "risks": [
+          "The vehicle can roll away if the handbrake alone is trusted."
+        ],
+        "maxSpeed": "Normal. The handbrake is not used on the move.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 40,
+        "tools": [
+          "jack-stands",
+          "bottle-jack",
+          "socket-set"
+        ],
+        "parts": [
+          "brake-cleaner"
+        ]
+      },
+      "workshop": {
+        "summary": "Cure any oil leak first, then clean or renew the shoes and adjust at the drum.",
+        "steps": [
+          "Chock the wheels. Raise one rear wheel and support the axle on a stand, so that the drum can be turned by hand.",
+          "Release the handbrake lever fully.",
+          "Under the vehicle, find the adjuster bolt on the back plate of the handbrake drum, behind the transfer box.",
+          "Tighten the adjuster until the drum is locked: [[handbrake-adjuster-torque]].",
+          "Slacken it by the amount in the manual: [[handbrake-adjuster-back-off]]. The drum must now turn freely.",
+          "Operate the lever a few times and count the notches: [[handbrake-lever-notches]]. The cable is adjusted only for cable stretch, never to take up shoe wear.",
+          {
+            "text": "If the shoes are oily, the drum has to come off: disconnect the rear propeller shaft at the drum, slacken the adjuster, remove the single screw and withdraw the drum. Refit the drum screw to [[handbrake-drum-screw-torque]].",
+            "checkManual": true
+          },
+          "Wash the drum with brake cleaner. Oil-soaked shoes should be renewed, and the manual says to renew the springs with them.",
+          "Refit the propeller shaft: [[propshaft-flange-bolt-torque]]."
+        ],
+        "parts": [
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "tools": [
+          "jack-stands",
+          "bottle-jack",
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "uj-bolt-tool",
+          "screwdriver-set",
+          "face-mask"
+        ],
+        "also": [
+          "New handbrake shoes and springs, which are not on your carried list"
+        ],
+        "garage": "The handbrake does not hold. Please check the shoes for oil and wear, renew them if needed, and adjust at the drum, not at the cable.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "stop": "Never rely on a weak handbrake. Park in gear and chock a wheel.",
+      "explain": {
+        "simpler": [
+          "The handbrake is a small drum brake behind the gearboxes. It gets weak when oil leaks onto it, or when it needs adjusting. The adjustment is one bolt on the back of the drum: tighten it until the drum locks, then back it off a little.",
+          "Weak handbrake: look for oil in the drum, then adjust the bolt on the back of the drum."
+        ],
+        "breakdown": [
+          "Block the wheels.",
+          "Jack one back wheel off the ground and put a stand under the axle.",
+          "Let the handbrake off.",
+          "Find the bolt on the back of the drum behind the gearboxes.",
+          "Tighten it until the drum will not turn, then slacken it by the amount in the manual."
+        ],
+        "why": "Locking the drum with the adjuster centres both shoes in the drum. Backing off by a set amount then gives a known running clearance. Adjusting at the cable instead pulls the lever off its stop and leaves the shoes uncentred, so the manual forbids it."
+      },
+      "stuck": {
+        "ifStop": "Chock the wheels until the handbrake has been proved to hold.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No propshaft bolt tool",
+            "for": "uj-bolt-tool",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "The nuts sit close to the yoke, where a normal socket will not go on.",
+              "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+              "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits",
+            "for": "screwdriver-set",
+            "steps": [
+              "Use a bit from the screwdriver bit set in its handle.",
+              "For light levering only, the tip of the small pry bar will do."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No face mask",
+            "for": "face-mask",
+            "steps": [
+              "Tie a damp cloth over your nose and mouth.",
+              "Wet brake dust and wipe it away. Never blow it or brush it dry."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The adjuster bolt will not turn",
+            "steps": [
+              "Clean the thread with a wire brush and soak it with penetrating spray, kept off the drum and shoes.",
+              "Work it a little each way. Do not force it: a sheared adjuster means a new back plate assembly."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The shoes are oily and there are no new ones",
+            "steps": [
+              "Take the shoes out, or leave them in place if you cannot.",
+              "Soak them with brake cleaner several times, letting it dry between, and roughen the lining with coarse abrasive.",
+              "Clean the drum to bare dry metal, refit and adjust."
+            ],
+            "limits": "Cleaned shoes hold a good deal less than new ones. Always park in gear with a wheel chocked until new shoes are fitted.",
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No paper roll",
+            "for": "blue-roll",
+            "steps": [
+              "Any clean rag that does not shed fluff."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The drum is full of oil",
+            "steps": [
+              "Cure the rear output seal leak first, or new shoes will be spoiled."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "output-seal-leak"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The drum cannot be turned by hand even with the adjuster slack",
+            "steps": [
+              "Check that both rear wheels are not on the ground: one must be raised, with the transfer box in neutral.",
+              "If it is still locked, the shoes are seized or broken up inside. The drum must come off."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cover-intermediate-leak",
+      "title": "Bottom cover, cover plate joint or intermediate shaft leaking",
+      "commonness": "common",
+      "fits": {
+        "oil-under-middle": "hallmark"
+      },
+      "keywords": [
+        "intermediate shaft",
+        "bottom cover leak",
+        "transfer box sump",
+        "cover plate leak"
+      ],
+      "why": "The transfer box has a bottom cover plate and several other plates and joints sealed with sealant, and the intermediate shaft passes through the front of the case with a small seal ring. All of them weep with age. The usual sign is a drip from the lowest point of the box, with the output housings dry. These leaks are slow: the danger is only in letting the level fall.",
+      "quickTest": {
+        "steps": [
+          "Check the level first and top up if needed.",
+          "Wash the whole box with brake cleaner or soapy water and dry it.",
+          "Drive for ten minutes and look again with a torch. Fresh oil shows where the leak starts: oil runs back and down, so the true source is the highest and furthest forward wet point.",
+          "Look along the edge of the bottom cover plate, and at each plate and joint on the box.",
+          "Look low on the front face of the box, below where the main gearbox joins, for a wet patch round the end of a shaft held by a small plate.",
+          "Check each bottom cover bolt with a socket. Do not heave on them: the manual warns against overtightening."
+        ],
+        "pass": "No fresh oil at the bottom cover, the plates or the front face.",
+        "fail": "Fresh oil along a cover joint, at a bolt, or round the intermediate shaft end.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Torch",
+          "Brake cleaner and rag"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Slows the leak and keeps the box safe.",
+        "steps": [
+          "Nip up the cover bolts gently and evenly.",
+          "Clear the breather.",
+          "Check the transfer box oil level every morning until the leak is cured: oil should reach the bottom of the filler hole with the vehicle level."
+        ],
+        "lastsFor": "Indefinitely, as long as the level is kept up.",
+        "risks": [
+          "A level that is allowed to fall wears out the box."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level daily at first, then weekly once you know the rate of loss.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "socket-set"
+        ],
+        "parts": [
+          "transfer-diff-oil"
+        ]
+      },
+      "workshop": {
+        "summary": "Reseal the leaking cover plate, or renew the intermediate shaft seal ring.",
+        "steps": [
+          "Cover plate, from the manual: drain the oil and remove the leaking plate.",
+          "Remove all old sealant from both faces and degrease them.",
+          "Apply a thin film of sealant to both faces. The manual names Hylomar.",
+          "Apply thread sealant to bolts that pass into the oil space. Refit without overtightening: [[transfer-cover-bolt-torque]].",
+          "Refill to the level hole.",
+          {
+            "text": "Intermediate shaft seal ring: the shaft carries the gear cluster and its bearings. Disturbing it at the roadside risks dropping the gears and losing the bearing setting. Leave this one to a workshop.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "gasket-maker",
+          "lt230-seal-kit",
+          "transfer-diff-oil",
+          "brake-cleaner",
+          "loctite"
+        ],
+        "tools": [
+          "socket-set",
+          "torque-wrench",
+          "oil-fill-bottle-tube"
+        ],
+        "also": [
+          "Drain tray",
+          "Scraper"
+        ],
+        "garage": "The transfer box is leaking at the bottom cover (or the intermediate shaft). Please reseal it and check the breather.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "explain": {
+        "simpler": [
+          "The box has a plate on the bottom and other plates on its sides, stuck on with sealant. Old sealant weeps. A drip from the lowest point of the box, with everything else dry, is usually one of these. It is slow. Keep the oil topped up.",
+          "Drip from the bottom of the box behind the gearbox: usually a cover plate. Keep the oil level up."
+        ],
+        "breakdown": [
+          "Clean the box.",
+          "Drive for ten minutes.",
+          "Look along the edges of the bottom plate.",
+          "Look low on the front of the box.",
+          "Find the highest wet point: that is the leak."
+        ],
+        "why": "These are static joints with no gasket, sealed only by a film of compound. Heat cycles and vibration open a path, and a blocked breather adds pressure behind it. Sealant smeared on the outside rarely works because the oil is already in the joint."
+      },
+      "stuck": {
+        "ifStop": "If a plate was removed, the box is empty. Refit it and refill to the level hole before driving.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No gasket maker",
+            "for": "gasket-maker",
+            "steps": [
+              "If the old gasket came off whole, refit it with a smear of grease on each side.",
+              "Otherwise cut one from thin card, such as a cereal packet: hold the card on the face and tap round the edges and holes with a small hammer to mark it.",
+              "Grease both sides and fit it."
+            ],
+            "limits": "A card gasket holds oil at low pressure well enough. Replace it with the proper gasket or sealant when you can.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "The seal I need is not in the kit",
+            "for": "lt230-seal-kit",
+            "steps": [
+              "Compare the old seal with every seal in the kit before deciding: size is marked on the seal.",
+              "If there is no match, refit the flange on the old seal, keep the oil topped up and check the level daily.",
+              "A bearing and seal supplier in any large town can match a seal from its size markings."
+            ],
+            "limits": "A leaking seal left in place is safe as long as the level is kept up and oil is kept off the handbrake."
+          },
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No thread lock",
+            "for": "loctite",
+            "steps": [
+              "Clean the thread dry and tighten the fixing fully.",
+              "Paint a line across the bolt head and onto the part, so that any movement shows."
+            ],
+            "risk": "Check the paint line daily for the first week."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wet point is the joint between the two gearboxes",
+            "steps": [
+              "That is a different leak. Look at the input seal cause."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "input-seal-leak"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "A cover bolt thread has stripped",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "Do not force it. Wrap the bolt thread with PTFE tape, or coat it with gasket maker, and nip it up gently.",
+              "Let sealant cure before refilling."
+            ],
+            "limits": "Holds oil in but gives little clamp. Have the thread repaired at a workshop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-seal-leak",
+      "title": "Leak between the main gearbox and the transfer box (input seal)",
+      "commonness": "occasional",
+      "fits": {
+        "oil-under-middle": "often"
+      },
+      "keywords": [
+        "input seal",
+        "leak between gearbox and transfer box",
+        "transfer box overfull",
+        "gearbox oil in transfer box"
+      ],
+      "why": "Oil dripping from the joint between the two boxes can come from either of them. The manual gives a test to tell which, and says that thick gear oil means the transfer box and thin red oil means the main gearbox. There is a second form of this fault with no drip at all: oil passes from one box into the other through the seal between them, so one level rises while the other falls.",
+      "quickTest": {
+        "steps": [
+          "Check both oil levels first: the main gearbox filler plug is on its side, the transfer box filler plug on the side of the rear box.",
+          "A transfer box that is over-full with thin oil, and a main gearbox that is low, means oil is moving between them.",
+          "Clean the joint between the two boxes.",
+          {
+            "text": "Manual test: wheels chocked, transfer box in neutral, fourth gear in the main gearbox, engine held at a fast idle with the clutch up. Watch the joint from the side with a torch. Keep clear of anything turning.",
+            "checkManual": true
+          },
+          "Wipe the drip onto white paper. Thick, strong-smelling brown or amber oil is gear oil. Thin red oil is from the main gearbox."
+        ],
+        "pass": "The joint stays dry and both levels are correct.",
+        "fail": "Oil appears at the joint, or one box has gained oil and the other has lost it.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Torch",
+          "White paper",
+          "A helper in the driving seat"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for the seal: the transfer box has to come off. The vehicle is safe to drive as long as both oil levels are checked daily and kept at their level holes with the correct oil for each box.",
+      "workshop": {
+        "summary": "Remove the transfer box and renew the input seal, or the main gearbox rear seal.",
+        "steps": [
+          "The manual says to check first that the two inner bolts between the boxes are oil tight: their holes are tapped through into the transfer case.",
+          "Beyond that, the transfer box has to come off. That is a workshop job."
+        ],
+        "garage": "Oil is leaking between the R380 and the LT230 (or passing from one into the other). Please remove the transfer box, check the mainshaft collar seal track and the case face, and renew the input seal.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 480
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The two gearboxes are bolted together. Oil can leak out at the join, or pass from one box into the other. Check the oil level in both. If one is too full and the other low, the seal between them has failed. That is a garage job. Until then keep both levels right.",
+          "Check the oil in both gearboxes. One too full and one low: the seal between them has gone. Garage job."
+        ],
+        "breakdown": [
+          "Check the oil level in the main gearbox.",
+          "Check the oil level in the box behind it.",
+          "Clean the join between the two.",
+          "Run the engine as the test describes and watch the join.",
+          "Catch a drop on white paper and look at its colour."
+        ],
+        "why": "The gearbox mainshaft passes through both cases. A seal in each case runs on it. With the transfer box in neutral and the main gearbox turning, the shaft and its seal track are moving but nothing behind them is, which isolates this leak from the output seals."
+      },
+      "stuck": {
+        "ifStop": "Stop the engine and select neutral in both boxes. Apply the handbrake before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No oil of the right kind for one of the boxes",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Keep each box at its level hole with the correct oil for that box if you can.",
+              "If the transfer box is over-full, let the excess run out at its level plug with the vehicle level.",
+              "Check both levels daily. Top up the main gearbox with its own oil only: [[gearbox-oil-grade]]."
+            ],
+            "limits": "Safe while both levels are kept right. A main gearbox run low wears quickly and expensively.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The oil at the joint is engine oil or clutch fluid",
+            "steps": [
+              "Black, thin oil from the bottom of the bell housing, in front of the main gearbox, is engine oil from the crankshaft rear seal.",
+              "Clear, thin fluid is from the clutch slave cylinder. Open the clutch fault."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "input-gear-bearings",
+      "title": "Transfer box bearings or gears worn (whine, rumble or rattle)",
+      "commonness": "occasional",
+      "fits": {
+        "transfer-noise": "hallmark",
+        "vibration-speed": "sometimes",
+        "oil-under-middle": "sometimes"
+      },
+      "keywords": [
+        "transfer box whine",
+        "transfer box bearings",
+        "lt230 rumble"
+      ],
+      "why": "The input gear, the intermediate gear cluster and both output shafts run on taper roller bearings. After a period of low oil, water in the oil or very high mileage they pit and rumble, and the gears whine. A light rattle at idle in neutral that stops when the clutch is pressed is usually harmless gear chatter. A whine or rumble under load that was not there before is wear.",
+      "quickTest": {
+        "steps": [
+          "Check the oil level and look at the oil on your finger for a metallic sheen.",
+          "Drive at a steady speed in high range and listen. Change to low range at the same road speed, where it is safe to stop and do so, and listen again.",
+          "At idle in neutral, press the clutch. Note whether a rattle stops.",
+          "Chock the wheels, handbrake off. Grip each output flange and try to lift it and push it in and out.",
+          "If the oil is being changed, look at what comes out and at the drain plug for metal."
+        ],
+        "pass": "Clean oil at the right level, no play at the flanges, and no noise that changes with range or load.",
+        "fail": "Metal in the oil, play at an output flange, or a whine or rumble that changes with range or load.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for worn bearings or gears. Changing the oil and keeping it at the level slows the wear. Drive gently in high range and plan the overhaul. Stop if the noise suddenly gets worse or metal pieces appear on the drain plug.",
+      "workshop": {
+        "summary": "Have the transfer box overhauled or exchanged.",
+        "garage": "The transfer box whines and there is metal in its oil (or play at an output flange). Please inspect it and quote for an overhaul or an exchange unit.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "The box behind the gearbox has gears and bearings inside. If it has run low on oil they wear and start to whine or rumble. Check the oil for bits of metal. The repair is a garage job. Fresh oil at the right level slows it down.",
+          "New whine or rumble from under the seats: check the oil for metal. Garage job."
+        ],
+        "breakdown": [
+          "Check the oil level.",
+          "Rub the oil between finger and thumb and look for glitter.",
+          "Listen while driving in high range, then low range.",
+          "Block the wheels and try to wobble the flanges where the shafts bolt on."
+        ],
+        "why": "Taper roller bearings in this box are set with a preload. Wear removes the preload, the shafts then move under load, the gear mesh shifts and the gears begin to whine. Fresh oil cannot restore a pitted bearing but removes the abrasive debris that speeds up the wear."
+      },
+      "stuck": {
+        "ifStop": "Apply the handbrake before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The noise is a clunk, not a whine",
+            "steps": [
+              "Open Clunk on take-up."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "gearbox-transfer-splines"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The noise is there with the vehicle standing and goes when the clutch is pressed",
+            "steps": [
+              "A light rattle that stops with the clutch down is gear chatter from the gearboxes and is usually harmless. A noise that starts when the clutch is pressed is the clutch."
+            ],
+            "see": {
+              "fault": "clutch",
+              "cause": "release-bearing"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Large pieces of metal on the drain plug, or the box bangs or locks",
+            "steps": [
+              "Do not drive. A box that locks up locks all four wheels through the drive.",
+              "Arrange recovery. If it must be moved a short distance, both propeller shafts can be removed and the vehicle towed."
+            ],
+            "unsafe": "A seized transfer box can lock the transmission while moving."
+          }
+        ]
+      }
+    },
+    {
+      "id": "range-jumps-out",
+      "title": "Transfer lever linkage out of adjustment or range selector worn",
+      "commonness": "occasional",
+      "fits": {
+        "transfer-jumps-out": "hallmark"
+      },
+      "keywords": [
+        "jumps out of low range",
+        "jumping out of gear",
+        "transfer lever",
+        "pops out of high range"
+      ],
+      "why": "The transfer lever selects high range, neutral and low range through a linkage on top of the box. If the box jumps out of range, the cheap causes are outside: the lever is fouling its rubber gaiter, the tunnel or something stowed beside it, the linkage is loose or worn, or worn engine and gearbox mountings let the whole unit move and pull the lever. The expensive causes are inside: a weak detent or worn teeth on the range gears.",
+      "quickTest": {
+        "steps": [
+          "Engine off. Move the transfer lever through high, neutral and low. Feel for a clear stop at each end.",
+          "Check that the lever reaches the end of its travel without touching the gaiter, the tunnel trim, a seat box or cargo.",
+          "Note when it jumps out: high or low range, under power or on the overrun, on bumps or on the flat.",
+          "Under the vehicle, wheels chocked, look at the rods and pivots from the lever to the top of the transfer box for a loose nut, a missing clip or a worn pivot.",
+          "Have a helper move the lever while you watch that the rod on the box moves fully each way."
+        ],
+        "pass": "The lever moves fully each way without fouling, and the linkage is tight.",
+        "fail": "The lever fouls, the linkage is loose or worn, or the box rod does not complete its travel.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "spanner-set"
+        ],
+        "also": [
+          "Torch",
+          "A helper",
+          "Wheel chocks"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps the range engaged for a difficult stretch.",
+        "steps": [
+          "Clear whatever fouls the lever and tighten the linkage.",
+          "Push the lever fully home each time and check it by feel.",
+          {
+            "text": "For a short, slow section only, a helper can hold the lever in, or it can be held with a strap. This hides the fault and wears the selector fork.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "Unknown. Worn teeth get worse each time they jump.",
+        "risks": [
+          "Dropping into neutral on a slope: no drive and no engine braking.",
+          "Holding the lever in wears the selector fork."
+        ],
+        "maxSpeed": "Walking pace on any slope where it has jumped out before.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "spanner-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Adjust or repair the linkage. If that is sound, the box needs opening.",
+        "steps": [
+          "Clear anything that stops the lever reaching the end of its travel.",
+          "Tighten loose linkage nuts and replace missing clips or split pins.",
+          {
+            "text": "Linkage adjustment: the manual procedure was not read for this guide. Look in the Transfer gearbox section.",
+            "checkManual": true
+          },
+          "If the linkage is sound and the lever travels fully, the wear is inside the box. That is a workshop job."
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "pliers-medium"
+        ],
+        "garage": "The transfer box jumps out of low (or high) range. The lever does not foul. Please check the linkage adjustment, the detent and the range selector.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "checkManual": true,
+      "stop": "If the box drops into neutral on the move, use the foot brake at once. In transfer neutral there is no engine braking, and parking in gear does not hold the vehicle.",
+      "explain": {
+        "simpler": [
+          "The short lever picks high or low gears in the box behind the gearbox. If it pops out by itself, first check that the lever can move all the way and is not catching on its rubber boot or on luggage. Then look at the rods underneath. If those are fine, the box is worn inside.",
+          "Short lever pops out of gear: check that nothing stops it moving fully, then check the rods underneath."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Move the short lever fully forward and fully back.",
+          "See whether it touches anything before the end.",
+          "Look underneath at the rods from the lever to the box.",
+          "Check for anything loose."
+        ],
+        "why": "The range gear is held in mesh by a sprung detent and by the shape of its dog teeth. If the selector does not travel its full stroke, the teeth are only part engaged, carry the load on their edges, wear to a ramp and then push themselves apart under torque."
+      },
+      "stuck": {
+        "ifStop": "Select high range fully before driving.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No medium pliers",
+            "for": "pliers-medium",
+            "needs": [
+              "pliers-large"
+            ],
+            "steps": [
+              "Any pliers that grip will do."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The linkage is worn and there are no parts",
+            "needs": [
+              "zip-ties"
+            ],
+            "steps": [
+              "Take slack out of a worn pivot with a zip tie or wire wrapped to hold the rod square.",
+              "Replace a missing clip with a split pin, wire or a zip tie."
+            ],
+            "limits": "Check it daily. A linkage that falls off leaves the box in whatever range it was in, or in neutral."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It only jumps out on steep descents in low range",
+            "steps": [
+              "That is the worst time and the commonest. Engine braking loads the teeth on their back faces.",
+              "Until it is repaired, do not rely on low range for engine braking. Go down steep ground slowly on the foot brake, in a gear you can hold, and be ready for neutral."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "It is the main gear lever that jumps out, not the transfer lever",
+            "steps": [
+              "That is a main gearbox fault: worn synchromesh, selector or mountings. It is a workshop job.",
+              "Check the main gearbox oil level first."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The box will not stay in any range",
+            "steps": [
+              "The vehicle cannot be driven safely. Arrange recovery."
+            ],
+            "unsafe": "A transfer box that drops into neutral leaves no drive and no engine braking. On a slope only the brakes stop the vehicle."
+          }
+        ]
+      }
+    },
+    {
+      "id": "diff-lock-fault",
+      "title": "Diff lock linkage seized, switch faulty, or transmission wound up",
+      "commonness": "common",
+      "fits": {
+        "diff-lock-stuck": "hallmark",
+        "steering-heavy": "sometimes"
+      },
+      "keywords": [
+        "diff lock",
+        "difflock",
+        "centre diff lock",
+        "wind up",
+        "transmission wind-up"
+      ],
+      "why": "Moving the transfer lever sideways locks the centre differential through a linkage and a sliding dog clutch on the front output. It often will not engage or release at once: the teeth have to line up to go in, and any twist stored in the drive has to be let out before they will come apart. The warning light is worked by a switch on the box. A linkage that is never used seizes. Driving on a hard surface with the lock in winds the transmission up, makes the steering heavy and can break a half shaft.",
+      "quickTest": {
+        "steps": [
+          "Engine running, on loose ground, move the lever to the diff lock position. Drive forward slowly a few metres. The light should come on.",
+          "Move the lever back. Drive forward a few metres, then reverse a few metres in a straight line. The light should go out.",
+          "If the light stays on, the lock is still in or the switch is stuck.",
+          "Proof test, engine off: chock the rear wheels, handbrake on, main gearbox in neutral. Jack one front wheel clear of the ground and put a stand under the axle.",
+          "With the diff lock out, the raised wheel can be turned by hand. With the diff lock in, it cannot.",
+          "Under the vehicle, watch the linkage on the front output housing while a helper moves the lever sideways. It should move freely and fully."
+        ],
+        "pass": "The lock goes in and out, the light follows it, and the raised-wheel test agrees.",
+        "fail": "The lock will not go in or will not come out, the linkage does not move, or the light disagrees with the raised-wheel test.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "also": [
+          "Wheel chocks",
+          "A helper",
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the lock in or out and proves which it is.",
+        "steps": [
+          "Reverse in a straight line to release wind-up.",
+          "Free the linkage with penetrating spray.",
+          "Use the raised-wheel test if the light cannot be trusted.",
+          "Work the diff lock in and out once a month on loose ground, so that it does not seize again."
+        ],
+        "lastsFor": "A freed linkage is a full repair. A faulty light can be lived with if you test the lock by hand.",
+        "risks": [
+          "Driving on hard ground with the lock in winds up the drive, wears tyres and can break a shaft.",
+          "A lock that will not engage leaves you with one spinning wheel in soft ground."
+        ],
+        "maxSpeed": "Normal with the lock out. Slow, and on loose ground only, with it in.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "parts": [
+          "wd40"
+        ]
+      },
+      "workshop": {
+        "summary": "Free and lubricate the linkage, release any wind-up, and replace the switch if the light is wrong.",
+        "steps": [
+          "Stuck in, after use on hard ground: reverse in a straight line for several metres. If that fails, jack one front wheel clear of the ground with the others chocked: the wheel will turn as the wind-up lets go. Keep hands clear of it.",
+          "Seized linkage: soak the pivots on the front output housing with penetrating spray and work the lever back and forth until it moves freely. Then oil the pivots.",
+          "Will not go in: it only engages when the teeth line up. Select it, then drive a few metres. Do not force the lever.",
+          {
+            "text": "Light wrong but the raised-wheel test is right: the switch on the front output housing or its wiring is at fault. Unplug it and test it with the multimeter. The manual page for the switch was not read.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "wd40"
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "spanner-set",
+          "multimeter"
+        ],
+        "garage": "The centre diff lock will not engage (or release), or its light stays on. Please free the linkage, check the selector and test the switch.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "The short lever also locks the front and back drive together, for slippery ground. It does not always go in or come out straight away: drive a few metres and it usually does. If it stays locked after driving on a hard road, reverse in a straight line to let the twist out. If the rods underneath are stuck, spray and work them free.",
+          "Diff lock stuck: reverse a few metres in a straight line. If the lever feels solid, free the rods underneath."
+        ],
+        "breakdown": [
+          "Move the short lever to the diff lock position.",
+          "Drive forward slowly and watch for the light.",
+          "Move the lever back.",
+          "Drive forward, then reverse in a straight line.",
+          "Watch for the light going out."
+        ],
+        "why": "Front and rear axles turn at slightly different speeds in any corner. The centre differential absorbs the difference. With it locked on a grippy surface the difference is stored as twist in the shafts, which clamps the dog clutch teeth together so that the selector spring cannot pull them apart until the twist is released."
+      },
+      "stuck": {
+        "ifStop": "Lower the wheel and remove the stand. Check that the diff lock light is out before driving on a hard road.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "No multimeter",
+            "for": "multimeter",
+            "steps": [
+              "Trust the raised-wheel test and not the light.",
+              "Unplug the switch: if the light goes out, the switch is stuck. If it stays on, the wire is shorted to the body somewhere."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The linkage will not free",
+            "steps": [
+              "Soak it again and leave it overnight.",
+              "Tap the pivot lightly with a hammer while a helper works the lever.",
+              "Do not lever against the aluminium housing."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No penetrating oil",
+            "for": "wd40",
+            "steps": [
+              "A few drops of diesel or thin oil on the thread, left to soak, does the same job more slowly.",
+              "Keep it well away from brake discs, pads, shoes and rubber seals."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The lock is out but the steering is still heavy and the tyres scrub",
+            "steps": [
+              "Do the raised-wheel test to be sure the lock really is out.",
+              "If it is out, look for a seized universal joint or a binding brake."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "A wheel stays hot or the vehicle is hard to push",
+            "steps": [
+              "Open Wheel bearing, swivel pin and propshaft UJ wear."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "brake-dragging"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "There was a bang and the vehicle now moves only with the diff lock in",
+            "steps": [
+              "A half shaft, a driving member or a propeller shaft joint has broken. The lock is sending all the drive to the other axle.",
+              "Find the broken part before driving further. Remove a broken shaft or joint so that it cannot flail."
+            ],
+            "unsafe": "A broken shaft left in place can jam or flail. Driving on one axle with the lock in loads that axle heavily."
+          }
+        ]
+      }
+    },
+    {
+      "id": "centre-diff-wear",
+      "title": "Centre differential worn",
+      "commonness": "occasional",
+      "fits": {
+        "clunk-takeup": "sometimes",
+        "drive-slack": "often",
+        "transfer-noise": "sometimes"
+      },
+      "keywords": [
+        "centre diff",
+        "center differential",
+        "thrust washers"
+      ],
+      "why": "The centre differential inside the transfer box shares the drive between front and rear. It is meant to work only a little. It wears quickly if the front and rear tyres are different sizes or very differently worn, or if the vehicle is driven with one propeller shaft removed and the diff lock out. The result is slack in the drive, a clunk from the middle of the vehicle and metal in the oil.",
+      "quickTest": {
+        "steps": [
+          "Compare the four tyres: same size, same make and similar wear. Check the pressures: [[tyre-pressures]].",
+          "Think back: has the vehicle been driven on one propeller shaft, or towed with a shaft off?",
+          "Chock the wheels, handbrake on hard, main gearbox in neutral.",
+          "Under the vehicle, grip the front propeller shaft and turn it back and forth. Note the free turn before it takes up. Some is normal. Compare it with your note from last time.",
+          "Check the transfer box oil for a metallic sheen."
+        ],
+        "pass": "Matched tyres, a small free turn that has not grown, clean oil.",
+        "fail": "Mismatched tyres, a large or growing free turn at the front shaft with the handbrake on, or metal in the oil.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Tyre pressure gauge"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for a worn centre differential. Match the tyres and pressures, keep clean oil at the level, and drive gently. Engaging the diff lock takes the load off the worn gears on loose ground, but must not be used on hard roads.",
+      "workshop": {
+        "summary": "Have the centre differential inspected and rebuilt.",
+        "garage": "Slack and a clunk from the transfer box, with metal in the oil. I suspect the centre differential. Please inspect it.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "Inside the box behind the gearbox there is a set of small gears that lets the front and back wheels turn at slightly different speeds. If the tyres do not match front to back, those gears work all the time and wear out. Check that all four tyres are the same and equally pumped up. The repair is a garage job.",
+          "Check that all four tyres match and have the right pressures. Wear inside the box is a garage job."
+        ],
+        "breakdown": [
+          "Look at all four tyres: same size and similar wear.",
+          "Check the pressures.",
+          "Block the wheels and put the handbrake on.",
+          "Turn the front drive shaft by hand and feel the slack.",
+          "Check the oil for glitter."
+        ],
+        "why": "With matched tyres the centre differential only works in corners. A difference in rolling radius front to rear makes its pinions spin on their thrust washers continuously, in oil that reaches them poorly, and the washers wear through."
+      },
+      "stuck": {
+        "ifStop": "Apply the handbrake before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The slack is there with the transfer box in neutral and the clutch worked",
+            "steps": [
+              "Open Clunk on take-up."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "gearbox-transfer-splines"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "The manual shows the seal positions under Transfer gearbox, Fault diagnosis, Oil seal locations.",
+              "If the leak cannot be traced, keep the level up, keep oil off the handbrake, and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "splines-pointer",
+      "title": "Splines between the gearbox and the transfer box input gear worn",
+      "commonness": "common",
+      "fits": {
+        "clunk-takeup": "often",
+        "drive-slack": "often"
+      },
+      "why": "The commonest cause of a clunk from the middle of the vehicle is not inside the transfer box but at the splines where the main gearbox drives its input gear. It is covered under Clunk on take-up.",
+      "quickTest": {
+        "steps": [
+          "Wheels chocked, handbrake on, transfer box in neutral, engine running, fourth gear.",
+          "Let the clutch up and press it again several times and listen for a knock from the middle of the vehicle."
+        ],
+        "pass": "No knock.",
+        "fail": "A knock each time the clutch takes up or releases.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 15,
+        "also": [
+          "Wheel chocks",
+          "A helper"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "Open Clunk on take-up.",
+      "workshop": {
+        "summary": "Remove the transfer box and renew the input gear.",
+        "garage": "Clunk from the middle of the vehicle. Please inspect the splines between the R380 mainshaft and the LT230 input gear.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "seeFault": "takeup-clunk",
+      "explain": {
+        "simpler": [
+          "The join between the two gearboxes may be worn. Open Clunk on take-up.",
+          "Open Clunk on take-up."
+        ],
+        "breakdown": [
+          "Block the wheels.",
+          "Short lever in the middle.",
+          "Fourth gear, engine running.",
+          "Work the clutch and listen."
+        ],
+        "why": "The splines get little oil and fret."
+      },
+      "stuck": {
+        "ifStop": "Stop the engine and select neutral in both boxes.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "There is a knock",
+            "steps": [
+              "Open Clunk on take-up."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "gearbox-transfer-splines"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "transfer-oil-low",
+      "text": "With the vehicle level, is the transfer box oil below the filler/level hole?",
+      "help": "Remove the plug half way up the side of the transfer box. Oil should be at the bottom of the hole.",
+      "yes": {
+        "oil-low-breather": "confirms",
+        "output-seal-leak": "supports",
+        "cover-intermediate-leak": "supports",
+        "input-gear-bearings": "supports"
+      },
+      "no": {
+        "oil-low-breather": "weakens"
+      }
+    },
+    {
+      "id": "handbrake-drum-wet",
+      "text": "Is oil coming out of the handbrake drum, or is its back plate wet?",
+      "help": "The drum is behind the transfer box, where the rear propeller shaft bolts on. Look with a torch.",
+      "yes": {
+        "output-seal-leak": "confirms",
+        "handbrake-contaminated": "supports",
+        "cover-intermediate-leak": "weakens"
+      },
+      "no": {
+        "output-seal-leak": "weakens",
+        "handbrake-contaminated": "supports"
+      },
+      "skipIfSymptom": [
+        "transfer-jumps-out",
+        "diff-lock-stuck"
+      ]
+    },
+    {
+      "id": "drip-from-bottom-cover",
+      "text": "After cleaning and a short drive, is the fresh oil along the bottom cover or low on the front face of the transfer box?",
+      "help": "Clean the box, drive for ten minutes and look for the highest, furthest forward wet point.",
+      "yes": {
+        "cover-intermediate-leak": "confirms",
+        "output-seal-leak": "weakens",
+        "input-seal-leak": "weakens"
+      },
+      "no": {
+        "cover-intermediate-leak": "weakens"
+      },
+      "skipIfSymptom": [
+        "transfer-jumps-out",
+        "diff-lock-stuck"
+      ]
+    },
+    {
+      "id": "gearbox-low-transfer-high",
+      "text": "Is one box over-full and the other low, or is the leaking oil thin and red?",
+      "help": "Check both level plugs with the vehicle level. Catch a drop of the leak on white paper.",
+      "yes": {
+        "input-seal-leak": "confirms"
+      },
+      "no": {
+        "input-seal-leak": "weakens"
+      },
+      "skipIfSymptom": [
+        "transfer-jumps-out",
+        "diff-lock-stuck"
+      ]
+    },
+    {
+      "id": "metal-in-transfer-oil",
+      "text": "Does the transfer box oil glitter with metal, or is there metal on the drain plug?",
+      "help": "Rub a drop between finger and thumb in sunlight. A fine grey haze is normal wear. Glitter and flakes are not.",
+      "yes": {
+        "input-gear-bearings": "supports",
+        "centre-diff-wear": "supports"
+      },
+      "no": {
+        "input-gear-bearings": "weakens",
+        "centre-diff-wear": "weakens"
+      }
+    },
+    {
+      "id": "lever-fouls",
+      "text": "Does the transfer lever touch its gaiter, the tunnel or anything else before the end of its travel, or is the linkage underneath loose?",
+      "help": "Move the lever fully each way with the engine off, then look at the rods underneath.",
+      "yes": {
+        "range-jumps-out": "confirms"
+      },
+      "no": {
+        "range-jumps-out": "weakens"
+      },
+      "skipIfSymptom": [
+        "oil-under-middle",
+        "handbrake-oily"
+      ]
+    },
+    {
+      "id": "tyres-mismatched",
+      "text": "Are the front and rear tyres different in size or very different in wear, or has the vehicle been driven on one propeller shaft?",
+      "help": "Include the spare if it has been in use.",
+      "yes": {
+        "centre-diff-wear": "supports"
+      },
+      "no": {
+        "centre-diff-wear": "weakens"
+      },
+      "skipIfSymptom": [
+        "oil-under-middle",
+        "handbrake-oily"
+      ]
+    }
+  ]
+}

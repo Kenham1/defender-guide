@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280">
+  <!-- One end of a propeller shaft seen from the side: flanged yoke, cross, bearing cups, circlips, sliding joint. Original drawing for this guide. Not to scale. -->
+  <path class="d-thin" d="M12 90 H22 V190 H12 M12 80 V200"/>
+  <path class="d-body" d="M24 84 H34 V94 H96 Q104 94 104 102 Q104 110 96 110 H34 V170 H96 Q104 170 104 178 Q104 186 96 186 H34 V196 H24 Z"/>
+  <path class="d-line" d="M8 100 H40 M8 180 H40"/>
+  <path class="d-thin" d="M4 96 V104 M4 176 V184 M40 96 V104 M40 176 V184"/>
+  <rect class="d-body" x="79" y="110" width="10" height="60"/>
+  <rect class="d-body" x="73" y="90" width="22" height="20" rx="2"/>
+  <path class="d-thin" d="M77 94 V106 M81 94 V106 M87 94 V106 M91 94 V106"/>
+  <rect class="d-body" x="73" y="170" width="22" height="20" rx="2"/>
+  <path class="d-thin" d="M77 174 V186 M81 174 V186 M87 174 V186 M91 174 V186"/>
+  <path class="d-hi" d="M70 88 H98"/>
+  <path class="d-hi" d="M70 192 H98"/>
+  <path class="d-body" d="M96 128 H150 V122 H214 V158 H150 V152 H96 Z"/>
+  <circle class="d-body" cx="84" cy="140" r="18"/>
+  <circle class="d-thin" cx="84" cy="140" r="10"/>
+  <path class="d-hi" d="M71 140 A13 13 0 0 1 97 140"/>
+  <path class="d-line" d="M89 163 L100 169"/>
+  <circle class="d-line" cx="102" cy="170" r="2.5"/>
+  <path class="d-body" d="M214 122 L219 114 L224 122 L229 114 L234 122 L239 114 L244 122 L249 114 L254 122 V158 L249 166 L244 158 L239 166 L234 158 L229 166 L224 158 L219 166 L214 158 Z"/>
+  <path class="d-thin" d="M224 122 V158 M234 122 V158 M244 122 V158"/>
+  <path class="d-body" d="M254 124 H318 L312 134 L320 146 L314 156 H254 Z"/>
+  <path class="d-line" d="M272 124 V114"/>
+  <circle class="d-line" cx="272" cy="111" r="2.5"/>
+  <path class="d-flow" d="M14 140 H34"/>
+  <path class="d-flow" d="M196 140 H280"/>
+  <path class="d-lead" d="M30 61 L29 84"/>
+  <path class="d-lead" d="M84 55 L84 86"/>
+  <path class="d-lead" d="M127 70 L89 116"/>
+  <path class="d-lead" d="M174 91 L166 122"/>
+  <path class="d-lead" d="M235 91 L235 114"/>
+  <path class="d-lead" d="M288 90 L274 110"/>
+  <path class="d-lead" d="M64 222 L80 192"/>
+  <path class="d-lead" d="M122 214 L104 172"/>
+  <path class="d-lead" d="M218 212 L228 142"/>
+  <g class="d-pin" data-pin="1"><circle cx="30" cy="50" r="11"/><text x="30" y="50">1</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="84" cy="44" r="11"/><text x="84" y="44">4</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="134" cy="62" r="11"/><text x="134" y="62">2</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="176" cy="80" r="11"/><text x="176" y="80">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="235" cy="80" r="11"/><text x="235" y="80">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="292" cy="80" r="11"/><text x="292" y="80">8</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="60" cy="232" r="11"/><text x="60" y="232">3</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="128" cy="222" r="11"/><text x="128" y="222">5</text></g>
+  <g class="d-pin" data-pin="9"><circle cx="215" cy="222" r="11"/><text x="215" y="222">9</text></g>
+</svg>

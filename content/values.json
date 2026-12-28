@@ -227,14 +227,14 @@
       "kind": "torque",
       "unit": "Nm",
       "value": null,
-      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+      "manual": "Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure"
     },
     {
       "id": "hub-nut-back-off",
       "label": "Hub adjusting nut: how far to back off after seating",
       "kind": "specification",
       "value": null,
-      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+      "manual": "Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure"
     },
     {
       "id": "hub-nut-final-torque",
@@ -242,7 +242,7 @@
       "kind": "torque",
       "unit": "Nm",
       "value": null,
-      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+      "manual": "Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure"
     },
     {
       "id": "hub-end-float",
@@ -250,7 +250,7 @@
       "kind": "end-float",
       "unit": "mm",
       "value": null,
-      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+      "manual": "Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure"
     },
     {
       "id": "hub-locknut-torque",
@@ -258,7 +258,7 @@
       "kind": "torque",
       "unit": "Nm",
       "value": null,
-      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+      "manual": "Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure"
     },
     {
       "id": "drive-member-bolt-torque",
@@ -266,7 +266,7 @@
       "kind": "torque",
       "unit": "Nm",
       "value": null,
-      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+      "manual": "Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure"
     },
     {
       "id": "driveshaft-end-play",
@@ -307,14 +307,16 @@
       "label": "Hub wheel bearing part number",
       "kind": "part number",
       "value": null,
-      "manual": "Parts catalogue, front axle section. Not in the workshop manual"
+      "manual": "Parts catalogue, front and rear axle sections. Not in the workshop manual",
+      "note": "Front and rear may differ. Check before relying on one spare for both ends."
     },
     {
       "id": "hub-seal-part-number",
       "label": "Hub grease seal part number",
       "kind": "part number",
       "value": null,
-      "manual": "Parts catalogue, front axle section. Not in the workshop manual"
+      "manual": "Parts catalogue, front and rear axle sections. Not in the workshop manual",
+      "note": "Front and rear may differ. Check before relying on one spare for both ends."
     },
     {
       "id": "swivel-housing-lubricant",
@@ -761,6 +763,299 @@
       "unit": "V",
       "value": null,
       "manual": "Likely the Electrical section: 'Testing in position: charging circuit resistance test'"
+    },
+    {
+      "id": "rear-caliper-bolt-torque",
+      "label": "Rear brake caliper bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Rear axle and final drive section: 'Rear hub assembly - 110/130', refit"
+    },
+    {
+      "id": "rear-stub-axle-bolt-torque",
+      "label": "Rear stub axle to axle casing bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Rear axle and final drive section: 'Stub axle components'",
+      "note": "Only needed if the stub axle is taken off to renew its oil seal."
+    },
+    {
+      "id": "propshaft-flange-bolt-torque",
+      "label": "Propeller shaft flange nut and bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Rear axle and final drive section: 'Rear axle', refit, and Brakes section: 'Transmission brake shoes', refit. Also the Propeller shafts section",
+      "note": "The manual pages read give slightly different figures at the axle end and at the handbrake drum end. Enter the one for the end you are working on."
+    },
+    {
+      "id": "rear-link-fixing-torque",
+      "label": "Rear lower link and upper link (A-frame) fixing torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Rear suspension section: 'Suspension link - lower', 'Suspension link - upper', and its torque values",
+      "note": "The chassis end of the lower link is tightened with the vehicle standing on its wheels."
+    },
+    {
+      "id": "a-frame-ball-joint-nut-torque",
+      "label": "A-frame pivot ball joint to axle bracket nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Rear axle and final drive section: 'Rear axle', refit, and the Rear suspension section torque values"
+    },
+    {
+      "id": "radius-arm-fixing-torque",
+      "label": "Front radius arm fixing torques (axle end and chassis end)",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Front suspension section: 'Radius arm', and its torque values"
+    },
+    {
+      "id": "panhard-rod-fixing-torque",
+      "label": "Panhard rod fixing torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Front suspension section: 'Panhard rod', and its torque values"
+    },
+    {
+      "id": "handbrake-adjuster-torque",
+      "label": "Handbrake drum adjuster bolt: torque used to lock the drum before backing off",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Maintenance section: 'Check operation of handbrake', and Brakes section: 'Transmission brake shoes'"
+    },
+    {
+      "id": "handbrake-adjuster-back-off",
+      "label": "Handbrake drum adjuster bolt: how far to slacken after locking the drum",
+      "kind": "specification",
+      "unit": "turns",
+      "value": null,
+      "manual": "Maintenance section: 'Check operation of handbrake'"
+    },
+    {
+      "id": "handbrake-lever-notches",
+      "label": "Handbrake lever: number of ratchet notches to fully on",
+      "kind": "specification",
+      "unit": "notches",
+      "value": null,
+      "manual": "Maintenance section: 'Check operation of handbrake'",
+      "note": "The cable is only adjusted for the first setting and for cable stretch, never to take up shoe wear."
+    },
+    {
+      "id": "handbrake-drum-screw-torque",
+      "label": "Handbrake drum retaining screw torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Brakes section: 'Transmission brake shoes'"
+    },
+    {
+      "id": "transfer-output-flange-nut-torque",
+      "label": "Transfer box output flange nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Transfer gearbox section: torque values. The seal renewal is in the LT230 overhaul manual",
+      "note": "The manual pages read do not say whether the nut must be renewed. Check."
+    },
+    {
+      "id": "transfer-cover-bolt-torque",
+      "label": "Transfer box bottom cover and cover plate bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Transfer gearbox section: torque values",
+      "note": "The manual warns that these fixings must not be overtightened."
+    },
+    {
+      "id": "gearbox-plug-torque",
+      "label": "R380 gearbox drain and filler/level plug torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Maintenance section: 'Renew gearbox oil'"
+    },
+    {
+      "id": "transfer-plug-torque",
+      "label": "Transfer box drain and filler/level plug torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Maintenance section: 'Renew transfer gearbox oil'",
+      "note": "The manual seals these plug threads with sealant."
+    },
+    {
+      "id": "gearbox-oil-grade",
+      "label": "R380 gearbox oil type",
+      "kind": "specification",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'",
+      "note": "The R380 does not use the same oil as the transfer box and axles. The manual fault diagnosis describes the main gearbox oil as a red ATF type."
+    },
+    {
+      "id": "gearbox-oil-capacity",
+      "label": "R380 gearbox oil capacity",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: capacities",
+      "note": "Fill to the level hole, whatever the stated capacity."
+    },
+    {
+      "id": "transfer-oil-grade",
+      "label": "LT230 transfer box oil grade",
+      "kind": "specification",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'"
+    },
+    {
+      "id": "transfer-oil-capacity",
+      "label": "LT230 transfer box oil capacity",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: capacities",
+      "note": "Fill to the level hole, whatever the stated capacity."
+    },
+    {
+      "id": "axle-oil-grade",
+      "label": "Front and rear axle differential oil grade",
+      "kind": "specification",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'",
+      "note": "A limited-slip or locking differential may need a different oil. Check what is inside the rear axle behind the ARB cover."
+    },
+    {
+      "id": "front-axle-oil-capacity",
+      "label": "Front axle differential oil capacity",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: capacities",
+      "note": "Fill to the level hole, whatever the stated capacity."
+    },
+    {
+      "id": "rear-axle-oil-capacity",
+      "label": "Rear axle (Salisbury, 110) differential oil capacity",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: capacities",
+      "note": "The ARB differential cover may change the quantity and the level plug position. Follow the cover maker if their plug is used."
+    },
+    {
+      "id": "axle-plug-drive-size",
+      "label": "Axle drain and filler/level plug: size of the square drive",
+      "kind": "specification",
+      "unit": "mm",
+      "value": null,
+      "manual": "Maintenance section: 'Renew front and rear axle oil'",
+      "note": "The 110 rear axle has a different plug arrangement from the front. The ARB cover has its own plugs."
+    },
+    {
+      "id": "driveline-oil-interval",
+      "label": "Gearbox, transfer box and axle oil change intervals",
+      "kind": "specification",
+      "value": null,
+      "manual": "The separate Service Maintenance Schedule sheets, and Maintenance section",
+      "note": "The manual asks for the transfer box oil level to be checked daily or weekly in arduous conditions."
+    },
+    {
+      "id": "brake-fluid-grade",
+      "label": "Brake fluid specification",
+      "kind": "specification",
+      "value": null,
+      "manual": "Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'",
+      "note": "You carry DOT 4. Confirm that it is the grade the manual and the reservoir cap call for."
+    },
+    {
+      "id": "brake-fluid-interval",
+      "label": "Brake fluid renewal interval",
+      "kind": "specification",
+      "value": null,
+      "manual": "Maintenance section: 'Special operating conditions', hydraulic brake fluid"
+    },
+    {
+      "id": "brake-fluid-bleed-quantity",
+      "label": "Quantity of new brake fluid to have ready for a full bleed",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Brakes section: 'Brake system bleed', equipment required"
+    },
+    {
+      "id": "brake-bleed-screw-torque",
+      "label": "Brake caliper bleed screw torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Brakes section: torque values",
+      "note": "Bleed screws are small and hollow. They shear easily."
+    },
+    {
+      "id": "brake-pad-min-thickness",
+      "label": "Minimum brake pad friction material thickness",
+      "kind": "specification",
+      "unit": "mm",
+      "value": null,
+      "manual": "Maintenance section: brake pad check, or Brakes section"
+    },
+    {
+      "id": "brake-disc-min-thickness",
+      "label": "Minimum brake disc thickness, front (vented) and rear",
+      "kind": "specification",
+      "unit": "mm",
+      "value": null,
+      "manual": "Brakes section: 'Front brake discs' and 'Rear brake disc'",
+      "note": "The minimum is often also cast or stamped into the disc."
+    },
+    {
+      "id": "brake-pad-part-number",
+      "label": "Brake pad set part numbers, front (vented disc) and rear (110)",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue. Not in the workshop manual",
+      "note": "Your spare pads are used sets. Check that they match the pads fitted."
+    },
+    {
+      "id": "uj-part-number",
+      "label": "Propeller shaft universal joint part number or size",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue. Not in the workshop manual",
+      "note": "You carry two sizes. Measure the old joint across its cups and compare before taking anything apart."
+    },
+    {
+      "id": "propshaft-grease-interval",
+      "label": "Propeller shaft universal joint and sliding joint greasing interval",
+      "kind": "specification",
+      "value": null,
+      "manual": "The separate Service Maintenance Schedule sheets, and Maintenance section: 'Special operating conditions'",
+      "note": "The manual asks for very frequent greasing of the sliding joints in sand and in tropical or severe conditions."
+    },
+    {
+      "id": "track-rod-end-nut-torque",
+      "label": "Steering ball joint (track rod end and drag link end) nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Steering section: 'Track rod and linkage' and 'Drag link and drag link ends', and its torque values"
+    },
+    {
+      "id": "tyre-pressures",
+      "label": "Tyre pressures, front and rear, for the load carried",
+      "kind": "pressure",
+      "unit": "bar",
+      "value": null,
+      "manual": "Wheels and tyres section, and the tyre maker for a non-standard tyre size",
+      "note": "Your tyres and load are not standard. Record the pressures that you actually run."
     }
   ]
 }

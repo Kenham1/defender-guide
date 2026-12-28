@@ -457,7 +457,31 @@
         "clunk on and off throttle",
         "clonk when changing gear",
         "knock when drive taken up",
-        "backlash clunk"
+        "backlash clunk",
+        "clunk from rear",
+        "knock from back axle",
+        "clunk when lifting off",
+        "a frame ball joint",
+        "trailing arm bush",
+        "clonk from transmission",
+        "clunk when clutch let up",
+        "clunk when letting the clutch up",
+        "clunk taking up drive",
+        "clunk when setting off",
+        "clonk pulling away",
+        "thump when pulling away"
+      ]
+    },
+    {
+      "id": "click-on-lock",
+      "label": "Clicking from a front wheel on full lock",
+      "group": "noise",
+      "keywords": [
+        "cv joint",
+        "clicking on full lock",
+        "clicking when turning",
+        "cv clicking",
+        "knocking on lock"
       ]
     },
     {
@@ -469,7 +493,9 @@
         "droning wheel",
         "humming from wheel",
         "rumble changes on corners",
-        "growling hub"
+        "growling hub",
+        "rumbling wheel",
+        "bearing rumble"
       ]
     },
     {
@@ -480,7 +506,10 @@
         "squeak from propshaft",
         "chirping under vehicle",
         "squeaking uj",
-        "cyclic squeak"
+        "cyclic squeak",
+        "universal joint",
+        "propshaft squeak",
+        "uj squeak"
       ]
     },
     {
@@ -491,7 +520,10 @@
         "transfer box whine",
         "transfer box rattle",
         "gear whine under seats",
-        "rattle at idle in neutral"
+        "rattle at idle in neutral",
+        "lt230 noise",
+        "lt230 whine",
+        "transfer box bearing"
       ]
     },
     {
@@ -624,7 +656,12 @@
         "gearbox leak",
         "oil under gearbox",
         "oil from bell housing",
-        "drip under seats"
+        "drip under seats",
+        "lt230 leak",
+        "transfer box oil",
+        "intermediate shaft leak",
+        "oil from transfer box",
+        "gear oil drip"
       ]
     },
     {
@@ -635,7 +672,11 @@
         "handbrake not holding",
         "oily handbrake",
         "handbrake drum contaminated",
-        "transmission brake slipping"
+        "transmission brake slipping",
+        "handbrake weak",
+        "handbrake slipping",
+        "handbrake will not hold",
+        "oil in handbrake drum"
       ]
     },
     {
@@ -646,7 +687,10 @@
         "hub seal leak",
         "oil on wheel rim",
         "grease flung on wheel",
-        "oil on brake disc"
+        "oil on brake disc",
+        "oil on inside of tyre",
+        "diff oil in hub",
+        "axle oil on brake"
       ]
     },
     {
@@ -986,28 +1030,6 @@
       ]
     },
     {
-      "id": "jumps-out",
-      "label": "Transfer box jumps out of gear",
-      "group": "clutch",
-      "keywords": [
-        "jumps out of low range",
-        "pops out of high",
-        "transfer lever jumps to neutral",
-        "slips out of gear"
-      ]
-    },
-    {
-      "id": "difflock-fault",
-      "label": "Diff lock will not engage or release",
-      "group": "clutch",
-      "keywords": [
-        "diff lock stuck",
-        "diff lock light stays on",
-        "difflock wont disengage",
-        "centre diff lock problem"
-      ]
-    },
-    {
       "id": "wheel-play",
       "label": "Play at a wheel when rocked",
       "group": "driveline",
@@ -1016,7 +1038,10 @@
         "wheel wobbles when jacked",
         "play in hub",
         "wheel bearing play",
-        "rocking wheel top and bottom"
+        "rocking wheel top and bottom",
+        "swivel pin",
+        "kingpin play",
+        "play top and bottom"
       ]
     },
     {
@@ -1028,7 +1053,10 @@
         "steering shake",
         "shimmy at speed",
         "wheel wobble",
-        "steering vibration"
+        "steering vibration",
+        "track rod end",
+        "panhard rod",
+        "steering damper"
       ]
     },
     {
@@ -1050,7 +1078,19 @@
         "propshaft vibration",
         "vibration at speed",
         "drone through floor",
-        "shudder at motorway speed"
+        "shudder at motorway speed",
+        "uj worn",
+        "propshaft out of balance",
+        "vibration under floor",
+        "wheel balance",
+        "vibrates at speed",
+        "shakes at speed",
+        "vibration when driving",
+        "whole car vibrates",
+        "vibration km/h",
+        "vibration mph",
+        "vibration on the road",
+        "vibration above"
       ]
     },
     {
@@ -1061,7 +1101,41 @@
         "backlash",
         "driveline slop",
         "jerky drive",
-        "lash in transmission"
+        "lash in transmission",
+        "transmission backlash",
+        "slack in transmission",
+        "drive flange worn"
+      ]
+    },
+    {
+      "id": "transfer-jumps-out",
+      "label": "Transfer box jumps out of high or low range",
+      "group": "driveline",
+      "keywords": [
+        "jumps out of gear",
+        "jumping out of low range",
+        "pops out of high",
+        "drops into neutral",
+        "transfer lever jumps",
+        "jumps out of low range",
+        "transfer lever jumps to neutral",
+        "slips out of gear"
+      ]
+    },
+    {
+      "id": "diff-lock-stuck",
+      "label": "Diff lock will not engage or release, or its light stays on",
+      "group": "driveline",
+      "keywords": [
+        "diff lock stuck",
+        "diff lock light on",
+        "diff lock will not engage",
+        "centre diff lock",
+        "difflock light",
+        "diff lock not working",
+        "diff lock light stays on",
+        "difflock wont disengage",
+        "centre diff lock problem"
       ]
     },
     {
@@ -1072,9 +1146,59 @@
         "hot hub",
         "hot wheel",
         "hub too hot to touch",
-        "smell from wheel"
+        "smell from wheel",
+        "wheel hot",
+        "hub hot",
+        "wheel running hot",
+        "hot wheel bearing"
       ],
       "stop": "A very hot hub means a bearing or brake is failing. A seized bearing can lock or shed a wheel. Do not carry on at speed."
+    },
+    {
+      "id": "brake-drag",
+      "label": "Brake binding, or the vehicle pulls to one side when braking",
+      "group": "brakes",
+      "keywords": [
+        "brake binding",
+        "brakes dragging",
+        "brake stuck on",
+        "pulls when braking",
+        "sticking caliper",
+        "seized caliper"
+      ]
+    },
+    {
+      "id": "brake-pedal-soft",
+      "label": "Brake pedal soft, spongy or sinking",
+      "group": "brakes",
+      "keywords": [
+        "spongy brakes",
+        "soft brake pedal",
+        "pedal goes to the floor",
+        "air in brakes",
+        "long brake pedal",
+        "spongy brake pedal",
+        "brake pedal sinks",
+        "brake pedal soft",
+        "brake fluid leak",
+        "brake fluid low"
+      ],
+      "stop": "Stop. A brake pedal that sinks or goes to the floor means the brakes may fail completely on the next press. Do not drive until the cause is found."
+    },
+    {
+      "id": "brake-grind",
+      "label": "Grinding or squealing from a wheel when braking",
+      "group": "brakes",
+      "keywords": [
+        "brake pads worn",
+        "grinding brakes",
+        "metal on metal",
+        "squealing brakes",
+        "brake noise",
+        "grinding when braking",
+        "pads worn out",
+        "squeal when braking"
+      ]
     },
     {
       "id": "brake-pedal-hard",

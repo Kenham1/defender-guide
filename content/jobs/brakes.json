@@ -1,0 +1,1359 @@
+{
+  "schema": "job/1",
+  "id": "brakes",
+  "number": 7,
+  "title": "Brake pads and brake fluid bleed",
+  "system": "brakes",
+  "summary": "Change the brake pads on an axle and bleed the brake system. The two halves can be done separately: skip the pad steps for a bleed, or skip the bleed if nothing was opened and the pedal is firm. Pads are changed on both sides of an axle together.",
+  "vehicleNote": "You have disc brakes front and rear, vented discs at the front, and no ABS. You carry one used set of front pads and one used set of rear pads, a brake hose, two copper washers, DOT 4 fluid, brake cleaner and copper grease. You do not carry new pad pins, split pins or a bleed hose. Measure the used spare pads before deciding to fit them. The handbrake is a separate drum on the transfer box and is not part of this job.",
+  "manual": "Brakes section: 'Front brake pads - all models', 'Rear brake pads', 'Brake system bleed', 'General brake service practice' and 'Fluid level check/top up'. Fluid type is in Lubricants, fluids and capacities.",
+  "minutes": 150,
+  "difficulty": 3,
+  "safety": [
+    "Never work on a vehicle held up only by a jack. Use an axle stand on firm ground, and chock the wheels that stay on the ground, front and back.",
+    "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+    "Brake dust is harmful to breathe. Never blow it off. Wipe it away damp or use brake cleaner, and wear the mask.",
+    "Brake fluid strips paint and harms skin and eyes. Wash splashes off with plenty of water.",
+    "Use only new brake fluid of the correct grade from a sealed container. Never reuse fluid that has been bled out. Never let engine oil, gear oil, diesel or petrol near brake parts: they destroy the rubber seals.",
+    "Keep grease, oil and brake fluid off the discs and the friction faces of the pads.",
+    "Nobody presses the brake pedal while pads are out of a caliper.",
+    "Do not drive until the brake pedal is firm and high. Test the brakes at walking pace before joining a road."
+  ],
+  "tools": [
+    "bottle-jack",
+    "jack-stands",
+    "socket-set",
+    "spanner-set",
+    "pliers-medium",
+    "punch-set",
+    "hammer",
+    "pry-bar",
+    "wire-brush-drill",
+    "bleed-hose",
+    "torque-wrench",
+    "tape-measure",
+    "face-mask",
+    "safety-glasses"
+  ],
+  "parts": [
+    "brake-pads-front",
+    "brake-pads-rear",
+    "brake-pad-pins",
+    "split-pins"
+  ],
+  "consumables": [
+    "dot4",
+    "brake-cleaner",
+    "copper-grease",
+    "blue-roll",
+    "gloves-soft",
+    "wd40"
+  ],
+  "also": [
+    "A helper for the brake pedal",
+    "A clean glass jar",
+    "Wheel chocks, rocks or timber",
+    "Clean water to wash off spilt fluid",
+    "A container with a lid for the used fluid"
+  ],
+  "before": [
+    "Measure the used spare pads first. If they are no thicker than the fitted ones, there is nothing to gain.",
+    "Check that you have enough new fluid for a bleed before opening anything.",
+    "A bleed hose must be a tight fit on the bleed screw. Find one before the day of the job.",
+    "Do one axle at a time, and one wheel at a time, so that the other side is always there to copy."
+  ],
+  "steps": [
+    {
+      "id": "inspect",
+      "title": "Park, chock and check the fluid and the pads",
+      "do": [
+        "Park on firm, level ground. Engine off, first gear selected. Chock the wheels that will stay on the ground, front and back.",
+        "Clean the brake fluid reservoir and its cap. Check that the level is between MIN and MAX. Do not top it up yet if you are fitting new pads.",
+        "Look through each caliper at the pads and estimate the thickness of friction material left: [[brake-pad-min-thickness]].",
+        "Measure your spare pads. They are used sets. Only fit them if they are clearly thicker than the ones on the vehicle.",
+        "Decide what you are doing today: front pads, rear pads, a bleed, or all three."
+      ],
+      "warning": "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+      "needs": [
+        "tape-measure",
+        "blue-roll",
+        "brake-pads-front",
+        "brake-pads-rear"
+      ],
+      "expect": "The vehicle cannot roll, the fluid level is known, and you know which pads are worth changing.",
+      "mistake": "Fitting the spare pads without measuring them. A used spare set may be no better than what is fitted.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground and block the wheels. Check the brake fluid level under the bonnet. Look at how much pad is left at each wheel, and measure your spare pads to see whether they are any thicker.",
+          "Flat ground. Wheels blocked. Check the fluid. Compare the pads on the car with the spares."
+        ],
+        "breakdown": [
+          "Park on flat, hard ground and block the wheels.",
+          "Open the bonnet and find the brake fluid reservoir on the driver's side at the back.",
+          "Wipe it clean and read the level against the MIN and MAX lines.",
+          "Look into each caliper, between the wheel spokes or from behind, at the two pads.",
+          "Measure the friction material on the spare pads.",
+          "Write the thicknesses in the job notes."
+        ],
+        "why": "Pads are always changed as a set across an axle, so that both sides brake equally. The fluid level drops as pads wear, because the pistons sit further out. That is normal, and it is why the level is not topped up before the pistons are pushed back."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Lower the vehicle if it is raised, tighten the wheel nuts, and it is as it was.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The fluid is below MIN and the pads are not badly worn",
+            "steps": [
+              "Fluid is being lost. Look for wet patches at each wheel, along the pipes, at the master cylinder and at the servo.",
+              "Find the leak before driving."
+            ],
+            "unsafe": "A brake fluid leak can turn into a total loss of one circuit without warning."
+          },
+          {
+            "kind": "method",
+            "title": "One pad is worn much more than its partner",
+            "steps": [
+              "A piston is sticking or the pad is jammed in its slot. Clean the caliper carefully in this job and check that every piston moves."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The pedal has been hard and the brakes weak, with good pads",
+            "steps": [
+              "That points to the brake servo and its vacuum pump, not to the pads. Open Vacuum pump failure."
+            ],
+            "see": {
+              "fault": "vacuum-pump"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheel-off",
+      "title": "Raise one corner and remove the wheel",
+      "do": [
+        "Loosen the wheel nuts half a turn with the tyre on the ground.",
+        "Jack under the axle tube close to the wheel, and lower the axle onto a stand.",
+        "Remove the wheel and slide it under the chassis as a back-up.",
+        "Put on the dust mask. Clean the outside of the caliper with brake cleaner and a brush. Do not blow the dust off."
+      ],
+      "warning": "Brake dust is harmful to breathe. Never blow it off. Wipe it away damp or use brake cleaner, and wear the mask.",
+      "needs": [
+        "bottle-jack",
+        "jack-stands",
+        "socket-set",
+        "face-mask",
+        "brake-cleaner",
+        "wire-brush-drill"
+      ],
+      "expect": "The wheel is off, the axle is on a stand, and the caliper is clean enough to see its pins and springs.",
+      "mistake": "Working on dirty calipers. Grit is carried into the pistons when they are pushed back.",
+      "skipIf": "you are only bleeding the brakes or changing the fluid today.",
+      "explain": {
+        "simpler": [
+          "Loosen the wheel nuts, jack the axle up, put a stand under it and take the wheel off. Clean the brake caliper with brake cleaner. Wear the mask.",
+          "Nuts loose. Jack up. Stand under. Wheel off. Clean the caliper."
+        ],
+        "breakdown": [
+          "Crack the wheel nuts loose.",
+          "Jack under the axle near that wheel.",
+          "Put the stand under the axle and lower onto it.",
+          "Take the wheel off and lay it under the chassis.",
+          "Put the mask on.",
+          "Spray the caliper with brake cleaner and wipe the dirt away."
+        ],
+        "why": "The manual starts the pad change by cleaning the outside of the calipers, and warns that dirt entering the system damages seals and pistons. Brake dust is harmful, which is why it is wetted and wiped, never blown."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Lower the vehicle if it is raised, tighten the wheel nuts, and it is as it was.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No face mask",
+            "for": "face-mask",
+            "steps": [
+              "Tie a damp cloth over your nose and mouth.",
+              "Wet brake dust and wipe it away. Never blow it or brush it dry."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The disc has a deep lip, grooves or blue marks",
+            "steps": [
+              "Measure the disc thickness at the worn band: [[brake-disc-min-thickness]].",
+              "A disc below the limit, deeply scored or cracked needs replacing. New pads on a scored disc bed in slowly and brake poorly at first."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pins-out",
+      "title": "Remove the pins, springs and old pads",
+      "do": [
+        "Photograph the caliper first, so that you can see how the pins and anti-rattle springs sit.",
+        "Front: straighten and pull out the split pin from each pad retaining pin.",
+        "Pull or tap out the retaining pins, holding the anti-rattle springs so that they do not fly. Keep them in order.",
+        "Rear: remove the retaining pins and anti-rattle springs. The manual notes that the 110 arrangement differs from the 90: go by your photograph.",
+        "Pull the two pads out. If they are tight, rock them or lever gently against the disc edge to push them back a little.",
+        "Mark any pad that might be reused with the side and position it came from."
+      ],
+      "checkManual": true,
+      "needs": [
+        "pliers-medium",
+        "punch-set",
+        "hammer",
+        "safety-glasses"
+      ],
+      "expect": "Both pads, the pins and the springs are out and laid in order.",
+      "mistake": "Letting the springs fly, or forgetting how they sat. They stop the pads rattling and help them release.",
+      "skipIf": "you are only bleeding the brakes or changing the fluid today.",
+      "explain": {
+        "simpler": [
+          "Take a photo. Pull out the small split pins, then the long pins that hold the pads, and catch the springs. Slide the two pads out.",
+          "Photo. Split pins out. Long pins out. Catch the springs. Pads out."
+        ],
+        "breakdown": [
+          "Take a clear photo of the caliper from the outside.",
+          "Find the long pins that pass through the caliper and the pads.",
+          "Straighten the small split pin at the end of each and pull it out with pliers.",
+          "Put a thumb on the spring and push the long pin out.",
+          "Lift the springs off.",
+          "Grip each pad by its metal back and pull it out."
+        ],
+        "why": "The pads are not bolted in. They sit in a slot in the caliper and are kept there by the retaining pins. The caliper itself stays bolted to the axle, so no hydraulic joint is disturbed."
+      },
+      "stuck": {
+        "ifStop": "The pads are out of a caliper. The vehicle must not be moved and nobody may touch the brake pedal. Refit the old pads, pins and springs if you have to stop, pump the pedal firm, and refit the wheel.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No medium pliers",
+            "for": "pliers-medium",
+            "needs": [
+              "pliers-large"
+            ],
+            "steps": [
+              "Any pliers that grip will do."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No punch",
+            "for": "punch-set",
+            "steps": [
+              "Use a long bolt or a piece of steel bar with a flat end.",
+              "Do not hit a screwdriver tip: it is brittle and can shatter."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No hammer",
+            "for": "hammer",
+            "needs": [
+              "rubber-mallet"
+            ],
+            "steps": [
+              "Use the mallet, the wheel brace or a stout piece of hardwood."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A retaining pin is rusted in",
+            "needs": [
+              "wd40"
+            ],
+            "steps": [
+              "Soak it with penetrating oil, keeping it off the disc and pads you will reuse.",
+              "Drive it out with a punch that fits its end, supporting the caliper.",
+              "Clean the pin holes with the wire brush before refitting."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The pins and springs do not look like this description",
+            "steps": [
+              "Calipers differ between front and rear, between 90 and 110, and between solid and vented discs.",
+              "Go by your photograph and the manual drawing. The principle is the same: pins hold the pads, springs steady them."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "stop",
+            "title": "A pad is worn to the metal, or the friction material has come away",
+            "steps": [
+              "Look at the disc: metal-to-metal contact scores it deeply.",
+              "Fit the best pads you have, and have the discs checked."
+            ],
+            "unsafe": "A pad with no friction material has very little braking and destroys the disc."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pistons-back",
+      "title": "Clean the pistons and press them back",
+      "do": [
+        "Look at each piston and its rubber dust seal for fluid leaks, splits and rust.",
+        "Clean the exposed part of each piston with new brake fluid on a clean, lint-free cloth, and wipe away the excess. Do not use anything else.",
+        "Take the reservoir cap off and wrap a rag round the reservoir.",
+        "Press each piston squarely back into its bore, slowly. Use the pry bar against an old pad laid on the piston, or hand pressure on a block of wood.",
+        "Hold the other pistons in the same caliper back while you press one, or it will push its neighbour out.",
+        "Watch the reservoir. If the level nears the top, draw some fluid out with a clean syringe or rag and throw it away."
+      ],
+      "warning": "Brake fluid strips paint and harms skin and eyes. Wash splashes off with plenty of water.",
+      "needs": [
+        "pry-bar",
+        "dot4",
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "expect": "Every piston is fully back and level with the caliper, nothing is leaking, and the reservoir has not overflowed.",
+      "mistake": "Pushing dirty pistons back. The dirt is dragged through the seal, which then leaks or sticks.",
+      "skipIf": "you are only bleeding the brakes or changing the fluid today.",
+      "explain": {
+        "simpler": [
+          "Wipe the round pistons inside the caliper clean with new brake fluid on a clean cloth. Then push each one slowly back into the caliper. Watch that the fluid under the bonnet does not overflow.",
+          "Clean the pistons with new brake fluid. Push them back slowly. Watch the fluid level."
+        ],
+        "breakdown": [
+          "Look inside the caliper at the round pistons.",
+          "Dip a clean cloth in new brake fluid and wipe the shiny part of each one.",
+          "Take the cap off the reservoir under the bonnet and put a rag round it.",
+          "Lay an old pad over a piston and lever it back slowly.",
+          "Hold the other pistons with a block of wood while you do it.",
+          "Check the fluid level before it spills."
+        ],
+        "why": "New pads are thicker, so the pistons have to go back to make room. The fluid they displace returns to the reservoir. The manual cleans the pistons with new brake fluid only, because petrol-based cleaners and mineral oil swell and ruin the rubber seals."
+      },
+      "stuck": {
+        "ifStop": "The pads are out of a caliper. The vehicle must not be moved and nobody may touch the brake pedal. Refit the old pads, pins and springs if you have to stop, pump the pedal firm, and refit the wheel.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A piston will not go back with firm hand pressure",
+            "steps": [
+              "Do not hammer it or use a long lever.",
+              "Open the bleed screw a quarter turn with a hose on it and try again. If it goes back easily then, the hose above it may have collapsed inside. Close the screw and bleed that caliper afterwards.",
+              "If it still will not move, the piston is seized and the caliper needs overhaul."
+            ],
+            "unsafe": "A seized piston leaves that brake dragging or not working. Have it repaired before a long drive."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+              "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+            ],
+            "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "Fluid is leaking from a piston seal",
+            "steps": [
+              "The caliper needs new seals or replacing. You do not carry a caliper seal kit.",
+              "Refit the pads, and drive slowly on engine braking to the nearest workshop, checking the fluid level at every stop."
+            ],
+            "unsafe": "A leaking caliper loses fluid onto the pads and can empty that circuit."
+          },
+          {
+            "kind": "method",
+            "title": "The reservoir overflowed",
+            "steps": [
+              "Wash the spilt fluid off paint and wiring with plenty of clean water straight away.",
+              "Brake fluid strips paint within minutes."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pads-in",
+      "title": "Fit the pads, springs and pins",
+      "do": [
+        "Clean the slots in the caliper where the pads slide, and the pin holes, with the wire brush. Wipe the disc faces with brake cleaner.",
+        "Smear a very thin film of copper grease on the edges of each pad backing plate where it slides, and on the back where the pistons press. None on the friction face or the disc.",
+        "Slide the pads in, friction material towards the disc.",
+        "Fit the anti-rattle springs and the retaining pins as in your photograph.",
+        "Front: fit new split pins and bend the legs right round.",
+        "Check that each pad can move a little in its slot and is not jammed."
+      ],
+      "checkManual": true,
+      "needs": [
+        "brake-pads-front",
+        "brake-pads-rear",
+        "brake-pad-pins",
+        "split-pins",
+        "copper-grease",
+        "brake-cleaner",
+        "wire-brush-drill",
+        "pliers-medium"
+      ],
+      "expect": "Both pads are in with the friction faces to the disc, the springs and pins are as photographed, and every pin is secured.",
+      "mistake": "Fitting a pad backwards, with its metal back against the disc. It has happened to most people once.",
+      "skipIf": "you are only bleeding the brakes or changing the fluid today.",
+      "explain": {
+        "simpler": [
+          "Clean the slots the pads sit in. Slide the pads in with the rough friction side facing the disc. Put the springs and long pins back as they were, and fit new split pins.",
+          "Clean the slots. Pads in, friction side to the disc. Springs and pins back. Split pins in."
+        ],
+        "breakdown": [
+          "Brush the rust out of the slots.",
+          "Wipe the disc with brake cleaner.",
+          "Put a trace of copper grease on the metal edges of each pad.",
+          "Slide each pad in. The thick friction side faces the disc.",
+          "Hold the springs in place and push the long pins through.",
+          "Push a split pin through the hole in the end of each pin and bend its legs apart."
+        ],
+        "why": "The pads have to slide freely to release when the pedal is let go. Rust in the slots is what makes a brake drag. The manual secures the front retaining pins with new split pins."
+      },
+      "stuck": {
+        "ifStop": "The pads are out of a caliper. The vehicle must not be moved and nobody may touch the brake pedal. Refit the old pads, pins and springs if you have to stop, pump the pedal firm, and refit the wheel.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No wire brush",
+            "for": "wire-brush-drill",
+            "steps": [
+              "Scrape with an old screwdriver and finish with a coarse rag and brake cleaner. It is slower but does the same."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No front pads, or the spare set is too worn",
+            "for": "brake-pads-front",
+            "steps": [
+              "Your spare pads are used sets. Measure them before starting: [[brake-pad-min-thickness]].",
+              "If the spares are no thicker than the ones fitted, leave the fitted ones in.",
+              "Never fit a pad whose friction material is cracked, loose from its backing or soaked in oil."
+            ],
+            "limits": "Pads close to the limit are for reaching a parts supplier. Check them every day and brake early."
+          },
+          {
+            "kind": "bush",
+            "title": "No rear pads, or the spare set is too worn",
+            "for": "brake-pads-rear",
+            "steps": [
+              "Your spare pads are used sets. Measure them before starting: [[brake-pad-min-thickness]].",
+              "If the spares are no thicker than the ones fitted, leave the fitted ones in.",
+              "Never fit a pad whose friction material is cracked, loose from its backing or soaked in oil."
+            ],
+            "limits": "Pads close to the limit are for reaching a parts supplier. Check them every day and brake early."
+          },
+          {
+            "kind": "bush",
+            "title": "No new pad retaining pins or springs",
+            "for": "brake-pad-pins",
+            "steps": [
+              "Clean the old pins and springs and reuse them if they are straight and not worn thin.",
+              "A pin worn to a waist, or a cracked spring, must not go back in."
+            ],
+            "limits": "Fit new pins and springs with the next set of pads."
+          },
+          {
+            "kind": "substitute",
+            "title": "No new split pins",
+            "for": "split-pins",
+            "needs": [
+              "wire-thin"
+            ],
+            "steps": [
+              "Thread stiff wire through the hole and bend both ends right round the pin.",
+              "Do not reuse an old split pin that has been straightened: it snaps."
+            ],
+            "risk": "Check the wire every day."
+          },
+          {
+            "kind": "substitute",
+            "title": "No copper grease",
+            "for": "copper-grease",
+            "needs": [
+              "multipurpose-grease"
+            ],
+            "steps": [
+              "A thin smear of ordinary grease on the thread or the back of the pad does the job. Keep it off friction faces."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The new pads will not go in",
+            "steps": [
+              "A piston is not fully back, or the slot is still rusty.",
+              "Take the pad out, press the pistons again and clean the slot. Do not file the pad."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The spare pads are a different shape",
+            "steps": [
+              "Compare them with the old pads, back to back. The backing plates must match.",
+              "Your front discs are vented, and pads for vented and solid discs can differ: [[brake-pad-part-number]]. Do not fit pads that do not match."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-wheel-on",
+      "title": "Pump the pedal, refit the wheel and do the other side",
+      "do": [
+        "Press the brake pedal several times until it is firm and high. The first strokes will be long.",
+        "Check that the pads are now against the disc and that the pins and springs have not moved.",
+        "Refit the wheel, lower the vehicle and tighten the wheel nuts in a star pattern: [[wheel-nut-torque]].",
+        "Do the other wheel on the same axle in the same way, with the same set of pads.",
+        "When both sides are done, check the fluid level and top up to MAX if needed: [[brake-fluid-grade]]."
+      ],
+      "warning": "Do not drive until the brake pedal is firm and high. Test the brakes at walking pace before joining a road.",
+      "needs": [
+        "socket-set",
+        "torque-wrench",
+        "dot4"
+      ],
+      "expect": "Both wheels on that axle have the new pads, the pedal is firm, and the fluid is between MIN and MAX.",
+      "mistake": "Changing the pads on one side of an axle only. The vehicle then pulls to one side under braking.",
+      "skipIf": "you are only bleeding the brakes or changing the fluid today.",
+      "explain": {
+        "simpler": [
+          "Press the brake pedal a few times until it feels hard. Put the wheel back on. Then do the wheel on the other side of the same axle. Top up the brake fluid at the end.",
+          "Pump the pedal hard. Wheel on. Do the other side. Top up the fluid."
+        ],
+        "breakdown": [
+          "Sit in the driver's seat and press the pedal slowly several times.",
+          "Stop when it is firm and high.",
+          "Look at the caliper once more.",
+          "Refit the wheel and lower the vehicle.",
+          "Tighten the wheel nuts.",
+          "Move to the other side of the same axle and repeat.",
+          "Check the fluid level and top up."
+        ],
+        "why": "The pistons were pushed right back, so the first pedal strokes only move them out to the pads. Until that is done there are no brakes. The manual applies the pedal several times to locate the pads before the wheels go on."
+      },
+      "stuck": {
+        "ifStop": "New pads are in on at least one side. Do not drive until both sides of the axle are done and the pedal has been pumped firm.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+              "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+            ],
+            "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The pedal is soft, spongy or sinks slowly",
+            "steps": [
+              "There is still air in the system, or a leak.",
+              "Look for wet fluid at every caliper, hose, union and the master cylinder.",
+              "Bleed again, starting with the master cylinder bleed."
+            ],
+            "unsafe": "Do not drive with a soft or sinking brake pedal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bleed-prepare",
+      "title": "Get ready to bleed",
+      "do": [
+        "Bleeding is needed if a pipe, hose or bleed screw was opened, if the pedal is spongy, or if the fluid is due for changing: [[brake-fluid-interval]].",
+        "You need a helper, a clean glass jar, a bleed hose that is a tight fit on the bleed screws, a ring spanner that fits them, and new fluid from a sealed container: [[brake-fluid-grade]], about [[brake-fluid-bleed-quantity]].",
+        "Disconnect the battery, as the manual does.",
+        "Clean the reservoir cap and every bleed screw. Take off the rubber dust caps.",
+        "Check that each bleed screw will turn: crack it a fraction and nip it up again, with the spanner pushed fully on.",
+        "Fill the reservoir to MAX. From now on it must never fall below MIN."
+      ],
+      "warning": "Brake fluid strips paint and harms skin and eyes. Wash splashes off with plenty of water.",
+      "needs": [
+        "bleed-hose",
+        "spanner-set",
+        "dot4",
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "diagram": {
+        "id": "brake-bleed",
+        "caption": "The reservoir is number 1 and the bleed screw number 2. The hose, number 4, runs into the jar, number 5.",
+        "labels": [
+          "Fluid reservoir. Keep the level above MIN all the time",
+          "Bleed screw on the caliper, under a rubber dust cap",
+          "Ring spanner on the bleed screw. Fit it before the hose",
+          "Bleed hose, pushed onto the bleed screw",
+          "Clean glass jar with a little new brake fluid in it",
+          "End of the hose, kept under the fluid",
+          "Air bubbles. Keep going until none come out",
+          "Brake pedal. The helper presses it fully and holds it down while the screw is closed"
+        ]
+      },
+      "expect": "A helper is in the driver's seat, all four bleed screws turn, and the reservoir is full.",
+      "mistake": "Letting the reservoir run low during bleeding. Air is drawn in at the master cylinder and the whole job starts again.",
+      "skipIf": "no pipe, hose or bleed screw has been opened, the pedal is firm, and the fluid is not due for a change.",
+      "explain": {
+        "simpler": [
+          "Bleeding pushes air out of the brake pipes. You need a helper, a clean jar, a tight-fitting tube, a spanner and new sealed brake fluid. Fill the reservoir to the top line before you start and keep it topped up.",
+          "Helper, jar, tube, spanner, new fluid. Reservoir full. Keep it full."
+        ],
+        "breakdown": [
+          "Find a helper who will press the pedal when you call.",
+          "Find a clean glass jar and put a little new fluid in it.",
+          "Find the bleed screw on each caliper: a small nipple with a rubber cap.",
+          "Wipe each one clean and take the cap off.",
+          "Try the spanner on each and check that the screw will move.",
+          "Fill the reservoir to MAX with new fluid."
+        ],
+        "why": "Air squashes and fluid does not, so any air in the pipes makes the pedal soft. The manual says that the fluid must not fall below MIN during the procedure, and that fluid bled out must never be reused, because it carries air, water and dirt."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened yet. Refit the dust caps and reconnect the battery, and the vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No bleed tube: use any tube that grips the nipple",
+            "for": "bleed-hose",
+            "steps": [
+              "Windscreen washer tube, a length cut from a fuel hose offcut, or the tube from a spray bottle can work.",
+              "It must be a tight push fit. Bind it on with a zip tie or wire if it is slack.",
+              "Clear tube is best, because you can see the bubbles. With dark tube, watch for bubbles at the end in the jar."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A bleed screw will not turn",
+            "steps": [
+              "Do not force it. A bleed screw snaps off easily, and then the caliper has to come off.",
+              "Soak it with penetrating oil, tap the end of the screw lightly, and try again with a ring spanner or a six-sided socket.",
+              "If it still will not move and that caliper must be bled, a workshop is needed."
+            ],
+            "unsafe": "A bleed screw that has sheared may leak. Do not drive on it without checking for fluid loss."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+              "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+            ],
+            "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I have no helper",
+            "steps": [
+              "Working alone, the pedal cannot be held down while the screw is closed, so air can be drawn back in.",
+              "A hose with a one-way valve, or the hose end kept deep under fluid in a jar held higher than the caliper, reduces this. It is second best.",
+              "If the pedal is not firm afterwards, find a helper and do it again."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "master-bleed",
+      "title": "Bleed the master cylinder",
+      "do": [
+        "Have the helper press the brake pedal fully and slowly five times.",
+        "Release the pedal and wait ten seconds. Air bubbles rise into the reservoir.",
+        "Repeat until a firm resistance is felt at the pedal.",
+        "Top up the reservoir."
+      ],
+      "expect": "The pedal meets firm resistance, and no more bubbles rise in the reservoir.",
+      "mistake": "Pumping the pedal fast. It churns the air into small bubbles that take much longer to clear.",
+      "skipIf": "no pipe, hose or bleed screw has been opened, the pedal is firm, and the fluid is not due for a change.",
+      "explain": {
+        "simpler": [
+          "Press the brake pedal slowly all the way down five times, then let go and wait ten seconds. Do it again until the pedal feels firm.",
+          "Five slow presses. Wait ten seconds. Repeat until firm."
+        ],
+        "breakdown": [
+          "Ask the helper to press the pedal slowly to the floor.",
+          "Let it come up slowly.",
+          "Do that five times.",
+          "Wait ten seconds with the foot off.",
+          "Repeat the whole thing until the pedal is firm.",
+          "Top up the fluid."
+        ],
+        "why": "This is the first stage of the manual procedure. Slow strokes move air in the master cylinder back up into the reservoir, where it escapes, before the calipers are bled."
+      },
+      "stuck": {
+        "ifStop": "The brakes are part bled. Close every bleed screw, top up the reservoir and refit its cap. Do not drive until bleeding is finished and the pedal is firm and high.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The pedal never firms up at this stage",
+            "steps": [
+              "Carry on to the calipers. With air in the lines the pedal cannot be firm yet.",
+              "If the pedal goes to the floor with no resistance at all, check the fluid level and look for a leak."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bleed-first",
+      "title": "Bleed the first caliper: front, driver's side",
+      "do": [
+        "Start at the front caliper on the driver's side: the right-hand side on your vehicle.",
+        "Fit the ring spanner on the bleed screw, then push the bleed hose onto it. Dip the free end of the hose into the fluid in the jar.",
+        "Open the bleed screw about half a turn.",
+        "Have the helper press the pedal fully, several times, while you watch the hose. Carry on until the fluid coming out is free of air bubbles.",
+        "Call \"hold\". With the pedal held fully down, tighten the bleed screw: [[brake-bleed-screw-torque]]. Then call \"release\".",
+        "Check the reservoir after every few strokes and top it up."
+      ],
+      "checkManual": true,
+      "needs": [
+        "bleed-hose",
+        "spanner-set",
+        "torque-wrench",
+        "dot4"
+      ],
+      "diagram": {
+        "id": "brake-bleed",
+        "caption": "Spanner, number 3, on first. Keep the hose end, number 6, under the fluid. Watch for bubbles, number 7. Close the screw with the pedal, number 8, held down.",
+        "labels": [
+          "Fluid reservoir. Keep the level above MIN all the time",
+          "Bleed screw on the caliper, under a rubber dust cap",
+          "Ring spanner on the bleed screw. Fit it before the hose",
+          "Bleed hose, pushed onto the bleed screw",
+          "Clean glass jar with a little new brake fluid in it",
+          "End of the hose, kept under the fluid",
+          "Air bubbles. Keep going until none come out",
+          "Brake pedal. The helper presses it fully and holds it down while the screw is closed"
+        ]
+      },
+      "expect": "Clear fluid with no bubbles runs into the jar, and the screw was closed with the pedal down.",
+      "mistake": "Closing the screw after the pedal has come up. Air is sucked back in past the threads.",
+      "skipIf": "no pipe, hose or bleed screw has been opened, the pedal is firm, and the fluid is not due for a change.",
+      "explain": {
+        "simpler": [
+          "Put the spanner and the tube on the bleed nipple of the front brake on the driver's side. Put the other end of the tube in the jar. Open the nipple. The helper presses the pedal until no more bubbles come out. Close the nipple while the pedal is held down.",
+          "Tube on. Open. Press until no bubbles. Hold the pedal down. Close. Release."
+        ],
+        "breakdown": [
+          "Put the ring spanner over the nipple.",
+          "Push the tube onto the nipple.",
+          "Put the other end under the fluid in the jar.",
+          "Turn the nipple half a turn anticlockwise.",
+          "Call \"press\". Watch the bubbles in the tube.",
+          "Repeat until the fluid is clear.",
+          "Call \"hold\", tighten the nipple, then call \"release\".",
+          "Look at the reservoir and top it up."
+        ],
+        "why": "Each pedal stroke pushes fluid and air out through the open screw. Closing the screw before the pedal rises stops the returning piston from drawing air back in. This order, front calipers first and the driver's side first, is the one in the workshop manual."
+      },
+      "stuck": {
+        "ifStop": "The brakes are part bled. Close every bleed screw, top up the reservoir and refit its cap. Do not drive until bleeding is finished and the pedal is firm and high.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No bleed tube: use any tube that grips the nipple",
+            "for": "bleed-hose",
+            "steps": [
+              "Windscreen washer tube, a length cut from a fuel hose offcut, or the tube from a spray bottle can work.",
+              "It must be a tight push fit. Bind it on with a zip tie or wire if it is slack.",
+              "Clear tube is best, because you can see the bubbles. With dark tube, watch for bubbles at the end in the jar."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Bubbles never stop coming",
+            "steps": [
+              "Check that the hose is tight on the bleed screw: air drawn in round the screw threads looks the same as air from the system.",
+              "Check that the reservoir has not run low.",
+              "Close the screw slightly so that it is only just open."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "No fluid comes out at all",
+            "steps": [
+              "The bleed screw is blocked with rust. Take it right out, clear it with a pin, and refit it.",
+              "If still nothing comes, the flexible hose may be blocked."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bleed-rest",
+      "title": "Bleed the other front caliper, then the rear calipers",
+      "do": [
+        "Move to the other front caliper and repeat the same sequence.",
+        "Then bleed each rear caliper in the same way.",
+        "If a caliper has more than one bleed screw, bleed each of them.",
+        "Keep topping up the reservoir. Never pour the fluid from the jar back in.",
+        "For a full fluid change, carry on at each caliper until clean, new fluid comes through."
+      ],
+      "needs": [
+        "bleed-hose",
+        "spanner-set",
+        "dot4"
+      ],
+      "expect": "All four calipers have given clear, bubble-free fluid.",
+      "mistake": "Losing count and missing a caliper. Tick each one off in the job notes.",
+      "skipIf": "no pipe, hose or bleed screw has been opened, the pedal is firm, and the fluid is not due for a change.",
+      "explain": {
+        "simpler": [
+          "Do the same at the other front brake, then at both back brakes. Keep the reservoir topped up with new fluid all the time.",
+          "Other front. Then both rears. Keep topping up."
+        ],
+        "breakdown": [
+          "Carry the jar, tube and spanner to the other front wheel.",
+          "Bleed it the same way.",
+          "Top up the reservoir.",
+          "Bleed one rear caliper.",
+          "Top up again.",
+          "Bleed the other rear caliper."
+        ],
+        "why": "The manual bleeds the front calipers first and then the rears. Your vehicle has no ABS unit, so there is nothing else in the circuit to bleed."
+      },
+      "stuck": {
+        "ifStop": "The brakes are part bled. Close every bleed screw, top up the reservoir and refit its cap. Do not drive until bleeding is finished and the pedal is firm and high.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No bleed tube: use any tube that grips the nipple",
+            "for": "bleed-hose",
+            "steps": [
+              "Windscreen washer tube, a length cut from a fuel hose offcut, or the tube from a spray bottle can work.",
+              "It must be a tight push fit. Bind it on with a zip tie or wire if it is slack.",
+              "Clear tube is best, because you can see the bubbles. With dark tube, watch for bubbles at the end in the jar."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The pedal is soft, spongy or sinks slowly",
+            "steps": [
+              "There is still air in the system, or a leak.",
+              "Look for wet fluid at every caliper, hose, union and the master cylinder.",
+              "Bleed again, starting with the master cylinder bleed."
+            ],
+            "unsafe": "Do not drive with a soft or sinking brake pedal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "title": "Finish, test and bed in",
+      "do": [
+        "Refit all the bleed screw dust caps. Wipe every screw dry.",
+        "Top up the reservoir to MAX and refit the cap. Do not fill above MAX.",
+        "Reconnect the battery.",
+        "Wash off any spilt fluid with plenty of water.",
+        "Press the pedal hard and hold it for half a minute. It must stay firm and high and must not sink.",
+        "Test the brakes at walking pace, then at moderate speed on a clear road. New or changed pads need gentle use for the first 200 km (120 miles) or so.",
+        "Look at every bleed screw and caliper for weeps after the first drive. Add the job to the Service log."
+      ],
+      "warning": "Do not drive until the brake pedal is firm and high. Test the brakes at walking pace before joining a road.",
+      "needs": [
+        "dot4",
+        "blue-roll"
+      ],
+      "expect": "A firm, high pedal that does not sink, straight braking, and dry bleed screws.",
+      "mistake": "Throwing the used fluid on the ground, or keeping it \"for next time\". It has absorbed water and must not be reused.",
+      "explain": {
+        "simpler": [
+          "Put the rubber caps back on the bleed nipples. Fill the reservoir to the top line. Press the pedal hard: it must stay firm. Try the brakes slowly before driving normally.",
+          "Caps on. Fluid to MAX. Pedal firm. Test slowly."
+        ],
+        "breakdown": [
+          "Push a rubber cap onto each bleed nipple.",
+          "Fill the reservoir to MAX and screw the cap on.",
+          "Refit the battery lead.",
+          "Press the pedal hard and count to thirty.",
+          "Drive at walking pace and brake.",
+          "Brake gently for the first few days.",
+          "Check the nipples for wet fluid."
+        ],
+        "why": "A pedal that sinks slowly under steady pressure means that fluid is going somewhere: a leak or a failing master cylinder. Used pads fitted to a disc they did not wear against touch it only in places at first, so the brakes are weaker until they bed in."
+      },
+      "stuck": {
+        "ifStop": "The job is finished apart from the checks. Do not skip the pedal test.",
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+              "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+            ],
+            "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The pedal is soft, spongy or sinks slowly",
+            "steps": [
+              "There is still air in the system, or a leak.",
+              "Look for wet fluid at every caliper, hose, union and the master cylinder.",
+              "Bleed again, starting with the master cylinder bleed."
+            ],
+            "unsafe": "Do not drive with a soft or sinking brake pedal."
+          },
+          {
+            "kind": "method",
+            "title": "The vehicle pulls to one side under braking",
+            "steps": [
+              "One brake is doing less than the other: oil or grease on a pad, a sticking piston, or pads not yet bedded in.",
+              "If it does not improve within a short distance of gentle braking, look at that caliper again."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "A wheel runs hot afterwards",
+            "steps": [
+              "A pad is binding. Open Wheel bearing, swivel pin and propshaft UJ wear and look at the brake binding cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "brake-dragging"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "The pedal is firm and high, and does not sink when held hard for half a minute.",
+      "The vehicle brakes in a straight line.",
+      "Every retaining pin is secured, and every bleed screw is tight, dry and capped.",
+      "The fluid is between MIN and MAX.",
+      "No wheel runs hotter than the others after a drive.",
+      "The wheel nuts are tight at the recheck."
+    ],
+    "ifNot": "A soft pedal means air: bleed again, master cylinder first. A sinking pedal means a leak or a worn master cylinder: find it before driving. Pulling to one side means that one brake is weaker: contaminated pads, a sticking piston or pads not yet bedded in. A hot wheel means a pad is binding: clean the slots and check the pistons."
+  },
+  "bush": {
+    "achieves": "Gets you to a town on worn pads or with a failed brake line, at low speed.",
+    "steps": [
+      "Worn pads and no better spares: fit the thickest pads you have on the front axle, where most of the braking is done.",
+      "A leaking flexible hose or caliper that cannot be repaired: do not clamp or plug brake lines unless you fully understand the circuit. Top up, check the level at every stop, and use the gears to slow down.",
+      "Drive in a low gear, leave very long gaps, and use engine braking on every descent.",
+      "The handbrake works on the transmission. Use it only when stopped: applied while moving, it can damage the drive line."
+    ],
+    "lastsFor": "To the nearest town with parts. It is not a repair.",
+    "risks": [
+      "Stopping distances are much longer.",
+      "A leak can turn into the loss of a whole circuit.",
+      "Pads worn to the metal destroy the discs."
+    ],
+    "maxSpeed": "Walking pace to 40 km/h (25 mph), according to how much braking is left. Guidance only.",
+    "maxDistance": "To the nearest help. Check the fluid level at every stop.",
+    "difficulty": 2,
+    "minutes": 60,
+    "tools": [
+      "bottle-jack",
+      "jack-stands",
+      "socket-set"
+    ],
+    "parts": [
+      "dot4"
+    ]
+  },
+  "garage": "Please check the brake pads and discs on both axles, fit new pads where needed, check the calipers and hoses, and renew and bleed the brake fluid. I have used spare pads, a brake hose and DOT 4 fluid with me.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "stop",
+        "title": "No jack to hand",
+        "for": "bottle-jack",
+        "steps": [
+          "The checks that are done with the wheels on the ground can still be done.",
+          "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+        ],
+        "unsafe": "An improvised lift can drop the vehicle on you."
+      },
+      {
+        "kind": "stop",
+        "title": "No axle stands",
+        "for": "jack-stands",
+        "steps": [
+          "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+          "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+        ],
+        "unsafe": "A vehicle that falls off a jack kills."
+      },
+      {
+        "kind": "substitute",
+        "title": "No socket that fits",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No spanner that fits",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "Use a socket where there is room for one.",
+          "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No medium pliers",
+        "for": "pliers-medium",
+        "needs": [
+          "pliers-large"
+        ],
+        "steps": [
+          "Any pliers that grip will do."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No punch",
+        "for": "punch-set",
+        "steps": [
+          "Use a long bolt or a piece of steel bar with a flat end.",
+          "Do not hit a screwdriver tip: it is brittle and can shatter."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No hammer",
+        "for": "hammer",
+        "needs": [
+          "rubber-mallet"
+        ],
+        "steps": [
+          "Use the mallet, the wheel brace or a stout piece of hardwood."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No pry bar",
+        "for": "pry-bar",
+        "steps": [
+          "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No wire brush",
+        "for": "wire-brush-drill",
+        "steps": [
+          "Scrape with an old screwdriver and finish with a coarse rag and brake cleaner. It is slower but does the same."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No bleed tube: use any tube that grips the nipple",
+        "for": "bleed-hose",
+        "steps": [
+          "Windscreen washer tube, a length cut from a fuel hose offcut, or the tube from a spray bottle can work.",
+          "It must be a tight push fit. Bind it on with a zip tie or wire if it is slack.",
+          "Clear tube is best, because you can see the bubbles. With dark tube, watch for bubbles at the end in the jar."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No torque wrench to hand",
+        "for": "torque-wrench",
+        "steps": [
+          "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+          "Mark the bolt head and the part with a paint line so that any movement shows."
+        ],
+        "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+      },
+      {
+        "kind": "substitute",
+        "title": "No tape measure",
+        "for": "tape-measure",
+        "steps": [
+          "Hold the old part against the new one and compare them directly."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No face mask",
+        "for": "face-mask",
+        "steps": [
+          "Tie a damp cloth over your nose and mouth.",
+          "Wet brake dust and wipe it away. Never blow it or brush it dry."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing.",
+          "Keep your face out of the line of the hammer and away from anything under spring load."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "stop",
+        "title": "No heat anywhere on the brakes",
+        "steps": [
+          "Do not heat a caliper, a bleed screw, a pipe union or a hose fitting."
+        ],
+        "unsafe": "Heat boils brake fluid and destroys the seals and hoses."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No front pads, or the spare set is too worn",
+        "for": "brake-pads-front",
+        "steps": [
+          "Your spare pads are used sets. Measure them before starting: [[brake-pad-min-thickness]].",
+          "If the spares are no thicker than the ones fitted, leave the fitted ones in.",
+          "Never fit a pad whose friction material is cracked, loose from its backing or soaked in oil."
+        ],
+        "limits": "Pads close to the limit are for reaching a parts supplier. Check them every day and brake early."
+      },
+      {
+        "kind": "bush",
+        "title": "No rear pads, or the spare set is too worn",
+        "for": "brake-pads-rear",
+        "steps": [
+          "Your spare pads are used sets. Measure them before starting: [[brake-pad-min-thickness]].",
+          "If the spares are no thicker than the ones fitted, leave the fitted ones in.",
+          "Never fit a pad whose friction material is cracked, loose from its backing or soaked in oil."
+        ],
+        "limits": "Pads close to the limit are for reaching a parts supplier. Check them every day and brake early."
+      },
+      {
+        "kind": "bush",
+        "title": "No new pad retaining pins or springs",
+        "for": "brake-pad-pins",
+        "steps": [
+          "Clean the old pins and springs and reuse them if they are straight and not worn thin.",
+          "A pin worn to a waist, or a cracked spring, must not go back in."
+        ],
+        "limits": "Fit new pins and springs with the next set of pads."
+      },
+      {
+        "kind": "substitute",
+        "title": "No new split pins",
+        "for": "split-pins",
+        "needs": [
+          "wire-thin"
+        ],
+        "steps": [
+          "Thread stiff wire through the hole and bend both ends right round the pin.",
+          "Do not reuse an old split pin that has been straightened: it snaps."
+        ],
+        "risk": "Check the wire every day."
+      },
+      {
+        "kind": "stop",
+        "title": "No new brake fluid of the right type",
+        "for": "dot4",
+        "steps": [
+          "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+          "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+        ],
+        "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+      },
+      {
+        "kind": "substitute",
+        "title": "No brake cleaner",
+        "for": "brake-cleaner",
+        "steps": [
+          "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+          "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No copper grease",
+        "for": "copper-grease",
+        "needs": [
+          "multipurpose-grease"
+        ],
+        "steps": [
+          "A thin smear of ordinary grease on the thread or the back of the pad does the job. Keep it off friction faces."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No paper roll",
+        "for": "blue-roll",
+        "steps": [
+          "Any clean rag that does not shed fluff."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Work bare-handed. Wash oil, grease and brake fluid off your skin with soap and water as soon as the job is done."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No penetrating oil",
+        "for": "wd40",
+        "steps": [
+          "A few drops of diesel or thin oil on the thread, left to soak, does the same job more slowly.",
+          "Keep it well away from brake discs, pads, shoes and rubber seals."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was assembled from a kit and has vented front discs, so its calipers may differ from the manual drawing.",
+          "Stop, photograph the parts and compare them with the workshop manual before going further."
+        ],
+        "checkManual": true
+      }
+    ],
+    "damage": [
+      {
+        "kind": "stop",
+        "title": "A flexible hose is cracked, bulging or leaking, or a steel pipe is badly rusted",
+        "steps": [
+          "It must be replaced and the brakes bled. You carry one brake hose: compare it with the damaged one.",
+          "A steel pipe can be made up in most towns."
+        ],
+        "unsafe": "A hose or pipe that bursts loses that circuit at the moment you brake hardest."
+      },
+      {
+        "kind": "stop",
+        "title": "A disc is cracked or worn below its limit",
+        "steps": [
+          "Measure it: [[brake-disc-min-thickness]].",
+          "Discs are changed in pairs across an axle."
+        ],
+        "unsafe": "A thin or cracked disc can break up under heavy braking."
+      }
+    ]
+  }
+}

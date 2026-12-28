@@ -1173,6 +1173,218 @@
           }
         ]
       }
+    },
+    {
+      "id": "air-or-fluid-loss",
+      "title": "Soft or sinking pedal: air in the brake fluid or a fluid leak, not the vacuum pump",
+      "commonness": "common",
+      "fits": {
+        "brake-pedal-soft": "hallmark"
+      },
+      "keywords": [
+        "spongy brakes",
+        "soft pedal",
+        "pedal sinks",
+        "air in the brakes",
+        "brake fluid leak",
+        "brake fluid low"
+      ],
+      "why": "A failed vacuum supply makes the pedal hard. A pedal that is soft, springy, long or slowly sinking is a different fault: there is air in the fluid, fluid is leaking out, or the master cylinder is passing fluid inside. Air gets in when the reservoir runs low, when a pipe or bleed screw has been opened, or when very hot brakes boil old fluid.",
+      "quickTest": {
+        "steps": [
+          "Check the fluid level in the brake reservoir against the MIN and MAX marks.",
+          "Engine off. Press the pedal hard and hold it for half a minute. Note whether it is springy, and whether it sinks slowly.",
+          "Look for wet fluid on the inside of each wheel and tyre, at each caliper and flexible hose, along the pipes on the axles and chassis, and under the master cylinder where it meets the servo.",
+          "Pump the pedal quickly three or four times. A pedal that comes up higher and firmer with pumping has air in it."
+        ],
+        "pass": "The level is between the marks, the pedal is firm and high, it does not sink when held, and nothing is wet.",
+        "fail": "The level is low, the pedal is springy or sinks under steady pressure, or there is wet fluid anywhere.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "A torch",
+          "Clean rag"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets a vehicle with a slow leak or a spongy pedal to the nearest town at low speed.",
+        "steps": [
+          "Top up the reservoir to MAX with new fluid.",
+          "Pump the pedal before each time you need it, to find out what is there.",
+          "Drive in a low gear, leave very long gaps and use engine braking on every descent.",
+          "Check the fluid level at every stop."
+        ],
+        "lastsFor": "Only as far as the nearest place that can repair it.",
+        "risks": [
+          "The remaining brakes can fail completely without warning.",
+          "Stopping distances are much longer."
+        ],
+        "maxSpeed": "Walking pace to 30 km/h (20 mph). Guidance only.",
+        "maxDistance": "To the nearest help. If the level drops between stops, do not drive on: get recovered.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "dot4"
+        ]
+      },
+      "workshop": {
+        "summary": "Find and cure any leak, then bleed the system.",
+        "steps": [
+          "Find the leak first. Bleeding a system that leaks only helps for a short time.",
+          "A leaking flexible hose is replaced: you carry one brake hose and two copper washers. Compare the hose with the one fitted before taking anything off.",
+          "A leaking caliper, a rusted steel pipe or a master cylinder that lets the pedal sink with no leak outside needs parts that you do not carry.",
+          "With the leak cured, or if there was none, open Brake pads and brake fluid bleed and bleed all four calipers."
+        ],
+        "parts": [
+          "dot4",
+          "brake-hose",
+          "copper-washer-brake"
+        ],
+        "tools": [
+          "spanner-set",
+          "bleed-hose",
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "garage": "The brake pedal is soft or sinking. Please check for fluid leaks at the calipers, hoses, pipes and master cylinder, repair as needed and bleed the brakes.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "job": "brakes",
+      "stop": "A brake pedal that sinks or goes to the floor means the brakes may fail completely on the next press. Do not drive until the cause is found.",
+      "explain": {
+        "simpler": [
+          "A hard brake pedal is a vacuum fault. A soft or sinking pedal is not: it means that air has got into the brake fluid, or that fluid is leaking out. Check the fluid level, look for wet patches at each wheel, and then bleed the brakes.",
+          "Soft pedal: check the fluid, look for leaks, bleed the brakes."
+        ],
+        "breakdown": [
+          "Open the bonnet and check the brake fluid level.",
+          "Press the pedal hard and hold it. Does it sink?",
+          "Look behind each wheel for wet fluid.",
+          "Look under the master cylinder.",
+          "If there is a leak, it must be repaired first.",
+          "Then bleed the brakes."
+        ],
+        "why": "Brake fluid cannot be squashed, so the pedal force reaches the pads at once. Air can be squashed, so part of the pedal travel is spent compressing it. A pedal that sinks slowly means that fluid is escaping, either to the outside or past the seals inside the master cylinder."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Do not drive if the pedal sinks or the fluid is below MIN.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No bleed tube: use any tube that grips the nipple",
+            "for": "bleed-hose",
+            "steps": [
+              "Windscreen washer tube, a length cut from a fuel hose offcut, or the tube from a spray bottle can work.",
+              "It must be a tight push fit. Bind it on with a zip tie or wire if it is slack.",
+              "Clear tube is best, because you can see the bubbles. With dark tube, watch for bubbles at the end in the jar."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+              "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+            ],
+            "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+          },
+          {
+            "kind": "bush",
+            "title": "The spare hose does not fit",
+            "for": "brake-hose",
+            "steps": [
+              "Compare the spare with the one fitted, for length and end fittings, before undoing anything.",
+              "If it does not fit, leave the old hose in place."
+            ],
+            "limits": "A hose that is bulging, cracked to the cords or leaking is not safe. Drive slowly on engine braking to the nearest supplier."
+          },
+          {
+            "kind": "bush",
+            "title": "No new copper washers",
+            "for": "copper-washer-brake",
+            "steps": [
+              "An old copper washer can be softened: heat it to dull red, away from the vehicle and from any fuel or fluid, and let it cool.",
+              "Rub both faces flat on fine abrasive paper on a flat surface."
+            ],
+            "limits": "Check the joint for weeping after the first drive and daily for a week.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pedal is long only after a rough road or hard cornering, and firm on the second press",
+            "steps": [
+              "A loose wheel bearing lets the disc wobble and knock the pads back into the caliper, so the first press only takes up the gap.",
+              "Check every wheel for bearing play."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "front-wheel-bearing"
+            },
+            "checkManual": true
+          },
+          {
+            "kind": "stop",
+            "title": "The pedal sinks, the level does not drop and nothing is wet",
+            "steps": [
+              "The master cylinder is passing fluid inside. You do not carry a brake master cylinder.",
+              "Look also at the joint between the master cylinder and the servo: fluid can leak into the servo unseen."
+            ],
+            "unsafe": "A master cylinder that lets the pedal sink can lose the brakes altogether. Do not drive at road speed."
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A steel brake pipe is weeping or badly rusted",
+            "steps": [
+              "It has to be replaced. A new pipe can be made up in most towns.",
+              "Do not try to seal a brake pipe with tape, sealant or a clamp."
+            ],
+            "unsafe": "A brake pipe that bursts loses that circuit at the moment you brake hardest."
+          }
+        ]
+      }
     }
   ],
   "questions": [

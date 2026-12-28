@@ -1,0 +1,2757 @@
+{
+  "schema": "fault/1",
+  "id": "wheel-bearing-swivel-uj",
+  "number": 20,
+  "title": "Wheel bearing, swivel pin and propshaft UJ wear",
+  "system": "axles",
+  "summary": "Noise, play, leaks and vibration from the wheels and the drive shafts. Start with what is free: wheel nuts, mud in the rims, tyres and pressures. Then jack each wheel and rock it: play that goes when the brake is applied is a wheel bearing, and play that stays is a swivel pin or a steering joint. Twist every universal joint on both propeller shafts. A hot hub is either a bearing or a binding brake, and both are reasons to stop. You carry wheel bearings, hub seals and universal joints, and each has its own job in this guide.",
+  "vehicleNote": "You carry wheel bearings, hub seals, lock washers and hub nuts, universal joints in two sizes, propeller shaft bolts, a hub nut socket, a grease gun and multipurpose grease. You do not carry swivel seals, swivel pin bearings, a constant velocity joint, stub axle oil seals or a ball joint separator. Tyres are a non-standard size on 15 inch wheels: record the pressures you run. The rear axle is a late Salisbury. There is no ABS, so the hubs have no sensors.",
+  "keywords": [
+    "wheel bearing",
+    "swivel pin",
+    "universal joint",
+    "propshaft",
+    "vibration",
+    "hub",
+    "steering wobble"
+  ],
+  "safety": [
+    "If you have to go underneath, support the vehicle on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack.",
+    "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+    "A hub that is too hot to keep a hand on is about to fail. Stop and let it cool. Do not pour water on it.",
+    "If the steering starts to shake violently, do not brake hard. Hold the wheel, ease off and slow gently.",
+    "Brake dust is harmful to breathe. Never blow it off. Wipe it away damp or use brake cleaner, and wear the mask.",
+    "Keep hands, hair and clothing away from the propeller shafts whenever the engine is running.",
+    "Keep grease and oil off brake discs and pads."
+  ],
+  "causes": [
+    {
+      "id": "wheel-tyre-balance",
+      "title": "Wheel or tyre: loose nuts, mud in the rim, lost balance weight or tyre damage",
+      "commonness": "very common",
+      "fits": {
+        "vibration-speed": "often",
+        "steering-wobble": "often",
+        "wheel-play": "sometimes"
+      },
+      "keywords": [
+        "wheel balance",
+        "wheel nuts loose",
+        "tyre bulge",
+        "mud in wheels"
+      ],
+      "why": "Before anything is taken apart, look at the wheels and tyres. Loose wheel nuts give play and a knock and can lose you a wheel. Mud or sand packed inside a rim, a lost balance weight, a bulge in a tyre or a flat spot give a vibration that comes in at a certain speed. All of these are free to check and are far more common than a worn part.",
+      "quickTest": {
+        "steps": [
+          "Check every wheel nut with the wheel brace. None should turn.",
+          "Look inside each rim for packed mud, sand or stones and for a clean patch where a balance weight has come off.",
+          "Look round each tyre, both sidewalls and the tread, for bulges, cuts, flat spots and uneven wear.",
+          "Check the pressures cold: [[tyre-pressures]].",
+          "If one tyre is suspect, swap it front to rear and see whether the vibration moves with it: from the steering wheel to the seat, or the other way."
+        ],
+        "pass": "Nuts tight, rims clean, tyres round and undamaged, pressures right.",
+        "fail": "A loose nut, a rim packed with mud, a missing weight, a damaged or out-of-round tyre, or wrong pressures.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Wheel brace",
+          "Tyre pressure gauge"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Removes the commonest causes of vibration with no parts.",
+        "steps": [
+          "Tighten the nuts, clean the rims, set the pressures.",
+          "Move a suspect tyre to the rear, or fit the spare.",
+          "Keep below the speed at which the vibration starts."
+        ],
+        "lastsFor": "A full repair for loose nuts, mud and pressures. Balancing has to wait for a tyre shop.",
+        "risks": [
+          "A tyre with a bulge can burst."
+        ],
+        "maxSpeed": "Below the speed where the vibration starts.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Tighten the nuts, clean the rims, correct the pressures and have the wheels balanced.",
+        "steps": [
+          "Tighten the wheel nuts in a star pattern: [[wheel-nut-torque]].",
+          "Wash the mud out of the inside of every rim.",
+          "Set the pressures.",
+          "Fit the spare in place of a damaged tyre.",
+          "Have the wheels balanced at the next tyre shop."
+        ],
+        "tools": [
+          "socket-set",
+          "torque-wrench",
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "garage": "Vibration at speed. Please check the wheels and tyres for damage and balance all five.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "stop": "Loose wheel nuts: stop and tighten them now. Check them again after a short drive.",
+      "explain": {
+        "simpler": [
+          "A shake or a knock is very often just a wheel: loose nuts, mud stuck inside it, or a damaged tyre. Check these first. They cost nothing.",
+          "Check the wheel nuts, look for mud inside the wheels, and look for tyre damage."
+        ],
+        "breakdown": [
+          "Try every wheel nut with the wheel brace.",
+          "Look inside each wheel for mud.",
+          "Look all round each tyre for lumps and cuts.",
+          "Check the tyre pressures."
+        ],
+        "why": "A small mass at the rim radius gives a large out-of-balance force that rises with the square of the speed. At one particular speed it matches the natural frequency of the axle on its springs and steering, which is why the shake comes in over a narrow speed band."
+      },
+      "stuck": {
+        "ifStop": "Tighten any wheel nut you have loosened.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wheels and tyres are good but the steering still shakes",
+            "steps": [
+              "Look next at the steering joints and the Panhard rod."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "steering-linkage-play"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The vibration is through the floor, not the steering",
+            "steps": [
+              "Look next at the propeller shafts."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "propshaft-uj"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Wheel nuts were loose and the stud holes in the wheel are worn or the studs damaged",
+            "steps": [
+              "Fit the spare wheel on that hub if its holes are good.",
+              "Do not drive on a wheel with oval stud holes, or on a hub with a stretched or stripped stud."
+            ],
+            "unsafe": "A wheel with worn seats works loose again and comes off."
+          }
+        ]
+      }
+    },
+    {
+      "id": "front-wheel-bearing",
+      "title": "Front wheel bearing loose or worn",
+      "commonness": "very common",
+      "fits": {
+        "wheel-play": "hallmark",
+        "wheel-rumble": "often",
+        "hub-hot": "often",
+        "steering-wobble": "sometimes",
+        "hub-leak": "sometimes"
+      },
+      "keywords": [
+        "front wheel bearing",
+        "front hub play"
+      ],
+      "why": "Each front hub turns on two taper roller bearings, set with a pair of nuts. They come loose as they bed in, and they wear when grease is lost or water gets in. A loose bearing gives play at the wheel and vague steering. A worn one rumbles, the noise changing as the vehicle leans in a corner, and then runs hot.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels that stay on the ground. Jack the wheel clear and put a stand under the axle.",
+          "Grip the tyre top and bottom and rock it hard, in and out. Then grip it front and back and rock again.",
+          "Have a helper press the brake pedal firmly and repeat the top and bottom test.",
+          "Spin the wheel by hand and listen and feel for a rumble or roughness.",
+          "Play that goes when the brake is applied is in the wheel bearing. Play that stays is in the swivel pins or a joint."
+        ],
+        "pass": "Barely any movement, and the wheel spins quietly.",
+        "fail": "Play that disappears with the brake on, or a rumble when the wheel is spun.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "A helper"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets you moving on a loose or noisy bearing.",
+        "steps": [
+          "Adjust the hub nuts so that the wheel turns freely with the faintest play, and lock them.",
+          "If the bearing is damaged, clean, repack and refit it as the job describes.",
+          "After any work on a hub, feel it with the back of the hand after 10 km (6 miles) and compare it with the other side."
+        ],
+        "lastsFor": "A loose bearing adjusted: indefinitely. A pitted bearing: unknown.",
+        "risks": [
+          "A pitted bearing can break up and the wheel can come off."
+        ],
+        "maxSpeed": "About 60 km/h (40 mph) on a bearing known to be damaged. Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Feel the hub every 50 km (30 miles).",
+        "difficulty": 3,
+        "minutes": 120,
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "hub-nut-socket"
+        ],
+        "parts": [
+          "multipurpose-grease"
+        ]
+      },
+      "workshop": {
+        "summary": "Adjust the hub, or fit new bearings and a new seal.",
+        "steps": [
+          "Open Front wheel bearing replacement and hub adjustment. It covers both adjusting and replacing."
+        ],
+        "parts": [
+          "wheel-bearing",
+          "hub-seal",
+          "lock-tab-washer"
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "hub-nut-socket",
+          "torque-wrench"
+        ],
+        "garage": "Play (or a rumble) at a front wheel. Please check and adjust the hub bearings, and renew them and the seal if they are pitted.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "job": "front-wheel-bearing",
+      "stop": "A hub that is too hot to keep a hand on is about to fail. Stop and let it cool. Do not pour water on it.",
+      "explain": {
+        "simpler": [
+          "Each wheel turns on bearings in its hub. If they are loose the wheel wobbles when you rock it. If they are worn they rumble. Jack the wheel up and rock it top and bottom.",
+          "Jack the wheel up and rock it. Play that goes away when someone presses the brake is the wheel bearing."
+        ],
+        "breakdown": [
+          "Block the other wheels.",
+          "Jack the wheel off the ground and put a stand under the axle.",
+          "Rock the tyre top and bottom.",
+          "Ask someone to press the brake and rock it again.",
+          "Spin the wheel and listen."
+        ],
+        "why": "The brake caliper is fixed to the axle side and the disc to the hub. Clamping them together bridges the bearing, so any play that remains with the brake on must lie between the axle and the caliper mounting: the swivel pins or the suspension."
+      },
+      "stuck": {
+        "ifStop": "Lower the vehicle and remove the stand before driving.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No hub nut socket",
+            "for": "hub-nut-socket",
+            "needs": [
+              "punch-set",
+              "hammer"
+            ],
+            "steps": [
+              "The nuts can be driven round with a blunt punch against a corner of the nut, tapped with a hammer.",
+              "It works for removal. For refitting, the nut cannot be torqued this way, so the bearing has to be set by feel.",
+              "Replace any nut whose corners you have damaged."
+            ],
+            "risk": "A nut set by feel must be rechecked for play after a short drive."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new bearings",
+            "for": "wheel-bearing",
+            "steps": [
+              "A bearing that is only loose can be adjusted and is then as good as before.",
+              "A pitted bearing can be cleaned, repacked and set with a trace of play to reach the next town. See the bush fix in the job."
+            ],
+            "limits": "Feel the hub every 50 km (30 miles). Stop for good if it gets too hot to touch."
+          },
+          {
+            "kind": "bush",
+            "title": "No new seal",
+            "for": "hub-seal",
+            "steps": [
+              "Reuse the old seal only if it came out round and undamaged. See the job."
+            ],
+            "limits": "Check the inside of the wheel for grease daily."
+          },
+          {
+            "kind": "bush",
+            "title": "No new lock washer",
+            "for": "lock-tab-washer",
+            "steps": [
+              "Flatten the old one and bend tabs that have not been bent before."
+            ],
+            "limits": "Fit a new washer next time the hub is apart."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The play stays with the brake on",
+            "steps": [
+              "Look at the swivel pins next."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "swivel-pin-wear"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rear-wheel-bearing",
+      "title": "Rear wheel bearing loose or worn",
+      "commonness": "common",
+      "fits": {
+        "wheel-play": "often",
+        "wheel-rumble": "hallmark",
+        "hub-hot": "often",
+        "hub-leak": "sometimes"
+      },
+      "keywords": [
+        "rear wheel bearing",
+        "rear hub play",
+        "drone from rear"
+      ],
+      "why": "The rear hubs are built the same way as the front: two taper roller bearings on a fixed stub axle, set with a pair of nuts. They carry most of the weight of a loaded 110. A worn rear bearing gives a drone from the back that changes when the vehicle leans, and play at the wheel. Axle oil getting past the stub axle seal washes the grease out and speeds the wear.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels that stay on the ground. Jack the wheel clear and put a stand under the axle.",
+          "Grip the tyre top and bottom and rock it hard, in and out. Then grip it front and back and rock again.",
+          "Have a helper press the brake pedal firmly and repeat the top and bottom test.",
+          "Spin the wheel by hand and listen and feel for a rumble or roughness.",
+          "Look at the inside of the wheel and the brake disc for oil or grease."
+        ],
+        "pass": "Barely any movement, a quiet spin, and a dry wheel.",
+        "fail": "Play that disappears with the brake on, a rumble when spun, or oil on the inside of the wheel.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "A helper"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets you moving on a loose or noisy bearing.",
+        "steps": [
+          "Adjust the hub nuts so that the wheel turns freely with the faintest play, and lock them.",
+          "If the bearing is damaged, clean, repack and refit it as the job describes.",
+          "After any work on a hub, feel it with the back of the hand after 10 km (6 miles) and compare it with the other side."
+        ],
+        "lastsFor": "A loose bearing adjusted: indefinitely. A pitted bearing: unknown.",
+        "risks": [
+          "A pitted bearing can break up and the wheel can come off."
+        ],
+        "maxSpeed": "About 60 km/h (40 mph) on a bearing known to be damaged. Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Feel the hub every 50 km (30 miles).",
+        "difficulty": 3,
+        "minutes": 120,
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "hub-nut-socket"
+        ],
+        "parts": [
+          "multipurpose-grease"
+        ]
+      },
+      "workshop": {
+        "summary": "Adjust the hub, or fit new bearings and a new seal.",
+        "steps": [
+          "Open Rear wheel bearing replacement and hub adjustment."
+        ],
+        "parts": [
+          "wheel-bearing",
+          "hub-seal",
+          "lock-tab-washer"
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "hub-nut-socket",
+          "torque-wrench"
+        ],
+        "garage": "Play (or a rumble) at a rear wheel. Please check and adjust the hub bearings, renew them and the seals if needed, and check the axle breather.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "job": "rear-wheel-bearing",
+      "stop": "A hub that is too hot to keep a hand on is about to fail. Stop and let it cool. Do not pour water on it.",
+      "explain": {
+        "simpler": [
+          "The back wheels turn on bearings just like the front. A worn one drones, and the noise changes as you swerve gently. Jack the wheel up and rock it.",
+          "Drone from the back that changes when you swerve: a back wheel bearing. Jack it up and rock the wheel."
+        ],
+        "breakdown": [
+          "Block the front wheels.",
+          "Jack a back wheel off the ground and put a stand under the axle.",
+          "Rock the tyre top and bottom.",
+          "Spin the wheel and listen.",
+          "Look for oil on the inside of the wheel."
+        ],
+        "why": "The rear axle is fully floating: the hub bearings carry the vehicle and the half shaft only turns the wheel. That is why a worn bearing shows as play and noise at the hub and not as a loose shaft."
+      },
+      "stuck": {
+        "ifStop": "Lower the vehicle and remove the stand before driving.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No hub nut socket",
+            "for": "hub-nut-socket",
+            "needs": [
+              "punch-set",
+              "hammer"
+            ],
+            "steps": [
+              "The nuts can be driven round with a blunt punch against a corner of the nut, tapped with a hammer.",
+              "It works for removal. For refitting, the nut cannot be torqued this way, so the bearing has to be set by feel.",
+              "Replace any nut whose corners you have damaged."
+            ],
+            "risk": "A nut set by feel must be rechecked for play after a short drive."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new bearings",
+            "for": "wheel-bearing",
+            "steps": [
+              "A bearing that is only loose can be adjusted and is then as good as before.",
+              "A pitted bearing can be cleaned, repacked and set with a trace of play to reach the next town. See the bush fix in the job."
+            ],
+            "limits": "Feel the hub every 50 km (30 miles). Stop for good if it gets too hot to touch."
+          },
+          {
+            "kind": "bush",
+            "title": "No new seal",
+            "for": "hub-seal",
+            "steps": [
+              "Reuse the old seal only if it came out round and undamaged. See the job."
+            ],
+            "limits": "Check the inside of the wheel for grease or oil daily."
+          },
+          {
+            "kind": "bush",
+            "title": "No new lock washer",
+            "for": "lock-tab-washer",
+            "steps": [
+              "Flatten the old one and bend tabs that have not been bent before."
+            ],
+            "limits": "Fit a new washer next time the hub is apart."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wheel is tight and quiet but there is a drone from the back",
+            "steps": [
+              "A drone that changes between drive and overrun, and not when swerving, is in the differential."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "axle-diff-backlash"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "hub-seal-leak",
+      "title": "Hub seal or stub axle oil seal leaking",
+      "commonness": "common",
+      "fits": {
+        "hub-leak": "hallmark",
+        "diff-leak": "sometimes",
+        "brake-drag": "sometimes"
+      },
+      "keywords": [
+        "hub seal",
+        "stub axle seal",
+        "oil on wheel",
+        "axle breather"
+      ],
+      "why": "Grease or oil on the inside of a wheel has come past the hub seal. Thick grease alone means that the hub seal is worn. Thin, strong-smelling oil means that axle oil has got into the hub past the inner seal on the stub axle and thinned the grease. The manual warns that a blocked axle breather causes this by pressurising the axle, and that the differential may then be short of oil. Oil on the brake disc ruins the pads and makes the brakes pull to one side.",
+      "quickTest": {
+        "steps": [
+          "Look at the inside of the wheel, the tyre sidewall and the brake disc for streaks thrown outwards.",
+          "Rub some between finger and thumb. Thick grease, or thin oil that smells strongly of sulphur?",
+          "Check the differential oil level on that axle. Do not assume that a low level is an outside leak, or that a high one is over-filling.",
+          "Find the axle breather: a thin pipe from the top of the axle casing up to the chassis. Check that it is connected, not crushed, and open at the end.",
+          "Look at the brake pads on that wheel for a wet, dark or glazed face."
+        ],
+        "pass": "A dry wheel and disc, the right oil level and a clear breather.",
+        "fail": "Grease or oil thrown onto the wheel or disc, a low differential level, or a blocked breather.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Torch",
+          "Rag"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Slows the leak and keeps the brake usable.",
+        "steps": [
+          "Clear the axle breather.",
+          "Clean the disc with brake cleaner.",
+          "Keep the differential topped up and check it daily."
+        ],
+        "lastsFor": "Until the seals are renewed. The leak will continue.",
+        "risks": [
+          "Oil on the pads weakens that brake.",
+          "A differential run low is destroyed."
+        ],
+        "maxSpeed": "Moderate. Allow longer stopping distances.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the wheel and the oil level daily.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "socket-set"
+        ],
+        "parts": [
+          "brake-cleaner",
+          "transfer-diff-oil"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the hub seal, and the stub axle oil seal if axle oil is getting through. Clear the breather. Renew oil-soaked pads.",
+        "steps": [
+          "Clear the breather first, or the new seals will be pushed out as well.",
+          "Take the hub off as in the wheel bearing job for that axle and fit a new hub seal.",
+          {
+            "text": "Stub axle oil seal, rear: the manual removes the six bolts holding the stub axle to the axle casing, takes the stub axle off and fits the new seal to it with a special tool, lip side trailing and flush with the rear face. Refit with a new joint washer: [[rear-stub-axle-bolt-torque]].",
+            "checkManual": true
+          },
+          "Clean the disc with brake cleaner. Pads that have soaked up oil must be replaced: both sides of the axle.",
+          "Top up the differential to its level hole."
+        ],
+        "parts": [
+          "hub-seal",
+          "stub-axle-oil-seal",
+          "stub-axle-gasket",
+          "brake-cleaner",
+          "transfer-diff-oil"
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "hub-nut-socket",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "Seal fitting tool for the stub axle oil seal"
+        ],
+        "garage": "Oil on the inside of a wheel and on the brake disc. Please renew the hub seal and the stub axle oil seal, clear the axle breather, check the differential oil level and renew the pads on that axle if they are contaminated.",
+        "difficulty": 3,
+        "minutes": 240
+      },
+      "job": "rear-wheel-bearing",
+      "checkManual": true,
+      "stop": "Oil on a brake disc: that brake is weak and the vehicle will pull to the other side under braking. Test at walking pace and drive accordingly.",
+      "explain": {
+        "simpler": [
+          "Oil or grease on the inside of a wheel has leaked past a rubber seal in the hub. If it is thin oil, it has come from the axle, and the small breather pipe on the axle may be blocked. Oil on the brake disc makes that brake weak. The seal is changed in the wheel bearing job.",
+          "Oil on the inside of a wheel: a hub seal is leaking. Check the axle breather pipe, and keep oil off the brake."
+        ],
+        "breakdown": [
+          "Look at the inside of the wheel.",
+          "Rub the mess between your fingers: thick grease or thin oil?",
+          "Check the oil level in that axle.",
+          "Find the thin pipe on top of the axle and check it is clear.",
+          "Look at the brake pads."
+        ],
+        "why": "The axle warms up in use and its air expands. The breather is the only vent. If it is blocked, the pressure goes out through the stub axle seal into the hub, taking oil with it, and from there past the hub seal onto the brake."
+      },
+      "stuck": {
+        "ifStop": "Lower the vehicle and remove the stand. Test the brakes at walking pace before driving.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No hub nut socket",
+            "for": "hub-nut-socket",
+            "needs": [
+              "punch-set",
+              "hammer"
+            ],
+            "steps": [
+              "The nuts can be driven round with a blunt punch against a corner of the nut, tapped with a hammer.",
+              "It works for removal. For refitting, the nut cannot be torqued this way, so the bearing has to be set by feel.",
+              "Replace any nut whose corners you have damaged."
+            ],
+            "risk": "A nut set by feel must be rechecked for play after a short drive."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No stub axle oil seal or joint washer",
+            "for": "stub-axle-oil-seal",
+            "steps": [
+              "Your parts list notes that this seal is not needed on your axles. The manual shows one in the rear stub axle of a hub that runs in grease. Look when the hub is off, and record what you find.",
+              "Clear the breather. That alone often slows the leak.",
+              "Fit a new hub seal, clean the disc, and keep the differential topped up.",
+              "On a side slope, park with the leaking side uphill."
+            ],
+            "limits": "Check the differential level and the inside of the wheel every day. Oil on the pads means weak brakes on that wheel: allow for it."
+          },
+          {
+            "kind": "substitute",
+            "title": "No stub axle joint washer",
+            "for": "stub-axle-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even film of gasket maker on clean, dry faces."
+            ]
+          },
+          {
+            "kind": "bush",
+            "title": "No new hub seal",
+            "for": "hub-seal",
+            "steps": [
+              "Reuse the old one only if it came out round and undamaged.",
+              "Check the inside of the wheel for grease often."
+            ],
+            "risk": "Grease on the brake disc weakens that brake.",
+            "limits": "Replace the seal at the first chance. Look behind the wheel at every fuel stop until then."
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          },
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pads are soaked in oil",
+            "steps": [
+              "Open Brake pads and brake fluid bleed. Oily pads cannot be cleaned back to full grip."
+            ],
+            "see": {
+              "job": "brakes"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The differential oil is low",
+            "steps": [
+              "Open Gearbox, transfer box and axle oil changes."
+            ],
+            "see": {
+              "job": "driveline-oils"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swivel-pin-wear",
+      "title": "Swivel pin bearings worn or preload lost",
+      "commonness": "common",
+      "fits": {
+        "steering-wobble": "hallmark",
+        "wheel-play": "often",
+        "swivel-leak": "sometimes"
+      },
+      "keywords": [
+        "swivel pin",
+        "kingpin",
+        "swivel preload",
+        "death wobble"
+      ],
+      "why": "Each front wheel steers on a top and a bottom swivel pin, inside the round swivel housing behind the hub. The pins are set with a slight drag, called preload, by shims under the top pin. As the bearings wear the preload is lost. The housing can then rock, the wheel has play top and bottom that does not go away with the brake on, and at a certain speed the steering can break into a violent shake.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels that stay on the ground. Jack the wheel clear and put a stand under the axle.",
+          "Grip the tyre top and bottom and rock it hard, in and out. Then grip it front and back and rock again.",
+          "Have a helper hold the brake pedal down hard. Rock the tyre top and bottom again.",
+          "Play that is still there with the brake on is not the wheel bearing. Watch the top of the swivel housing, where the top pin is bolted on, for movement against the axle.",
+          "With the wheel raised and the steering free, turn the wheel from lock to lock by hand. It should take a steady, light effort all the way, with no free flop and no notches."
+        ],
+        "pass": "No play with the brake on, and a steady light drag when the wheel is steered by hand.",
+        "fail": "Play top and bottom with the brake on, or a swivel that flops freely or feels notchy.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 25,
+        "tools": [
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "also": [
+          "Wheel chocks",
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Reduces the chance of a shake until the swivels are reset.",
+        "steps": [
+          "Tighten the swivel pin bolts and check the steering damper.",
+          "Check wheel bearing adjustment, tyre pressures and wheel nuts: each one makes a worn swivel worse.",
+          "Drive below the speed at which the shake starts."
+        ],
+        "lastsFor": "Until the preload is reset. It does not cure the wear.",
+        "risks": [
+          "A violent steering shake can cause loss of control."
+        ],
+        "maxSpeed": "Below the speed where the shake starts.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Reset the swivel pin preload with shims, or renew the swivel pin bearings.",
+        "steps": [
+          {
+            "text": "The preload is measured with a spring balance on the steering arm, with the track rod and drag link disconnected and the swivel seal released: [[swivel-pin-preload]].",
+            "checkManual": true
+          },
+          {
+            "text": "It is restored by removing shims from under the top swivel pin, which is held by two bolts. The brake hose bracket shares those bolts.",
+            "checkManual": true
+          },
+          "If the bearings are pitted, the swivel housing has to come apart. That is a long job and you do not carry the bearings or seals.",
+          "The manual procedure is in the Front axle and final drive section, under the swivel pin housing."
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "A spring balance (a luggage scale will serve)"
+        ],
+        "also": [
+          "Swivel pin bearings, shims and seals, which are not on your carried list"
+        ],
+        "garage": "Steering shake, and play at a front wheel that stays with the brake applied. Please check the swivel pin preload and bearings, reset or renew them, and check the swivel seal and lubricant.",
+        "difficulty": 4,
+        "minutes": 240
+      },
+      "checkManual": true,
+      "stop": "If the steering breaks into a violent shake, do not brake hard. Hold the wheel firmly, ease off, and slow down gently until it stops. Then stay below that speed.",
+      "explain": {
+        "simpler": [
+          "Each front wheel turns left and right on two pins, top and bottom, inside the big round ball behind the wheel. When they wear, the wheel can rock, and the steering can start to shake badly at a certain speed. Jack the wheel up, have someone hold the brake on, and rock the wheel top and bottom.",
+          "Wheel still rocks top and bottom with the brake held on: the swivel pins are worn."
+        ],
+        "breakdown": [
+          "Block the back wheels.",
+          "Jack a front wheel off the ground and put a stand under the axle.",
+          "Ask someone to press the brake pedal hard.",
+          "Rock the tyre top and bottom.",
+          "Watch the top of the round housing behind the wheel for movement."
+        ],
+        "why": "The preload provides friction damping at the steering axis. Without it, any small disturbance at one wheel is passed across the track rod to the other and back again, and above a certain speed the oscillation feeds itself."
+      },
+      "stuck": {
+        "ifStop": "Lower the vehicle and remove the stand before driving.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No swivel bearings or shims",
+            "steps": [
+              "Check the two bolts on the top swivel pin and the bolts under the bottom pin. Tighten any that are loose.",
+              "Check that the steering damper is attached and resists being moved.",
+              "Slow down below the speed at which the shake starts."
+            ],
+            "limits": "A shake that has started will come back at the same speed. Stay below it and have the swivels put right at the next workshop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "There is no play with the brake on, but the steering shakes",
+            "steps": [
+              "Look at the steering joints, damper and Panhard rod."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "steering-linkage-play"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The swivel ball is wet with oil or grease",
+            "steps": [
+              "Look at the swivel seal cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "swivel-seal-leak"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swivel-seal-leak",
+      "title": "Swivel housing seal leaking or swivel ball pitted",
+      "commonness": "very common",
+      "fits": {
+        "swivel-leak": "hallmark",
+        "click-on-lock": "sometimes"
+      },
+      "keywords": [
+        "swivel seal",
+        "swivel ball pitted",
+        "leaking swivel",
+        "one shot grease"
+      ],
+      "why": "The chrome ball behind each front wheel is wiped by a large seal that keeps the lubricant in the swivel housing. Rust pits in the chrome cut the seal and it leaks. A thin film on the ball is normal. A wet run down the ball and onto the inside of the wheel is a leak. The harm comes when the housing runs dry: the joint and swivel pin bearings inside then wear out.",
+      "quickTest": {
+        "steps": [
+          "Turn the steering to full lock to expose the ball.",
+          "Wipe the ball clean and look at the whole surface for rust pits, scores and flaking chrome.",
+          "Look at the seal all round: it should sit evenly on the ball, with no splits.",
+          "If the housing has a level plug, remove it and check that lubricant reaches it. Later housings are filled with grease for life and have no level or drain plug: [[swivel-housing-lubricant]].",
+          "Check that the seal retaining ring bolts are all there and tight."
+        ],
+        "pass": "A smooth ball with a thin film, an even seal, and lubricant at the level.",
+        "fail": "A wet run on the ball, a split seal, pitted chrome, or a housing with no lubricant in it.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Torch",
+          "Rag"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps the joint and bearings lubricated until the seal is changed.",
+        "steps": [
+          "Top up the housing.",
+          "Wipe the ball clean.",
+          "Check the level regularly."
+        ],
+        "lastsFor": "As long as the level is kept up.",
+        "risks": [
+          "A housing run dry destroys the joint and the swivel pin bearings.",
+          "Lubricant on the inside of the wheel can reach the brake disc."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level weekly.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the swivel seal, and the swivel ball if the chrome is pitted.",
+        "steps": [
+          "Top up through the filler plug: [[swivel-housing-lubricant]]. The manual gives the top-up under Maintenance.",
+          {
+            "text": "Seal renewal means taking off the hub, stub axle and swivel housing. You do not carry the seal kit. It is a workshop job on the road.",
+            "checkManual": true
+          },
+          "A pitted ball needs replacing, or the new seal will be cut again."
+        ],
+        "parts": [
+          "swivel-seal-kit",
+          "swivel-grease"
+        ],
+        "tools": [
+          "socket-set",
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "garage": "A front swivel housing is leaking. Please check the ball for pitting, renew the seal (and the ball if needed), and refill with the correct lubricant.",
+        "garageOnly": false,
+        "difficulty": 4,
+        "minutes": 360
+      },
+      "explain": {
+        "simpler": [
+          "Behind each front wheel is a shiny ball. A big rubber ring wipes it and keeps oil or grease inside. If the ball is rusty the ring gets cut and leaks. A light film is fine. If it runs wet, top it up and plan to have the ring changed.",
+          "Shiny ball behind the front wheel is running wet: its seal is leaking. Keep it topped up."
+        ],
+        "breakdown": [
+          "Turn the steering fully one way.",
+          "Wipe the shiny ball behind the front wheel.",
+          "Look for rust pits.",
+          "Look at the rubber ring round it.",
+          "Find the plug on the housing and check that there is oil or grease inside."
+        ],
+        "why": "The swivel housing holds the constant velocity joint and both swivel pin bearings in one bath of lubricant. One-shot grease was introduced because it does not run out through a worn seal the way oil does, which is why many leaking housings are converted to it."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No swivel seal kit",
+            "for": "swivel-seal-kit",
+            "steps": [
+              "Keep the housing topped up and wipe the ball clean so that grit does not collect on it.",
+              "Check that the seal retaining bolts are tight."
+            ],
+            "limits": "Check the level weekly, or daily if it runs. A dry swivel wears out its joint and bearings."
+          },
+          {
+            "kind": "bush",
+            "title": "No swivel grease or the right oil",
+            "for": "swivel-grease",
+            "needs": [
+              "multipurpose-grease"
+            ],
+            "steps": [
+              "To reach a town, a housing that is running dry is better with some lubricant than none.",
+              "Add what is already in there if you know it. If you do not, add the axle oil you carry for top-ups, or work multipurpose grease in through the filler plug."
+            ],
+            "limits": "A get-you-there measure. Have the housing emptied and refilled correctly when the seal is changed.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "There is clicking on full lock",
+            "steps": [
+              "The joint inside may already be worn. Look at that cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "cv-joint"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "propshaft-uj",
+      "title": "Propeller shaft universal joint worn, dry or seized",
+      "commonness": "very common",
+      "fits": {
+        "speed-squeak": "hallmark",
+        "vibration-speed": "often",
+        "clunk-takeup": "often",
+        "drive-slack": "sometimes"
+      },
+      "keywords": [
+        "universal joint",
+        "uj",
+        "propshaft joint",
+        "squeaking propshaft"
+      ],
+      "why": "Each propeller shaft has a universal joint at both ends: a cross with four needle roller bearings in cups. They need grease, and they get little on a long trip. A dry joint squeaks or chirps in time with road speed. A worn one clunks on take-up and vibrates. A seized one vibrates harshly. The front shaft joints wear faster because they work at a steeper angle. You carry spare joints in two sizes.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels front and back. Handbrake off, transfer box in neutral.",
+          "Grip the shaft with one hand each side of a joint. Twist one against the other and lift up and down. There should be no movement in the joint.",
+          "Look at each of the four cups for rust-red dust or a bright ring: both mean that the bearing is dry and worn.",
+          "A stiff or notchy joint is felt by turning the shaft. For that, one wheel on that axle has to be jacked clear of the ground, with a stand under the axle.",
+          "Do all four joints. Check the flange nuts while you are there."
+        ],
+        "pass": "No movement, no rust dust, and every joint swings freely and smoothly.",
+        "fail": "Any movement in a joint, rust-red dust at a cup, or a joint that is stiff or notchy.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Wheel chocks",
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets you to the next town on one propeller shaft.",
+        "steps": [
+          "First try grease: a dry joint with no play may only need greasing.",
+          "Chock the wheels front and back. The handbrake will not hold the vehicle with the rear shaft off.",
+          "Mark the flanges, undo the four nuts at each end of the damaged shaft and take it off. Keep the nuts and bolts.",
+          "Engage the diff lock: move the transfer lever sideways and check that the warning light comes on. Without the lock the vehicle will not move and the centre differential will be damaged.",
+          "With the rear shaft off there is no handbrake. Park in gear, low range, with a wheel chocked.",
+          "Drive gently. Take wide, slow turns: the tyres will scrub on hard ground."
+        ],
+        "lastsFor": "To the next town. It is not a way to carry on travelling.",
+        "risks": [
+          "All the drive goes through one axle, which is heavily loaded.",
+          "With the rear shaft off there is no handbrake.",
+          "The transmission winds up on hard ground: steering is heavy and tyres scrub."
+        ],
+        "maxSpeed": "About 60 km/h (40 mph). Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Keep the distance as short as you can.",
+        "difficulty": 2,
+        "minutes": 45,
+        "tools": [
+          "uj-bolt-tool",
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the universal joint.",
+        "steps": [
+          "Open Propshaft UJ replacement."
+        ],
+        "parts": [
+          "uj-75",
+          "uj-82",
+          "propshaft-bolts"
+        ],
+        "tools": [
+          "uj-bolt-tool",
+          "circlip-pliers",
+          "hammer",
+          "socket-set",
+          "grease-gun"
+        ],
+        "garage": "A propeller shaft universal joint has play (or is dry). Please renew it and grease both shafts.",
+        "difficulty": 3,
+        "minutes": 150
+      },
+      "job": "propshaft-uj",
+      "stop": "A universal joint with a lot of play, or one that has started to bang, must not be driven on. Remove the shaft.",
+      "explain": {
+        "simpler": [
+          "The two drive shafts under the vehicle each have a cross-shaped joint at both ends, so that they can bend as the axles move. The joints need grease. A dry one squeaks as you drive. A worn one clunks and shakes. Grip the shaft each side of the joint and twist: there should be no movement at all.",
+          "Squeak that rises with speed, or a clunk: twist each joint on the drive shafts. Any movement means a worn joint."
+        ],
+        "breakdown": [
+          "Block the wheels front and back.",
+          "Let the handbrake off and put the short lever in neutral.",
+          "Grip a drive shaft each side of a joint.",
+          "Twist and lift.",
+          "Look for red dust on the joint.",
+          "Do all four joints."
+        ],
+        "why": "Each needle roller only rocks through a few degrees and never makes a full turn, so the same few rollers carry the load in the same place. Once the grease dries out they dent the cross, which is the notchy feel, and the clearance that follows is the clunk."
+      },
+      "stuck": {
+        "ifStop": "Apply the handbrake and select a range before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No propshaft bolt tool",
+            "for": "uj-bolt-tool",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "The nuts sit close to the yoke, where a normal socket will not go on.",
+              "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+              "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No circlip pliers",
+            "for": "circlip-pliers",
+            "steps": [
+              "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+              "Walk it round and out with a second screwdriver.",
+              "Hold a rag over it so that it cannot fly."
+            ],
+            "risk": "A bent circlip must not be reused."
+          },
+          {
+            "kind": "substitute",
+            "title": "No hammer",
+            "for": "hammer",
+            "needs": [
+              "rubber-mallet"
+            ],
+            "steps": [
+              "Use the mallet, the wheel brace or a stout piece of hardwood."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "No grease gun, or it will not pump",
+            "for": "grease-gun",
+            "steps": [
+              "Grease cannot be forced through a nipple without a gun.",
+              "Most fuel stations and tyre repair stalls have one and will grease the shafts for a small charge.",
+              "Until then keep the joints clean and write the missed greasing in the job notes."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new joint of the right size",
+            "for": "uj-75",
+            "steps": [
+              "A joint that is dry but has no play can be greased and left in.",
+              "A joint with play: take that shaft off and drive on the other, with the diff lock in. See the bush fix for this cause."
+            ],
+            "limits": "Driving on one shaft is for reaching the next town. Take wide turns on hard ground."
+          },
+          {
+            "kind": "bush",
+            "title": "The larger spare joint is the one I need and it is missing",
+            "for": "uj-82",
+            "steps": [
+              "Measure the old joint across its cups before deciding which spare fits.",
+              "If neither fits, take the shaft off and drive on the other with the diff lock in."
+            ],
+            "limits": "Driving on one shaft is for reaching the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "No new propeller shaft nuts and bolts",
+            "for": "propshaft-bolts",
+            "steps": [
+              "Reuse the old ones if the threads are clean and the nuts still grip as they are run on.",
+              "A self-locking nut that spins on freely by hand has lost its grip: use thread lock on it."
+            ],
+            "limits": "Check the nuts after the first 50 km (30 miles), and fit new ones when you can."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The joints are sound but the shaft knocks where it slides",
+            "steps": [
+              "Look at the sliding joint cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "propshaft-slip-joint"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A joint has broken up or a cup is missing",
+            "steps": [
+              "Do not drive on that shaft at all. Take it off now."
+            ],
+            "unsafe": "A shaft held at one end flails. It can smash the gearbox casing, the fuel tank and the floor, or dig into the road."
+          }
+        ]
+      }
+    },
+    {
+      "id": "propshaft-slip-joint",
+      "title": "Propeller shaft sliding joint dry or worn, or shaft fitted out of line",
+      "commonness": "occasional",
+      "fits": {
+        "vibration-speed": "often",
+        "clunk-takeup": "sometimes",
+        "speed-squeak": "sometimes"
+      },
+      "keywords": [
+        "sliding joint",
+        "slip joint",
+        "propshaft splines",
+        "propshaft phasing",
+        "propshaft out of phase"
+      ],
+      "why": "Each shaft is in two halves joined by sliding splines, so that it can change length as the axle moves. The splines are greased through a nipple and covered by a rubber gaiter. Dry or worn splines knock and vibrate. Sand under a split gaiter grinds them away quickly. A shaft that was pulled apart and put back on the wrong spline has its two joints out of step and will vibrate however good the joints are.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels, handbrake off, transfer box in neutral.",
+          "Grip the shaft each side of the sliding joint and try to twist one half against the other, and to lift the joint. A trace of movement is normal. A knock is not.",
+          "Look at the rubber gaiter for splits.",
+          "Look for alignment arrows or marks on the two halves of the shaft. They should line up.",
+          "Rear shaft: the two end joints should lie in line with each other. The manual says that the front shaft is deliberately built with its joints out of line, so do not correct it.",
+          "Look for a dent in the tube or a missing balance weight."
+        ],
+        "pass": "No knock at the splines, a whole gaiter, marks in line, and a straight undented tube.",
+        "fail": "A knock at the splines, a split gaiter with grit inside, marks out of line, or a dented tube.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Wheel chocks",
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Quietens dry splines.",
+        "steps": [
+          "Grease the sliding joint.",
+          "Bind a split gaiter.",
+          "Line up the marks if the shaft has been apart."
+        ],
+        "lastsFor": "Greasing is proper maintenance. Worn splines stay worn.",
+        "risks": [
+          "Badly worn splines can strip, leaving no drive from that shaft."
+        ],
+        "maxSpeed": "Below the speed where the vibration starts.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "grease-gun"
+        ],
+        "parts": [
+          "multipurpose-grease"
+        ]
+      },
+      "workshop": {
+        "summary": "Grease the sliding joint, realign the shaft, or renew the shaft if the splines are worn.",
+        "steps": [
+          "Wipe the grease nipple on the sliding joint and pump in grease until the joint is full. Do not burst the gaiter.",
+          "The manual asks for the sliding joints to be greased very frequently in sand and in tropical or severe conditions: [[propshaft-grease-interval]].",
+          {
+            "text": "If the marks are out of line, take the shaft off, pull the two halves apart, line the marks up and push them together again.",
+            "checkManual": true
+          },
+          "Worn splines cannot be repaired: the shaft is replaced."
+        ],
+        "parts": [
+          "multipurpose-grease"
+        ],
+        "tools": [
+          "grease-gun",
+          "uj-bolt-tool",
+          "socket-set"
+        ],
+        "garage": "Vibration from a propeller shaft. Please check the sliding joint for wear and the shaft for alignment and balance.",
+        "difficulty": 2,
+        "minutes": 40
+      },
+      "explain": {
+        "simpler": [
+          "Each drive shaft is made in two pieces that slide in and out of each other. The sliding part needs grease. If it is dry or worn it knocks and shakes. If the two pieces were put together wrongly, the shaft shakes at speed. Grease it, and check that the marks on the two pieces line up.",
+          "Grease the sliding part of each drive shaft and check that its two halves line up."
+        ],
+        "breakdown": [
+          "Block the wheels and let the handbrake off.",
+          "Find the rubber sleeve on the shaft.",
+          "Twist the shaft each side of it and feel for a knock.",
+          "Look for a split in the rubber sleeve.",
+          "Find the grease nipple beside it and pump in grease."
+        ],
+        "why": "A single universal joint does not pass on a steady speed: the driven side speeds up and slows down twice a turn. A second joint at the other end, set in the right phase, cancels this. Put together one spline out, the two joints add their errors and the shaft shakes the vehicle."
+      },
+      "stuck": {
+        "ifStop": "Apply the handbrake and select a range before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "No grease gun, or it will not pump",
+            "for": "grease-gun",
+            "steps": [
+              "Grease cannot be forced through a nipple without a gun.",
+              "Most fuel stations and tyre repair stalls have one and will grease the shafts for a small charge.",
+              "Until then keep the joints clean and write the missed greasing in the job notes."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No propshaft bolt tool",
+            "for": "uj-bolt-tool",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "The nuts sit close to the yoke, where a normal socket will not go on.",
+              "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+              "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The gaiter is split and there is no new one",
+            "needs": [
+              "zip-ties"
+            ],
+            "steps": [
+              "Clean the grit out, grease the splines, and bind the gaiter shut with tape and a zip tie at each end."
+            ],
+            "limits": "Check and regrease it every few days in sand or mud."
+          },
+          {
+            "kind": "stop",
+            "title": "No grease at all",
+            "for": "multipurpose-grease",
+            "steps": [
+              "Do not put a wheel bearing or a universal joint together dry.",
+              "Clean engine oil is a short stand-in on a pivot or a thread. It is not a stand-in inside a bearing."
+            ],
+            "unsafe": "A bearing or joint run without grease overheats and breaks up within a few kilometres."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The shaft is sound but the vibration remains",
+            "steps": [
+              "The manual says to check the balance of the road wheels and the transfer box next."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "wheel-tyre-balance"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "cv-joint",
+      "title": "Front constant velocity joint worn",
+      "commonness": "occasional",
+      "fits": {
+        "click-on-lock": "hallmark",
+        "clunk-takeup": "sometimes",
+        "steering-wobble": "sometimes"
+      },
+      "keywords": [
+        "cv joint",
+        "constant velocity joint",
+        "clicking on lock"
+      ],
+      "why": "Inside each front swivel housing is a constant velocity joint that lets the wheel be driven while it steers. When it wears, usually after the housing has run short of lubricant, it clicks or knocks in time with the wheel on full lock under power. It can go on like that for a long time, or it can break, and then that wheel has no drive.",
+      "quickTest": {
+        "steps": [
+          "On open, loose ground, drive slowly in a tight circle on full lock, first one way and then the other.",
+          "Listen with the window down for a regular click or knock from the front wheel on the outside of the turn.",
+          "Check the lubricant in that swivel housing.",
+          "Remember that the diff lock on hard ground also makes the front end bind and knock on full lock. Make sure it is out."
+        ],
+        "pass": "No clicking on either lock.",
+        "fail": "A regular click or knock on full lock under power, worse on one side.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Open ground"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Makes a worn joint last.",
+        "steps": [
+          "Top up the swivel housing.",
+          "Avoid full lock under power, and use less throttle in tight turns.",
+          "Keep the diff lock out except on loose ground."
+        ],
+        "lastsFor": "Unknown. Often thousands of kilometres if kept lubricated and treated gently.",
+        "risks": [
+          "A joint that breaks leaves that wheel undriven and can jam the steering."
+        ],
+        "maxSpeed": "Normal in a straight line. Slow on full lock.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the constant velocity joint.",
+        "steps": [
+          {
+            "text": "The joint is reached by taking off the hub and the stub axle, as in the front wheel bearing job, and then withdrawing the shaft and joint from the swivel housing. The manual has it in the Front axle and final drive section.",
+            "checkManual": true
+          },
+          "You do not carry a joint. On the road this is a workshop job."
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "hub-nut-socket",
+          "socket-set"
+        ],
+        "also": [
+          "A new constant velocity joint, which is not on your carried list"
+        ],
+        "garage": "Clicking from a front wheel on full lock. Please check the CV joint on that side, renew it if worn, and renew the swivel seal and lubricant.",
+        "garageOnly": false,
+        "difficulty": 4,
+        "minutes": 360
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Inside the ball behind each front wheel is a joint that lets the wheel be driven while it is turned. A worn one clicks when you drive slowly on full lock. Check that the housing has lubricant in it. It usually lasts a while, but it can break.",
+          "Clicking from a front wheel on full lock: the joint inside the swivel is worn. Keep it lubricated and avoid full lock under power."
+        ],
+        "breakdown": [
+          "Find open ground.",
+          "Turn the steering fully one way.",
+          "Drive slowly in a circle and listen.",
+          "Do the same the other way.",
+          "Check the lubricant in the swivel housing on the noisy side."
+        ],
+        "why": "The joint passes drive through six balls running in curved tracks. On full lock the balls run at the ends of the tracks, where wear leaves a step, and each ball clicks over the step once a turn."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No hub nut socket",
+            "for": "hub-nut-socket",
+            "needs": [
+              "punch-set",
+              "hammer"
+            ],
+            "steps": [
+              "The nuts can be driven round with a blunt punch against a corner of the nut, tapped with a hammer.",
+              "It works for removal. For refitting, the nut cannot be torqued this way, so the bearing has to be set by feel.",
+              "Replace any nut whose corners you have damaged."
+            ],
+            "risk": "A nut set by feel must be rechecked for play after a short drive."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The swivel housing is dry or leaking",
+            "steps": [
+              "Top it up and look at the swivel seal cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "swivel-seal-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The knock is there in a straight line too",
+            "steps": [
+              "Check the front propeller shaft joints."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "propshaft-uj"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "The joint has broken: a bang, then no drive unless the diff lock is in",
+            "steps": [
+              "Engage the diff lock. The rear axle will then drive the vehicle.",
+              "A broken joint can jam the steering. If the steering catches or will not turn fully, do not drive.",
+              "If the steering is free, take off the front propeller shaft so that the broken joint is not driven, and go slowly to the nearest workshop."
+            ],
+            "limits": "Walking pace until you are sure the steering is free on both locks. No handbrake problem: the rear shaft is still on.",
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "steering-linkage-play",
+      "title": "Steering joints, steering damper or Panhard rod worn",
+      "commonness": "common",
+      "fits": {
+        "steering-wobble": "often",
+        "wheel-play": "sometimes",
+        "steering-heavy": "sometimes"
+      },
+      "keywords": [
+        "track rod end",
+        "drag link",
+        "steering damper",
+        "steering play",
+        "ball joint"
+      ],
+      "why": "The steering box moves the front wheels through a drag link and a track rod, each with a ball joint at both ends. A damper, like a small shock absorber, steadies the linkage, and the Panhard rod holds the axle side to side. Wear in any of them shows as play when the wheel is rocked front to back, free movement at the steering wheel, and a tendency to shake at speed.",
+      "quickTest": {
+        "steps": [
+          "Wheels on the ground, engine off. Have a helper rock the steering wheel a quarter turn each way, quickly and repeatedly.",
+          "Watch each ball joint in turn: both ends of the drag link and both ends of the track rod. The two sides of a joint should move as one. Any lost motion or up-and-down lift is wear.",
+          "Watch both ends of the Panhard rod for movement in the bushes.",
+          "Look at the steering damper for oil leaking from it, and check that both of its mountings are tight.",
+          "Check each ball joint nut and its split pin, and the rubber boots for splits."
+        ],
+        "pass": "Every joint moves as one piece, the damper is dry and firmly mounted, and nothing is loose.",
+        "fail": "Lost motion or lift at a ball joint, a leaking or loose damper, or movement at the Panhard rod.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "A helper",
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Secures the linkage until worn joints are renewed.",
+        "steps": [
+          "Tighten every nut and fit split pins or wire.",
+          "Tighten the damper mountings.",
+          "Drive below the speed at which any shake starts."
+        ],
+        "lastsFor": "Tightening is a full repair for a loose nut. A worn joint is not repaired.",
+        "risks": [
+          "A worn joint can separate.",
+          "Steering shake can cause loss of control."
+        ],
+        "maxSpeed": "About 60 km/h (40 mph) with a joint known to be worn. Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the joints daily.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "socket-set",
+          "spanner-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the worn ball joints, damper or bushes and have the front wheel alignment checked.",
+        "steps": [
+          "Tighten any loose nut and fit a new split pin.",
+          {
+            "text": "A track rod end or drag link end is changed by undoing its nut, freeing the taper, counting the turns as it is unscrewed from the rod, and screwing the new one in by the same number: [[track-rod-end-nut-torque]]. The alignment must be checked afterwards.",
+            "checkManual": true
+          },
+          "The manual procedures are in the Steering section: track rod and linkage, drag link and drag link ends, and steering damper."
+        ],
+        "parts": [
+          "ball-joint-kit",
+          "split-pins"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "hammer",
+          "pliers-medium",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "A ball joint separator"
+        ],
+        "garage": "Steering shake and free play. Please check the track rod ends, drag link ends, steering damper and Panhard rod bushes, renew what is worn and set the alignment.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "checkManual": true,
+      "stop": "A steering ball joint that lifts in its socket, or a missing nut or split pin, is a reason not to drive at speed. Fix or secure it first.",
+      "explain": {
+        "simpler": [
+          "The steering wheel moves the front wheels through two rods with a ball joint at each end. A worn joint is loose, and the steering feels vague or shakes. Have someone rock the steering wheel while you watch each joint: both sides of a joint should move together.",
+          "Have someone rock the steering wheel while you watch each steering joint. Any joint that moves before the rod does is worn."
+        ],
+        "breakdown": [
+          "Leave the wheels on the ground.",
+          "Ask someone to rock the steering wheel left and right.",
+          "Look at each end of the two steering rods behind the front axle.",
+          "Watch for one side of a joint moving before the other.",
+          "Look at the damper and the bar across the front."
+        ],
+        "why": "Each ball joint is a sprung ball in a socket. The spring takes up wear until it runs out of travel, after which the ball is free to rattle. Free play at several joints adds up at the steering wheel and removes the friction that would otherwise damp a shake."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No hammer",
+            "for": "hammer",
+            "needs": [
+              "rubber-mallet"
+            ],
+            "steps": [
+              "Use the mallet, the wheel brace or a stout piece of hardwood."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No medium pliers",
+            "for": "pliers-medium",
+            "needs": [
+              "pliers-large"
+            ],
+            "steps": [
+              "Any pliers that grip will do."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The ball joint taper will not come free",
+            "steps": [
+              "Leave the nut on by a few threads.",
+              "Strike the side of the eye that the taper sits in, squarely, with a heavy hammer, backed by a second hammer on the far side.",
+              "Do not hit the end of the pin: it mushrooms the thread."
+            ],
+            "checkManual": true
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The repair kit I carry does not fit this joint",
+            "for": "ball-joint-kit",
+            "steps": [
+              "Tighten the joint nut and fit a split pin.",
+              "If the boot is split, pack it with grease and bind it.",
+              "Drive below the speed at which any shake starts."
+            ],
+            "limits": "A ball joint with visible lift is a steering defect. Have it renewed at the next town. Stop if the play grows."
+          },
+          {
+            "kind": "substitute",
+            "title": "No split pin",
+            "for": "split-pins",
+            "steps": [
+              "Use a length of stiff wire through the hole, with both ends bent right round."
+            ],
+            "risk": "Check it daily."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The joints are sound",
+            "steps": [
+              "Look at the swivel pins."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "swivel-pin-wear"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The Panhard rod moves in its bushes",
+            "steps": [
+              "Open Clunk on take-up."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "front-arm-bushes"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A ball joint nut is missing or a joint has come apart",
+            "steps": [
+              "Do not drive. Refit the joint with a nut and a split pin or wire."
+            ],
+            "unsafe": "A steering joint that separates leaves one or both front wheels unsteered."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brake-dragging",
+      "title": "Brake binding at one wheel",
+      "commonness": "common",
+      "fits": {
+        "hub-hot": "hallmark",
+        "brake-drag": "hallmark",
+        "brake-grind": "sometimes"
+      },
+      "keywords": [
+        "brake binding",
+        "sticking caliper",
+        "seized caliper",
+        "hot wheel",
+        "brake dragging"
+      ],
+      "why": "A hot hub is not always a bearing. A caliper piston that does not slide back, a pad jammed in its slot by rust and dust, or a brake hose that has collapsed inside keeps a pad rubbing on the disc. The disc heats, the heat soaks into the hub and cooks the bearing grease. The vehicle may pull to one side and feel held back.",
+      "quickTest": {
+        "steps": [
+          "After a drive with little braking, feel each wheel centre with the back of the hand. Do not touch the disc. Compare side to side.",
+          "Chock the other wheels, jack the hot wheel clear and put a stand under the axle. Handbrake off, neutral.",
+          "Turn the wheel by hand. A light rubbing drag is normal. If it is hard to turn, a brake is binding.",
+          "Have a helper press and release the brake pedal. The wheel should free off within a second or two.",
+          "Look at the pads: is one much thinner than its partner? Look at the disc for blue heat marks."
+        ],
+        "pass": "All hubs at a similar warmth, and the wheel turns easily and frees at once when the pedal is released.",
+        "fail": "One hub much hotter, a wheel that is hard to turn or slow to free, or one pad worn far more than the other.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "bottle-jack",
+          "jack-stands"
+        ],
+        "also": [
+          "Wheel chocks",
+          "A helper"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Frees a sticking pad.",
+        "steps": [
+          "Take the pads out, clean the slots and the pad edges, and push the pistons back.",
+          "Refit, pump the pedal, and check that the wheel turns.",
+          "Stop after a short drive and feel the hub."
+        ],
+        "lastsFor": "A cleaned caliper may stay free for a long time, or stick again within days.",
+        "risks": [
+          "A binding brake overheats: brake fade, a cooked wheel bearing and, in the worst case, fire."
+        ],
+        "maxSpeed": "Moderate until the hub is proved to stay cool.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Feel the hub after 10 km (6 miles), then at every stop.",
+        "difficulty": 2,
+        "minutes": 60,
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set",
+          "pry-bar"
+        ],
+        "parts": [
+          "brake-cleaner"
+        ]
+      },
+      "workshop": {
+        "summary": "Free and clean the pads and pistons, or renew the caliper or the hose.",
+        "steps": [
+          "Open Brake pads and brake fluid bleed: it covers taking the pads out, cleaning the slots and pushing the pistons back.",
+          "A piston that will not push back by hand pressure on a lever is seized: the caliper needs overhaul or replacement.",
+          {
+            "text": "If the wheel frees when the bleed screw is opened, pressure was trapped in the line: suspect a flexible hose that has collapsed inside.",
+            "checkManual": true
+          },
+          "Afterwards, check the wheel bearing on that hub for play and roughness. Heat thins and burns the grease."
+        ],
+        "parts": [
+          "brake-hose",
+          "dot4",
+          "brake-cleaner",
+          "copper-grease"
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set",
+          "spanner-set",
+          "pry-bar",
+          "face-mask"
+        ],
+        "garage": "A brake is binding and the hub runs hot. Please free or renew the caliper, check the flexible hose and check the wheel bearing for heat damage.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "job": "brakes",
+      "stop": "A hub that is too hot to keep a hand on is about to fail. Stop and let it cool. Do not pour water on it.",
+      "explain": {
+        "simpler": [
+          "A wheel that runs hot may have a brake that does not let go. Jack the wheel up and turn it by hand. If it is hard to turn, the brake is stuck on. The pads can be taken out and cleaned so that they slide again.",
+          "Hot wheel: jack it up and turn it. Hard to turn means a brake is stuck on."
+        ],
+        "breakdown": [
+          "Feel each wheel centre after a drive.",
+          "Jack the hot wheel off the ground and put a stand under the axle.",
+          "Turn the wheel by hand.",
+          "Ask someone to press and let go of the brake pedal.",
+          "See whether the wheel frees straight away."
+        ],
+        "why": "A disc brake has no return spring. The piston is pulled back a fraction only by the elastic recovery of its square-section seal. Rust behind the dust seal or dirt in the pad slots is enough to overcome that, and the pad stays in light contact."
+      },
+      "stuck": {
+        "ifStop": "Lower the vehicle. Pump the brake pedal until it is firm before driving.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No face mask",
+            "for": "face-mask",
+            "steps": [
+              "Tie a damp cloth over your nose and mouth.",
+              "Wet brake dust and wipe it away. Never blow it or brush it dry."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A piston will not push back",
+            "steps": [
+              "Clean the exposed part of the piston with new brake fluid on a rag, as the manual says.",
+              "Push it back squarely with the pry bar against the old pad, slowly. Watch that the reservoir does not overflow.",
+              "If it will not move with firm hand pressure, do not hammer it. The caliper needs overhaul."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement hose of the right kind",
+            "for": "brake-hose",
+            "steps": [
+              "Compare the hose you carry with the one fitted, for length and end fittings, before taking anything off.",
+              "If it does not fit, leave the old hose in place. Free the pads and pistons and see whether that cures it."
+            ],
+            "limits": "A brake that still binds will overheat the hub again. Stop every 20 km (12 miles) and feel it."
+          },
+          {
+            "kind": "stop",
+            "title": "No new brake fluid of the right type",
+            "for": "dot4",
+            "steps": [
+              "Do not open the hydraulic system, and do not put anything else in the reservoir.",
+              "Engine oil, gear oil, diesel or water ruins every rubber seal in the brakes."
+            ],
+            "unsafe": "Mineral oil in brake fluid swells the seals. The brakes then stick on or fail, and every cylinder, caliper seal and hose has to be replaced."
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No copper grease",
+            "for": "copper-grease",
+            "needs": [
+              "multipurpose-grease"
+            ],
+            "steps": [
+              "A thin smear of ordinary grease on the thread or the back of the pad does the job. Keep it off friction faces."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wheel turns freely but the hub is still hot",
+            "steps": [
+              "The bearing is too tight or failing. Check it for play and roughness, front or rear."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "front-wheel-bearing"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Both rear hubs are hot, or the whole vehicle feels held back",
+            "steps": [
+              "Check that the handbrake is fully off and that its drum is not hot.",
+              "Check that the diff lock is out.",
+              "A brake pedal with no free movement at the top can hold all the brakes on slightly."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "brake-pads-worn",
+      "title": "Brake pads worn out, or a stone trapped at the disc",
+      "commonness": "very common",
+      "fits": {
+        "brake-grind": "hallmark",
+        "brake-drag": "sometimes"
+      },
+      "keywords": [
+        "pads worn",
+        "brake pads worn out",
+        "metal to metal",
+        "grinding brakes",
+        "brake squeal",
+        "stone in brake"
+      ],
+      "why": "A grinding or squealing that comes when the brake pedal is pressed is far more often the brake than the wheel bearing. Pads worn down to the steel backing plate grind on the disc. A stone caught between the disc and its shield makes a harsh scraping that may come and go. Dust and glazed pads squeal without being worn out.",
+      "quickTest": {
+        "steps": [
+          "Listen: does the noise come only with the brake pedal pressed, or change at once when it is pressed?",
+          "Look through each wheel, or from behind it, at the two pads in the caliper. Compare the friction material left with the limit: [[brake-pad-min-thickness]].",
+          "Look at both faces of each disc for fresh bright scoring or a deep lip.",
+          "Look between the disc and the thin steel shield behind it for a trapped stone."
+        ],
+        "pass": "Plenty of friction material on every pad, smooth discs, nothing trapped, and the noise does not follow the brake pedal.",
+        "fail": "A pad at or near the metal, a freshly scored disc, or a stone behind the disc.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "A torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the best braking you can get from the pads you have.",
+        "steps": [
+          "Measure every pad on the vehicle and the used spares.",
+          "Fit the thickest set on the front axle, where most of the braking is done.",
+          "Drive in a low gear, leave long gaps and use engine braking on descents."
+        ],
+        "lastsFor": "Until new pads can be bought. Pads for this vehicle are common in most large towns.",
+        "risks": [
+          "Thin pads fade sooner on a long descent.",
+          "A pad worn through to the metal ruins the disc."
+        ],
+        "maxSpeed": "Moderate, according to how much pad is left. Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Look at the thinnest pad every day.",
+        "difficulty": 2,
+        "minutes": 90,
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set",
+          "pliers-medium"
+        ],
+        "parts": [
+          "brake-pads-front"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit better pads on that axle, or remove the stone.",
+        "steps": [
+          "A trapped stone: take the wheel off and flick it out. Bend the shield away from the disc a little if it is touching.",
+          "Worn pads: open Brake pads and brake fluid bleed. Pads are changed on both sides of an axle together.",
+          "You carry one used set of front pads and one used set of rear pads. Measure them before fitting.",
+          "A disc that has been run metal to metal needs measuring: [[brake-disc-min-thickness]]."
+        ],
+        "parts": [
+          "brake-pads-front",
+          "brake-pads-rear",
+          "brake-cleaner"
+        ],
+        "tools": [
+          "bottle-jack",
+          "jack-stands",
+          "socket-set",
+          "pliers-medium",
+          "pry-bar",
+          "tape-measure",
+          "face-mask"
+        ],
+        "garage": "There is a grinding noise from a wheel when braking. Please check the pads and discs on both axles and renew what is worn.",
+        "difficulty": 2,
+        "minutes": 90
+      },
+      "job": "brakes",
+      "stop": "Pads worn to the metal brake very poorly and destroy the discs. Slow down, and change them before going further than you must.",
+      "explain": {
+        "simpler": [
+          "A grinding noise when you brake usually means that the brake pads are worn out, or that a stone is stuck next to the brake disc. Look at the pads at each wheel. If one has almost no material left, the pads need changing.",
+          "Grinding when braking: look at the pads. Thin pads must be changed."
+        ],
+        "breakdown": [
+          "Notice whether the noise comes only when you brake.",
+          "Look through the wheel at the brake caliper.",
+          "Find the two pads, one each side of the disc.",
+          "See how much friction material is left on each.",
+          "Look for a stone behind the disc."
+        ],
+        "why": "A pad is a steel plate with friction material bonded to it. When the material has gone, steel rubs on the steel disc. That grinds, brakes very poorly, and cuts grooves in the disc within a short distance."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. If a pad is down to the metal, drive slowly and brake as little as possible until it is changed.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No medium pliers",
+            "for": "pliers-medium",
+            "needs": [
+              "pliers-large"
+            ],
+            "steps": [
+              "Any pliers that grip will do."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No tape measure",
+            "for": "tape-measure",
+            "steps": [
+              "Hold the old part against the new one and compare them directly."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No face mask",
+            "for": "face-mask",
+            "steps": [
+              "Tie a damp cloth over your nose and mouth.",
+              "Wet brake dust and wipe it away. Never blow it or brush it dry."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No front pads, or the spare set is too worn",
+            "for": "brake-pads-front",
+            "steps": [
+              "Your spare pads are used sets. Measure them before starting: [[brake-pad-min-thickness]].",
+              "If the spares are no thicker than the ones fitted, leave the fitted ones in.",
+              "Never fit a pad whose friction material is cracked, loose from its backing or soaked in oil."
+            ],
+            "limits": "Pads close to the limit are for reaching a parts supplier. Check them every day and brake early."
+          },
+          {
+            "kind": "bush",
+            "title": "No rear pads, or the spare set is too worn",
+            "for": "brake-pads-rear",
+            "steps": [
+              "Your spare pads are used sets. Measure them before starting: [[brake-pad-min-thickness]].",
+              "If the spares are no thicker than the ones fitted, leave the fitted ones in.",
+              "Never fit a pad whose friction material is cracked, loose from its backing or soaked in oil."
+            ],
+            "limits": "Pads close to the limit are for reaching a parts supplier. Check them every day and brake early."
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Hot soapy water, rinsed off and dried fully, cleans discs, drums and metal parts.",
+              "Do not use diesel, petrol or penetrating spray on discs, pads, shoes or rubber seals."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pads are good and the noise does not follow the brake pedal",
+            "steps": [
+              "Check the wheel bearings for play and roughness, front and rear."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "front-wheel-bearing"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "One pad is worn far more than its partner",
+            "steps": [
+              "A piston is sticking or the pad is jammed in its slot. Look at the brake binding cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "brake-dragging"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "Photograph it before moving anything.",
+              "Compare with the workshop manual sections on the front axle, rear axle and propeller shafts.",
+              "If in doubt, put it back as it was and have it looked at in the next town."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "affected-wheel-front",
+      "text": "Is the play, noise, leak or heat at a front wheel?",
+      "help": "Answer no if it is at a rear wheel. Skip if it is a vibration or squeak that you cannot place.",
+      "yes": {
+        "front-wheel-bearing": "supports",
+        "rear-wheel-bearing": "rulesOut"
+      },
+      "no": {
+        "rear-wheel-bearing": "supports",
+        "front-wheel-bearing": "rulesOut",
+        "swivel-pin-wear": "rulesOut",
+        "swivel-seal-leak": "rulesOut",
+        "cv-joint": "rulesOut",
+        "steering-linkage-play": "weakens"
+      },
+      "skipIfSymptom": [
+        "speed-squeak",
+        "vibration-speed",
+        "swivel-leak",
+        "click-on-lock"
+      ]
+    },
+    {
+      "id": "wheel-play-brake",
+      "text": "With the wheel jacked up and rocked top and bottom, does the play disappear when a helper presses the brake pedal?",
+      "help": "The brake clamps the disc to the axle, which takes the wheel bearing out of the test. Play that goes with the brake on is in the wheel bearing. Play that stays is further in: swivel pins at the front, or a suspension joint.",
+      "yes": {
+        "front-wheel-bearing": "supports",
+        "rear-wheel-bearing": "supports",
+        "swivel-pin-wear": "weakens",
+        "steering-linkage-play": "weakens"
+      },
+      "no": {
+        "swivel-pin-wear": "supports",
+        "steering-linkage-play": "supports",
+        "front-wheel-bearing": "weakens",
+        "rear-wheel-bearing": "weakens"
+      },
+      "skipIfSymptom": [
+        "speed-squeak",
+        "swivel-leak",
+        "click-on-lock"
+      ]
+    },
+    {
+      "id": "rumble-changes-swerving",
+      "text": "Does the rumble or drone change when you swerve gently left and right at a steady speed?",
+      "help": "On an empty, straight road. Leaning the vehicle loads one side and unloads the other.",
+      "yes": {
+        "front-wheel-bearing": "supports",
+        "rear-wheel-bearing": "supports",
+        "propshaft-uj": "weakens"
+      },
+      "no": {
+        "front-wheel-bearing": "weakens",
+        "rear-wheel-bearing": "weakens",
+        "propshaft-uj": "supports",
+        "wheel-tyre-balance": "supports"
+      },
+      "skipIfSymptom": [
+        "swivel-leak",
+        "hub-leak",
+        "click-on-lock",
+        "speed-squeak"
+      ]
+    },
+    {
+      "id": "uj-play",
+      "text": "Gripping the propeller shaft either side of a universal joint and twisting and lifting, is there any movement in the joint itself?",
+      "help": "Chock the wheels, handbrake off, transfer box in neutral. Do every joint on both shafts. A good joint has no movement that you can feel or see, and no rust-red dust round its cups.",
+      "yes": {
+        "propshaft-uj": "confirms"
+      },
+      "no": {
+        "propshaft-uj": "weakens",
+        "propshaft-slip-joint": "supports"
+      },
+      "skipIfSymptom": [
+        "swivel-leak",
+        "hub-leak",
+        "hub-hot",
+        "click-on-lock"
+      ]
+    },
+    {
+      "id": "shake-in-steering-wheel",
+      "text": "Is the vibration felt mainly through the steering wheel, rather than through the seat and floor?",
+      "help": "Steering wheel: look at the front wheels, tyres and steering. Seat and floor: look at the propeller shafts and the rear wheels.",
+      "yes": {
+        "wheel-tyre-balance": "supports",
+        "steering-linkage-play": "supports",
+        "swivel-pin-wear": "supports",
+        "propshaft-uj": "weakens",
+        "propshaft-slip-joint": "weakens"
+      },
+      "no": {
+        "propshaft-uj": "supports",
+        "propshaft-slip-joint": "supports",
+        "steering-linkage-play": "weakens",
+        "swivel-pin-wear": "weakens"
+      },
+      "skipIfSymptom": [
+        "swivel-leak",
+        "hub-leak",
+        "hub-hot",
+        "click-on-lock",
+        "speed-squeak",
+        "wheel-play"
+      ]
+    },
+    {
+      "id": "hot-wheel-turns-freely",
+      "text": "Jacked up, with the brake pedal released, does the hot wheel turn easily by hand?",
+      "help": "Chock the other wheels, handbrake off, neutral. A light rubbing drag is normal.",
+      "yes": {
+        "brake-dragging": "weakens",
+        "front-wheel-bearing": "supports",
+        "rear-wheel-bearing": "supports"
+      },
+      "no": {
+        "brake-dragging": "confirms"
+      },
+      "skipIfSymptom": [
+        "speed-squeak",
+        "vibration-speed",
+        "swivel-leak",
+        "click-on-lock",
+        "steering-wobble"
+      ]
+    }
+  ]
+}

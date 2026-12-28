@@ -1,0 +1,2179 @@
+{
+  "schema": "job/1",
+  "id": "rear-wheel-bearing",
+  "number": 4,
+  "title": "Rear wheel bearing replacement and hub adjustment",
+  "system": "axles",
+  "summary": "Take the rear hub off, check the stub axle and look for axle oil in the hub, fit new bearings and a new grease seal, then adjust the hub so that it turns freely with next to no play. Do one side at a time. The rear hub is built like the front one, without the swivel.",
+  "vehicleNote": "You carry bearings, hub seals, lock washers and locknuts, the hub nut socket, two axle stands and a bottle jack. You do not carry a driving member joint washer, or a stub axle oil seal and its joint washer. Check that the bearings and seal you carry fit the rear hub before you start. Your rear axle is a late Salisbury with an ARB differential cover. The manual shows the 110 rear hub with a separate driving member, a circlip on the shaft and two nuts with a lock washer, which is what this job describes. If you find a shaft made in one piece with its flange, or a single staked nut, stop and compare with the manual. Your rear brakes are discs. There is no ABS, so there is no sensor at the hub. The air bags inside the rear springs do not affect this job, because the axle is lifted and supported directly.",
+  "manual": "Likely the Rear axle and final drive section: 'Rear hub assembly - 110/130' (remove and refit), 'Rear hub - 110/130' (overhaul) and 'Rear stub axle'. Brake bleeding is under Brakes, 'Brake system bleed'.",
+  "minutes": 180,
+  "difficulty": 3,
+  "safety": [
+    "Never work on a vehicle held up only by a jack. Use an axle stand on firm ground, and chock the wheels that stay on the ground, front and back.",
+    "The handbrake works on the transmission. With a rear wheel off the ground it does not hold the vehicle. Rely on the chocks.",
+    "Brake dust is harmful to breathe. Do not blow it off. Wipe it damp or use brake cleaner, and wear the mask.",
+    "Brake fluid strips paint and harms skin and eyes. The pipe is not opened in this job. If it is, the brakes must be bled before driving.",
+    "Do not bend the steel brake pipe sharply, never let the caliper hang on it, and never press the brake pedal while the caliper is off the disc.",
+    "Wear eye protection when driving races and removing circlips. Hard steel chips and clips fly.",
+    "Keep grease and oil off the brake disc and pads.",
+    "Pump the brake pedal until it is firm before the vehicle moves.",
+    "The hub and disc are heavy. Lift with both hands and keep fingers out from under them."
+  ],
+  "tools": [
+    "bottle-jack",
+    "jack-stands",
+    "socket-set",
+    "socket-12pt-13",
+    "socket-12pt-14",
+    "hub-nut-socket",
+    "torque-wrench",
+    "breaker-bar",
+    "circlip-pliers",
+    "punch-set",
+    "hammer",
+    "rubber-mallet",
+    "screwdriver-set",
+    "safety-glasses",
+    "face-mask"
+  ],
+  "parts": [
+    "wheel-bearing",
+    "hub-seal",
+    "lock-tab-washer",
+    "drive-flange-gasket"
+  ],
+  "consumables": [
+    "multipurpose-grease",
+    "brake-cleaner",
+    "gasket-maker",
+    "blue-roll",
+    "gloves-soft",
+    "wire-thin"
+  ],
+  "also": [
+    "Wheel chocks, rocks or timber",
+    "A clean sheet or tarp to lay parts on in order",
+    "Flat block of wood, for fitting the seal",
+    "Pry bar or large screwdriver, for the old seal",
+    "Locking wheel nut key, if fitted",
+    "A helper for the brake pedal check"
+  ],
+  "before": [
+    "Each hub takes two bearings, an inner and an outer, and one seal. Check that the ones you carry fit the rear hub on the side you are doing: [[wheel-bearing-part-number]], [[hub-seal-part-number]].",
+    "Do the rock test first. If the play is in a suspension bush, new wheel bearings will not cure it.",
+    "Only checking or adjusting? You still have to remove the caliper and driving member to reach the hub nuts, but the hub can stay on.",
+    "Choose a clean, sheltered spot. Dust and sand in a bearing ruin it.",
+    "Read the adjustment figures from the manual into Verified values before you start, so that they show in the steps."
+  ],
+  "steps": [
+    {
+      "id": "make-safe",
+      "title": "Park, chock and loosen the wheel nuts",
+      "do": [
+        "Park on firm, level ground. Handbrake on, engine off, first gear selected.",
+        "Chock both front wheels, in front and behind.",
+        "Loosen the wheel nuts on the wheel you are working on by half a turn, while the tyre is still on the ground. Use the locking wheel nut key if one is fitted.",
+        "Lay out the tools, the new parts and a clean surface, such as the tarp, to put hub parts on in order."
+      ],
+      "needs": [
+        "socket-set",
+        "breaker-bar"
+      ],
+      "expect": "The vehicle cannot roll, and every wheel nut has been cracked loose.",
+      "mistake": "Jacking first and then fighting tight wheel nuts with the wheel in the air. The vehicle can be pulled off the jack.",
+      "explain": {
+        "simpler": [
+          "Park on flat, hard ground with the handbrake on and the front wheels blocked. Loosen the wheel nuts a little before lifting anything.",
+          "Flat ground. Handbrake on. Block the front wheels. Loosen the wheel nuts a bit."
+        ],
+        "breakdown": [
+          "Choose ground that is flat and hard. Soft sand or mud will not hold a jack.",
+          "Pull the handbrake on, switch off and put the gearbox in first.",
+          "Wedge a chock, rock or block against the front and the back of each front wheel.",
+          "Fit the wheel brace or socket to each wheel nut and turn it anticlockwise half a turn.",
+          "Spread the tarp beside the wheel for the parts."
+        ],
+        "why": "The handbrake on this vehicle works on the transmission, not directly on the wheels, so chocks are the real safeguard once a wheel is in the air. Wheel nuts are loosened on the ground because the tyre stops the wheel turning."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Retighten the wheel nuts and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The ground is soft",
+            "steps": [
+              "Find something wide and stiff to spread the load: a thick board, a sand ladder or a flat rock.",
+              "Put it under the jack, and another under the stand.",
+              "If the base still sinks or tilts when loaded, move the vehicle to better ground first."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "A wheel nut will not move",
+            "needs": [
+              "breaker-bar"
+            ],
+            "steps": [
+              "Use the breaker bar and a socket that fits fully.",
+              "Pull up on the bar or stand on it steadily. Do not bounce.",
+              "Check that it is not a locking nut that needs its key."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "raise",
+      "title": "Jack up and support on a stand",
+      "do": [
+        "Put the bottle jack under the rear axle tube, close to the wheel you are lifting, on a flat part of the axle. Keep it clear of the brake pipe that runs along the axle.",
+        "Raise it until the tyre is just clear of the ground.",
+        "Put an axle stand under the axle tube beside the jack and lower the axle onto it.",
+        "Leave the jack lightly loaded as a back-up. Push the vehicle sideways firmly to check that it is steady."
+      ],
+      "warning": "Never work on a vehicle held up only by a jack.",
+      "needs": [
+        "bottle-jack",
+        "jack-stands"
+      ],
+      "expect": "The tyre is clear of the ground, the axle sits squarely in the stand, and the vehicle does not rock when pushed.",
+      "mistake": "Working with the vehicle on the jack alone. Jacks sink, tip and leak down.",
+      "explain": {
+        "simpler": [
+          "Lift the rear axle near the wheel with the jack, then put an axle stand under the axle and let the weight down onto it. Never trust the jack alone.",
+          "Jack under the axle. Lift. Stand under the axle. Lower onto the stand."
+        ],
+        "breakdown": [
+          "Put the jack under the axle tube, as near the wheel as you can get it, clear of the brake pipe and the shock absorber mounting.",
+          "Pump it up until the tyre leaves the ground by a finger's width.",
+          "Slide the stand in next to the jack and raise it to touch the axle.",
+          "Let the jack down slowly until the stand takes the weight.",
+          "Pump the jack back up until it just touches again.",
+          "Push the vehicle sideways at the rear corner. It must not move on the stand."
+        ],
+        "why": "A stand is a fixed steel post and cannot leak down. With the weight on the axle and not the chassis, the suspension stays loaded as it is on the road and the vehicle only has to be lifted a short way."
+      },
+      "stuck": {
+        "ifStop": "The wheel is off the ground but nothing is apart. Lower it and retighten the wheel nuts, and the vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No axle stand: build a solid support",
+            "for": "jack-stands",
+            "steps": [
+              "Stack flat, solid timber blocks in a criss-cross pile under the axle, or use the spare wheel laid flat with timber on top.",
+              "Never use bricks, concrete blocks or stacked stones on their own: they crumble without warning.",
+              "Lower the axle onto the pile and do the push test.",
+              "Slide the removed wheel under the chassis as a second back-up."
+            ],
+            "risk": "An improvised support is only as good as the ground and the material. If you are not sure of it, do not work on it."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The vehicle moves or the stand tilts when pushed",
+            "steps": [
+              "Lower it and start again on better ground or with a wider base under the stand.",
+              "Do not go on until it is solid."
+            ],
+            "unsafe": "A vehicle that falls off a stand can kill. Never put any part of your body under it until it has passed the push test."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rock-test",
+      "title": "Check for play before taking anything apart",
+      "do": [
+        "Grip the tyre at top and bottom and rock it hard, in and out. Feel and listen for a knock.",
+        "Grip it at the front and rear edges and rock again.",
+        "Ask a helper to press the brake pedal firmly, and repeat the top and bottom test.",
+        "Spin the wheel by hand and listen for a rumble or roughness.",
+        "Write what you find in the job notes."
+      ],
+      "expect": "A good hub has barely any movement and spins quietly. Play that disappears when the brake is applied is in the wheel bearing.",
+      "mistake": "Skipping this, and replacing bearings when the play or the noise is really somewhere else: a suspension bush, the brake, or the differential.",
+      "explain": {
+        "simpler": [
+          "Before taking it apart, find out where the looseness is. Rock the wheel top and bottom, then side to side, then again with someone pressing the brake. Spin it and listen.",
+          "Rock the wheel. Rock it again with the brake on. Spin it. Note what you feel."
+        ],
+        "breakdown": [
+          "Put one hand at the top of the tyre and one at the bottom.",
+          "Push with one and pull with the other, then reverse, quickly.",
+          "Move your hands to the front and back of the tyre and do the same.",
+          "Ask a helper to press hard on the brake pedal.",
+          "Rock top and bottom again. The brake now clamps the hub to the axle.",
+          "If the knock has gone, it was the wheel bearing. If it is still there, look at the suspension links and the wheel nuts.",
+          "Let the brake off and spin the wheel. A good bearing is smooth and almost silent."
+        ],
+        "why": "With the brake on, the hub cannot move on its bearings, so any play left over must be somewhere else: loose wheel nuts, a suspension link bush or the A-frame ball joint on top of the axle. Two minutes here can save a whole job on the wrong part."
+      },
+      "stuck": {
+        "ifStop": "The wheel is off the ground but nothing is apart. Lower it and retighten the wheel nuts, and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The play is still there with the brake applied",
+            "steps": [
+              "The play is not in the wheel bearing. The rear axle has no swivel pins.",
+              "Check the wheel nuts first. Then look at the lower link bushes and the A-frame ball joint on top of the axle: open Clunk on take-up.",
+              "You can still carry on and service the wheel bearing, but it will not cure this play."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The whole axle moves when the wheel is rocked front to back",
+            "steps": [
+              "Watch where the lower links meet the axle and the chassis while a helper rocks the wheel.",
+              "A link that moves in its bush is worn. That is a suspension fault, not the bearing. Open Clunk on take-up."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "There is no play and no noise",
+            "steps": [
+              "The bearing may be fine. A rumble on the road can also come from a tyre, a propshaft or a differential.",
+              "If you are servicing it anyway, carry on. If you were looking for a noise, check the other wheels the same way first."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheel-off",
+      "title": "Remove the wheel",
+      "do": [
+        "Undo the wheel nuts and lift the wheel off.",
+        "Slide the wheel flat under the chassis, behind the axle, as a back-up if the stand fails.",
+        "Look at the inside of the wheel and tyre for streaks of oil or grease."
+      ],
+      "needs": [
+        "socket-set"
+      ],
+      "expect": "The wheel is off and lying under the chassis. The brake disc, caliper and hub are in front of you.",
+      "mistake": "Leaving the wheel leaning against the vehicle, where it can fall onto you or the parts.",
+      "explain": {
+        "simpler": [
+          "Take the wheel nuts off and lift the wheel away. Put it flat under the vehicle as a safety block.",
+          "Wheel off. Slide it under the car."
+        ],
+        "breakdown": [
+          "Spin off the loosened wheel nuts and keep them together.",
+          "Sit facing the wheel, grip it low down and walk it off the studs.",
+          "Roll it to one side, lay it flat and slide it under the chassis rail.",
+          "Look at the back of the wheel for wet, dark streaks."
+        ],
+        "why": "The wheel under the chassis costs nothing and catches the vehicle if the stand or the ground gives way. Streaks inside the wheel show a leaking hub seal before you open anything."
+      },
+      "stuck": {
+        "ifStop": "The vehicle is on a stand with parts removed. It cannot be driven. Refit what you have taken off, or leave it safely on the stand with the wheel pushed under the chassis as a back-up.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The wheel is stuck on the hub",
+            "steps": [
+              "Refit two nuts loosely, a few threads only.",
+              "Sit down and kick the tyre firmly at the side with the flat of your foot, at three and nine o'clock in turn.",
+              "Or hit the inside edge of the tyre, never the rim, with the rubber mallet from behind."
+            ],
+            "risk": "Do not shake the vehicle on the stand. Keep the loose nuts on so that the wheel cannot fly off."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The inside of the wheel is wet with oil or grease",
+            "steps": [
+              "Thin oil in streaks from the centre: the hub seal, or oil from the axle getting into the hub.",
+              "Thick grease alone: the hub seal is worn.",
+              "Note which. The oil check later in this job looks at it more closely."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "caliper-off",
+      "title": "Remove the brake caliper and tie it aside",
+      "do": [
+        "Find the steel brake pipe that runs along the axle to the caliper. Release the clips that hold it to the axle, so that the pipe has some slack. Do not undo the pipe union.",
+        "Undo the bolts that hold the caliper and the brake disc shield. Use a socket that fits the bolt heads exactly: they may be 12-point.",
+        "Ease the caliper off the disc. If the pads grip it, rock the caliper to push them back a little.",
+        "Move it only as far as it needs to go to clear the disc, and tie it to the axle or the spring with wire. The pipe must curve gently, with no sharp bend.",
+        "Nobody touches the brake pedal from now until the caliper is back on."
+      ],
+      "warning": "Brake dust is harmful. Do not blow it off. Wipe it with a damp rag or use brake cleaner, and wear the mask.",
+      "checkManual": true,
+      "needs": [
+        "socket-12pt-13",
+        "socket-12pt-14",
+        "socket-set",
+        "wire-thin",
+        "face-mask"
+      ],
+      "expect": "The caliper is tied up clear of the disc, the pipe is in a gentle curve with no kink, and no fluid is leaking.",
+      "mistake": "Bending the steel pipe sharply. It kinks or cracks, and then it has to be replaced and the brakes bled.",
+      "explain": {
+        "simpler": [
+          "Unclip the thin steel brake pipe from the axle so that it can move a little. Undo the caliper bolts, slide the caliper off the disc and tie it up close by with wire. Do not bend the pipe sharply and do not undo it.",
+          "Unclip the pipe. Bolts out. Slide the caliper off. Tie it up. Do not kink the pipe."
+        ],
+        "breakdown": [
+          "Find the caliper: the heavy block that grips the disc.",
+          "Follow the thin steel pipe from it along the axle and open the clips that hold it.",
+          "Find the caliper mounting bolts on the inner side.",
+          "Push the socket fully on and undo them. They are tight.",
+          "Wiggle the caliper and pull it off the disc, watching the pipe all the time.",
+          "Tie it with wire so that its weight is not on the pipe.",
+          "Put a note on the brake pedal: do not press."
+        ],
+        "why": "The hub and disc come off together, and they cannot pass the caliper. The workshop manual releases the pipe clips and moves the caliper aside, with a warning not to kink the brake hose. It then lists bleeding the brakes at refitting. If no union has been opened, no air has got in, so this guide treats bleeding as needed only if a pipe was opened or the pedal is not firm afterwards."
+      },
+      "stuck": {
+        "ifStop": "The vehicle is on a stand with parts removed. It cannot be driven. Refit what you have taken off, or leave it safely on the stand with the wheel pushed under the chassis as a back-up.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No socket that fits the caliper bolts exactly",
+            "steps": [
+              "Do not use a six-point socket on a 12-point bolt, or a spanner that only half fits. These bolts are tight, and they round easily.",
+              "Without the right socket, stop here."
+            ],
+            "unsafe": "A rounded caliper bolt cannot be torqued properly again, and the brake depends on it."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A caliper bolt will not move",
+            "needs": [
+              "breaker-bar"
+            ],
+            "steps": [
+              "Clean the head and make sure the socket is fully on.",
+              "Use the breaker bar with a steady pull.",
+              "A sharp blow on the bolt head with a hammer and punch first can break the rust.",
+              "Do not heat it: the brake pipe and seals are right beside it."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The caliper will not slide off the disc",
+            "steps": [
+              "The disc has a lip of rust at its edge, and the pads are catching on it.",
+              "Lever gently between the pad backing plate and the disc with a flat screwdriver, to push the pistons back a little.",
+              "Do not lever on the friction material or on the disc face."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "There is not enough slack in the pipe to get the caliper clear",
+            "steps": [
+              "Release one more clip further along the axle.",
+              "If it still will not clear, the pipe union at the caliper has to be undone. Cap the pipe and the caliper port with clean plastic so that dirt cannot get in.",
+              "The brakes must then be bled before driving. Open Brake pads and brake fluid bleed."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "stop",
+            "title": "Someone has pressed the brake pedal with the caliper off",
+            "steps": [
+              "Look at the pistons. If they are still in their bores, push them back gently and evenly with a flat piece of wood.",
+              "If a piston has come out or fluid is leaking, the caliper needs rebuilding and the brakes need bleeding."
+            ],
+            "unsafe": "Do not drive with a caliper that has leaked or had a piston out until it has been repaired and the brakes bled."
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The brake pipe has kinked or is weeping",
+            "steps": [
+              "A kinked or cracked steel pipe must be replaced. It cannot be straightened safely.",
+              "You carry a brake hose but not steel pipe. A brake pipe can be made up in most towns."
+            ],
+            "unsafe": "A kinked pipe can crack through under pedal pressure. Do not drive on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cap-circlip",
+      "title": "Remove the dust cap and circlip",
+      "do": [
+        "Lever the dust cap off the centre of the hub, working round its edge a little at a time.",
+        "Look at the end of the drive shaft and the centre of the driving member for rust-red dust or paste. Note it if you see it.",
+        "Remove the circlip from the end of the drive shaft with circlip pliers."
+      ],
+      "needs": [
+        "screwdriver-set",
+        "circlip-pliers",
+        "safety-glasses"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The dust cap is number 1. The circlip is number 2.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The end of the drive shaft is bare, and the circlip is safe on the tarp.",
+      "mistake": "Letting the circlip fly. It is small and springy, and it is lost in sand at once.",
+      "explain": {
+        "simpler": [
+          "Prise off the cap in the middle of the hub. Behind it is a spring clip on the end of the shaft: take it off with circlip pliers.",
+          "Cap off. Clip off. Keep it safe."
+        ],
+        "breakdown": [
+          "Put a flat screwdriver under the rim of the centre cap and lever gently.",
+          "Move round and lever again until it pops off.",
+          "Look for red dust round the end of the shaft.",
+          "Find the circlip: a springy ring sitting in a groove at the end of the shaft.",
+          "Fit the tips of the circlip pliers into its two holes and open it.",
+          "Lift it off. Wear eye protection: circlips fly."
+        ],
+        "why": "The circlip stops the drive shaft sliding inwards. Rust-red dust here means that the splines of the shaft and the driving member are fretting against each other, which is one cause of a clunk when taking up drive."
+      },
+      "stuck": {
+        "ifStop": "The vehicle is on a stand with parts removed. It cannot be driven. Refit what you have taken off, or leave it safely on the stand with the wheel pushed under the chassis as a back-up.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No circlip pliers",
+            "for": "circlip-pliers",
+            "needs": [
+              "screwdriver-set"
+            ],
+            "steps": [
+              "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+              "Walk it round and off the shaft with a second screwdriver.",
+              "Hold a rag over it so that it cannot fly."
+            ],
+            "risk": "A bent circlip must not be reused."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The dust cap is rusted on",
+            "steps": [
+              "Tap round its edge with a hammer and a flat punch to break the rust.",
+              "Lever at several points. If it distorts badly it will not seal again, and you do not carry a spare cap.",
+              "A damaged cap can be straightened and sealed with gasket maker."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no circlip, or the centre of the hub is one piece with the shaft",
+            "steps": [
+              "Some rear axles have a drive shaft made in one piece with its flange. The five bolts then release the whole shaft, which pulls out of the axle.",
+              "Have a tray ready: some axle oil will follow it.",
+              "Compare with the drawing in the manual before going on."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "There is rust-red dust or paste round the shaft splines",
+            "steps": [
+              "Carry on with this job. Then open Clunk on take-up and look at the driving member cause."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "drive-flange-splines"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "drive-member-off",
+      "title": "Remove the driving member",
+      "do": [
+        "Undo the five bolts round the driving member.",
+        "Pull the driving member off the splines of the drive shaft. Tap it round its edge with the rubber mallet if it sticks.",
+        "Peel off the old joint washer.",
+        "Look at the splines inside the driving member and on the shaft. They should be sharp and square, not worn to points.",
+        "Push the drive shaft gently back in if it came out a little. Do not pull it out."
+      ],
+      "needs": [
+        "socket-set",
+        "rubber-mallet"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The driving member is number 3.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The driving member is off, and you can see the outer hub nut round the drive shaft.",
+      "mistake": "Pulling the drive shaft out with the driving member. Axle oil can follow it, and the shaft has to be fed back through the oil seal without damaging the lip.",
+      "explain": {
+        "simpler": [
+          "Undo the five bolts in the round plate at the centre of the hub and pull the plate off. The shaft stays where it is.",
+          "Five bolts out. Pull the centre plate off. Leave the shaft in."
+        ],
+        "breakdown": [
+          "Undo the five bolts in a star pattern and keep them together.",
+          "Grip the driving member and pull it straight off.",
+          "If it is stuck on its joint washer, tap round the edge with the rubber mallet.",
+          "Hold the shaft in with a thumb as the driving member comes off.",
+          "Scrape the old joint washer off both faces.",
+          "Look at the teeth inside the plate and on the shaft."
+        ],
+        "why": "The driving member is what joins the turning drive shaft to the hub. It has to come off to reach the hub nuts behind it. All the drive to that wheel passes through its splines, which is why they wear."
+      },
+      "stuck": {
+        "ifStop": "The vehicle is on a stand with parts removed. It cannot be driven. Refit what you have taken off, or leave it safely on the stand with the wheel pushed under the chassis as a back-up.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A driving member bolt will not move",
+            "needs": [
+              "breaker-bar"
+            ],
+            "steps": [
+              "Clean the head, push the socket fully on and use the breaker bar.",
+              "A sharp hammer blow on the bolt head first helps to break thread-locking compound.",
+              "Jam a bar between two wheel studs to stop the hub turning."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Oil runs out when the driving member comes off",
+            "steps": [
+              "Axle oil is reaching the hub.",
+              "Catch it, and note it in the job notes. The manual packs these hub bearings with grease.",
+              "It points to the oil seal in the stub axle, or to a blocked axle breather. Carry on, and look at it in the oil check step."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The splines are worn to points or the driving member rocks on the shaft",
+            "steps": [
+              "Finish this job. A worn driving member is replaced, and a badly worn shaft with it. You do not carry either.",
+              "Open Clunk on take-up for what can be done on the road."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "drive-flange-splines"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hub-nuts-off",
+      "title": "Remove the hub nuts",
+      "do": [
+        "Look at what is fitted. This job is written for two thin nuts with a lock washer between them.",
+        "Bend the tabs of the lock washer flat with a punch or screwdriver and a hammer.",
+        "Undo the outer nut, the locknut, with the hub nut socket.",
+        "Slide off the lock washer.",
+        "Undo the inner nut, the adjusting nut.",
+        "Slide off the spacing washer, noting the key that sits in the groove of the stub axle."
+      ],
+      "checkManual": true,
+      "needs": [
+        "hub-nut-socket",
+        "punch-set",
+        "hammer"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The locknut is number 4, the lock washer 5, the adjusting nut 6 and the spacing washer 7.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "Two nuts, a lock washer and a keyed spacing washer are on the tarp, in the order they came off.",
+      "mistake": "Trying to undo the nuts without flattening the lock tabs first. The tab tears and the nut is damaged.",
+      "explain": {
+        "simpler": [
+          "Flatten the bent-over tabs of the lock washer. Undo the outer big nut, take off the washer, then undo the inner big nut and the washer behind it. Lay them out in order.",
+          "Flatten the tabs. Outer nut off. Washer off. Inner nut off. Last washer off."
+        ],
+        "breakdown": [
+          "Find the lock washer between the two big nuts. One tab is bent out over the outer nut and one in over the inner nut.",
+          "Tap both tabs flat.",
+          "Fit the hub nut socket over the outer nut and undo it anticlockwise.",
+          "Slide the lock washer off.",
+          "Undo the inner nut the same way. It should not be very tight.",
+          "Slide off the last washer. It has a small tongue that fits a slot in the stub axle.",
+          "Lay everything out left to right in the order it came off."
+        ],
+        "why": "The inner nut sets how tightly the bearings are held. The outer nut locks it, and the tab washer stops either from turning. Noting how tight the inner nut was tells you something: a very loose one explains play, and a very tight one explains a hot hub."
+      },
+      "stuck": {
+        "ifStop": "The vehicle is on a stand with parts removed. It cannot be driven. Refit what you have taken off, or leave it safely on the stand with the wheel pushed under the chassis as a back-up.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No hub nut socket",
+            "for": "hub-nut-socket",
+            "needs": [
+              "punch-set",
+              "hammer"
+            ],
+            "steps": [
+              "The nuts can be driven round with a blunt punch against a corner of the nut, tapped with a hammer.",
+              "It works for removal. For refitting, the nut cannot be torqued this way, so the bearing has to be set by feel.",
+              "Replace any nut whose corners you have damaged. You carry spares."
+            ],
+            "risk": "A nut set by feel must be rechecked for play after a short drive."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "There is one nut, staked into a groove, with a spacer tube behind it",
+            "steps": [
+              "This is the later type of hub. It is not adjusted by feel: a spacer sets the bearing fit, and the nut is tightened to a high figure and staked.",
+              "This job does not cover it. Stop and use the workshop manual for that type.",
+              "The lipped nuts and thick key washers on your spares list belong to that later type."
+            ],
+            "unsafe": "Following the two-nut method on a staked-nut hub leaves the bearing wrongly set, and the nut can come loose.",
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The inner nut was loose, or only finger tight",
+            "steps": [
+              "That explains play at the wheel.",
+              "The bearing may only need cleaning, greasing and adjusting. Inspect it carefully in the next steps."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hub-off",
+      "title": "Pull the hub off",
+      "do": [
+        "Hold a thumb over the outer bearing so that it cannot fall out.",
+        "Pull the hub and disc straight off the stub axle, keeping it level.",
+        "Lay it on the tarp, wheel studs down, on blocks or over a gap so that the studs are not bearing the weight on stony ground.",
+        "Lift out the outer bearing."
+      ],
+      "needs": [
+        "gloves-soft",
+        "blue-roll"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The outer bearing is number 8, the hub 9 and the stub axle 12.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The hub is off, and the stub axle is bare, greasy and undamaged.",
+      "mistake": "Letting the hub tilt and drag the inner bearing or seal over the stub axle threads. It scores the seal track and damages the threads.",
+      "explain": {
+        "simpler": [
+          "Pull the whole hub, with the brake disc on it, straight towards you and off. Hold the bearing at the front so that it does not drop in the dirt.",
+          "Thumb on the front bearing. Pull the hub straight off. Lay it down."
+        ],
+        "breakdown": [
+          "Put both hands on the hub, thumbs over the centre.",
+          "Pull straight outwards, taking the weight. It is heavier than it looks.",
+          "Keep it level as it comes over the threads.",
+          "Lay it down with the disc flat and the studs pointing down, on wood.",
+          "Lift the outer bearing out and put it on clean blue roll."
+        ],
+        "why": "The stub axle is the finely ground surface that both bearings and the seal run on. Scoring it means a leaking seal or a loose bearing afterwards, and the stub axle is not a field spare."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The hub will not come off",
+            "steps": [
+              "Check that both nuts and the spacing washer are off.",
+              "Refit the wheel loosely on two nuts and use it as a handle to rock and pull.",
+              "The inner bearing may be stuck on the stub axle. Steady pulls while rocking usually free it."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The inner bearing and seal stayed on the stub axle",
+            "steps": [
+              "Lever the seal off carefully, then work the bearing off by hand, rocking it.",
+              "Do not hammer the bearing cage.",
+              "If the bearing has spun on the stub axle and left it blue or grooved, see \"I found a leak or damage\"."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspect-stub",
+      "title": "Clean and inspect the stub axle",
+      "do": [
+        "Wipe the stub axle clean with blue roll.",
+        "Look at the two bands where the bearings sit: they should be smooth and bright, with no blue heat marks, grooves or pick-up.",
+        "Look at the band nearest the axle casing, where the seal runs: a polished line is normal, and a groove you can catch with a fingernail is not.",
+        "Check the threads and the key slot for damage.",
+        "Look at where the drive shaft comes out of the stub axle for oil."
+      ],
+      "needs": [
+        "blue-roll",
+        "brake-cleaner"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The stub axle is number 12.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "Smooth, bright bearing seats, a clean seal track, good threads and no oil running from inside.",
+      "mistake": "Fitting new bearings onto a worn or blued stub axle. The new bearing will spin on it and fail quickly.",
+      "explain": {
+        "simpler": [
+          "Wipe the fixed shaft that the hub sat on and look it over. It should be smooth and shiny where the bearings sit, with no grooves, no blue burn marks and no damaged threads.",
+          "Wipe the shaft. Smooth and shiny is good. Grooves or blue marks are bad."
+        ],
+        "breakdown": [
+          "Wipe off all the old grease.",
+          "Look at the wide smooth band near the end: the outer bearing sits there.",
+          "Look at the wide smooth band near the back: the inner bearing sits there.",
+          "Run a fingernail across the narrow band at the very back, where the seal lip rubs.",
+          "Look along the threads for flattened or torn sections.",
+          "Look into the end of the tube, round the drive shaft, for wet oil."
+        ],
+        "why": "New bearings can only be as good as the shaft they sit on. This is also the one time the seal track and the threads are visible, so it is the moment to find damage, not after reassembly."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Oil is coming out of the stub axle round the drive shaft",
+            "steps": [
+              "Oil from the axle is getting past into the hub and thinning the grease.",
+              "The manual shows an oil seal in the rear stub axle to stop this. Your parts list notes that this seal is not needed on your axles, so look for it now and record what you find.",
+              "The next step checks the grease and the axle breather."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The stub axle is grooved, blued or has damaged threads",
+            "steps": [
+              "A bearing has spun on it, or run dry.",
+              "The proper repair is a new stub axle. You do not carry a stub axle or its gasket.",
+              "Tap \"Bush fix\" on this job for how to get moving on a worn stub axle, if you have to."
+            ],
+            "unsafe": "A bearing on a badly worn stub axle can fail and let the wheel come off. If the wear is deep, do not drive on it."
+          },
+          {
+            "kind": "bush",
+            "title": "Light wear only: a bearing that slides on too easily",
+            "needs": [
+              "loctite"
+            ],
+            "steps": [
+              "Clean the seat and the inside of the bearing with brake cleaner until dry.",
+              "Apply thread-locking compound thinly to the seat and slide the bearing on. It helps to stop the inner ring creeping.",
+              "Dot-punching the seat in a ring of small dimples is an older trick that raises metal to grip the bearing.",
+              "Adjust the bearing as normal."
+            ],
+            "risk": "This is a stopgap for slight wear only. It does nothing for a grooved or blued stub axle.",
+            "limits": "Check for play every day, and replace the stub axle at the first workshop."
+          }
+        ]
+      }
+    },
+    {
+      "id": "axle-oil-check",
+      "title": "Check for axle oil in the hub, and the axle breather",
+      "do": [
+        "Rub some of the old grease from the hub between finger and thumb. Thick grease is right. Thin, runny grease that smells strongly of gear oil has been thinned by axle oil.",
+        "Look into the end of the stub axle, round the drive shaft, for wet oil.",
+        "Find the axle breather on top of the axle casing, and the pipe that runs up from it if one is fitted. Check that it is connected, not crushed and not blocked with mud.",
+        "Make a note to check the differential oil level when the vehicle is back on level ground.",
+        "Write down what you find. Renewing the oil seal in the stub axle means unbolting the stub axle, and you do not carry that seal or its joint washer."
+      ],
+      "checkManual": true,
+      "needs": [
+        "blue-roll"
+      ],
+      "expect": "Thick grease in the hub, no oil coming from inside the stub axle, and a breather that is clear.",
+      "mistake": "Fitting new bearings and a new hub seal while axle oil is still getting into the hub. The oil washes out the new grease and comes through the new seal onto the brake.",
+      "explain": {
+        "simpler": [
+          "Check whether oil from the axle has been getting into the hub. Feel the old grease: it should be thick, not runny. Then find the small breather on top of the axle and make sure it is not blocked.",
+          "Grease thick, not runny. No oil coming out of the tube. Breather on top of the axle clear."
+        ],
+        "breakdown": [
+          "Take a little old grease from inside the hub on a finger.",
+          "Rub it. Thick and sticky is good. Thin and runny is oil.",
+          "Smell it. Axle oil has a strong, sharp smell.",
+          "Look into the open end of the tube the hub sat on.",
+          "Follow the top of the axle towards the middle and find the breather.",
+          "Wipe the mud off it. If it has a pipe, blow down the pipe to check that it is clear.",
+          "Write down what you saw."
+        ],
+        "why": "The workshop manual warns that an oil leak at a hub seal may be caused by an internal seal fault and not by the hub seal itself, and says to check that the axle breather is clear. A warm axle with a blocked breather builds pressure, which pushes oil past the stub axle seal into the hub. The manual also says to check the differential level, since a hub full of oil can mean a differential short of it."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "unexpected": [
+          {
+            "kind": "bush",
+            "title": "Axle oil is getting into the hub and I have no stub axle oil seal",
+            "steps": [
+              "Clear the breather. That alone often stops it.",
+              "Carry on with the job: clean out all the thinned grease, and fit the new hub seal with fresh grease.",
+              "Check the differential oil level and top it up."
+            ],
+            "limits": "Look at the inside of that wheel at every fuel stop and check the differential level daily until the stub axle seal is renewed. Oil on the disc means a weak brake on that wheel."
+          },
+          {
+            "kind": "method",
+            "title": "I have a stub axle oil seal and joint washer and want to fit them",
+            "steps": [
+              "The manual removes the six bolts that hold the stub axle to the axle casing and takes the stub axle off with its joint washer.",
+              "The old seal is driven out and a new one fitted with a special tool, lip side trailing, flush with the rear face of the stub axle.",
+              "The stub axle goes back with a new joint washer: [[rear-stub-axle-bolt-torque]].",
+              "Read the manual page before starting: Rear axle and final drive, stub axle."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The differential oil level turns out to be low, or above the filler hole",
+            "steps": [
+              "Open Gearbox, transfer box and axle oil changes.",
+              "The manual warns that a high level may be water that has got in. Milky or grey oil must be changed."
+            ],
+            "see": {
+              "job": "driveline-oils"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bearings-out",
+      "title": "Remove the old bearings, seal and races",
+      "do": [
+        "Lay the hub with the inner side up. Lever out the grease seal and discard it.",
+        "Lift out the inner bearing.",
+        "If the bearings are being replaced, the outer rings (races) pressed into the hub must come out too. Reach through the hub with a punch, find the back edge of the far race, and tap it out a little at a time, moving round the edge.",
+        "Turn the hub over and drive out the other race the same way.",
+        "Keep each old race: it makes a good driver for fitting the new one."
+      ],
+      "warning": "Wear eye protection. Punches and bearing races are hard steel, and chips fly.",
+      "needs": [
+        "punch-set",
+        "hammer",
+        "screwdriver-set",
+        "safety-glasses"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The inner bearing is number 10 and the grease seal 11. The races sit inside the hub, number 9.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "An empty hub, with both races out and no gouges in the bores they sat in.",
+      "mistake": "Hitting one spot only. The race tilts and jams, and the bore is scored. Move the punch round after every blow.",
+      "bushNote": "Bush mode: if the old bearings pass inspection, leave the races in the hub and reuse the bearings with fresh grease and a new seal.",
+      "explain": {
+        "simpler": [
+          "Prise out the rubber seal at the back of the hub and lift out the bearing behind it. If you are fitting new bearings, knock out the two steel rings left in the hub with a punch from the other side, a little at a time, all the way round.",
+          "Seal out. Bearing out. Knock the two steel rings out with a punch."
+        ],
+        "breakdown": [
+          "Put the hub on wood, inner side up.",
+          "Hook a screwdriver or pry bar under the seal and lever it out.",
+          "Lift the inner bearing out.",
+          "Look down through the hub: you can see the back edge of the opposite race.",
+          "Rest the punch on that edge and give it a firm tap.",
+          "Move the punch to the opposite side and tap again. Carry on round until the race drops out.",
+          "Turn the hub over and repeat for the other race."
+        ],
+        "why": "A taper bearing is a matched pair: the cone with its rollers, and the race it runs in. A new cone in an old, worn race wears out quickly, so both are changed together. The seal is always replaced because removing it destroys it."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A race will not move",
+            "steps": [
+              "Support the hub close to the race, on wood, so that the blows are not wasted.",
+              "Use a heavier hammer with firm, square blows, still working round.",
+              "A little heat on the outside of the hub, round the race, helps: warm it evenly with the blow torch until it is too hot to touch. Clean all the grease out first."
+            ],
+            "risk": "Grease catches fire. Wipe the hub clean before heating, and keep the torch off the wheel studs and the disc face."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot get the punch onto the edge of the race",
+            "steps": [
+              "Some hubs have two small notches inside for the punch. Clean out the old grease and look for them.",
+              "Use the thinnest long punch you have, at an angle.",
+              "A flat-ended punch grips the edge better than a pointed one."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The bearings look good and I only want to re-grease them",
+            "steps": [
+              "Leave the races in the hub.",
+              "Wash both bearings and the inside of the hub, inspect them in the next step, and fit a new seal."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-inspect",
+      "title": "Clean and inspect the hub and bearings",
+      "do": [
+        "Wipe all the old grease out of the hub. Look in it for metal flakes, water or rust.",
+        "If the old bearings might be reused, wash them in brake cleaner or clean diesel and let them dry. Do not spin them dry.",
+        "Look at every roller and at both races: they should be evenly bright and smooth. Pits, flaking, blue or brown heat marks, or dents mean replace.",
+        "Check the bores in the hub where the races sit for scoring, and check that a race has not been spinning in the hub.",
+        "Wipe brake dust and grease off the disc faces with brake cleaner."
+      ],
+      "needs": [
+        "brake-cleaner",
+        "blue-roll",
+        "gloves-soft",
+        "face-mask"
+      ],
+      "expect": "A clean, dry hub with undamaged bores, and bearings that are either clearly good or clearly scrap.",
+      "mistake": "Reusing a bearing with even one pitted roller. It will be noisy within days and can collapse.",
+      "explain": {
+        "simpler": [
+          "Clean out all the old grease and look closely at the bearings and the steel rings. They must be smooth and shiny all over. Any pits, flakes or burn colours mean that the bearing is finished.",
+          "Clean everything. Shiny and smooth: good. Pitted or blue: fit new."
+        ],
+        "breakdown": [
+          "Scoop the old grease out with blue roll.",
+          "Rub some between your fingers. Grit or glitter means wear. A milky look means water got in.",
+          "Wash the bearings and hold each to the light.",
+          "Turn the rollers one by one with a fingertip and look at each.",
+          "Look at the races in the hub in the same way.",
+          "Feel the bores with a fingertip for ridges.",
+          "Finish by wiping the disc with brake cleaner."
+        ],
+        "why": "Bearing steel is very hard but thin-skinned. Once the surface starts to pit, each roller hammers the pit bigger. Water in the grease is the usual start, which is why the seal and the grease matter as much as the bearing."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner: wash in clean diesel",
+            "for": "brake-cleaner",
+            "steps": [
+              "Swill the bearings in a little clean diesel and wipe dry with blue roll.",
+              "Keep diesel off the brake disc and pads. Clean the disc with soapy water instead, and dry it."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The grease was milky or rusty",
+            "steps": [
+              "Water has been getting in, most often from wading with hot hubs.",
+              "Fit new bearings and a new seal, and check the seal track on the stub axle again.",
+              "After deep wading in future, check the hubs sooner."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A race has been spinning in the hub, and the bore is worn",
+            "steps": [
+              "The new race will be loose in the hub.",
+              "The proper repair is a new hub.",
+              "As a stopgap for slight looseness only, fit the race with thread-locking compound on a perfectly clean bore, and let it cure before use."
+            ],
+            "unsafe": "A race that is clearly loose in the hub cannot hold the wheel true. Do not drive on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "races-in",
+      "title": "Fit the new races",
+      "do": [
+        "Wipe the bores in the hub clean and dry.",
+        "Start a new race squarely in its bore, with its wide opening facing outwards, away from the middle of the hub.",
+        "Lay the old race on top of it as a driver and tap round it until the new race is fully home.",
+        "The sound changes from a ring to a solid thud when it seats. Check with a punch that there is no gap behind it anywhere.",
+        "Turn the hub over and fit the other race the same way."
+      ],
+      "needs": [
+        "wheel-bearing",
+        "hammer",
+        "punch-set",
+        "safety-glasses"
+      ],
+      "expect": "Both races sit fully against their shoulders, with no gap behind them at any point.",
+      "mistake": "Leaving a race not quite home. It settles later, and the bearing adjustment goes slack within a short distance.",
+      "skipIf": "you are reusing the old bearings and left the races in the hub.",
+      "explain": {
+        "simpler": [
+          "Tap each new steel ring into the hub, using the old ring on top to hit against. Go round and round until it stops moving and the sound goes dull.",
+          "Tap the new rings in using the old ones as a pad. All the way home."
+        ],
+        "breakdown": [
+          "Wipe the bore.",
+          "Hold the new race over it, thick edge going in first.",
+          "Tap it lightly at four points to start it level.",
+          "Lay the old race on top, the same way up.",
+          "Tap round the old race with the hammer, moving after each blow.",
+          "When the sound changes, look and feel behind the race for a gap.",
+          "Lift the old race out. If it has gone in too, tap it out from behind."
+        ],
+        "why": "The race has to sit hard against the shoulder in the hub, because the bearing adjustment is measured from there. Using the old race spreads the blows evenly round the edge and keeps the hammer off the new running surface."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No old race to use as a driver",
+            "steps": [
+              "Use a flat-ended punch on the outer edge of the race only, never on the tapered running surface.",
+              "Work round in small steps.",
+              "A large socket that matches the outer edge of the race also works."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The old race has jammed in the bore on top of the new one",
+            "steps": [
+              "Tap it out from behind, through the hub, as you did before.",
+              "To avoid this next time, grind or file a little off the outside of the old race, or cut a slot through it, before using it as a driver."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The race went in crooked",
+            "steps": [
+              "Stop driving it. Tap it back out from behind and start again.",
+              "Do not try to straighten it by hitting the high side hard."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pack-bearings",
+      "title": "Pack the bearings with grease",
+      "do": [
+        "Work grease into each bearing from its wide end until it comes out between the rollers at the narrow end, all the way round.",
+        "Smear grease on both races in the hub.",
+        "Put a moderate layer of grease round the inside of the hub between the races. Do not fill the space solid.",
+        "Your spare bearings are already greased. Check that the grease is right through them and still clean."
+      ],
+      "needs": [
+        "multipurpose-grease",
+        "wheel-bearing",
+        "gloves-soft"
+      ],
+      "expect": "Every gap between the rollers shows grease, on both bearings.",
+      "mistake": "Only wiping grease on the outside of the bearing. The rollers then run dry at first and overheat.",
+      "explain": {
+        "simpler": [
+          "Push grease right through each bearing, so that it comes out the other side between the rollers. A wipe on the outside is not enough.",
+          "Push grease into the bearing until it comes out the other side."
+        ],
+        "breakdown": [
+          "Put a lump of grease in the palm of one hand.",
+          "Hold the bearing in the other hand, wide end down.",
+          "Press the edge of the bearing down into the grease, scraping it in.",
+          "Watch for grease to appear at the top between the rollers.",
+          "Turn the bearing a little and repeat, all the way round.",
+          "Smear the races in the hub.",
+          "Put a finger-thick ring of grease inside the hub."
+        ],
+        "why": "The grease has to be inside, between the rollers and the cage, where it does the work. A hub packed completely solid runs hotter, because the grease has nowhere to go as it warms."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No wheel bearing grease: use the multipurpose grease",
+            "for": "multipurpose-grease",
+            "steps": [
+              "You have confirmed that you carry multipurpose grease and use it for wheel bearings.",
+              "If there is truly none, the old grease that is clean can be reused from the hub. Do not use copper grease.",
+              "Re-grease properly at the first chance."
+            ],
+            "risk": "Copper grease is not a bearing lubricant. It does not protect rolling bearings."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Grit has got into the grease or onto a bearing",
+            "steps": [
+              "Wash the bearing out fully and start again with clean grease.",
+              "Sand in a bearing grinds it away in a short distance."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "seal-in",
+      "title": "Fit the inner bearing and the new seal",
+      "do": [
+        "Lay the hub inner side up and drop the greased inner bearing into its race.",
+        "Smear the lips of the new seal with grease.",
+        "Place the seal squarely on the hub with its lip side leading, towards the bearing.",
+        "Tap it in evenly, with a flat block of wood laid across it, until it is flush with the rear face of the hub.",
+        "Put a little grease between the seal lips."
+      ],
+      "checkManual": true,
+      "needs": [
+        "hub-seal",
+        "multipurpose-grease",
+        "hammer"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The inner bearing is number 10 and the grease seal 11.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The seal is flush with the hub face all the way round, with its lip undamaged.",
+      "mistake": "Driving the seal in crooked or too deep, or cutting the lip. It then leaks grease onto the brake disc.",
+      "explain": {
+        "simpler": [
+          "Drop the greased bearing into the back of the hub. Put the new rubber seal on top, open side facing the bearing, and tap it in flat with a block of wood until it is level with the hub.",
+          "Bearing in. Seal on top. Tap it in level with a block of wood."
+        ],
+        "breakdown": [
+          "Turn the hub so that the disc side faces up.",
+          "Lower the inner bearing in, narrow end first.",
+          "Wipe a little grease round the rubber lips of the seal.",
+          "Sit the seal on the hub with the side that shows the spring and lip facing down, into the hub.",
+          "Lay a flat piece of wood across the seal.",
+          "Tap the wood in the middle, check the seal is going in level, and tap again.",
+          "Stop when the seal is level with the hub face."
+        ],
+        "why": "The seal keeps grease in and water and dust out, and it also traps the inner bearing in the hub while you lift it. A block of wood spreads the blow so that the thin metal shell of the seal does not buckle."
+      },
+      "stuck": {
+        "ifStop": "The hub is apart and the vehicle cannot be moved. Cover the stub axle and the open hub with a clean bag to keep dust out, and leave the vehicle on the stand with the wheel pushed under the chassis as a back-up.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new seal: reuse the old one only if it came out undamaged",
+            "for": "hub-seal",
+            "steps": [
+              "This is rarely possible, because levering usually bends it.",
+              "If the old seal is still round, with a soft unbroken lip, clean it, grease it and refit it.",
+              "Check the back of the wheel for grease after the first drive, and often after that."
+            ],
+            "risk": "A leaking seal puts grease on the brake disc, which weakens that brake and makes the vehicle pull to one side.",
+            "limits": "Replace the seal at the first chance."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure which way round the seal goes",
+            "steps": [
+              "The manual says lip side leading. Look at the old seal, and at the wear line it left on the stub axle.",
+              "If the old seal was fitted the other way round and leaked, that may be why."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The seal has gone in crooked or been damaged",
+            "steps": [
+              "Lever it out and fit another. You carry spares.",
+              "Do not reuse a seal that has been bent."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hub-on",
+      "title": "Refit the hub",
+      "do": [
+        "Wipe the stub axle and smear it lightly with grease, including the seal track.",
+        "Lift the hub on, keeping it level, so that the seal passes over the threads without catching.",
+        "Push it fully home and hold it there.",
+        "Slide the greased outer bearing into place, narrow end first.",
+        "Fit the spacing washer with its key in the slot of the stub axle.",
+        "Screw the adjusting nut on by hand."
+      ],
+      "needs": [
+        "multipurpose-grease"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "Refit in the reverse order: outer bearing 8, spacing washer 7, adjusting nut 6.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The hub is on and turns, held by the adjusting nut screwed on finger tight.",
+      "mistake": "Letting the hub drop as it goes on. The seal lip folds over or tears on the threads.",
+      "explain": {
+        "simpler": [
+          "Lift the hub back onto the shaft, straight and level, so that the new seal is not damaged. Push in the outer bearing, then the washer with the little tongue, then screw the first big nut on by hand.",
+          "Hub on, straight. Bearing in. Tongue washer on. First nut on by hand."
+        ],
+        "breakdown": [
+          "Wipe a thin film of grease along the stub axle.",
+          "Pick the hub up with both hands and line it up.",
+          "Slide it on in one level movement.",
+          "Hold it in with one hand and push the outer bearing in with the other.",
+          "Slide the spacing washer on, turning it until its tongue drops into the slot.",
+          "Spin the adjusting nut on with your fingers."
+        ],
+        "why": "The seal lip is soft rubber and the threads are sharp, so the hub has to pass over them cleanly. The tongue on the washer stops the turning bearing from dragging the adjusting nut round with it."
+      },
+      "stuck": {
+        "ifStop": "The hub is on but not adjusted or locked. The vehicle must not be driven. Leave it on the stand.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The hub will not go fully on",
+            "steps": [
+              "Take it off and check that both races are fully home in the hub, and that the inner bearing is sitting in its race.",
+              "Check the stub axle for a burr.",
+              "Never draw the hub on with the nut."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "adjust",
+      "title": "Adjust the bearing",
+      "do": [
+        "Spin the hub by hand while you tighten the adjusting nut to seat the bearings: [[hub-nut-seating-torque]].",
+        "Check that the hub still turns freely, with no play.",
+        "Back the nut off by the amount the manual states: [[hub-nut-back-off]].",
+        "Tighten it again to the final, much lower setting: [[hub-nut-final-torque]].",
+        "Rock the hub. The aim is a hub that turns freely with next to no play: [[hub-end-float]]."
+      ],
+      "checkManual": true,
+      "needs": [
+        "hub-nut-socket",
+        "torque-wrench"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The adjusting nut is number 6.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The hub spins smoothly by hand, and when rocked there is at most the faintest trace of movement.",
+      "mistake": "Leaving the nut at the first, tight setting. The bearing runs hot and fails. The first tightening is only to seat the parts.",
+      "explain": {
+        "simpler": [
+          "Tighten the big nut firmly while spinning the hub, to bed everything in. Then slacken it and tighten it again only lightly, to the manual figures. The hub should spin freely with almost no wobble.",
+          "Tighten while spinning. Slacken. Tighten lightly. Free spin, no wobble."
+        ],
+        "breakdown": [
+          "Fit the hub nut socket and the torque wrench.",
+          "Turn the hub with one hand while tightening the nut to the seating figure.",
+          "Turn the hub a few times each way.",
+          "Slacken the nut by the stated amount.",
+          "Set the torque wrench to the final figure and tighten to that.",
+          "Take hold of the hub at top and bottom and rock it.",
+          "Spin it. It should turn easily and stop gently, not at once."
+        ],
+        "why": "Taper bearings need a very small running clearance. Too tight and they overheat. Too loose and the wheel wobbles and the rollers hammer the races. Seating first makes sure the setting is taken with everything fully home, not on a film of grease."
+      },
+      "stuck": {
+        "ifStop": "The hub is on but not locked. The vehicle must not be driven. Leave it on the stand.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench, or it does not fit: adjust by feel",
+            "for": "torque-wrench",
+            "steps": [
+              "Spin the hub and tighten the nut until the hub clearly starts to drag. That seats the bearings.",
+              "Slacken the nut until it is loose.",
+              "Tighten it gently, by hand on the socket only, until the play just disappears and the hub still spins freely.",
+              "If in doubt, the faintest trace of play is safer than none at all.",
+              "Recheck after the locknut is tight, because locking it changes the setting."
+            ],
+            "risk": "Setting by feel is less exact. Check the hub for heat and for play after the first short drive."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The hub feels tight or notchy after adjusting",
+            "steps": [
+              "Slacken the nut and spin the hub.",
+              "If it is still notchy with the nut loose, take it apart again: a race is not home, or there is dirt in a bearing.",
+              "If it frees up, adjust again and aim for the looser end."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "There is still clear play after adjusting",
+            "steps": [
+              "Check that the spacing washer is seated and its key is in the slot.",
+              "Seat the bearings again, turning the hub, and repeat the adjustment.",
+              "If the play stays, the bearings or the stub axle are worn."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lock",
+      "title": "Fit the lock washer and locknut",
+      "do": [
+        "Fit a new lock washer against the adjusting nut.",
+        "Screw on the locknut and tighten it, without letting the adjusting nut turn: [[hub-locknut-torque]].",
+        "Spin and rock the hub again. Tightening the locknut can change the setting. If it has changed, slacken off and adjust again.",
+        "Bend one tab of the lock washer inwards over a flat of the adjusting nut, and another outwards over a flat of the locknut."
+      ],
+      "warning": "The wheel is held on by these two nuts. Do not leave this step half done.",
+      "checkManual": true,
+      "needs": [
+        "lock-tab-washer",
+        "hub-nut-socket",
+        "torque-wrench",
+        "punch-set",
+        "hammer",
+        "screwdriver-set"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The locknut is number 4 and the lock washer 5. One tab is bent over each nut.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The hub still spins freely with next to no play, and one tab is bent hard against a flat of each nut.",
+      "mistake": "Forgetting to bend the tabs, or bending them onto a corner and not a flat. The nuts can then work loose, and the wheel with them.",
+      "explain": {
+        "simpler": [
+          "Put on the new tab washer, then the second big nut, and tighten it. Check the hub still spins freely. Then bend one tab of the washer over each nut so that neither can turn.",
+          "New tab washer. Second nut on, tight. Check it spins. Bend a tab over each nut."
+        ],
+        "breakdown": [
+          "Slide the new lock washer on, with its key in the slot.",
+          "Spin the locknut on by hand.",
+          "Tighten it to the manual figure.",
+          "Spin the hub and rock it, as before.",
+          "Pick the tab that lines up best with a flat of the inner nut and tap it over towards the vehicle.",
+          "Pick another that lines up with a flat of the outer nut and lever it out towards you.",
+          "Check that both tabs lie flat against the nuts."
+        ],
+        "why": "The locknut jams the adjusting nut so that it cannot move, and the bent tabs are the back-up. Together they are all that stops the hub working its way off the stub axle, so this is the one step in the job that must not be skipped or rushed."
+      },
+      "stuck": {
+        "ifStop": "The hub is adjusted, but the vehicle must not be driven until the nuts are locked and the driving member and brake are back on.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new lock washer: reuse the old one on unused tabs",
+            "for": "lock-tab-washer",
+            "steps": [
+              "Flatten the old washer fully.",
+              "Bend over tabs that have not been bent before. A tab that has been bent twice is weak and can snap off.",
+              "If every tab has been used, the washer is finished."
+            ],
+            "risk": "A cracked tab does not lock the nut. Look closely at the bend line.",
+            "limits": "Fit a new washer the next time the hub is apart. Your list shows spare lock washers of a reusable type."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The setting changes every time the locknut is tightened",
+            "steps": [
+              "That is normal: the locknut takes up the slack in the threads.",
+              "Set the adjusting nut a touch looser to allow for it, and try again.",
+              "Judge the result with the locknut tight, not before."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "drive-member-on",
+      "title": "Refit the driving member, circlip and dust cap",
+      "do": [
+        "Clean both joint faces. Fit a new joint washer, or a thin, even smear of gasket maker.",
+        "Slide the driving member onto the drive shaft splines and line up the bolt holes.",
+        "Fit the five bolts and tighten them evenly in a star pattern: [[drive-member-bolt-torque]].",
+        "Refit the circlip. If the shaft has slid in, pull it outwards to expose the groove.",
+        "Check that the circlip is fully in its groove all the way round.",
+        "Tap the dust cap back on."
+      ],
+      "checkManual": true,
+      "needs": [
+        "drive-flange-gasket",
+        "gasket-maker",
+        "socket-set",
+        "torque-wrench",
+        "circlip-pliers"
+      ],
+      "diagram": {
+        "id": "rear-hub",
+        "caption": "The driving member is number 3, the circlip 2 and the dust cap 1.",
+        "labels": [
+          "Dust cap",
+          "Circlip on the end of the drive shaft (half shaft)",
+          "Driving member (drive flange), held by five bolts, with a joint washer behind it",
+          "Locknut (outer nut)",
+          "Lock washer, with tabs that bend over the nuts",
+          "Adjusting nut (inner nut)",
+          "Spacing washer, keyed to the stub axle",
+          "Outer bearing",
+          "Hub, with the brake disc bolted to it",
+          "Inner bearing",
+          "Grease seal",
+          "Stub axle: the fixed tube the hub turns on, bolted to the end of the axle casing"
+        ]
+      },
+      "expect": "The driving member is tight, the circlip is seated in its groove, and the cap is on.",
+      "mistake": "Leaving the circlip only half in its groove. It comes off, and the drive shaft is then free to slide inwards.",
+      "explain": {
+        "simpler": [
+          "Put the centre plate back with a new joint washer or a little sealant, and do up its five bolts. Put the spring clip back on the end of the shaft, then the cap.",
+          "Centre plate on, five bolts tight. Clip back on. Cap on."
+        ],
+        "breakdown": [
+          "Scrape and wipe both faces clean.",
+          "Place the joint washer, or run a thin bead of gasket maker round inside the bolt holes.",
+          "Push the driving member onto the splines, turning it slightly to engage.",
+          "Start all five bolts by hand, then tighten them in a star pattern.",
+          "Open the circlip and seat it in the groove. Turn it with a screwdriver to prove it is in.",
+          "Tap the dust cap on round its edge."
+        ],
+        "why": "The joint washer keeps water out of the hub and grease in. The manual fits a new one every time. The circlip holds the drive shaft in place."
+      },
+      "stuck": {
+        "ifStop": "The hub is locked, but the brake is not back on. The vehicle must not be driven.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench for the five bolts",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten firmly and evenly with a normal ratchet, in a star pattern, in two rounds.",
+              "A drop of thread-locking compound on clean threads is a sensible back-up.",
+              "Check them after the first drive."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No new joint washer: use gasket maker",
+            "for": "drive-flange-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean both faces until they are dry and free of oil.",
+              "Run a thin, even bead round the face, inside the line of the bolt holes.",
+              "Fit and tighten straight away. Let it cure for the time on the tube before wading."
+            ],
+            "risk": "Too much sealant squeezes into the hub. A thin bead is enough."
+          },
+          {
+            "kind": "substitute",
+            "title": "No joint washer and no gasket maker",
+            "for": "gasket-maker",
+            "steps": [
+              "Cut a joint washer from thin card, such as a cereal packet, using the driving member as a pattern.",
+              "Smear it with grease on both sides and fit it.",
+              "Replace it with the proper part when you can."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The circlip groove is hidden inside the driving member",
+            "steps": [
+              "The shaft has slid inwards.",
+              "If the shaft end has a threaded hole, screw a bolt into it and pull the shaft out towards you. Otherwise grip the end with pliers over a rag.",
+              "Fit the circlip while holding it out."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "caliper-on",
+      "title": "Refit the brake caliper and disc shield",
+      "do": [
+        "Check that the disc faces are clean and free of grease. Wipe them with brake cleaner.",
+        "Untie the caliper and ease it back over the disc, without bending the pipe sharply.",
+        "Fit the disc shield and the caliper bolts and tighten them: [[rear-caliper-bolt-torque]].",
+        "Clip the brake pipe back to the axle in every clip you released.",
+        "Press the brake pedal several times until it is firm and high. The first strokes will be long.",
+        "If a pipe union was opened at any point, the brakes must be bled now. Open Brake pads and brake fluid bleed."
+      ],
+      "warning": "Do not drive until the brake pedal is firm.",
+      "checkManual": true,
+      "needs": [
+        "socket-12pt-13",
+        "socket-12pt-14",
+        "socket-set",
+        "torque-wrench",
+        "brake-cleaner",
+        "blue-roll"
+      ],
+      "expect": "The caliper is tight, the pipe is clipped and not kinked, there is no fluid on it, and the pedal is firm.",
+      "mistake": "Driving off without pumping the pedal. The first press goes to the floor because the pads were pushed back.",
+      "explain": {
+        "simpler": [
+          "Slide the caliper back over the disc and do up its bolts tight. Clip the pipe back. Then press the brake pedal several times until it feels hard.",
+          "Caliper on. Bolts tight. Pipe clipped. Pump the brake pedal until it is hard."
+        ],
+        "breakdown": [
+          "Wipe both faces of the disc with brake cleaner on clean blue roll.",
+          "Untie the caliper and lower it over the disc, pads either side.",
+          "Start the bolts by hand.",
+          "Tighten them to the manual figure.",
+          "Push the pipe back into its clips along the axle.",
+          "Sit in the driver's seat and press the pedal slowly, several times.",
+          "Stop when the pedal comes up high and feels solid."
+        ],
+        "why": "Any grease left on the disc gets into the pads and weakens that brake for good. The pads were pushed back to get the caliper off, and pumping the pedal brings them back into contact. The manual lists bleeding the brake system at this point. If no union was opened and the pedal is firm, no air has entered. If in any doubt, bleed."
+      },
+      "stuck": {
+        "ifStop": "The brake is back on. The vehicle must not be driven until the wheel is on and the pedal has been pumped firm.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench for the caliper bolts",
+            "for": "torque-wrench",
+            "needs": [
+              "breaker-bar"
+            ],
+            "steps": [
+              "Tighten firmly with the ratchet, then a further firm pull with the breaker bar held near its middle.",
+              "These bolts are meant to be tight. Do not leave them at ratchet tightness.",
+              "Put a paint mark across each bolt head and the caliper, and check the marks after the first drive and daily for a few days."
+            ],
+            "risk": "Caliper bolts that work loose mean losing that brake. Have them torqued at the first workshop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The pedal stays soft or sinks after pumping",
+            "steps": [
+              "Look for fluid at the caliper and along the pipe.",
+              "Bleed the brakes before driving. Open Brake pads and brake fluid bleed."
+            ],
+            "unsafe": "Do not drive with a soft or sinking brake pedal."
+          },
+          {
+            "kind": "stop",
+            "title": "Grease or oil has got onto the pads",
+            "steps": [
+              "Contaminated pads do not recover. They must be replaced. You carry a used set of rear brake pads: measure them first.",
+              "Clean the disc thoroughly with brake cleaner before fitting them."
+            ],
+            "unsafe": "A greasy brake pulls the vehicle to one side under braking."
+          }
+        ]
+      }
+    },
+    {
+      "id": "wheel-on",
+      "title": "Refit the wheel and lower the vehicle",
+      "do": [
+        "Lift the wheel onto the studs and fit the nuts by hand.",
+        "Nip the nuts up in a star pattern until the wheel is seated.",
+        "Raise the axle on the jack, remove the stand, and lower the vehicle.",
+        "Tighten the wheel nuts fully in a star pattern: [[wheel-nut-torque]].",
+        "Remove the chocks last, and take first gear out only when you are ready to drive."
+      ],
+      "needs": [
+        "socket-set",
+        "torque-wrench",
+        "bottle-jack",
+        "jack-stands"
+      ],
+      "expect": "The wheel is on the ground, the nuts are tight, and nothing is left under the vehicle.",
+      "mistake": "Tightening the nuts in a circle. The wheel can seat crooked and then work loose.",
+      "explain": {
+        "simpler": [
+          "Put the wheel back on, do the nuts up by hand in a criss-cross order, lower the vehicle, then tighten the nuts fully, again in a criss-cross order.",
+          "Wheel on. Nuts hand tight. Lower. Nuts fully tight, criss-cross."
+        ],
+        "breakdown": [
+          "Pull the wheel out from under the chassis and lift it onto the studs.",
+          "Spin all the nuts on by hand.",
+          "Tighten each a little, going across the wheel from one nut to the opposite one.",
+          "Jack the axle up just enough to free the stand, and pull the stand out.",
+          "Lower the jack fully and remove it.",
+          "Tighten the nuts fully, criss-cross, with the torque wrench.",
+          "Collect the tools and the chocks."
+        ],
+        "why": "Final tightening is done with the tyre on the ground because the wheel cannot turn there. The criss-cross order pulls the wheel flat against the hub."
+      },
+      "stuck": {
+        "ifStop": "The job is complete apart from the road test. Check the wheel nuts before driving.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench for the wheel nuts",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten firmly with the wheel brace, criss-cross, with a strong pull of the arms. Do not jump on it.",
+              "Check them again after the first 50 km (30 miles)."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The wheel will not sit flat on the hub",
+            "steps": [
+              "Take it off and clean rust and dirt from the hub face and the back of the wheel.",
+              "Check that nothing is trapped behind it."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "road-test",
+      "title": "Road test and recheck",
+      "do": [
+        "Before moving, press the brake pedal again to check that it is firm.",
+        "Drive slowly for a short distance and brake gently. Listen for noise, and feel whether the vehicle pulls to one side.",
+        "After about 10 km (6 miles), stop and feel the hub with the back of your hand. Compare it with the hub on the other side.",
+        "Look at the inside of the wheel for fresh grease.",
+        "After about 100 km (60 miles), jack the wheel up and rock it again. Re-adjust if play has appeared.",
+        "Check the wheel nuts again, and add the job to the Service log."
+      ],
+      "needs": [
+        "bottle-jack",
+        "jack-stands"
+      ],
+      "expect": "A quiet hub that is warm, not hot, and no warmer than the other side. No grease on the wheel, and no play at the recheck.",
+      "mistake": "Not rechecking. New bearings bed in, and a setting that was right can be slightly loose after the first drive.",
+      "explain": {
+        "simpler": [
+          "Drive a short way, then feel the hub: it should be warm, not too hot to touch, and about the same as the other side. After a longer drive, jack it up and rock the wheel again.",
+          "Short drive. Feel the hub: warm is fine, very hot is not. Rock the wheel again later."
+        ],
+        "breakdown": [
+          "Pump the brake pedal once more before setting off.",
+          "Drive a short distance slowly and try the brakes.",
+          "After about ten minutes of driving, stop without heavy braking.",
+          "Touch the centre of the hub with the back of a hand, briefly.",
+          "Walk round and touch the other rear hub for comparison.",
+          "Look behind the wheel for grease.",
+          "After the next longer drive, jack up and do the rock test again."
+        ],
+        "why": "Heat is the first sign of a bearing set too tight, and it shows within minutes. Play is the sign of one that has bedded in, and it shows later. Comparing with the other side removes the guesswork, because both hubs get the same heat from the brakes."
+      },
+      "stuck": {
+        "ifStop": "The job is finished apart from the checks. Do not skip the hub temperature check on the first drive.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The hub is too hot to keep a hand on, and hotter than the other side",
+            "steps": [
+              "Stop driving and let it cool.",
+              "First check that the brake is not dragging: jack up and spin the wheel.",
+              "If the brake is free, the bearing is too tight. Open it up, check the grease, and adjust again with a little more freedom."
+            ],
+            "unsafe": "A bearing that keeps running hot seizes or breaks up. Do not carry on driving on it."
+          },
+          {
+            "kind": "method",
+            "title": "There is play again at the recheck",
+            "steps": [
+              "Take off the driving member, flatten the tabs and adjust again.",
+              "You can reuse the lock washer on fresh tabs, or fit a new one.",
+              "Play that keeps coming back means a race is loose in the hub, or the stub axle is worn."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "There is still a rumble on the road",
+            "steps": [
+              "Check the other rear hub and both front hubs the same way.",
+              "A rumble can also come from a tyre, a propshaft joint or a differential. Open Diagnose and choose the symptoms that fit."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "The wheel spins freely and quietly by hand, with the faintest trace of play at most.",
+      "Both lock washer tabs are bent over flats of the nuts.",
+      "The brake pedal is firm and high before driving.",
+      "After about 10 km (6 miles) the hub is warm, not hot, and no warmer than the other side.",
+      "No grease on the inside of the wheel or on the disc.",
+      "No play at the recheck after about 100 km (60 miles), and the wheel nuts are still tight."
+    ],
+    "ifNot": "A hot hub means the bearing is too tight or the brake is dragging: stop and find out which. Play that comes back means the adjustment has bedded in, so adjust again. Play that keeps coming back means a loose race or a worn stub axle. Thin oil on the disc means that axle oil is coming through the hub: check the breather and the stub axle seal. Grease or oil on the disc also means that the pads on that axle need replacing."
+  },
+  "bush": {
+    "achieves": "Gets you moving on a noisy or loose bearing when you cannot do the full replacement: the hub is cleaned, re-greased and re-adjusted with the old bearings.",
+    "steps": [
+      "Take the hub apart as in the steps, but leave the races in the hub.",
+      "Wash the old bearings and the hub. Remove every trace of old grease and metal.",
+      "Repack with fresh grease and refit. Fit a new seal if you have one.",
+      "Adjust for free turning with the faintest play. A damaged bearing set tight fails faster.",
+      "Lock the nuts properly with the tab washer. This part is never skipped.",
+      "If the bearing has only come loose and is undamaged, re-adjusting it is a proper repair, not a bush fix."
+    ],
+    "lastsFor": "An undamaged bearing that was only loose: indefinitely. A pitted or noisy bearing: unknown, from days to a few hundred kilometres.",
+    "risks": [
+      "A pitted bearing gets worse quickly, runs hot and can break up.",
+      "If a bearing collapses, the wheel tilts, the brake disc is forced against the caliper, and in the worst case the wheel comes off.",
+      "Heat from a failing bearing can damage the seal and put grease on the brake."
+    ],
+    "maxSpeed": "About 60 km/h (40 mph) on a bearing known to be damaged. Guidance only.",
+    "maxDistance": "To the nearest place where you can do the full job. Stop and feel the hub after 10 km (6 miles), then every 50 km (30 miles). Stop for good if it gets too hot to touch or the play grows. This is a cautious checking interval, not a guaranteed safe distance."
+  },
+  "garage": "Please replace the rear wheel bearings and hub seal on this side, check the stub axle and its oil seal, clear the axle breather and adjust the hub. I have the bearings, hub seals, lock washers and locknuts with me. Please check the differential oil level afterwards.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "stop",
+        "title": "No jack",
+        "for": "bottle-jack",
+        "steps": [
+          "Without a jack this job cannot be started safely.",
+          "Borrow one, or drive the wheel up onto a ramp of logs or rocks and then block the axle. That is slow, and needs great care."
+        ],
+        "unsafe": "Never dig under a wheel to free it and then work beside the unsupported vehicle."
+      },
+      {
+        "kind": "substitute",
+        "title": "No axle stand: build a solid support",
+        "for": "jack-stands",
+        "steps": [
+          "Stack flat timber blocks in a criss-cross pile under the axle, or use the spare wheel laid flat with timber on top.",
+          "Never use bricks, concrete blocks or loose stones alone.",
+          "Do the push test before working, and slide the removed wheel under the chassis as a back-up."
+        ],
+        "risk": "An improvised support is only as good as the ground under it."
+      },
+      {
+        "kind": "substitute",
+        "title": "No ordinary socket that fits",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "A ring spanner that fits exactly will do for the driving member bolts and the wheel nuts.",
+          "Do not use an open-ended spanner on tight bolts."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "The 13 mm 12-point socket is missing",
+        "for": "socket-12pt-13",
+        "steps": [
+          "Try the other 12-point socket you carry.",
+          "If neither fits, do not attempt the caliper bolts with a six-point socket."
+        ],
+        "unsafe": "A rounded caliper bolt cannot be tightened properly again."
+      },
+      {
+        "kind": "stop",
+        "title": "The 14 mm 12-point socket is missing",
+        "for": "socket-12pt-14",
+        "steps": [
+          "Try the other 12-point socket you carry.",
+          "If neither fits, do not attempt the caliper bolts with a six-point socket."
+        ],
+        "unsafe": "A rounded caliper bolt cannot be tightened properly again."
+      },
+      {
+        "kind": "substitute",
+        "title": "No hub nut socket: drive the nuts round with a punch",
+        "for": "hub-nut-socket",
+        "needs": [
+          "punch-set",
+          "hammer"
+        ],
+        "steps": [
+          "Set a blunt punch against a corner of the nut and tap it round with a hammer.",
+          "Set the bearing by feel, since the nut cannot be torqued this way.",
+          "Replace nuts with damaged corners. You carry spares."
+        ],
+        "risk": "Recheck for play and heat after a short drive."
+      },
+      {
+        "kind": "substitute",
+        "title": "No torque wrench: tighten by feel and recheck",
+        "for": "torque-wrench",
+        "steps": [
+          "Each step that uses the torque wrench has its own way of managing without it, under \"I don't have the tool\".",
+          "Mark the caliper bolts and wheel nuts with paint, and check them after the first drive."
+        ],
+        "risk": "Have the caliper bolts and wheel nuts torqued at the first workshop."
+      },
+      {
+        "kind": "substitute",
+        "title": "No breaker bar",
+        "for": "breaker-bar",
+        "steps": [
+          "Slide a length of steel tube over the ratchet handle for more leverage.",
+          "Pull steadily. A ratchet can break if it is jerked."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No circlip pliers: use two small screwdrivers",
+        "for": "circlip-pliers",
+        "needs": [
+          "screwdriver-set"
+        ],
+        "steps": [
+          "Lever one end of the circlip out of its groove and walk it off.",
+          "Cover it with a rag so that it cannot fly.",
+          "Fit a new circlip if the old one is bent."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No punch",
+        "for": "punch-set",
+        "needs": [
+          "screwdriver-set"
+        ],
+        "steps": [
+          "An old flat screwdriver will bend the lock tabs.",
+          "For driving out the races, use a long bolt or a piece of steel bar with a flat end. A screwdriver tip is too brittle and can shatter."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No hammer",
+        "for": "hammer",
+        "steps": [
+          "A heavy spanner, the wheel brace or a smooth rock will do for bending tabs and tapping seals.",
+          "For driving races in and out a real hammer is needed. Borrow one."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No screwdriver",
+        "for": "screwdriver-set",
+        "steps": [
+          "Use the pry bar or a tyre lever for the dust cap and the seal."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses are better than nothing when driving races and removing circlips.",
+          "Turn your face away as you strike."
+        ],
+        "risk": "Hard steel chips travel fast. This is the step where eye injuries happen."
+      },
+      {
+        "kind": "substitute",
+        "title": "No dust mask",
+        "for": "face-mask",
+        "steps": [
+          "Tie a damp cloth over your nose and mouth.",
+          "Wet the brake dust with water or brake cleaner before wiping it. Never blow it."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No rubber mallet",
+        "for": "rubber-mallet",
+        "needs": [
+          "hammer"
+        ],
+        "steps": [
+          "Use the hammer with a block of wood held between it and the part."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "stop",
+        "title": "No heat near the brake pipe, caliper or seals",
+        "steps": [
+          "Heat may only be used on the bare hub, off the vehicle, with the grease wiped out.",
+          "Do not heat caliper bolts or anything near the brake pipe or the hub seal."
+        ],
+        "unsafe": "Heat damages brake seals and pipes, and boils brake fluid. Grease catches fire."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No new bearings: reuse the old ones if they pass inspection",
+        "for": "wheel-bearing",
+        "steps": [
+          "Wash and inspect the old bearings carefully.",
+          "If the rollers and races are smooth, repack them with grease and refit them with a new seal.",
+          "If they are pitted, they will get you only a short distance. See the Bush fix for this job."
+        ],
+        "limits": "Recheck for heat and play daily."
+      },
+      {
+        "kind": "bush",
+        "title": "No new seal",
+        "for": "hub-seal",
+        "steps": [
+          "Reuse the old one only if it came out undamaged.",
+          "Check the wheel for grease often."
+        ],
+        "risk": "Grease on the brake disc weakens that brake.",
+        "limits": "Replace the seal at the first chance. Look behind the wheel at every fuel stop until then."
+      },
+      {
+        "kind": "bush",
+        "title": "No new lock washer",
+        "for": "lock-tab-washer",
+        "steps": [
+          "Reuse the old washer on tabs that have not been bent before."
+        ],
+        "risk": "A tab bent twice can snap.",
+        "limits": "Fit a new washer the next time the hub is apart."
+      },
+      {
+        "kind": "substitute",
+        "title": "No driving member gasket: use gasket maker",
+        "for": "drive-flange-gasket",
+        "needs": [
+          "gasket-maker"
+        ],
+        "steps": [
+          "A thin bead on clean, dry faces, inside the line of the bolt holes."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No gasket maker: cut a card gasket",
+        "for": "gasket-maker",
+        "steps": [
+          "Cut it from thin card using the driving member as a pattern, and grease both sides."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No grease",
+        "for": "multipurpose-grease",
+        "steps": [
+          "Reuse the cleanest of the old grease from inside the hub.",
+          "Do not use copper grease or engine oil in the bearings.",
+          "Re-grease properly at the first chance."
+        ],
+        "risk": "Too little or the wrong grease shortens the life of the bearing."
+      },
+      {
+        "kind": "substitute",
+        "title": "No brake cleaner",
+        "for": "brake-cleaner",
+        "steps": [
+          "Wash bearings in a little clean diesel and dry them.",
+          "Clean the brake disc with soapy water, rinse and dry. Never use diesel on the disc."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No blue roll",
+        "for": "blue-roll",
+        "steps": [
+          "Use clean cotton cloth that does not shed threads."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Work bare-handed and wash well afterwards. Keep brake dust and old grease out of cuts."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No wire to hang the caliper",
+        "for": "wire-thin",
+        "steps": [
+          "Use a zip tie, cord or a bungee.",
+          "Or rest the caliper on a block or on the axle so that the pipe carries no weight."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was assembled from a kit and may have parts from different years.",
+          "Stop, clean the parts and compare them with the drawings in the workshop manual before going further."
+        ],
+        "checkManual": true
+      }
+    ],
+    "damage": [
+      {
+        "kind": "stop",
+        "title": "A brake pipe is kinked, cracked or leaking",
+        "steps": [
+          "Do not drive.",
+          "The pipe must be replaced and the brakes bled."
+        ],
+        "unsafe": "A leaking brake pipe means losing part of the braking, and it can fail completely under a hard stop."
+      }
+    ]
+  }
+}

@@ -946,9 +946,10 @@
     {
       "id": "breather",
       "term": "Breather",
-      "means": "A hose from the rocker cover that lets fumes out of the inside of the engine. A little fume is normal. Strong pulses or heavy fumes are not.",
+      "means": "A vent that lets air or fumes in and out of a casing. On the engine it is a hose from the rocker cover. On the axles, gearbox and transfer box it is a small vent or thin pipe at the top of the casing. If an axle breather blocks, pressure builds as the oil warms and pushes oil out past the seals.",
       "also": [
-        "crankcase breather"
+        "crankcase breather",
+        "axle breather"
       ],
       "see": [
         "rocker-cover"
@@ -2331,6 +2332,456 @@
       ],
       "see": [
         "alternator"
+      ]
+    },
+    {
+      "id": "a-frame",
+      "term": "A-frame",
+      "means": "The two upper links of the rear suspension, which meet at a point on top of the rear axle. Together they form the letter A and stop the axle moving sideways.",
+      "also": [
+        "upper link",
+        "upper links"
+      ],
+      "see": [
+        "a-frame-ball-joint",
+        "lower-link",
+        "rubber-bush"
+      ]
+    },
+    {
+      "id": "a-frame-ball-joint",
+      "term": "A-frame ball joint",
+      "means": "The ball joint that fixes the point of the A-frame to the top of the rear axle. When it wears, the axle can rock, which gives a clunk as the drive is taken up.",
+      "also": [
+        "pivot ball joint",
+        "fulcrum ball joint"
+      ],
+      "see": [
+        "a-frame",
+        "ball-joint"
+      ]
+    },
+    {
+      "id": "lower-link",
+      "term": "Lower link",
+      "means": "One of the two long arms that run from the chassis back to the rear axle, low down. They push the vehicle along and hold the axle in place front to back.",
+      "also": [
+        "trailing arm",
+        "trailing link"
+      ],
+      "see": [
+        "a-frame",
+        "rubber-bush"
+      ]
+    },
+    {
+      "id": "radius-arm",
+      "term": "Radius arm",
+      "means": "One of the two heavy arms that run from the chassis forward to the front axle. They hold the front axle in place front to back.",
+      "see": [
+        "panhard-rod",
+        "rubber-bush"
+      ]
+    },
+    {
+      "id": "panhard-rod",
+      "term": "Panhard rod",
+      "means": "A bar that runs across the vehicle from the chassis to the front axle. It stops the front axle moving sideways.",
+      "see": [
+        "radius-arm",
+        "rubber-bush"
+      ]
+    },
+    {
+      "id": "rubber-bush",
+      "term": "Rubber bush",
+      "means": "A rubber sleeve with a steel tube through it, pressed into the end of a suspension arm. It lets the arm pivot quietly. When the rubber wears or splits the arm can move, which gives clunks and vague handling.",
+      "also": [
+        "suspension bush",
+        "bushes"
+      ],
+      "see": [
+        "lower-link",
+        "radius-arm",
+        "a-frame"
+      ]
+    },
+    {
+      "id": "ball-joint",
+      "term": "Ball joint",
+      "means": "A ball held in a socket, which lets two parts swivel in any direction without slack. Used on the steering rods and the A-frame.",
+      "see": [
+        "track-rod-end",
+        "a-frame-ball-joint"
+      ]
+    },
+    {
+      "id": "track-rod-end",
+      "term": "Track rod end",
+      "means": "The ball joint at each end of a steering rod. Worn ones give slack in the steering.",
+      "also": [
+        "rod end",
+        "steering ball joint"
+      ],
+      "see": [
+        "ball-joint",
+        "drag-link"
+      ]
+    },
+    {
+      "id": "drag-link",
+      "term": "Drag link",
+      "means": "The steering rod that runs from the steering box arm across to the front wheel. The track rod then joins the two front wheels together.",
+      "also": [
+        "track rod"
+      ],
+      "see": [
+        "track-rod-end",
+        "steering-damper"
+      ]
+    },
+    {
+      "id": "steering-damper",
+      "term": "Steering damper",
+      "means": "A shock absorber fitted across the steering rods. It calms kicks and wobble at the steering wheel. It hides wear in other parts and does not cure it.",
+      "see": [
+        "drag-link"
+      ]
+    },
+    {
+      "id": "splines",
+      "term": "Splines",
+      "means": "Straight ridges cut along a shaft, with matching grooves inside the part that slides onto it. They pass the drive and still let the parts slide. Worn splines give slack, felt as a clunk.",
+      "also": [
+        "splined",
+        "spline"
+      ],
+      "see": [
+        "driving-member",
+        "sliding-joint"
+      ]
+    },
+    {
+      "id": "yoke",
+      "term": "Yoke",
+      "means": "The fork at the end of a propshaft or flange. Two of the four bearing cups of a universal joint sit in its two ears.",
+      "see": [
+        "uj",
+        "bearing-cup"
+      ]
+    },
+    {
+      "id": "uj-cross",
+      "term": "Cross (universal joint)",
+      "means": "The cross-shaped centre of a universal joint. Each of its four arms carries a bearing cup.",
+      "also": [
+        "spider",
+        "journal"
+      ],
+      "see": [
+        "uj",
+        "bearing-cup",
+        "needle-rollers"
+      ]
+    },
+    {
+      "id": "bearing-cup",
+      "term": "Bearing cup",
+      "means": "One of the four small steel caps of a universal joint. It is lined with needle rollers and held in the yoke by a circlip.",
+      "also": [
+        "bearing cap",
+        "cups"
+      ],
+      "see": [
+        "uj-cross",
+        "needle-rollers",
+        "circlip"
+      ]
+    },
+    {
+      "id": "needle-rollers",
+      "term": "Needle rollers",
+      "means": "Very thin rollers that line a bearing cup. If one falls flat across the bottom of the cup during fitting, the joint will not go together and is ruined if forced.",
+      "also": [
+        "needle roller",
+        "needles"
+      ],
+      "see": [
+        "bearing-cup"
+      ]
+    },
+    {
+      "id": "sliding-joint",
+      "term": "Sliding joint",
+      "means": "The splined section of a propshaft that lets it get longer and shorter as the axle moves up and down. It has a grease nipple and is covered by a rubber gaiter.",
+      "also": [
+        "slip joint",
+        "sliding spline"
+      ],
+      "see": [
+        "splines",
+        "gaiter",
+        "propshaft"
+      ]
+    },
+    {
+      "id": "gaiter",
+      "term": "Gaiter",
+      "means": "A rubber bellows that keeps dirt and water out of a moving joint.",
+      "also": [
+        "boot",
+        "rubber boot"
+      ],
+      "see": [
+        "sliding-joint"
+      ]
+    },
+    {
+      "id": "grease-nipple",
+      "term": "Grease nipple",
+      "means": "A small one-way fitting that a grease gun pushes onto to pump grease into a joint.",
+      "also": [
+        "grease point"
+      ],
+      "see": [
+        "uj",
+        "sliding-joint"
+      ]
+    },
+    {
+      "id": "phasing",
+      "term": "Phasing",
+      "means": "The way the yokes at the two ends of a propshaft are lined up with each other. If the two halves are put back together in a different position the shaft vibrates. Mark both halves before pulling a sliding joint apart.",
+      "also": [
+        "phased"
+      ],
+      "see": [
+        "yoke",
+        "sliding-joint"
+      ]
+    },
+    {
+      "id": "output-flange",
+      "term": "Output flange",
+      "means": "The round plate on the transfer box or the axle that a propshaft bolts to with four bolts.",
+      "also": [
+        "drive flange (propshaft)",
+        "pinion flange"
+      ],
+      "see": [
+        "propshaft"
+      ]
+    },
+    {
+      "id": "differential",
+      "term": "Differential",
+      "means": "The set of gears in the middle of an axle that lets the two wheels turn at different speeds in a corner.",
+      "also": [
+        "diff"
+      ],
+      "see": [
+        "centre-diff",
+        "pinion"
+      ]
+    },
+    {
+      "id": "pinion",
+      "term": "Pinion",
+      "means": "The small gear at the nose of an axle, turned by the propshaft. Its seal is the pinion seal.",
+      "also": [
+        "pinion seal"
+      ],
+      "see": [
+        "differential",
+        "output-flange"
+      ]
+    },
+    {
+      "id": "centre-diff",
+      "term": "Centre differential",
+      "means": "The differential inside the transfer box. It lets the front and rear propshafts turn at different speeds, so the vehicle can have four-wheel drive all the time on hard roads.",
+      "also": [
+        "center differential",
+        "centre diff"
+      ],
+      "see": [
+        "diff-lock",
+        "lt230"
+      ]
+    },
+    {
+      "id": "diff-lock",
+      "term": "Diff lock",
+      "means": "Locks the centre differential so that the front and rear propshafts must turn together. For loose or slippery ground only. A warning light shows when it is engaged.",
+      "also": [
+        "differential lock",
+        "difflock"
+      ],
+      "see": [
+        "centre-diff",
+        "wind-up"
+      ]
+    },
+    {
+      "id": "wind-up",
+      "term": "Wind-up",
+      "means": "Stress stored in the drive line when the diff lock is used on a surface with good grip. The steering goes heavy and the diff lock will not release. Reversing a short way in a straight line usually lets it go.",
+      "also": [
+        "transmission wind-up",
+        "wound up"
+      ],
+      "see": [
+        "diff-lock"
+      ]
+    },
+    {
+      "id": "transmission-brake",
+      "term": "Transmission brake",
+      "means": "The handbrake. It is a drum brake on the back of the transfer box that holds the rear propshaft, not the wheels. Oil from a leaking transfer box seal can get onto its shoes.",
+      "also": [
+        "handbrake drum",
+        "hand brake"
+      ],
+      "see": [
+        "lt230",
+        "propshaft"
+      ]
+    },
+    {
+      "id": "intermediate-shaft",
+      "term": "Intermediate shaft",
+      "means": "The fixed shaft low down in the transfer box that carries the middle gear cluster. Its end, under a plate at the back, is a well-known place for an oil leak.",
+      "see": [
+        "lt230"
+      ]
+    },
+    {
+      "id": "level-plug",
+      "term": "Filler and level plug",
+      "means": "A plug part of the way up the side of a gearbox or axle. Oil is put in through it, and the level is right when oil reaches the bottom of the hole. Always loosen it before the drain plug.",
+      "also": [
+        "filler plug",
+        "level plug",
+        "filler/level plug"
+      ],
+      "see": [
+        "drain-plug"
+      ]
+    },
+    {
+      "id": "cv-joint",
+      "term": "Constant velocity joint",
+      "means": "The joint inside each front swivel housing that lets the drive shaft bend as the wheels steer. A worn one clicks on full lock under power.",
+      "also": [
+        "CV joint",
+        "CV"
+      ],
+      "see": [
+        "swivel-housing",
+        "drive-shaft"
+      ]
+    },
+    {
+      "id": "joint-washer",
+      "term": "Joint washer",
+      "means": "The workshop manual name for a gasket.",
+      "see": [
+        "gasket"
+      ]
+    },
+    {
+      "id": "brake-pad",
+      "term": "Brake pad",
+      "means": "A steel plate with a block of friction material bonded to it. Two pads sit in each caliper, one each side of the disc.",
+      "also": [
+        "pads"
+      ],
+      "see": [
+        "caliper",
+        "brake-disc",
+        "caliper-piston"
+      ]
+    },
+    {
+      "id": "caliper-piston",
+      "term": "Caliper piston",
+      "means": "A round plunger inside the brake caliper. Brake fluid pushes it out, and it presses the pad against the disc.",
+      "also": [
+        "pistons"
+      ],
+      "see": [
+        "caliper",
+        "brake-pad"
+      ]
+    },
+    {
+      "id": "retaining-pin",
+      "term": "Pad retaining pin",
+      "means": "A long pin that passes through the caliper and the brake pads to keep the pads in place.",
+      "also": [
+        "retaining pin",
+        "pad pin"
+      ],
+      "see": [
+        "anti-rattle-spring",
+        "split-pin"
+      ]
+    },
+    {
+      "id": "anti-rattle-spring",
+      "term": "Anti-rattle spring",
+      "means": "A small wire or plate spring held by the pad retaining pins. It presses on the brake pads so that they do not rattle.",
+      "see": [
+        "retaining-pin"
+      ]
+    },
+    {
+      "id": "split-pin",
+      "term": "Split pin",
+      "means": "A soft wire pin folded double. It is pushed through a hole and its two legs are bent apart, so that a pin or a nut cannot come out. Use a new one each time.",
+      "also": [
+        "cotter pin"
+      ],
+      "see": [
+        "retaining-pin"
+      ]
+    },
+    {
+      "id": "bedding-in",
+      "term": "Bedding in",
+      "means": "The first period of gentle use that lets new or changed brake pads wear to the shape of the disc. Until then the brakes are weaker than normal.",
+      "also": [
+        "bed in",
+        "bedded in"
+      ],
+      "see": [
+        "brake-pad"
+      ]
+    },
+    {
+      "id": "engine-braking",
+      "term": "Engine braking",
+      "means": "Slowing the vehicle by lifting off the accelerator in a low gear, so that the engine holds it back without the brakes."
+    },
+    {
+      "id": "spongy-pedal",
+      "term": "Spongy pedal",
+      "means": "A brake or clutch pedal that feels soft and springy and travels a long way. It means that there is air in the fluid.",
+      "also": [
+        "spongy",
+        "soft pedal"
+      ],
+      "see": [
+        "bleed"
+      ]
+    },
+    {
+      "id": "wheel-balance",
+      "term": "Wheel balance",
+      "means": "Small weights fixed to a wheel rim so that the wheel and tyre spin without shaking. A lost weight or a lump of dried mud gives a vibration at one particular road speed.",
+      "also": [
+        "balance weight",
+        "out of balance"
       ]
     }
   ]

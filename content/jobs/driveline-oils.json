@@ -1,0 +1,1322 @@
+{
+  "schema": "job/1",
+  "id": "driveline-oils",
+  "number": 6,
+  "title": "Gearbox, transfer box and axle oil changes",
+  "system": "transmission",
+  "summary": "Drain and refill the main gearbox, the transfer box and both axles, and check the swivel housings and breathers. Each unit can be done on its own: steps for the others can be skipped. The rule for every unit is the same: loosen the filler plug before the drain plug, and fill until oil runs back out of the filler hole.",
+  "vehicleNote": "You do not carry gearbox oil, transfer box and axle oil, a filling bottle and tube, or the spline bit for the main gearbox plugs. Buy the oil before starting, and check that a tool you carry fits every plug. You do carry a syphon hose, which can serve as a filling tube. The rear axle is a late Salisbury with an ARB differential cover, so its plugs may not match the manual. The main gearbox is an R380 and the transfer box an LT230: they use different oils.",
+  "manual": "Maintenance section: 'Renew gearbox oil', 'Renew transfer gearbox oil', 'Renew front and rear axle oil' and 'Renew swivel pin housing oil'. Oil types and amounts are in Lubricants, fluids and capacities, under 'Recommended lubricants and fluids'.",
+  "minutes": 120,
+  "difficulty": 2,
+  "safety": [
+    "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+    "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+    "The vehicle stays on its wheels, on level ground. Do not jack one end to reach a plug: the levels will be wrong and the vehicle is less safe.",
+    "Used gear oil is harmful to skin. Wear gloves and wash afterwards.",
+    "Keep oil off the brake discs, the handbrake drum and the tyres.",
+    "Never loosen the large nut in the centre of the rear axle pinion flange. It sets the pinion bearings and is not a plug.",
+    "Take the old oil away. Do not tip it on the ground or into water."
+  ],
+  "tools": [
+    "socket-set",
+    "spanner-set",
+    "allen-keys",
+    "gearbox-spline-bit",
+    "torque-wrench",
+    "oil-fill-bottle-tube",
+    "syphon-hose",
+    "wire-brush-drill"
+  ],
+  "parts": [],
+  "consumables": [
+    "gearbox-oil",
+    "transfer-diff-oil",
+    "swivel-grease",
+    "gasket-maker",
+    "ptfe-tape",
+    "blue-roll",
+    "gloves-soft",
+    "wd40"
+  ],
+  "also": [
+    "A drain tray or cut-down container that holds more than the largest fill",
+    "Empty containers with lids for the old oil",
+    "Wheel chocks, rocks or timber",
+    "A piece of cardboard or the tarp to lie on"
+  ],
+  "before": [
+    "Buy the oil first. The amounts and types are in the manual: enter them in Verified values so that they show in the steps.",
+    "The main gearbox oil is not the same as the transfer box and axle oil. Keep the containers apart and label them.",
+    "Try your tools in every plug before the day of the job.",
+    "One unit at a time: drain it, refill it and tighten its plugs before starting the next. Then an interruption never leaves two units empty.",
+    "Only checking levels? Do the first two steps, remove each filler plug in turn and top up until oil runs out."
+  ],
+  "steps": [
+    {
+      "id": "prepare",
+      "title": "Park level, make safe and check the oil you have",
+      "do": [
+        "Park on level ground. The levels are only right with the vehicle level.",
+        "Drive for a few minutes first if you can, so that the oil is warm and runs out well. It must not be hot.",
+        "Engine off. Chock wheels front and back. Leave the handbrake on.",
+        "Disconnect the battery earth lead, as the manual does for the gearbox and transfer box.",
+        "Check that you have the right oil, and enough of it, for each unit you mean to drain: [[gearbox-oil-grade]], [[gearbox-oil-capacity]], [[transfer-oil-grade]], [[transfer-oil-capacity]], [[axle-oil-grade]], [[front-axle-oil-capacity]], [[rear-axle-oil-capacity]].",
+        "Lay out a tray that holds more than the largest fill, the filling tube and bottle, and rags."
+      ],
+      "warning": "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+      "needs": [
+        "spanner-set",
+        "gearbox-oil",
+        "transfer-diff-oil"
+      ],
+      "expect": "The vehicle is level and cannot roll, the oil is warm but can be touched, and the new oil for each unit is beside you.",
+      "mistake": "Draining a unit before checking that the right oil, in the right amount, is to hand. You do not carry these oils as spares.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground and block the wheels. Take the black lead off the battery. Check that you have the right new oil, and enough, for each box and axle before you let any old oil out.",
+          "Flat ground. Wheels blocked. Battery lead off. New oil ready."
+        ],
+        "breakdown": [
+          "Find flat, hard ground.",
+          "Block a wheel front and back.",
+          "Take the black lead off the battery.",
+          "Read the oil type and amount for each unit from the manual.",
+          "Check the labels on the oil you have bought.",
+          "Put the tray, tube and rags where you can reach them from under the vehicle."
+        ],
+        "why": "Each unit is filled to the bottom of its filler hole, so the vehicle has to be level for the amount to be right. Warm oil carries the dirt out with it. The main gearbox uses a different oil from the transfer box and the axles, and the wrong one harms it."
+      },
+      "stuck": {
+        "ifStop": "No plug has been removed. Tighten any plug you have loosened and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "I do not have the right oil, or not enough",
+            "steps": [
+              "Do not drain that unit.",
+              "Check its level through the filler plug instead, and top up only with oil of the right kind."
+            ],
+            "unsafe": "A unit that is drained and cannot be refilled leaves the vehicle stranded."
+          },
+          {
+            "kind": "method",
+            "title": "The ground is not quite level",
+            "steps": [
+              "A slight slope makes the level wrong by a small amount. Choose the flattest place you can and note it.",
+              "Recheck the levels the next time the vehicle stands on level ground."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-plugs",
+      "title": "Find every plug and loosen the filler plugs first",
+      "do": [
+        "For each unit, find the filler and level plug on the side and the drain plug underneath.",
+        "Main gearbox: both plugs are on the gearbox casing, in front of the transfer box.",
+        "Transfer box: the filler and level plug is on the side or rear of the casing and the drain plug is at the bottom. Do not confuse them with the many cover bolts.",
+        "Front axle: both plugs are in the differential housing: [[axle-plug-drive-size]].",
+        "Rear axle: the manual shows a different plug arrangement on the 110. Your axle has an ARB differential cover, which may carry its own filler and drain plugs. Find them and note which is which.",
+        "Clean round every plug. Then loosen each filler plug half a turn before touching any drain plug."
+      ],
+      "checkManual": true,
+      "needs": [
+        "socket-set",
+        "spanner-set",
+        "allen-keys",
+        "gearbox-spline-bit",
+        "wire-brush-drill",
+        "blue-roll",
+        "wd40"
+      ],
+      "diagram": {
+        "id": "oil-level-plugs",
+        "caption": "Number 1 is the filler and level plug. Number 3 is the drain plug. Loosen number 1 first.",
+        "labels": [
+          "Filler and level plug, on the side of the casing. Always loosen this one first",
+          "Oil level when full: at the bottom edge of the filler hole",
+          "Drain plug, at the lowest point",
+          "Drain tray",
+          "Tube from the oil bottle, pushed into the filler hole",
+          "Oil running back out of the filler hole: it is full",
+          "Breather on top of the casing. It must be clear"
+        ]
+      },
+      "expect": "You know which plug is which on every unit, they are clean, and every filler plug has been cracked loose.",
+      "mistake": "Draining first and then finding that the filler plug is seized. The unit is then empty and cannot be refilled.",
+      "explain": {
+        "simpler": [
+          "Each box and axle has two plugs: one on the side for filling, one underneath for draining. Find them all and clean them. Loosen the side one first, every time.",
+          "Find both plugs on each unit. Clean them. Loosen the filling plug first."
+        ],
+        "breakdown": [
+          "Slide under with a rag and a wire brush.",
+          "On each unit, find the plug underneath, at the lowest point.",
+          "Find the plug part of the way up the side.",
+          "Clean the dirt away from both.",
+          "Try the tool in each plug. It must fit exactly.",
+          "Loosen the side plug half a turn and nip it up again by hand."
+        ],
+        "why": "The filler hole is also the level: the unit is full when oil reaches it. If that plug will not come out, there is no way to put oil back in, so it is always proved before the drain plug is touched."
+      },
+      "stuck": {
+        "ifStop": "No plug has been removed. Tighten any plug you have loosened and the vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No bit that fits the main gearbox plugs",
+            "for": "gearbox-spline-bit",
+            "steps": [
+              "Look at the gearbox plugs first. If a tool you carry fits a plug exactly, use it.",
+              "If nothing fits exactly, leave the main gearbox alone. Do the transfer box and axles, and have the gearbox oil changed at a workshop."
+            ],
+            "unsafe": "A filler plug with a chewed-out recess cannot be removed on the road, and then the level cannot be checked or topped up at all."
+          },
+          {
+            "kind": "substitute",
+            "title": "No wire brush",
+            "for": "wire-brush-drill",
+            "steps": [
+              "Scrape with an old screwdriver and finish with a coarse rag and brake cleaner. It is slower but does the same."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "The filler plug will not come out",
+            "steps": [
+              "Leave the drain plug in. The old oil stays where it is.",
+              "Soak the filler plug with penetrating oil and try again later, with the tool pushed fully home and a sharp blow on the end of it first.",
+              "If it still will not move, have a workshop free it."
+            ],
+            "unsafe": "Never drain a unit whose filler plug you cannot remove. It cannot be refilled."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot tell the filler plug from the drain plug on the rear axle cover",
+            "steps": [
+              "The drain is the lowest one. The filler and level is part of the way up.",
+              "Compare with the ARB fitting sheet if you have it, and photograph the cover for your notes."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "No tool I carry fits a plug exactly",
+            "steps": [
+              "Do not use a tool that half fits. A rounded plug is far worse than old oil.",
+              "Leave that unit and have it done at a workshop."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gearbox-drain",
+      "title": "Main gearbox: drain",
+      "do": [
+        "Put the tray under the main gearbox drain plug.",
+        "Remove the filler and level plug.",
+        "Remove the drain plug and let the oil drain completely. Keep your hand and arm out of the stream.",
+        "Look at the oil in the tray and at the drain plug. Wipe the plug clean."
+      ],
+      "warning": "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+      "needs": [
+        "gearbox-spline-bit",
+        "socket-set",
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "diagram": {
+        "id": "oil-level-plugs",
+        "caption": "The filler and level plug, number 1, comes out before the drain plug, number 3. The tray is number 4.",
+        "labels": [
+          "Filler and level plug, on the side of the casing. Always loosen this one first",
+          "Oil level when full: at the bottom edge of the filler hole",
+          "Drain plug, at the lowest point",
+          "Drain tray",
+          "Tube from the oil bottle, pushed into the filler hole",
+          "Oil running back out of the filler hole: it is full",
+          "Breather on top of the casing. It must be clear"
+        ]
+      },
+      "expect": "The oil has stopped dripping, and the old oil was clean and free of water and metal.",
+      "mistake": "Losing the plug or its washer in the tray of old oil.",
+      "skipIf": "you are not changing the main gearbox oil today.",
+      "explain": {
+        "simpler": [
+          "Put the tray underneath. Take out the side plug, then the bottom plug, and let all the old oil run out. Look at what comes out.",
+          "Tray under. Side plug out. Bottom plug out. Let it all drain. Look at the oil."
+        ],
+        "breakdown": [
+          "Slide the tray under the bottom plug.",
+          "Unscrew the side plug and put it somewhere clean.",
+          "Unscrew the bottom plug, keeping pressure on it until the last thread, then pull it away quickly.",
+          "Wait until the drips have nearly stopped.",
+          "Look at the oil: is it milky, or glittering with metal?",
+          "Wipe the plug and look at what is stuck to it."
+        ],
+        "why": "Taking the filler plug out first lets air in, so the oil drains quickly and completely. The manual does the same. The old oil is the only view you get of the inside of the unit, so it is worth a careful look."
+      },
+      "stuck": {
+        "ifStop": "A unit has been drained. The vehicle must not be moved until it has been refilled to the level hole and both plugs are tight. Put a note on the steering wheel saying which unit is empty.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No bit that fits the main gearbox plugs",
+            "for": "gearbox-spline-bit",
+            "steps": [
+              "Look at the gearbox plugs first. If a tool you carry fits a plug exactly, use it.",
+              "If nothing fits exactly, leave the main gearbox alone. Do the transfer box and axles, and have the gearbox oil changed at a workshop."
+            ],
+            "unsafe": "A filler plug with a chewed-out recess cannot be removed on the road, and then the level cannot be checked or topped up at all."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The oil is milky, grey or has water in it",
+            "steps": [
+              "Water has got in, through a breather or a seal, usually when wading.",
+              "Drain it completely and refill. If you have enough oil, drive a short distance and change it again.",
+              "Check the breather for that unit."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "There are chips or pieces of metal on the drain plug or in the oil",
+            "steps": [
+              "A fine grey paste on a magnetic plug is normal wear.",
+              "Chips, flakes or pieces of tooth are not. Photograph them and keep them.",
+              "Refill and drive gently to a workshop. Do not carry on with a loaded trip."
+            ],
+            "unsafe": "A gear or bearing that is breaking up can lock the transmission or an axle without warning."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gearbox-fill",
+      "title": "Main gearbox: refill",
+      "do": [
+        "Clean the drain plug and its thread.",
+        "Refit the drain plug and tighten it: [[gearbox-plug-torque]].",
+        "Push the filling tube into the filler hole and feed in new oil: [[gearbox-oil-grade]], [[gearbox-oil-capacity]].",
+        "Stop when oil runs back out of the filler hole. Let the surplus drain and wipe it clean.",
+        "Refit the filler and level plug and tighten it: [[gearbox-plug-torque]].",
+        "Wipe both plugs and the casing dry so that a leak will show."
+      ],
+      "checkManual": true,
+      "needs": [
+        "gearbox-oil",
+        "oil-fill-bottle-tube",
+        "syphon-hose",
+        "gearbox-spline-bit",
+        "torque-wrench",
+        "blue-roll"
+      ],
+      "diagram": {
+        "id": "oil-level-plugs",
+        "caption": "Feed oil in through the tube, number 5, until it runs back out, number 6. The level is then at number 2.",
+        "labels": [
+          "Filler and level plug, on the side of the casing. Always loosen this one first",
+          "Oil level when full: at the bottom edge of the filler hole",
+          "Drain plug, at the lowest point",
+          "Drain tray",
+          "Tube from the oil bottle, pushed into the filler hole",
+          "Oil running back out of the filler hole: it is full",
+          "Breather on top of the casing. It must be clear"
+        ]
+      },
+      "expect": "Oil has run out of the filler hole, both plugs are tight, and the casing is wiped dry.",
+      "mistake": "Refitting the filler plug before the unit is full, because filling is slow. A unit that is half full runs hot and wears out.",
+      "skipIf": "you are not changing the main gearbox oil today.",
+      "explain": {
+        "simpler": [
+          "Screw the bottom plug back in and tighten it. Feed new oil in through the side hole until it starts to run back out. Then screw the side plug in.",
+          "Bottom plug in tight. Fill through the side hole until oil runs out. Side plug in tight."
+        ],
+        "breakdown": [
+          "Wipe the bottom plug and screw it in by hand.",
+          "Tighten it.",
+          "Push the tube into the side hole.",
+          "Squeeze or pour the new oil in. It is slow.",
+          "When oil dribbles back out of the hole, stop.",
+          "Wait for the dribble to stop, then screw in the side plug and tighten it.",
+          "Wipe everything dry."
+        ],
+        "why": "The filler hole sets the level. Oil running back out is the only measure needed, and the capacity figure is a check that the unit took about the right amount. The main gearbox has its own oil pump and needs the thin oil the manual specifies. Thick axle oil does not belong in it."
+      },
+      "stuck": {
+        "ifStop": "The main gearbox may be only part full. Do not move the vehicle until oil has run from the filler hole and both plugs are tight.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          },
+          {
+            "kind": "stop",
+            "title": "No bit that fits the main gearbox plugs",
+            "for": "gearbox-spline-bit",
+            "steps": [
+              "Look at the gearbox plugs first. If a tool you carry fits a plug exactly, use it.",
+              "If nothing fits exactly, leave the main gearbox alone. Do the transfer box and axles, and have the gearbox oil changed at a workshop."
+            ],
+            "unsafe": "A filler plug with a chewed-out recess cannot be removed on the road, and then the level cannot be checked or topped up at all."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No main gearbox oil for the refill",
+            "for": "gearbox-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "The main gearbox does not use the same oil as the transfer box and axles: [[gearbox-oil-grade]].",
+              "Do not top it up with thick axle oil. It makes the gear change heavy and may not flow through the gearbox oil pump."
+            ],
+            "limits": "If the gearbox is low and the right oil cannot be had, drive gently in the higher gears to the nearest supplier and top up there.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It took much less oil than the capacity before running out",
+            "steps": [
+              "The old oil had not finished draining, or the vehicle is not level.",
+              "Check that it is level. If it is, the level is correct: oil at the filler hole is the rule."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "It has taken the full amount and nothing runs out",
+            "steps": [
+              "Check that the drain plug is in and not leaking, and that you are filling the right unit.",
+              "Carry on slowly until it runs out. Note the amount in the job notes."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-drain",
+      "title": "Transfer box: drain",
+      "do": [
+        "Put the tray under the transfer box drain plug.",
+        "Remove the filler and level plug.",
+        "Remove the drain plug and let the oil drain completely. Keep your hand and arm out of the stream.",
+        "Look at the oil in the tray and at the drain plug. Wipe the plug clean."
+      ],
+      "warning": "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+      "needs": [
+        "socket-set",
+        "spanner-set",
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "expect": "The oil has stopped dripping, and the old oil was clean and free of water and metal.",
+      "mistake": "Losing the plug or its washer in the tray of old oil.",
+      "skipIf": "you are not changing the transfer box oil today.",
+      "explain": {
+        "simpler": [
+          "Put the tray underneath. Take out the side plug, then the bottom plug, and let all the old oil run out. Look at what comes out.",
+          "Tray under. Side plug out. Bottom plug out. Let it all drain. Look at the oil."
+        ],
+        "breakdown": [
+          "Slide the tray under the bottom plug.",
+          "Unscrew the side plug and put it somewhere clean.",
+          "Unscrew the bottom plug, keeping pressure on it until the last thread, then pull it away quickly.",
+          "Wait until the drips have nearly stopped.",
+          "Look at the oil: is it milky, or glittering with metal?",
+          "Wipe the plug and look at what is stuck to it."
+        ],
+        "why": "Taking the filler plug out first lets air in, so the oil drains quickly and completely. The manual does the same. The old oil is the only view you get of the inside of the unit, so it is worth a careful look."
+      },
+      "stuck": {
+        "ifStop": "A unit has been drained. The vehicle must not be moved until it has been refilled to the level hole and both plugs are tight. Put a note on the steering wheel saying which unit is empty.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The oil is milky, grey or has water in it",
+            "steps": [
+              "Water has got in, through a breather or a seal, usually when wading.",
+              "Drain it completely and refill. If you have enough oil, drive a short distance and change it again.",
+              "Check the breather for that unit."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "There are chips or pieces of metal on the drain plug or in the oil",
+            "steps": [
+              "A fine grey paste on a magnetic plug is normal wear.",
+              "Chips, flakes or pieces of tooth are not. Photograph them and keep them.",
+              "Refill and drive gently to a workshop. Do not carry on with a loaded trip."
+            ],
+            "unsafe": "A gear or bearing that is breaking up can lock the transmission or an axle without warning."
+          },
+          {
+            "kind": "check",
+            "title": "Very little oil came out",
+            "steps": [
+              "The transfer box has been running low. Refill it, then open LT230 transfer box leaks and wear to find where the oil is going."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "oil-low-breather"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-fill",
+      "title": "Transfer box: refill",
+      "do": [
+        "Clean the drain plug and its thread.",
+        "Apply fresh sealant to the drain plug thread. The manual names Hylomar.",
+        "Refit the drain plug and tighten it: [[transfer-plug-torque]].",
+        "Push the filling tube into the filler hole and feed in new oil: [[transfer-oil-grade]], [[transfer-oil-capacity]].",
+        "Stop when oil runs back out of the filler hole. Let the surplus drain and wipe it clean.",
+        "Clean the filler and level plug, apply fresh sealant to its thread, refit it and tighten it: [[transfer-plug-torque]].",
+        "Wipe both plugs and the casing dry so that a leak will show."
+      ],
+      "checkManual": true,
+      "needs": [
+        "transfer-diff-oil",
+        "oil-fill-bottle-tube",
+        "syphon-hose",
+        "gasket-maker",
+        "ptfe-tape",
+        "torque-wrench",
+        "socket-set",
+        "blue-roll"
+      ],
+      "expect": "Oil has run out of the filler hole, both plugs are tight, and the casing is wiped dry.",
+      "mistake": "Refitting the filler plug before the unit is full, because filling is slow. A unit that is half full runs hot and wears out.",
+      "skipIf": "you are not changing the transfer box oil today.",
+      "explain": {
+        "simpler": [
+          "Screw the bottom plug back in and tighten it. Feed new oil in through the side hole until it starts to run back out. Then screw the side plug in.",
+          "Bottom plug in tight. Fill through the side hole until oil runs out. Side plug in tight."
+        ],
+        "breakdown": [
+          "Wipe the bottom plug and screw it in by hand.",
+          "Tighten it.",
+          "Push the tube into the side hole.",
+          "Squeeze or pour the new oil in. It is slow.",
+          "When oil dribbles back out of the hole, stop.",
+          "Wait for the dribble to stop, then screw in the side plug and tighten it.",
+          "Wipe everything dry."
+        ],
+        "why": "The filler hole sets the level. Oil running back out is the only measure needed, and the capacity figure is a check that the unit took about the right amount. The transfer box plugs seal on their threads, which is why the manual puts sealant on them."
+      },
+      "stuck": {
+        "ifStop": "The transfer box may be only part full. Do not move the vehicle until oil has run from the filler hole and both plugs are tight.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No Hylomar",
+            "for": "gasket-maker",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "A thin smear of the gasket maker you carry on a clean, dry thread does the same job. Keep it off the first two threads.",
+              "Failing that, wrap the thread with PTFE tape, two turns, in the direction the plug screws in."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No PTFE tape",
+            "for": "ptfe-tape",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "A thin smear of gasket maker on a clean, dry plug thread seals it. Keep it off the first two threads so that none is pushed inside."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It took much less oil than the capacity before running out",
+            "steps": [
+              "The old oil had not finished draining, or the vehicle is not level.",
+              "Check that it is level. If it is, the level is correct: oil at the filler hole is the rule."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "It has taken the full amount and nothing runs out",
+            "steps": [
+              "Check that the drain plug is in and not leaking, and that you are filling the right unit.",
+              "Carry on slowly until it runs out. Note the amount in the job notes."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "front-axle-drain",
+      "title": "Front axle: drain",
+      "do": [
+        "Put the tray under the front axle drain plug.",
+        "Remove the filler and level plug.",
+        "Remove the drain plug and let the oil drain completely. Keep your hand and arm out of the stream.",
+        "Look at the oil in the tray and at the drain plug. Wipe the plug clean."
+      ],
+      "warning": "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+      "needs": [
+        "socket-set",
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "expect": "The oil has stopped dripping, and the old oil was clean and free of water and metal.",
+      "mistake": "Losing the plug or its washer in the tray of old oil.",
+      "skipIf": "you are not changing the front axle oil today.",
+      "explain": {
+        "simpler": [
+          "Put the tray underneath. Take out the side plug, then the bottom plug, and let all the old oil run out. Look at what comes out.",
+          "Tray under. Side plug out. Bottom plug out. Let it all drain. Look at the oil."
+        ],
+        "breakdown": [
+          "Slide the tray under the bottom plug.",
+          "Unscrew the side plug and put it somewhere clean.",
+          "Unscrew the bottom plug, keeping pressure on it until the last thread, then pull it away quickly.",
+          "Wait until the drips have nearly stopped.",
+          "Look at the oil: is it milky, or glittering with metal?",
+          "Wipe the plug and look at what is stuck to it."
+        ],
+        "why": "Taking the filler plug out first lets air in, so the oil drains quickly and completely. The manual does the same. The old oil is the only view you get of the inside of the unit, so it is worth a careful look."
+      },
+      "stuck": {
+        "ifStop": "A unit has been drained. The vehicle must not be moved until it has been refilled to the level hole and both plugs are tight. Put a note on the steering wheel saying which unit is empty.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The oil is milky, grey or has water in it",
+            "steps": [
+              "Water has got in, through a breather or a seal, usually when wading.",
+              "Drain it completely and refill. If you have enough oil, drive a short distance and change it again.",
+              "Check the breather for that unit."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "There are chips or pieces of metal on the drain plug or in the oil",
+            "steps": [
+              "A fine grey paste on a magnetic plug is normal wear.",
+              "Chips, flakes or pieces of tooth are not. Photograph them and keep them.",
+              "Refill and drive gently to a workshop. Do not carry on with a loaded trip."
+            ],
+            "unsafe": "A gear or bearing that is breaking up can lock the transmission or an axle without warning."
+          },
+          {
+            "kind": "method",
+            "title": "More oil came out than the axle should hold",
+            "steps": [
+              "The manual warns that oil can pass between the swivel housings and the differential when a seal inside the axle fails.",
+              "Check the level in both swivel housings, if they have level plugs."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "front-axle-fill",
+      "title": "Front axle: refill",
+      "do": [
+        "Clean the drain plug and its thread.",
+        "Refit the drain plug and tighten it firmly. The manual gives no figure on the page read.",
+        "Push the filling tube into the filler hole and feed in new oil: [[axle-oil-grade]], [[front-axle-oil-capacity]].",
+        "Stop when oil runs back out of the filler hole. Let the surplus drain and wipe it clean.",
+        "Clean and refit the filler and level plug and tighten it firmly.",
+        "Wipe both plugs and the casing dry so that a leak will show."
+      ],
+      "checkManual": true,
+      "needs": [
+        "transfer-diff-oil",
+        "oil-fill-bottle-tube",
+        "syphon-hose",
+        "socket-set",
+        "blue-roll"
+      ],
+      "expect": "Oil has run out of the filler hole, both plugs are tight, and the casing is wiped dry.",
+      "mistake": "Refitting the filler plug before the unit is full, because filling is slow. A unit that is half full runs hot and wears out.",
+      "skipIf": "you are not changing the front axle oil today.",
+      "explain": {
+        "simpler": [
+          "Screw the bottom plug back in and tighten it. Feed new oil in through the side hole until it starts to run back out. Then screw the side plug in.",
+          "Bottom plug in tight. Fill through the side hole until oil runs out. Side plug in tight."
+        ],
+        "breakdown": [
+          "Wipe the bottom plug and screw it in by hand.",
+          "Tighten it.",
+          "Push the tube into the side hole.",
+          "Squeeze or pour the new oil in. It is slow.",
+          "When oil dribbles back out of the hole, stop.",
+          "Wait for the dribble to stop, then screw in the side plug and tighten it.",
+          "Wipe everything dry."
+        ],
+        "why": "The filler hole sets the level. Oil running back out is the only measure needed, and the capacity figure is a check that the unit took about the right amount. The axle plugs have a tapered thread or a washer, depending on type. Clean threads seal better than force."
+      },
+      "stuck": {
+        "ifStop": "The front axle may be only part full. Do not move the vehicle until oil has run from the filler hole and both plugs are tight.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It took much less oil than the capacity before running out",
+            "steps": [
+              "The old oil had not finished draining, or the vehicle is not level.",
+              "Check that it is level. If it is, the level is correct: oil at the filler hole is the rule."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "It has taken the full amount and nothing runs out",
+            "steps": [
+              "Check that the drain plug is in and not leaking, and that you are filling the right unit.",
+              "Carry on slowly until it runs out. Note the amount in the job notes."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rear-axle-drain",
+      "title": "Rear axle: drain",
+      "do": [
+        "Put the tray under the rear axle drain plug.",
+        "Remove the filler and level plug.",
+        "Remove the drain plug and let the oil drain completely. Keep your hand and arm out of the stream.",
+        "Never touch the large nut in the centre of the pinion flange, where the propeller shaft bolts on. It is not a plug.",
+        "Look at the oil in the tray and at the drain plug. Wipe the plug clean."
+      ],
+      "warning": "Gear oil that has just been driven on is hot enough to scald. Let it cool until the casing can be held in the hand.",
+      "needs": [
+        "socket-set",
+        "allen-keys",
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "expect": "The oil has stopped dripping, and the old oil was clean and free of water and metal.",
+      "mistake": "Losing the plug or its washer in the tray of old oil.",
+      "skipIf": "you are not changing the rear axle oil today.",
+      "explain": {
+        "simpler": [
+          "Put the tray underneath. Take out the side plug, then the bottom plug, and let all the old oil run out. Look at what comes out.",
+          "Tray under. Side plug out. Bottom plug out. Let it all drain. Look at the oil."
+        ],
+        "breakdown": [
+          "Slide the tray under the bottom plug.",
+          "Unscrew the side plug and put it somewhere clean.",
+          "Unscrew the bottom plug, keeping pressure on it until the last thread, then pull it away quickly.",
+          "Wait until the drips have nearly stopped.",
+          "Look at the oil: is it milky, or glittering with metal?",
+          "Wipe the plug and look at what is stuck to it."
+        ],
+        "why": "Taking the filler plug out first lets air in, so the oil drains quickly and completely. The manual does the same. The old oil is the only view you get of the inside of the unit, so it is worth a careful look."
+      },
+      "stuck": {
+        "ifStop": "A unit has been drained. The vehicle must not be moved until it has been refilled to the level hole and both plugs are tight. Put a note on the steering wheel saying which unit is empty.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The oil is milky, grey or has water in it",
+            "steps": [
+              "Water has got in, through a breather or a seal, usually when wading.",
+              "Drain it completely and refill. If you have enough oil, drive a short distance and change it again.",
+              "Check the breather for that unit."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "There are chips or pieces of metal on the drain plug or in the oil",
+            "steps": [
+              "A fine grey paste on a magnetic plug is normal wear.",
+              "Chips, flakes or pieces of tooth are not. Photograph them and keep them.",
+              "Refill and drive gently to a workshop. Do not carry on with a loaded trip."
+            ],
+            "unsafe": "A gear or bearing that is breaking up can lock the transmission or an axle without warning."
+          },
+          {
+            "kind": "method",
+            "title": "There is no drain plug",
+            "steps": [
+              "Some differential covers have only a filler and level plug.",
+              "The oil can then be drawn out through the filler hole with a tube and pump, or the cover has to come off. Leave it for a workshop unless you have a pump."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "rear-axle-fill",
+      "title": "Rear axle: refill",
+      "do": [
+        "Clean the drain plug and its thread.",
+        "Refit the drain plug and tighten it firmly. For the plugs in the ARB cover, use the figure from the ARB fitting sheet if you have it.",
+        "Push the filling tube into the filler hole and feed in new oil: [[axle-oil-grade]], [[rear-axle-oil-capacity]].",
+        "Stop when oil runs back out of the filler hole. Let the surplus drain and wipe it clean.",
+        "Clean and refit the filler and level plug and tighten it firmly.",
+        "Wipe both plugs and the casing dry so that a leak will show."
+      ],
+      "checkManual": true,
+      "needs": [
+        "transfer-diff-oil",
+        "oil-fill-bottle-tube",
+        "syphon-hose",
+        "socket-set",
+        "allen-keys",
+        "blue-roll"
+      ],
+      "expect": "Oil has run out of the filler hole, both plugs are tight, and the casing is wiped dry.",
+      "mistake": "Refitting the filler plug before the unit is full, because filling is slow. A unit that is half full runs hot and wears out.",
+      "skipIf": "you are not changing the rear axle oil today.",
+      "explain": {
+        "simpler": [
+          "Screw the bottom plug back in and tighten it. Feed new oil in through the side hole until it starts to run back out. Then screw the side plug in.",
+          "Bottom plug in tight. Fill through the side hole until oil runs out. Side plug in tight."
+        ],
+        "breakdown": [
+          "Wipe the bottom plug and screw it in by hand.",
+          "Tighten it.",
+          "Push the tube into the side hole.",
+          "Squeeze or pour the new oil in. It is slow.",
+          "When oil dribbles back out of the hole, stop.",
+          "Wait for the dribble to stop, then screw in the side plug and tighten it.",
+          "Wipe everything dry."
+        ],
+        "why": "The filler hole sets the level. Oil running back out is the only measure needed, and the capacity figure is a check that the unit took about the right amount. The Salisbury axle holds more oil than the front axle. If a limited-slip or locking differential is fitted, the oil may have to be a particular type: check before buying."
+      },
+      "stuck": {
+        "ifStop": "The rear axle may be only part full. Do not move the vehicle until oil has run from the filler hole and both plugs are tight.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No filling bottle and tube",
+            "for": "oil-fill-bottle-tube",
+            "steps": [
+              "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+              "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+              "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+            ],
+            "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+          },
+          {
+            "kind": "substitute",
+            "title": "No Allen key of the right size",
+            "for": "allen-keys",
+            "steps": [
+              "A hexagon bit from the screwdriver bit set, turned with its handle or a small socket, does the same job."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No transfer box and axle oil for the refill",
+            "for": "transfer-diff-oil",
+            "steps": [
+              "Do not drain what you cannot refill. Leave the old oil in.",
+              "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+              "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+            ],
+            "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "It took much less oil than the capacity before running out",
+            "steps": [
+              "The old oil had not finished draining, or the vehicle is not level.",
+              "Check that it is level. If it is, the level is correct: oil at the filler hole is the rule."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "It has taken the full amount and nothing runs out",
+            "steps": [
+              "Check that the drain plug is in and not leaking, and that you are filling the right unit.",
+              "Carry on slowly until it runs out. Note the amount in the job notes."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "swivels-breathers",
+      "title": "Check the swivel housings and all the breathers",
+      "do": [
+        "Look at each front swivel housing for a level plug and a filler plug. If there are none, the housing is the grease-filled type and needs nothing.",
+        "If there are plugs, remove the level plug and check that lubricant reaches the hole. Top up through the filler plug: [[swivel-housing-lubricant]].",
+        "Find the breather on each axle casing, on the main gearbox and on the transfer box. Check that each is in place, connected to its pipe if it has one, and not blocked with mud.",
+        "Wipe round every breather."
+      ],
+      "checkManual": true,
+      "needs": [
+        "socket-set",
+        "swivel-grease",
+        "blue-roll"
+      ],
+      "diagram": {
+        "id": "oil-level-plugs",
+        "caption": "The breather is number 7.",
+        "labels": [
+          "Filler and level plug, on the side of the casing. Always loosen this one first",
+          "Oil level when full: at the bottom edge of the filler hole",
+          "Drain plug, at the lowest point",
+          "Drain tray",
+          "Tube from the oil bottle, pushed into the filler hole",
+          "Oil running back out of the filler hole: it is full",
+          "Breather on top of the casing. It must be clear"
+        ]
+      },
+      "expect": "Swivel housings at their level, or the sealed type, and every breather clear.",
+      "mistake": "Leaving a blocked breather. The warm unit builds pressure and pushes its new oil out past the seals.",
+      "explain": {
+        "simpler": [
+          "Check the oil or grease in the round housings behind the front wheels, if they have plugs. Then find the small breathers on top of both axles and both gearboxes and make sure none is blocked.",
+          "Check the front swivels if they have plugs. Clear the breathers on the axles and gearboxes."
+        ],
+        "breakdown": [
+          "Look at the round housing behind each front wheel for plugs.",
+          "If there is a plug on the side, take it out and look for oil at the hole.",
+          "Top up if it is low and refit the plug.",
+          "Find the breather on top of each axle.",
+          "Find the breathers on the gearbox and transfer box, from above or below.",
+          "Clear any mud and check that each pipe is attached."
+        ],
+        "why": "The manual notes that later swivel housings have no level or drain plugs and are filled with grease for life. Breathers let each unit breathe as it warms and cools. On a vehicle that wades, they are also how water gets in if a pipe has come off."
+      },
+      "stuck": {
+        "ifStop": "Every unit that was drained has been refilled. Check that every plug is tight before driving.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No lubricant of the right kind for the swivel",
+            "for": "swivel-grease",
+            "steps": [
+              "Leave the level as it is unless the housing is nearly dry.",
+              "A nearly dry housing is better with some of what is already in it than with nothing. Note what you add."
+            ],
+            "limits": "Have the housing emptied and refilled correctly at the next workshop.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "A swivel housing is low or leaking",
+            "steps": [
+              "Top it up, then open Wheel bearing, swivel pin and propshaft UJ wear for the swivel seal."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "swivel-seal-leak"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot find a breather",
+            "steps": [
+              "Follow the top of the casing. A breather is a small cap, or a banjo fitting with a thin pipe leading upwards.",
+              "The manual shows the axle ventilation pipe ending at a high level. Compare with the manual drawing."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "title": "Reconnect, dispose of the oil and check for leaks",
+      "do": [
+        "Count the plugs: every one you removed is back in and tight.",
+        "Reconnect the battery earth lead.",
+        "Pour the old oil into the empty containers and take it to a workshop or fuel station that accepts waste oil. Do not tip it on the ground.",
+        "Drive a short distance, then look under the vehicle at every plug for a weep.",
+        "Check each level again, on level ground, after the first day.",
+        "Add the job to the Service log, with what oil went into each unit: [[driveline-oil-interval]]."
+      ],
+      "needs": [
+        "spanner-set",
+        "blue-roll"
+      ],
+      "expect": "No plug weeps, and each level is still at its filler hole the next day.",
+      "mistake": "Forgetting which units were done. Write it down at once.",
+      "explain": {
+        "simpler": [
+          "Check that all the plugs are back in. Put the battery lead back on. Take the old oil away with you. After a short drive, look underneath for drips.",
+          "All plugs in. Battery on. Old oil bottled. Short drive. Look for drips."
+        ],
+        "breakdown": [
+          "Touch every plug you took out and check it with the tool.",
+          "Refit the battery lead.",
+          "Pour the old oil into the empty bottles.",
+          "Drive for a few minutes.",
+          "Look under each unit for a wet plug.",
+          "Write the date, the distance and the oil used in the Service log."
+        ],
+        "why": "A plug that is going to leak shows within the first drive, while the oil is warm and thin. Gear oil lasts a long time, but the manual shortens the interval for wading and severe use."
+      },
+      "stuck": {
+        "ifStop": "Every unit that was drained has been refilled. Check that every plug is tight before driving.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A plug is weeping",
+            "steps": [
+              "Nip it up a little. Do not force it.",
+              "If it still weeps, the thread needs cleaning and fresh sealant or tape: the level has to be dropped below the plug to do that for a drain plug, so plan it for the next change unless the weep is bad."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The gear change feels different or a new noise has appeared",
+            "steps": [
+              "Check that the right oil went into the right unit, and that each one is at its level.",
+              "For a noise from the transfer box, open LT230 transfer box leaks and wear."
+            ],
+            "see": {
+              "fault": "lt230"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "Oil ran back out of the filler hole of every unit that was drained.",
+      "Every plug is tight and dry after a short drive.",
+      "The old oil was free of water and metal chips, or you have noted what you found.",
+      "Every breather is clear.",
+      "The gear change and the noise level are as before, or better.",
+      "Each level is still at the filler hole on level ground the next day."
+    ],
+    "ifNot": "A level that has dropped means a leak at a plug or a seal: look for where it is wet. A heavy gear change after the job suggests the wrong oil in the main gearbox: check what went in. Milky oil at the next check means water is still getting in: look at the breathers and seals."
+  },
+  "bush": {
+    "achieves": "Keeps a unit alive when its oil is low and the right oil is not to hand.",
+    "steps": [
+      "Do not drain anything.",
+      "Remove the filler plug of the low unit and top it up until oil runs out.",
+      "Axles and transfer box: any gear oil sold for axles is better than a low level.",
+      "Main gearbox: use only the type the manual specifies. If you cannot get it, leave the level as it is, drive gently and find the right oil.",
+      "Write what went in, and where, in the job notes."
+    ],
+    "lastsFor": "Until the unit can be drained and refilled with the correct oil.",
+    "risks": [
+      "The wrong oil in the main gearbox makes the change heavy and can harm it.",
+      "A mixed fill in an axle with a limited-slip or locking differential may not suit it."
+    ],
+    "maxSpeed": "Normal, driven gently.",
+    "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Change to the correct oil at the first supplier.",
+    "difficulty": 1,
+    "minutes": 30,
+    "tools": [
+      "socket-set"
+    ]
+  },
+  "garage": "Please change the oil in the main gearbox, transfer box and both axles with the grades in the workshop manual, check the swivel housings and all the breathers, and tell me if you find water or metal in the old oil.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No socket that fits",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No spanner that fits",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "Use a socket where there is room for one.",
+          "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No Allen key of the right size",
+        "for": "allen-keys",
+        "steps": [
+          "A hexagon bit from the screwdriver bit set, turned with its handle or a small socket, does the same job."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "No bit that fits the main gearbox plugs",
+        "for": "gearbox-spline-bit",
+        "steps": [
+          "Look at the gearbox plugs first. If a tool you carry fits a plug exactly, use it.",
+          "If nothing fits exactly, leave the main gearbox alone. Do the transfer box and axles, and have the gearbox oil changed at a workshop."
+        ],
+        "unsafe": "A filler plug with a chewed-out recess cannot be removed on the road, and then the level cannot be checked or topped up at all."
+      },
+      {
+        "kind": "substitute",
+        "title": "No torque wrench to hand",
+        "for": "torque-wrench",
+        "steps": [
+          "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+          "Mark the bolt head and the part with a paint line so that any movement shows."
+        ],
+        "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+      },
+      {
+        "kind": "substitute",
+        "title": "No filling bottle and tube",
+        "for": "oil-fill-bottle-tube",
+        "steps": [
+          "Push one end of the syphon hose, or any clean hose, well into the filler hole.",
+          "Hold the other end above the hole and pour through a funnel cut from a clean plastic bottle. Thick oil runs slowly: stand the bottle in the sun first.",
+          "A clean squeezy bottle with a spout, such as a sauce or washing-up bottle, also works. Rinse it with a little of the new oil first."
+        ],
+        "risk": "Any dirt or water in the bottle goes straight into the gears. Clean and dry it first."
+      },
+      {
+        "kind": "substitute",
+        "title": "No syphon hose",
+        "for": "syphon-hose",
+        "steps": [
+          "Any clean hose that fits in the filler hole will do, with a funnel cut from a plastic bottle."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No wire brush",
+        "for": "wire-brush-drill",
+        "steps": [
+          "Scrape with an old screwdriver and finish with a coarse rag and brake cleaner. It is slower but does the same."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "method",
+        "title": "A drain plug will not move",
+        "needs": [
+          "breaker-bar",
+          "wd40"
+        ],
+        "steps": [
+          "Only if its filler plug is already loose.",
+          "Clean the recess or the head fully, push the tool right in and strike the end of the tool sharply with a hammer.",
+          "Pull steadily with the breaker bar. If the tool starts to slip, stop."
+        ]
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No lubricant of the right kind for the swivel housings",
+        "for": "swivel-grease",
+        "steps": [
+          "Leave the level as it is unless the housing is nearly dry.",
+          "A nearly dry housing is better with some of what is already in it than with nothing. Note what you add."
+        ],
+        "limits": "Have the housing emptied and refilled correctly at the next workshop.",
+        "checkManual": true
+      },
+      {
+        "kind": "bush",
+        "title": "No main gearbox oil for the refill",
+        "for": "gearbox-oil",
+        "steps": [
+          "Do not drain what you cannot refill. Leave the old oil in.",
+          "The main gearbox does not use the same oil as the transfer box and axles: [[gearbox-oil-grade]].",
+          "Do not top it up with thick axle oil. It makes the gear change heavy and may not flow through the gearbox oil pump."
+        ],
+        "limits": "If the gearbox is low and the right oil cannot be had, drive gently in the higher gears to the nearest supplier and top up there.",
+        "checkManual": true
+      },
+      {
+        "kind": "bush",
+        "title": "No transfer box and axle oil for the refill",
+        "for": "transfer-diff-oil",
+        "steps": [
+          "Do not drain what you cannot refill. Leave the old oil in.",
+          "For a top-up to reach the next town, any gear oil sold for axles is better than a low level.",
+          "Write in the job notes what went in, and change it for the correct oil when you can: [[transfer-oil-grade]], [[axle-oil-grade]]."
+        ],
+        "limits": "A mixed or wrong-grade top-up is for reaching a supplier only. Gear oil is sold in most towns.",
+        "checkManual": true
+      },
+      {
+        "kind": "bush",
+        "title": "No gasket maker",
+        "for": "gasket-maker",
+        "steps": [
+          "If the old gasket came off whole, refit it with a smear of grease on each side.",
+          "Otherwise cut one from thin card, such as a cereal packet: hold the card on the face and tap round the edges and holes with a small hammer to mark it.",
+          "Grease both sides and fit it."
+        ],
+        "limits": "A card gasket holds oil at low pressure well enough. Replace it with the proper gasket or sealant when you can.",
+        "checkManual": true
+      },
+      {
+        "kind": "substitute",
+        "title": "No PTFE tape",
+        "for": "ptfe-tape",
+        "needs": [
+          "gasket-maker"
+        ],
+        "steps": [
+          "A thin smear of gasket maker on a clean, dry plug thread seals it. Keep it off the first two threads so that none is pushed inside."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No paper roll",
+        "for": "blue-roll",
+        "steps": [
+          "Any clean rag that does not shed fluff."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Work bare-handed. Wash oil, grease and brake fluid off your skin with soap and water as soon as the job is done."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No penetrating oil",
+        "for": "wd40",
+        "steps": [
+          "A few drops of diesel or thin oil on the thread, left to soak, does the same job more slowly.",
+          "Keep it well away from brake discs, pads, shoes and rubber seals."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was assembled from a kit and has an aftermarket rear differential cover.",
+          "Stop, clean the area and compare it with the drawings in the workshop manual before going further."
+        ],
+        "checkManual": true
+      }
+    ],
+    "damage": [
+      {
+        "kind": "stop",
+        "title": "A plug thread is stripped or a plug will not tighten",
+        "steps": [
+          "Do not drive with a drain plug that will not tighten.",
+          "Wrap the thread with PTFE tape as a stopgap to hold oil in while the vehicle stands, and get it repaired before driving any distance."
+        ],
+        "unsafe": "A drain plug that falls out empties the unit within minutes, and the gears then seize."
+      }
+    ]
+  }
+}

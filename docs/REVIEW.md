@@ -4,10 +4,10 @@ Everything in the guide that still needs checking against the paper workshop man
 or on the vehicle. Made by `node tools/review.mjs`. Do not edit by hand: it is rewritten
 each time the script runs.
 
-- Faults and jobs loaded: 25
-- Still marked "general knowledge - needs my review": 25
-- Steps and options marked CHECK AGAINST MANUAL: 254
-- Figures used and still unverified: 91 (of 95 listed in content/values.json)
+- Faults and jobs loaded: 32
+- Still marked "general knowledge - needs my review": 32
+- Steps and options marked CHECK AGAINST MANUAL: 385
+- Figures used and still unverified: 126 (of 130 listed in content/values.json)
 
 How to clear an item:
 
@@ -459,7 +459,7 @@ How to clear an item:
 
 - File: `content/faults/vacuum-pump.json`
 - Status: general knowledge - needs my review
-- Note: Stage 6 draft from general knowledge. Vacuum pump and servo non-return valve removal follow the workshop manual. Which side of the engine the pump sits on was not stated. The thumb suction test, the servo tests, the listening stick, taped hoses and binding a loose pump body are field practice, not from the manual. The servo removal page was not read.
+- Note: Stage 6 draft from general knowledge. Vacuum pump and servo non-return valve removal follow the workshop manual. Which side of the engine the pump sits on was not stated. The thumb suction test, the servo tests, the listening stick, taped hoses and binding a loose pump body are field practice, not from the manual. The servo removal page was not read. A cause for a soft or sinking pedal (air or fluid loss) was added in the last batch from general knowledge: the pedal tests in it are field practice.
 
 ### Causes
 
@@ -470,6 +470,7 @@ How to clear an item:
 5. Vacuum pump knocking: body working loose or plunger worn (bush fix given; 2 to check against the manual)
 6. Brake servo leaking inside (bush fix given; 2 to check against the manual)
 7. Servo working: hard pedal comes from the brakes themselves (bush fix given)
+8. Soft or sinking pedal: air in the brake fluid or a fluid leak, not the vacuum pump (bush fix given; 2 to check against the manual)
 
 ### Marked CHECK AGAINST MANUAL
 
@@ -487,6 +488,8 @@ How to clear an item:
 - Cause 5: No gasket maker left
 - Cause 6: Brake servo leaking inside
 - Cause 6: Follow the Brakes section: Servo unit. The master cylinder is unbolted from the servo, and the servo is unbolted from the pedal box.
+- Cause 8: No new copper washers
+- Cause 8: The pedal is long only after a rough road or hard cornering, and firm on the second press
 
 ### Figures used, all UNVERIFIED until you type them in
 
@@ -662,6 +665,184 @@ How to clear an item:
 - Clutch release fork (release lever) part number. Parts catalogue, clutch section. Not in the workshop manual
 - Clutch pressure plate (cover) bolt torque. Likely the Clutch section: 'Clutch assembly'
 
+## Fault 18: Clunk on take-up
+
+- File: `content/faults/takeup-clunk.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The rear suspension layout, the lower link and upper link procedures and the propshaft fixing follow the workshop manual pages read. The rock test, pry bar tests, the transfer-neutral clutch test, the rear cover plate inspection, the cross-drilled input gear and all spline wear advice are field practice, not from the manual. The A-frame ball joint renewal page and the front radius arm refit were not read in full.
+
+### Causes
+
+1. Propeller shaft flange bolts loose (bush fix given; 2 to check against the manual; 1 unverified figure)
+2. Rear A-frame ball joint worn or loose (bush fix given; 4 to check against the manual; 2 unverified figures)
+3. Rear lower link or A-frame bushes worn (bush fix given; 2 to check against the manual; 1 unverified figure)
+4. Front radius arm or Panhard rod bushes worn (bush fix given; 2 to check against the manual; 2 unverified figures)
+5. Rear hub driving member or half shaft splines worn (bush fix given; 3 to check against the manual; 1 unverified figure)
+6. Gearbox output shaft to transfer box input gear splines worn (no safe bush option; 2 to check against the manual)
+7. Slack inside an axle: differential gears, pinion bearings or half shaft inner splines (no safe bush option; 1 to check against the manual)
+8. Propeller shaft universal joint worn (no safe bush option)
+9. Wear inside the transfer box (no safe bush option)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: Self-locking nuts that spin on freely by hand have lost their grip. Fit new ones, or add thread lock.
+- Cause 1: What I find does not match these steps
+- Cause 2: Unbolt the ball joint bracket from the two arms of the A-frame, then free the tapered pin from the axle bracket. It is usually seized.
+- Cause 2: The joint is pressed into its bracket. It needs a press or a large vice to change.
+- Cause 2: The ball pin will not come out of the axle bracket
+- Cause 2: What I find does not match these steps
+- Cause 3: Press the old bush out and the new one in, pushing on the outer edge of the bush and not on the rubber. This needs a press, or a vice with sockets as...
+- Cause 3: What I find does not match these steps
+- Cause 4: Press the old bushes out and the new ones in, pushing on the outer edge and not on the rubber.
+- Cause 4: What I find does not match these steps
+- Cause 5: Pack the splines with grease on assembly unless the axle is the oil-fed type.
+- Cause 5: There is no separate driving member on my rear hub
+- Cause 5: What I find does not match these steps
+- Cause 6: Gearbox output shaft to transfer box input gear splines worn
+- Cause 6: The sure check is to take off the round cover plate on the back of the transfer box, in line with the gearbox shaft, and look at the end of the shaft...
+- Cause 7: Slack inside an axle: differential gears, pinion bearings or half shaft inner splines
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Propeller shaft flange nut and bolt torque. Rear axle and final drive section: 'Rear axle', refit, and Brakes section: 'Transmission brake shoes', refit. Also the Propeller shafts section
+- A-frame pivot ball joint to axle bracket nut torque. Rear axle and final drive section: 'Rear axle', refit, and the Rear suspension section torque values
+- Rear lower link and upper link (A-frame) fixing torque. Rear suspension section: 'Suspension link - lower', 'Suspension link - upper', and its torque values
+- Front radius arm fixing torques (axle end and chassis end). Front suspension section: 'Radius arm', and its torque values
+- Panhard rod fixing torque. Front suspension section: 'Panhard rod', and its torque values
+- Hub driving member (drive flange) bolt torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+
+## Fault 19: LT230 transfer box leaks and wear
+
+- File: `content/faults/lt230.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The leak-finding order, the output seal and cover plate procedures, the test for a leak between the two gearboxes, the oil level check and the handbrake adjustment follow the workshop manual pages read. The output flange nut and its washers, the intermediate shaft seal, the linkage adjustment, the diff lock switch, the raised-wheel test, wind-up release and all advice on jumping out of range are field practice or general knowledge, not from the manual pages read. The LT230 overhaul manual was not read.
+
+### Causes
+
+1. Transfer box oil low, plugs loose or breather blocked (bush fix given; 2 to check against the manual; 3 unverified figures)
+2. Front or rear output shaft seal leaking (bush fix given; 6 to check against the manual; 4 unverified figures)
+3. Handbrake shoes oily, worn or out of adjustment (bush fix given; 3 to check against the manual; 5 unverified figures)
+4. Bottom cover, cover plate joint or intermediate shaft leaking (bush fix given; 4 to check against the manual; 3 unverified figures)
+5. Leak between the main gearbox and the transfer box (input seal) (no safe bush option; 5 to check against the manual; 1 unverified figure)
+6. Transfer box bearings or gears worn (whine, rumble or rattle) (no safe bush option; 1 to check against the manual)
+7. Transfer lever linkage out of adjustment or range selector worn (bush fix given; 5 to check against the manual)
+8. Diff lock linkage seized, switch faulty, or transmission wound up (bush fix given; 2 to check against the manual)
+9. Centre differential worn (no safe bush option; 1 to check against the manual; 1 unverified figure)
+10. Splines between the gearbox and the transfer box input gear worn (no safe bush option)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: No transfer box and axle oil for the refill
+- Cause 1: What I find does not match these steps
+- Cause 2: Front or rear output shaft seal leaking
+- Cause 2: Undo the large nut in the centre of the output flange and note the washers under it. Pull the flange off its splines.
+- Cause 2: Refit the flange, washers and nut: the manual figure (Transfer box output flange nut torque). The manual pages read do not say whether the nut must b...
+- Cause 2: No transfer box and axle oil for the refill
+- Cause 2: The flange has a groove where the seal ran
+- Cause 2: What I find does not match these steps
+- Cause 3: If the shoes are oily, the drum has to come off: disconnect the rear propeller shaft at the drum, slacken the adjuster, remove the single screw and w...
+- Cause 3: The shoes are oily and there are no new ones
+- Cause 3: What I find does not match these steps
+- Cause 4: Intermediate shaft seal ring: the shaft carries the gear cluster and its bearings. Disturbing it at the roadside risks dropping the gears and losing...
+- Cause 4: No gasket maker
+- Cause 4: No transfer box and axle oil for the refill
+- Cause 4: What I find does not match these steps
+- Cause 5: Leak between the main gearbox and the transfer box (input seal)
+- Cause 5: Manual test: wheels chocked, transfer box in neutral, fourth gear in the main gearbox, engine held at a fast idle with the clutch up. Watch the joint...
+- Cause 5: No oil of the right kind for one of the boxes
+- Cause 5: The oil at the joint is engine oil or clutch fluid
+- Cause 5: What I find does not match these steps
+- Cause 6: What I find does not match these steps
+- Cause 7: Transfer lever linkage out of adjustment or range selector worn
+- Cause 7: For a short, slow section only, a helper can hold the lever in, or it can be held with a strap. This hides the fault and wears the selector fork.
+- Cause 7: Linkage adjustment: the manual procedure was not read for this guide. Look in the Transfer gearbox section.
+- Cause 7: It only jumps out on steep descents in low range
+- Cause 7: What I find does not match these steps
+- Cause 8: Light wrong but the raised-wheel test is right: the switch on the front output housing or its wiring is at fault. Unplug it and test it with the mult...
+- Cause 8: What I find does not match these steps
+- Cause 9: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- LT230 transfer box oil grade. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Transfer box drain and filler/level plug torque. Maintenance section: 'Renew transfer gearbox oil'
+- Front and rear axle differential oil grade. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Transfer box output flange nut torque. Transfer gearbox section: torque values. The seal renewal is in the LT230 overhaul manual
+- Propeller shaft flange nut and bolt torque. Rear axle and final drive section: 'Rear axle', refit, and Brakes section: 'Transmission brake shoes', refit. Also the Propeller shafts section
+- Handbrake lever: number of ratchet notches to fully on. Maintenance section: 'Check operation of handbrake'
+- Handbrake drum adjuster bolt: torque used to lock the drum before backing off. Maintenance section: 'Check operation of handbrake', and Brakes section: 'Transmission brake shoes'
+- Handbrake drum adjuster bolt: how far to slacken after locking the drum. Maintenance section: 'Check operation of handbrake'
+- Handbrake drum retaining screw torque. Brakes section: 'Transmission brake shoes'
+- Transfer box bottom cover and cover plate bolt torque. Transfer gearbox section: torque values
+- R380 gearbox oil type. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Tyre pressures, front and rear, for the load carried. Wheels and tyres section, and the tyre maker for a non-standard tyre size
+
+## Fault 20: Wheel bearing, swivel pin and propshaft UJ wear
+
+- File: `content/faults/wheel-bearing-swivel-uj.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The hub layout, the oil leak diagnosis and breather check, the stub axle oil seal, the propeller shaft description (including the deliberately out-of-line front shaft) and the vibration checks follow the workshop manual pages read. The rock test with the brake applied, the swivel preload reset, the constant velocity joint, steering joint renewal, brake binding checks and driving on one propeller shaft are field practice or general knowledge. The front swivel pin housing, steering linkage and wheel balancing pages were not read.
+
+### Causes
+
+1. Wheel or tyre: loose nuts, mud in the rim, lost balance weight or tyre damage (bush fix given; 2 unverified figures)
+2. Front wheel bearing loose or worn (bush fix given; 1 to check against the manual)
+3. Rear wheel bearing loose or worn (bush fix given; 1 to check against the manual)
+4. Hub seal or stub axle oil seal leaking (bush fix given; 4 to check against the manual; 3 unverified figures)
+5. Swivel pin bearings worn or preload lost (bush fix given; 4 to check against the manual; 1 unverified figure)
+6. Swivel housing seal leaking or swivel ball pitted (bush fix given; 3 to check against the manual; 1 unverified figure)
+7. Propeller shaft universal joint worn, dry or seized (bush fix given; 1 to check against the manual)
+8. Propeller shaft sliding joint dry or worn, or shaft fitted out of line (bush fix given; 2 to check against the manual; 1 unverified figure)
+9. Front constant velocity joint worn (bush fix given; 4 to check against the manual)
+10. Steering joints, steering damper or Panhard rod worn (bush fix given; 4 to check against the manual; 1 unverified figure)
+11. Brake binding at one wheel (bush fix given; 3 to check against the manual)
+12. Brake pads worn out, or a stone trapped at the disc (bush fix given; 1 to check against the manual; 2 unverified figures)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 2: What I find does not match these steps
+- Cause 3: What I find does not match these steps
+- Cause 4: Hub seal or stub axle oil seal leaking
+- Cause 4: Stub axle oil seal, rear: the manual removes the six bolts holding the stub axle to the axle casing, takes the stub axle off and fits the new seal to...
+- Cause 4: No transfer box and axle oil for the refill
+- Cause 4: What I find does not match these steps
+- Cause 5: Swivel pin bearings worn or preload lost
+- Cause 5: The preload is measured with a spring balance on the steering arm, with the track rod and drag link disconnected and the swivel seal released: the ma...
+- Cause 5: It is restored by removing shims from under the top swivel pin, which is held by two bolts. The brake hose bracket shares those bolts.
+- Cause 5: What I find does not match these steps
+- Cause 6: Seal renewal means taking off the hub, stub axle and swivel housing. You do not carry the seal kit. It is a workshop job on the road.
+- Cause 6: No swivel grease or the right oil
+- Cause 6: What I find does not match these steps
+- Cause 7: What I find does not match these steps
+- Cause 8: If the marks are out of line, take the shaft off, pull the two halves apart, line the marks up and push them together again.
+- Cause 8: What I find does not match these steps
+- Cause 9: Front constant velocity joint worn
+- Cause 9: The joint is reached by taking off the hub and the stub axle, as in the front wheel bearing job, and then withdrawing the shaft and joint from the sw...
+- Cause 9: What I find does not match these steps
+- Cause 9: The joint has broken: a bang, then no drive unless the diff lock is in
+- Cause 10: Steering joints, steering damper or Panhard rod worn
+- Cause 10: A track rod end or drag link end is changed by undoing its nut, freeing the taper, counting the turns as it is unscrewed from the rod, and screwing t...
+- Cause 10: The ball joint taper will not come free
+- Cause 10: What I find does not match these steps
+- Cause 11: If the wheel frees when the bleed screw is opened, pressure was trapped in the line: suspect a flexible hose that has collapsed inside.
+- Cause 11: Both rear hubs are hot, or the whole vehicle feels held back
+- Cause 11: What I find does not match these steps
+- Cause 12: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Tyre pressures, front and rear, for the load carried. Wheels and tyres section, and the tyre maker for a non-standard tyre size
+- Road wheel nut torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values. Differs between steel, alloy and heavy duty wheels
+- Rear stub axle to axle casing bolt torque. Rear axle and final drive section: 'Stub axle components'
+- LT230 transfer box oil grade. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Front and rear axle differential oil grade. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Swivel pin bearing preload (pull to turn the housing, measured with a spring balance). Likely the Front axle and final drive section: 'Swivel pin housing' overhaul
+- Swivel pin housing: oil or one-shot grease, and quantity. Likely the Maintenance section: 'Renew swivel pin housing oil', and Lubricants, fluids and capacities
+- Propeller shaft universal joint and sliding joint greasing interval. The separate Service Maintenance Schedule sheets, and Maintenance section: 'Special operating conditions'
+- Steering ball joint (track rod end and drag link end) nut torque. Steering section: 'Track rod and linkage' and 'Drag link and drag link ends', and its torque values
+- Minimum brake pad friction material thickness. Maintenance section: brake pad check, or Brakes section
+- Minimum brake disc thickness, front (vented) and rear. Brakes section: 'Front brake discs' and 'Rear brake disc'
+
 ## Job 1: Engine oil and filter
 
 - File: `content/jobs/engine-oil.json`
@@ -812,17 +993,230 @@ How to clear an item:
 
 - Swivel pin bearing preload (pull to turn the housing, measured with a spring balance). Likely the Front axle and final drive section: 'Swivel pin housing' overhaul
 - Swivel pin housing: oil or one-shot grease, and quantity. Likely the Maintenance section: 'Renew swivel pin housing oil', and Lubricants, fluids and capacities
-- Hub adjusting nut: first tightening, to seat the bearings. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
-- Hub adjusting nut: how far to back off after seating. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
-- Hub adjusting nut: final setting torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
-- Hub bearing end float. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
-- Hub locknut torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
-- Hub driving member (drive flange) bolt torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
+- Hub adjusting nut: first tightening, to seat the bearings. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub adjusting nut: how far to back off after seating. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub adjusting nut: final setting torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub bearing end float. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub locknut torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub driving member (drive flange) bolt torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
 - Front drive shaft end play at the driving member. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values
 - Front brake caliper bolt torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values, or the Brakes section
 - Road wheel nut torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values. Differs between steel, alloy and heavy duty wheels
-- Hub wheel bearing part number. Parts catalogue, front axle section. Not in the workshop manual
-- Hub grease seal part number. Parts catalogue, front axle section. Not in the workshop manual
+- Hub wheel bearing part number. Parts catalogue, front and rear axle sections. Not in the workshop manual
+- Hub grease seal part number. Parts catalogue, front and rear axle sections. Not in the workshop manual
+
+## Job 4: Rear wheel bearing replacement and hub adjustment
+
+- File: `content/jobs/rear-wheel-bearing.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft, built from the front hub job. The order of removal and refitting, the caliper and brake pipe handling, the hub parts, the adjusting sequence, the seal position and the new joint washer follow the workshop manual rear hub pages read. The manual bleeds the brakes at refitting; this guide bleeds only if a pipe was opened, which needs your review. Whether your axle has a stub axle oil seal is not known. Bearing inspection, race fitting by hand, the bush fix and the road test checks are field practice.
+- Manual section: Likely the Rear axle and final drive section: 'Rear hub assembly - 110/130' (remove and refit), 'Rear hub - 110/130' (overhaul) and 'Rear stub axle'. Brake bleeding is under Brakes, 'Brake system bleed'.
+
+### Steps
+
+1. Park, chock and loosen the wheel nuts
+2. Jack up and support on a stand
+3. Check for play before taking anything apart (1 to check against the manual)
+4. Remove the wheel
+5. Remove the brake caliper and tie it aside (2 to check against the manual)
+6. Remove the dust cap and circlip (1 to check against the manual)
+7. Remove the driving member
+8. Remove the hub nuts (2 to check against the manual)
+9. Pull the hub off
+10. Clean and inspect the stub axle (1 to check against the manual)
+11. Check for axle oil in the hub, and the axle breather (2 to check against the manual; 1 unverified figure)
+12. Remove the old bearings, seal and races
+13. Clean and inspect the hub and bearings
+14. Fit the new races
+15. Pack the bearings with grease
+16. Fit the inner bearing and the new seal (2 to check against the manual)
+17. Refit the hub
+18. Adjust the bearing (1 to check against the manual; 4 unverified figures)
+19. Fit the lock washer and locknut (1 to check against the manual; 1 unverified figure)
+20. Refit the driving member, circlip and dust cap (1 to check against the manual; 1 unverified figure)
+21. Refit the brake caliper and disc shield (1 to check against the manual; 1 unverified figure)
+22. Refit the wheel and lower the vehicle (1 unverified figure)
+23. Road test and recheck
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 3: The play is still there with the brake applied
+- Step 5: Remove the brake caliper and tie it aside
+- Step 5: There is not enough slack in the pipe to get the caliper clear
+- Step 6: There is no circlip, or the centre of the hub is one piece with the shaft
+- Step 8: Remove the hub nuts
+- Step 8: There is one nut, staked into a groove, with a spacer tube behind it
+- Step 10: Oil is coming out of the stub axle round the drive shaft
+- Step 11: Check for axle oil in the hub, and the axle breather
+- Step 11: I have a stub axle oil seal and joint washer and want to fit them
+- Step 16: Fit the inner bearing and the new seal
+- Step 16: I am not sure which way round the seal goes
+- Step 18: Adjust the bearing
+- Step 19: Fit the lock washer and locknut
+- Step 20: Refit the driving member, circlip and dust cap
+- Step 21: Refit the brake caliper and disc shield
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Rear stub axle to axle casing bolt torque. Rear axle and final drive section: 'Stub axle components'
+- Hub adjusting nut: first tightening, to seat the bearings. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub adjusting nut: how far to back off after seating. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub adjusting nut: final setting torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub bearing end float. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub locknut torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Hub driving member (drive flange) bolt torque. Front axle and final drive section: 'Front hub assembly'. Rear axle and final drive section: 'Rear hub assembly - 110/130'. Check that both pages give the same figure
+- Rear brake caliper bolt torque. Rear axle and final drive section: 'Rear hub assembly - 110/130', refit
+- Road wheel nut torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values. Differs between steel, alloy and heavy duty wheels
+- Hub wheel bearing part number. Parts catalogue, front and rear axle sections. Not in the workshop manual
+- Hub grease seal part number. Parts catalogue, front and rear axle sections. Not in the workshop manual
+
+## Job 5: Propshaft UJ replacement (front and rear)
+
+- File: `content/jobs/propshaft-uj.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The description of the shafts, the grease nipples, the sliding splines and gaiter, and the deliberately out-of-line front shaft follow the workshop manual description page. No overhaul page for the universal joint was found in the manual index used, so the whole removal and fitting method (sockets and hammer, circlips, guiding the cross into the cups, freeing the joint) is field practice and needs checking against your manual. Which spare joint fits is not known.
+- Manual section: Likely the Propeller shafts section: 'Propeller shaft' (description, remove and refit, and overhaul). The greasing interval is in the Maintenance section. The overhaul page was not found in the manual index used to write this job.
+
+### Steps
+
+1. Park, chock every wheel and find the worn joint
+2. Check that a spare joint fits before starting (1 to check against the manual; 1 unverified figure)
+3. Mark everything before undoing it
+4. Unbolt the shaft and take it off
+5. Remove the four circlips
+6. Drive the old cups out (1 to check against the manual)
+7. Clean and check the yokes
+8. Prepare the new joint
+9. Fit the cross and cups to the first yoke (2 to check against the manual)
+10. Join the second yoke and free the joint
+11. Grease the joints and the sliding joint (1 unverified figure)
+12. Refit the shaft (1 to check against the manual; 1 unverified figure)
+13. Road test and recheck (1 to check against the manual)
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: Check that a spare joint fits before starting
+- Step 6: A cup is rusted solid in the yoke
+- Step 9: Fit the cross and cups to the first yoke
+- Step 9: I do not know which way the grease nipple should point
+- Step 12: Refit the shaft
+- Step 13: There is a new vibration
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Propeller shaft universal joint part number or size. Parts catalogue. Not in the workshop manual
+- Propeller shaft universal joint and sliding joint greasing interval. The separate Service Maintenance Schedule sheets, and Maintenance section: 'Special operating conditions'
+- Propeller shaft flange nut and bolt torque. Rear axle and final drive section: 'Rear axle', refit, and Brakes section: 'Transmission brake shoes', refit. Also the Propeller shafts section
+
+## Job 6: Gearbox, transfer box and axle oil changes
+
+- File: `content/jobs/driveline-oils.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. The order of work for the main gearbox, transfer box and axles, the sealant on the transfer box plugs, filling until oil runs from the filler hole and the note on grease-filled swivel housings follow the workshop manual maintenance pages read. Loosening the filler plug first on every unit, the oil inspection, the breather check and the top-up advice are field practice. Plug positions and tools for your ARB rear cover and for the gearbox are not known. No oil grade or capacity is given: enter them from the manual.
+- Manual section: Maintenance section: 'Renew gearbox oil', 'Renew transfer gearbox oil', 'Renew front and rear axle oil' and 'Renew swivel pin housing oil'. Oil types and amounts are in Lubricants, fluids and capacities, under 'Recommended lubricants and fluids'.
+
+### Steps
+
+1. Park level, make safe and check the oil you have (7 unverified figures)
+2. Find every plug and loosen the filler plugs first (2 to check against the manual; 1 unverified figure)
+3. Main gearbox: drain
+4. Main gearbox: refill (3 to check against the manual; 3 unverified figures)
+5. Transfer box: drain
+6. Transfer box: refill (4 to check against the manual; 4 unverified figures)
+7. Front axle: drain (1 to check against the manual)
+8. Front axle: refill (3 to check against the manual; 3 unverified figures)
+9. Rear axle: drain (1 to check against the manual)
+10. Rear axle: refill (3 to check against the manual; 3 unverified figures)
+11. Check the swivel housings and all the breathers (3 to check against the manual; 1 unverified figure)
+12. Reconnect, dispose of the oil and check for leaks (1 unverified figure)
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: Find every plug and loosen the filler plugs first
+- Step 2: I cannot tell the filler plug from the drain plug on the rear axle cover
+- Step 4: Main gearbox: refill
+- Step 4: No main gearbox oil for the refill
+- Step 4: It has taken the full amount and nothing runs out
+- Step 6: Transfer box: refill
+- Step 6: No transfer box and axle oil for the refill
+- Step 6: No Hylomar
+- Step 6: It has taken the full amount and nothing runs out
+- Step 7: More oil came out than the axle should hold
+- Step 8: Front axle: refill
+- Step 8: No transfer box and axle oil for the refill
+- Step 8: It has taken the full amount and nothing runs out
+- Step 9: There is no drain plug
+- Step 10: Rear axle: refill
+- Step 10: No transfer box and axle oil for the refill
+- Step 10: It has taken the full amount and nothing runs out
+- Step 11: Check the swivel housings and all the breathers
+- Step 11: No lubricant of the right kind for the swivel
+- Step 11: I cannot find a breather
+- Whole entry: No lubricant of the right kind for the swivel housings
+- Whole entry: No main gearbox oil for the refill
+- Whole entry: No transfer box and axle oil for the refill
+- Whole entry: No gasket maker
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- R380 gearbox oil type. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- R380 gearbox oil capacity. Lubricants, fluids and capacities section: capacities
+- LT230 transfer box oil grade. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- LT230 transfer box oil capacity. Lubricants, fluids and capacities section: capacities
+- Front and rear axle differential oil grade. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Front axle differential oil capacity. Lubricants, fluids and capacities section: capacities
+- Rear axle (Salisbury, 110) differential oil capacity. Lubricants, fluids and capacities section: capacities
+- Axle drain and filler/level plug: size of the square drive. Maintenance section: 'Renew front and rear axle oil'
+- R380 gearbox drain and filler/level plug torque. Maintenance section: 'Renew gearbox oil'
+- Transfer box drain and filler/level plug torque. Maintenance section: 'Renew transfer gearbox oil'
+- Swivel pin housing: oil or one-shot grease, and quantity. Likely the Maintenance section: 'Renew swivel pin housing oil', and Lubricants, fluids and capacities
+- Gearbox, transfer box and axle oil change intervals. The separate Service Maintenance Schedule sheets, and Maintenance section
+
+## Job 7: Brake pads and brake fluid bleed
+
+- File: `content/jobs/brakes.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. Pad removal and fitting, cleaning the pistons with new brake fluid, pressing them back while watching the reservoir, the new split pins, the bleed order (master cylinder, front driver's side, other front, rears), closing the screw with the pedal held down and the fluid precautions follow the workshop manual pages read. Pressing pistons back with a lever and an old pad (the manual uses a piston clamp), copper grease on the pad edges, the pedal hold test, bedding in and the bush advice are field practice. The front and rear disc pages were not read. Your used spare pads have not been measured.
+- Manual section: Brakes section: 'Front brake pads - all models', 'Rear brake pads', 'Brake system bleed', 'General brake service practice' and 'Fluid level check/top up'. Fluid type is in Lubricants, fluids and capacities.
+
+### Steps
+
+1. Park, chock and check the fluid and the pads (1 unverified figure)
+2. Raise one corner and remove the wheel (1 to check against the manual; 1 unverified figure)
+3. Remove the pins, springs and old pads (2 to check against the manual)
+4. Clean the pistons and press them back
+5. Fit the pads, springs and pins (2 to check against the manual; 2 unverified figures)
+6. Pump the pedal, refit the wheel and do the other side (2 unverified figures)
+7. Get ready to bleed (1 to check against the manual; 3 unverified figures)
+8. Bleed the master cylinder
+9. Bleed the first caliper: front, driver's side (1 to check against the manual; 1 unverified figure)
+10. Bleed the other front caliper, then the rear calipers
+11. Finish, test and bed in
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: The disc has a deep lip, grooves or blue marks
+- Step 3: Remove the pins, springs and old pads
+- Step 3: The pins and springs do not look like this description
+- Step 5: Fit the pads, springs and pins
+- Step 5: The spare pads are a different shape
+- Step 7: I have no helper
+- Step 9: Bleed the first caliper: front, driver's side
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Minimum brake pad friction material thickness. Maintenance section: brake pad check, or Brakes section
+- Minimum brake disc thickness, front (vented) and rear. Brakes section: 'Front brake discs' and 'Rear brake disc'
+- Brake pad set part numbers, front (vented disc) and rear (110). Parts catalogue. Not in the workshop manual
+- Road wheel nut torque. Likely the Front axle and final drive section: 'Front hub assembly', or its torque values. Differs between steel, alloy and heavy duty wheels
+- Brake fluid specification. Lubricants, fluids and capacities section: 'Recommended lubricants and fluids'
+- Brake fluid renewal interval. Maintenance section: 'Special operating conditions', hydraulic brake fluid
+- Quantity of new brake fluid to have ready for a full bleed. Brakes section: 'Brake system bleed', equipment required
+- Brake caliper bleed screw torque. Brakes section: torque values
 
 ## Job 8: Clutch hydraulic bleed
 

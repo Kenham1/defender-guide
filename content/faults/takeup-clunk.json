@@ -1,0 +1,1606 @@
+{
+  "schema": "fault/1",
+  "id": "takeup-clunk",
+  "number": 18,
+  "title": "Clunk on take-up",
+  "system": "transmission",
+  "summary": "A clunk when pulling away, changing gear or lifting off means that something in the drive or the axle location has slack in it. Work from the outside in, cheapest first: propeller shaft bolts and joints, then the A-frame ball joint and the suspension bushes, then the rear hub driving members, and last the splines between the gearbox and the transfer box and the gears inside the axles. Most of the checks need only chocks, a pry bar and a helper.",
+  "vehicleNote": "You carry propeller shaft bolts and universal joints. You do not carry an A-frame ball joint, suspension bushes or a hub driving member. The rear axle is a late Salisbury with an ARB cover. Rear air bags and a heavy camper body load the rear links and the A-frame joint more than standard. No bush press is carried, so bush renewal is a workshop job.",
+  "keywords": [
+    "clunk",
+    "clonk",
+    "take-up",
+    "backlash",
+    "a-frame",
+    "driveline slack"
+  ],
+  "safety": [
+    "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+    "If you have to go underneath, support the vehicle on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack.",
+    "Never go under the vehicle with the engine running in gear and a wheel off the ground.",
+    "Keep hands, hair and clothing away from the propeller shafts whenever the engine is running.",
+    "When a helper rocks the vehicle, stay out of line with the wheels and agree a clear word for stop."
+  ],
+  "causes": [
+    {
+      "id": "propshaft-bolts-loose",
+      "title": "Propeller shaft flange bolts loose",
+      "commonness": "occasional",
+      "fits": {
+        "clunk-takeup": "often",
+        "vibration-speed": "sometimes",
+        "drive-slack": "sometimes",
+        "speed-squeak": "sometimes"
+      },
+      "keywords": [
+        "propshaft bolts",
+        "prop bolts loose",
+        "flange bolts"
+      ],
+      "why": "Each propeller shaft is held to its flanges by four nuts and bolts at each end. They can work loose, most often after a shaft has been off. A loose flange knocks each time the drive reverses, and the holes wear oval. It is the quickest thing to check, and a shaft that comes off at speed does great damage, so check it first.",
+      "quickTest": {
+        "steps": [
+          "Park on level ground, engine off. Chock a wheel front and back, then release the handbrake and select neutral in the transfer box.",
+          "From the side, look at all four flange joints: both ends of the front shaft and both ends of the rear shaft.",
+          "Look for a gap, bright rubbed metal or rust-red dust at a joint.",
+          "Put a spanner on every nut. None should turn.",
+          "Grip each shaft near the flange and try to knock it up and down."
+        ],
+        "pass": "Every nut is tight and no flange joint shows a gap, bright metal or rust dust.",
+        "fail": "A nut turns, a bolt is missing, or a flange joint shows a gap or rust dust.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "spanner-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Clamps the flange again with the bolts you have.",
+        "steps": [
+          "Tighten every nut fully, with thread lock if you have it.",
+          "Mark each nut with a paint line.",
+          "Pull away gently and change gear slowly. Every hard clunk does a little more damage.",
+          "No towing, no recovery pulls and no steep low-range climbs."
+        ],
+        "lastsFor": "A properly tightened flange with sound bolts is a full repair. With worn holes or reused nuts it is temporary.",
+        "risks": [
+          "Worn bolt holes let the joint loosen again.",
+          "A shaft that comes off at speed can dig into the ground or flail under the floor."
+        ],
+        "maxSpeed": "Normal once tight. Moderate if the holes are worn.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the nuts at every stop on the first day.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "spanner-set"
+        ],
+        "parts": [
+          "loctite"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit new nuts and bolts and tighten them to the figure in the manual.",
+        "steps": [
+          "Chock the wheels. Handbrake off, transfer box in neutral, so that the shaft can be turned by hand.",
+          "If any bolt is bent, has a worn shank or a damaged thread, replace all four at that flange with the spares you carry.",
+          "Tighten the nuts evenly, a little at a time, working across the flange: [[propshaft-flange-bolt-torque]].",
+          "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again.",
+          {
+            "text": "Self-locking nuts that spin on freely by hand have lost their grip. Fit new ones, or add thread lock.",
+            "checkManual": true
+          },
+          "Look at the bolt holes. Oval holes mean that the flange is worn and will loosen again: check the nuts daily until it is replaced."
+        ],
+        "parts": [
+          "propshaft-bolts",
+          "loctite"
+        ],
+        "tools": [
+          "uj-bolt-tool",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "garage": "Clunk on take-up. The propshaft flange bolts were loose. Please check the flange holes for wear and fit new bolts and self-locking nuts.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "stop": "A propeller shaft with a missing bolt or a visible gap at a flange must not be driven on. Tighten or remove it first.",
+      "explain": {
+        "simpler": [
+          "Two long shafts carry the drive to the front and back axles. Each is bolted on at both ends with four bolts. If the bolts are loose, the shaft knocks every time you pull away. Put a spanner on every nut.",
+          "Check that the bolts holding the two drive shafts under the vehicle are tight."
+        ],
+        "breakdown": [
+          "Block a wheel, then let the handbrake off.",
+          "Look under the vehicle from the side for the two long shafts.",
+          "Find the four nuts at each end of each shaft.",
+          "Try each nut with a spanner.",
+          "Tighten any that move."
+        ],
+        "why": "The flange faces carry the drive by friction, clamped by the bolts. Once the clamp is lost, the bolts carry the load in shear and the joint hammers back and forth at each change from drive to overrun."
+      },
+      "stuck": {
+        "ifStop": "Tighten every nut you have loosened before the vehicle moves. Apply the handbrake before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No propshaft bolt tool",
+            "for": "uj-bolt-tool",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "The nuts sit close to the yoke, where a normal socket will not go on.",
+              "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+              "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The bolt turns with the nut",
+            "steps": [
+              "Hold the bolt head with a second spanner.",
+              "If the head is rounded, grip it with the bolt extractor set or large pliers."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new bolts or nuts",
+            "for": "propshaft-bolts",
+            "steps": [
+              "Reuse the old bolts if their threads and shanks are sound.",
+              "Clean the threads dry, add thread lock and tighten fully.",
+              "Paint a line across each nut and bolt end so that movement shows."
+            ],
+            "limits": "Used self-locking nuts lose their grip. Check them at every stop on the first day and daily after that, until new ones are fitted."
+          },
+          {
+            "kind": "substitute",
+            "title": "No thread lock",
+            "for": "loctite",
+            "steps": [
+              "Clean the thread dry and tighten the fixing fully.",
+              "Paint a line across the bolt head and onto the part, so that any movement shows."
+            ],
+            "risk": "Check the paint line daily for the first week."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The bolts are tight but a joint in the shaft has play",
+            "steps": [
+              "Open Wheel bearing, swivel pin and propshaft UJ wear and look at the universal joint cause."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "propshaft-uj"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "This vehicle was built from a kit and has had suspension changes. Fixings and bushes may differ from the manual.",
+              "Photograph it before moving anything.",
+              "The principle does not change: find the joint where one part moves against the other when the drive is taken up, and that is the worn part."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A flange is cracked or its holes are badly oval",
+            "steps": [
+              "Do not drive on that shaft. Remove it, engage the diff lock and drive on the other shaft.",
+              "Open Wheel bearing, swivel pin and propshaft UJ wear: the bush fix for a failed universal joint explains how."
+            ],
+            "unsafe": "A flange that lets go throws the shaft against the floor, the fuel tank and the brake pipes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-frame-ball-joint",
+      "title": "Rear A-frame ball joint worn or loose",
+      "commonness": "common",
+      "fits": {
+        "clunk-takeup": "hallmark",
+        "drive-slack": "often",
+        "steering-wobble": "sometimes"
+      },
+      "keywords": [
+        "a frame ball joint",
+        "a-frame",
+        "fulcrum ball joint",
+        "rear axle clunk"
+      ],
+      "why": "The rear axle is held from above by an A-shaped upper link. Its point is fixed to the top of the axle by one large ball joint. That joint stops the axle from twisting when drive is taken up. When it wears, or its nut loosens, the axle rocks and gives a single heavy clunk from the back on pulling away and again on lifting off. The vehicle may also feel as if the back steers itself. It is one of the commonest causes of this noise on a 110.",
+      "quickTest": {
+        "steps": [
+          "Park on level ground and chock the front wheels front and back. Handbrake on.",
+          "Look over the top of the rear axle, in the middle. Find the point of the A-frame and the ball joint under it, with its rubber boot, sitting in a bracket on the axle.",
+          "Look for a split boot, grease thrown out, or bright metal where the joint has been moving in its bracket.",
+          "Put the pry bar between the A-frame bracket and the axle bracket and lever up and down. Watch the ball pin.",
+          "Rock test: chock one wheel with a little slack, engine off, first gear, handbrake off. A helper pushes the vehicle hard backwards and forwards against the gear while you watch and listen underneath from the side. Do not lie in line with the wheels.",
+          "Check that the nut under the axle bracket is in place and tight."
+        ],
+        "pass": "No movement of the ball pin in the joint or in the axle bracket, the boot is whole and the nut is tight.",
+        "fail": "The pin lifts and drops in the joint, the taper moves in the axle bracket, or the nut is loose or missing.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "pry-bar"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Torch",
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Takes out any movement that comes from loose fixings and keeps grit out of a worn joint.",
+        "steps": [
+          "Tighten the ball pin nut and the bracket bolts.",
+          "Pack and bind a split boot.",
+          "Pull away gently and change gear slowly. Every hard clunk does a little more damage.",
+          "No towing, no recovery pulls and no steep low-range climbs."
+        ],
+        "lastsFor": "A loose nut tightened is a full repair. A worn ball is not repaired: it buys distance only.",
+        "risks": [
+          "A badly worn joint can pull apart.",
+          "The back axle then twists under drive and braking."
+        ],
+        "maxSpeed": "About 60 km/h (40 mph) on a joint with visible play. Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the nut and the play every morning.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "socket-set",
+          "spanner-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the A-frame ball joint.",
+        "steps": [
+          "Support the chassis on stands with the axle hanging, and support the axle on a jack.",
+          "Remove the split pin and the nut from the ball pin under the axle bracket.",
+          {
+            "text": "Unbolt the ball joint bracket from the two arms of the A-frame, then free the tapered pin from the axle bracket. It is usually seized.",
+            "checkManual": true
+          },
+          {
+            "text": "The joint is pressed into its bracket. It needs a press or a large vice to change.",
+            "checkManual": true
+          },
+          "Refit and tighten: [[a-frame-ball-joint-nut-torque]], [[rear-link-fixing-torque]]. Fit a new split pin."
+        ],
+        "parts": [
+          "a-frame-ball-joint"
+        ],
+        "tools": [
+          "jack-stands",
+          "bottle-jack",
+          "socket-set",
+          "spanner-set",
+          "breaker-bar",
+          "hammer",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "A press or a large bench vice",
+          "A ball joint separator"
+        ],
+        "garage": "Heavy clunk from the rear axle on take-up. The A-frame ball joint on top of the axle has play. Please renew it and check the A-frame bushes at the chassis end.",
+        "difficulty": 4,
+        "minutes": 240
+      },
+      "stop": "If the ball pin nut is missing or the joint has separated, do not drive.",
+      "explain": {
+        "simpler": [
+          "The back axle is held in place from above by a big A-shaped arm. The point of the A sits on top of the axle on a ball joint. When that joint is worn, the axle rocks when you pull away and you hear one heavy clunk from the back.",
+          "One heavy clunk from the back when pulling away: look at the ball joint on top of the back axle."
+        ],
+        "breakdown": [
+          "Block the front wheels.",
+          "Look over the top of the back axle in the middle.",
+          "Find the rubber boot where the A-shaped arm meets the axle.",
+          "Lever under it with a bar.",
+          "Watch for the pin moving up and down."
+        ],
+        "why": "The two lower links locate the axle fore and aft at the bottom. The A-frame joint is the only thing that stops the axle casing from rotating about them under drive and braking torque, so all the wind-up load passes through one ball."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Remove the pry bar and the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No breaker bar",
+            "for": "breaker-bar",
+            "steps": [
+              "Slide a length of steel tube over the ratchet handle for more leverage.",
+              "Pull steadily. A ratchet can break if it is jerked."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No hammer",
+            "for": "hammer",
+            "needs": [
+              "rubber-mallet"
+            ],
+            "steps": [
+              "Use the mallet, the wheel brace or a stout piece of hardwood."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The ball pin will not come out of the axle bracket",
+            "steps": [
+              "Leave the nut on by a few threads to protect the pin.",
+              "Soak the taper with penetrating spray.",
+              "Strike the side of the axle bracket squarely with a heavy hammer, backed by a second hammer on the far side. The shock frees a taper where levering does not."
+            ],
+            "checkManual": true
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new ball joint",
+            "for": "a-frame-ball-joint",
+            "steps": [
+              "Check the nut on the ball pin and the bolts that hold the joint bracket to the A-frame. Tighten any that are loose.",
+              "If the boot is split, pack it with grease and bind it with tape or a zip tie to keep grit out.",
+              "Drive gently and listen. The joint is not carried as a spare: order one for the next town."
+            ],
+            "limits": "A worn joint only gets worse. Moderate speed, no towing, and check the nut daily. Stop if the back of the vehicle starts to steer by itself or the clunk becomes a bang."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The joint is tight but the clunk is from the back",
+            "steps": [
+              "Look next at the lower link bushes and the A-frame bushes at the chassis."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "rear-link-bushes"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "This vehicle was built from a kit and has had suspension changes. Fixings and bushes may differ from the manual.",
+              "Photograph it before moving anything.",
+              "The principle does not change: find the joint where one part moves against the other when the drive is taken up, and that is the worn part."
+            ],
+            "checkManual": true
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The nut is missing or the pin has pulled out of the axle bracket",
+            "steps": [
+              "Do not drive. Jack the chassis to take the load, seat the pin and fit a nut of the right thread with a split pin or thread lock."
+            ],
+            "unsafe": "With the joint apart the axle is free to twist. The propeller shaft and brake hose are torn off and the vehicle cannot be steered or stopped properly."
+          }
+        ]
+      }
+    },
+    {
+      "id": "rear-link-bushes",
+      "title": "Rear lower link or A-frame bushes worn",
+      "commonness": "common",
+      "fits": {
+        "clunk-takeup": "often",
+        "drive-slack": "sometimes",
+        "steering-wobble": "sometimes"
+      },
+      "keywords": [
+        "trailing arm bush",
+        "trailing link",
+        "lower link bush",
+        "rear bushes"
+      ],
+      "why": "The two long lower links that hold the back axle fore and aft have a rubber bush at each end, and the A-frame has a bush at each chassis mounting. Old bushes crack, go soft or tear away from their steel sleeves. The axle then shifts a little each time drive or braking reverses, with a dull knock from one side. Heavy loads, rough roads and oil leaks on the rubber all shorten their life. Your rear air bags and load make these bushes work hard.",
+      "quickTest": {
+        "steps": [
+          "Chock the front wheels. Handbrake on.",
+          "Find the lower links: one each side, running from the chassis forward of the axle back to a bracket under the axle.",
+          "Look at the rubber at both ends of each link, and at the two A-frame mountings on the chassis crossmember. Look for cracks, rubber squeezed out to one side, or a steel sleeve that has moved off centre.",
+          "Lever gently beside each bush with the pry bar and watch for the link moving in the rubber.",
+          "Check the big nut at the chassis end of each lower link and the bolt at the axle end with a spanner.",
+          "Rock test: chock one wheel with a little slack, engine off, first gear, handbrake off. A helper pushes the vehicle hard backwards and forwards against the gear while you watch and listen underneath from the side. Do not lie in line with the wheels."
+        ],
+        "pass": "Every bush is central and firm, and no link moves at its mounting under the lever or the rock test.",
+        "fail": "A bush is split, soft, off centre or loose, or a link shifts with a knock.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "pry-bar",
+          "spanner-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Torch",
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Removes any movement that comes from loose fixings.",
+        "steps": [
+          "Tighten the fixings at both ends of each lower link and at the A-frame chassis mountings, with the vehicle on its wheels.",
+          "Pull away gently and change gear slowly. Every hard clunk does a little more damage.",
+          "No towing, no recovery pulls and no steep low-range climbs."
+        ],
+        "lastsFor": "A tightened fixing is a full repair. A torn bush is not repaired.",
+        "risks": [
+          "A collapsed bush wears its bracket and bolt.",
+          "The back axle steers slightly under drive and braking."
+        ],
+        "maxSpeed": "About 80 km/h (50 mph) with a torn bush. Guidance only.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Look at the bushes weekly.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "breaker-bar"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the worn bushes.",
+        "steps": [
+          "Support the vehicle on stands under the rear axle.",
+          "Do one link at a time, so that the other keeps the axle in place.",
+          "Remove the fixing at the axle end and the mounting at the chassis end, and take the link out.",
+          {
+            "text": "Press the old bush out and the new one in, pushing on the outer edge of the bush and not on the rubber. This needs a press, or a vice with sockets as pressing tools.",
+            "checkManual": true
+          },
+          "Refit. Tighten the axle end: [[rear-link-fixing-torque]].",
+          "Lower the vehicle onto its wheels before fully tightening the chassis end, so that the rubber is not twisted at rest."
+        ],
+        "tools": [
+          "jack-stands",
+          "bottle-jack",
+          "socket-set",
+          "spanner-set",
+          "breaker-bar",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "A press, or a large vice"
+        ],
+        "also": [
+          "New bushes of the right type, which are not on your carried list"
+        ],
+        "garage": "Clunk on take-up and on braking. The rear lower link bushes (or A-frame bushes) are worn. Please press in new ones and tighten the chassis ends with the vehicle on its wheels.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "explain": {
+        "simpler": [
+          "The back axle is held by two long bars underneath. Each end of each bar sits in a rubber block. When the rubber wears, the bar shifts with a knock each time you pull away or brake. Look at the rubber and lever beside it.",
+          "Look at the rubber blocks at each end of the two bars that hold the back axle. Split or loose: that is the knock."
+        ],
+        "breakdown": [
+          "Block the front wheels.",
+          "Look under each side for the long bar from the chassis to the back axle.",
+          "Look at the rubber at each end.",
+          "Lever beside the rubber with a bar.",
+          "Watch for the bar moving."
+        ],
+        "why": "The bushes let the axle move up and down freely while holding it firmly fore and aft. Rubber bonded between two steel sleeves does both, until the bond tears. After that the inner sleeve is free to travel a few millimetres under each load reversal."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Remove the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No breaker bar",
+            "for": "breaker-bar",
+            "steps": [
+              "Slide a length of steel tube over the ratchet handle for more leverage.",
+              "Pull steadily. A ratchet can break if it is jerked."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The bolt is rusted into the bush sleeve",
+            "steps": [
+              "This is common. Soak it with penetrating spray and leave it.",
+              "Turn the bolt with the nut still on by a few threads, working it back and forth.",
+              "If it will not move, leave it for a workshop: they cut the bolt each side of the bush and fit a new one."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new bushes",
+            "steps": [
+              "Tighten the link fixings. A loose nut is the commonest cause and is a full repair.",
+              "A torn bush cannot be mended. Drive gently until new ones can be pressed in."
+            ],
+            "limits": "Moderate speed and gentle driving. A bush that has collapsed fully lets steel knock on steel and wears the bracket: get it changed within days, not weeks."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The rear bushes are sound",
+            "steps": [
+              "Look next at the rear hub driving members."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "drive-flange-splines"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "This vehicle was built from a kit and has had suspension changes. Fixings and bushes may differ from the manual.",
+              "Photograph it before moving anything.",
+              "The principle does not change: find the joint where one part moves against the other when the drive is taken up, and that is the worn part."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "front-arm-bushes",
+      "title": "Front radius arm or Panhard rod bushes worn",
+      "commonness": "common",
+      "fits": {
+        "clunk-takeup": "often",
+        "steering-wobble": "often",
+        "drive-slack": "sometimes"
+      },
+      "keywords": [
+        "radius arm bush",
+        "panhard rod bush",
+        "front bushes"
+      ],
+      "why": "The front axle is held fore and aft by two radius arms, each with rubber bushes at the axle and one at the chassis. A Panhard rod with a bush at each end holds it side to side. Worn radius arm bushes give a knock from the front on take-up and under braking. Worn Panhard bushes give a knock when the steering is turned and let the steering wander or shake.",
+      "quickTest": {
+        "steps": [
+          "Chock the rear wheels. Handbrake on.",
+          "Find the radius arms: one each side, from under the front axle back to the chassis below the footwells.",
+          "Look at the two bushes at the axle end and the one at the chassis end of each arm for split or squeezed-out rubber.",
+          "Find the Panhard rod: a bar across the vehicle in front of the axle, from the chassis on one side to the axle on the other. Look at both bushes.",
+          "Engine off. Have a helper rock the steering wheel a little each way, quickly, while you watch each end of the Panhard rod. The rod should move with the axle, with no delay or knock.",
+          "Lever beside each radius arm bush with the pry bar."
+        ],
+        "pass": "All bushes are whole and firm. The Panhard rod moves with the axle with no lost motion.",
+        "fail": "A bush is split or soft, an arm shifts under the lever, or the Panhard rod end moves in its bush before the axle follows.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "pry-bar"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Torch",
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Removes movement that comes from loose fixings.",
+        "steps": [
+          "Tighten the Panhard rod and radius arm fixings.",
+          "Pull away gently and change gear slowly. Every hard clunk does a little more damage.",
+          "No towing, no recovery pulls and no steep low-range climbs."
+        ],
+        "lastsFor": "A tightened fixing is a full repair. A torn bush is not repaired.",
+        "risks": [
+          "Worn Panhard bushes can set off a violent steering shake at speed."
+        ],
+        "maxSpeed": "Below the speed at which any steering shake starts.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Look at the bushes weekly.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "breaker-bar"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the worn bushes.",
+        "steps": [
+          "Support the chassis on stands and the axle on a jack.",
+          "Remove the arm or rod. The manual has the radius arm and Panhard rod procedures in the Front suspension section.",
+          {
+            "text": "Press the old bushes out and the new ones in, pushing on the outer edge and not on the rubber.",
+            "checkManual": true
+          },
+          "Refit and tighten: [[radius-arm-fixing-torque]], [[panhard-rod-fixing-torque]].",
+          "The manual says that self-locking nuts must be replaced with new ones."
+        ],
+        "tools": [
+          "jack-stands",
+          "bottle-jack",
+          "socket-set",
+          "spanner-set",
+          "breaker-bar",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "A press, or a large vice"
+        ],
+        "also": [
+          "New bushes and self-locking nuts, which are not on your carried list"
+        ],
+        "garage": "Clunk from the front on take-up or braking, or steering shake. The radius arm (or Panhard rod) bushes are worn. Please press in new ones.",
+        "difficulty": 3,
+        "minutes": 240
+      },
+      "explain": {
+        "simpler": [
+          "The front axle is held by two long arms and a bar across the vehicle. Each sits in rubber blocks. Worn rubber lets the axle shift, with a knock from the front when pulling away or braking, or a shake in the steering.",
+          "Look at the rubber blocks on the two arms and the cross bar that hold the front axle."
+        ],
+        "breakdown": [
+          "Block the back wheels.",
+          "Look under the front for the two arms running back from the axle.",
+          "Look at the rubber at each end.",
+          "Find the bar across the vehicle in front of the axle.",
+          "Have someone rock the steering wheel and watch the ends of that bar."
+        ],
+        "why": "The steering box pushes the axle sideways through the drag link, and the Panhard rod is what resists it. Any slack in the rod bushes is lost motion in the steering and, at speed, lets the axle oscillate from side to side."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Remove the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No pry bar",
+            "for": "pry-bar",
+            "steps": [
+              "A tyre lever, the wheel brace handle or a large flat screwdriver does the same job."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No axle stands",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under the vehicle, or take a wheel off, with it held only by a jack.",
+              "Solid timber baulks stacked crosswise under the axle, or the spare wheel laid flat under the chassis, can stand in. Bricks, rocks and hollow blocks split without warning."
+            ],
+            "unsafe": "A vehicle that falls off a jack kills."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The checks that are done with the wheels on the ground can still be done.",
+              "For anything that needs a wheel off the ground, borrow a jack. Do not lift the vehicle with a lever or by digging under a wheel."
+            ],
+            "unsafe": "An improvised lift can drop the vehicle on you."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket where there is room for one.",
+              "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No breaker bar",
+            "for": "breaker-bar",
+            "steps": [
+              "Slide a length of steel tube over the ratchet handle for more leverage.",
+              "Pull steadily. A ratchet can break if it is jerked."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A bolt is rusted into its bush",
+            "steps": [
+              "Soak it with penetrating spray and work the bolt back and forth with the nut on by a few threads.",
+              "If it will not move, leave it for a workshop to cut out."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new bushes",
+            "steps": [
+              "Tighten the fixings at both ends of the Panhard rod and the radius arms.",
+              "Drive gently until new bushes can be pressed in."
+            ],
+            "limits": "Slow down if the steering starts to shake. A loose Panhard rod is a steering fault: have it put right at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The steering shakes but these bushes are sound",
+            "steps": [
+              "Open Wheel bearing, swivel pin and propshaft UJ wear."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "steering-linkage-play"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "This vehicle was built from a kit and has had suspension changes. Fixings and bushes may differ from the manual.",
+              "Photograph it before moving anything.",
+              "The principle does not change: find the joint where one part moves against the other when the drive is taken up, and that is the worn part."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "drive-flange-splines",
+      "title": "Rear hub driving member or half shaft splines worn",
+      "commonness": "common",
+      "fits": {
+        "clunk-takeup": "often",
+        "drive-slack": "hallmark"
+      },
+      "keywords": [
+        "drive flange",
+        "drive member",
+        "half shaft splines",
+        "drive flange worn"
+      ],
+      "why": "Each rear wheel is driven by a half shaft whose outer end is splined into a driving member bolted to the hub. The splines run nearly dry, fret, and wear until the shaft can turn a little before the hub follows. That adds slack to the drive and gives a click or clunk from one wheel. The sign is rust-red dust or paste under the hub dust cap. Left alone, the splines strip and that wheel stops driving.",
+      "quickTest": {
+        "steps": [
+          "Chock the front wheels. Handbrake on, engine off, first gear.",
+          "Lever the dust cap out of the centre of each rear hub.",
+          "Look for rust-red dust or paste round the end of the shaft.",
+          "Have a helper rock the vehicle against the gear while you watch the end of the shaft against the driving member round it.",
+          "They should move as one.",
+          "Check that the five bolts round each driving member are tight, and refit the caps."
+        ],
+        "pass": "The shaft end and the driving member move together, with clean grease or oil and no red dust.",
+        "fail": "The shaft turns before the driving member follows, or there is rust-red paste under the cap.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set",
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Slows the wear and takes a little of the slack out.",
+        "steps": [
+          "Clean and grease the splines and refit.",
+          "Pull away gently and change gear slowly. Every hard clunk does a little more damage.",
+          "No towing, no recovery pulls and no steep low-range climbs."
+        ],
+        "lastsFor": "Unknown. From weeks to months, depending on how thin the splines already are.",
+        "risks": [
+          "Stripped splines mean no drive to that wheel, and no drive at all without the diff lock.",
+          "The handbrake works through the same shafts: with one stripped it may not hold. Always chock."
+        ],
+        "maxSpeed": "Normal, driven gently.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Look under the dust caps at each service.",
+        "difficulty": 2,
+        "minutes": 45,
+        "tools": [
+          "socket-set",
+          "circlip-pliers",
+          "screwdriver-set"
+        ],
+        "parts": [
+          "multipurpose-grease"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the driving member, and the half shaft if its splines are worn too.",
+        "steps": [
+          "Remove the dust cap and the circlip from the shaft end.",
+          "Undo the five bolts and pull the driving member off.",
+          "Look at the splines on the shaft. Sharp, thin or stepped splines mean the shaft is worn as well.",
+          "Fit the new driving member with a new gasket or a thin smear of sealant: [[drive-member-bolt-torque]].",
+          {
+            "text": "Pack the splines with grease on assembly unless the axle is the oil-fed type.",
+            "checkManual": true
+          },
+          "Refit the circlip and the cap."
+        ],
+        "parts": [
+          "drive-flange",
+          "drive-flange-gasket",
+          "multipurpose-grease"
+        ],
+        "tools": [
+          "socket-set",
+          "circlip-pliers",
+          "screwdriver-set",
+          "torque-wrench"
+        ],
+        "garage": "Slack and a clunk in the drive. A rear hub driving member has worn splines. Please renew it, check the half shaft splines, and fit a new gasket.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "Each back wheel is turned by a shaft that plugs into a cap bolted to the middle of the wheel hub. The plug has ridges, like a key in a lock. When the ridges wear, the shaft turns a little before the wheel does, and you get slack and a clunk. Look for red dust under the small cap in the middle of the wheel.",
+          "Take the small cap off the middle of each back wheel. Red dust inside means the drive ridges are worn."
+        ],
+        "breakdown": [
+          "Block the front wheels.",
+          "Lever the small cap out of the middle of a back wheel.",
+          "Look for red dust or paste.",
+          "Have someone rock the vehicle in gear.",
+          "Watch whether the shaft end moves before the part round it."
+        ],
+        "why": "The splines carry full axle torque on small contact faces. With no lubricant they fret under each reversal, the wear product is red iron oxide, and the clearance grows until the teeth are too thin to carry the load."
+      },
+      "stuck": {
+        "ifStop": "Refit the dust caps. Nothing else has been disturbed.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits",
+            "for": "screwdriver-set",
+            "steps": [
+              "Use a bit from the screwdriver bit set in its handle.",
+              "For light levering only, the tip of the small pry bar will do."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No circlip pliers",
+            "for": "circlip-pliers",
+            "steps": [
+              "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+              "Walk it round and out with a second screwdriver.",
+              "Hold a rag over it so that it cannot fly."
+            ],
+            "risk": "A bent circlip must not be reused."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+              "Mark the bolt head and the part with a paint line so that any movement shows."
+            ],
+            "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new driving member",
+            "for": "drive-flange",
+            "steps": [
+              "Take the driving member off, clean the splines and pack them with grease.",
+              "Refit it and tighten the bolts.",
+              "Drive gently. You do not carry a spare: order one, and a half shaft if the shaft splines are thin."
+            ],
+            "limits": "Grease slows the wear. It does not restore the splines. If they strip, engage the diff lock: the other three wheels still drive, but treat that as a get-out-of-trouble measure only."
+          },
+          {
+            "kind": "substitute",
+            "title": "No new gasket: use gasket maker",
+            "for": "drive-flange-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean both faces dry.",
+              "Run a thin, even bead inside the line of the bolt holes, fit and tighten straight away."
+            ],
+            "risk": "Too much sealant squeezes into the hub. A thin bead is enough."
+          },
+          {
+            "kind": "stop",
+            "title": "No grease at all",
+            "for": "multipurpose-grease",
+            "steps": [
+              "Do not put a wheel bearing or a universal joint together dry.",
+              "Clean engine oil is a short stand-in on a pivot or a thread. It is not a stand-in inside a bearing."
+            ],
+            "unsafe": "A bearing or joint run without grease overheats and breaks up within a few kilometres."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The rear driving members are sound",
+            "steps": [
+              "Look next at the slack inside the axle."
+            ],
+            "see": {
+              "fault": "takeup-clunk",
+              "cause": "axle-diff-backlash"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "There is no separate driving member on my rear hub",
+            "steps": [
+              "Some rear axles have the flange made in one piece with the half shaft, held by the same five bolts.",
+              "The check is then for loose bolts and for oil leaking at the joint. Wear in that type is at the inner end of the shaft, inside the differential."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "What I find does not match these steps",
+            "steps": [
+              "This vehicle was built from a kit and has had suspension changes. Fixings and bushes may differ from the manual.",
+              "Photograph it before moving anything.",
+              "The principle does not change: find the joint where one part moves against the other when the drive is taken up, and that is the worn part."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "gearbox-transfer-splines",
+      "title": "Gearbox output shaft to transfer box input gear splines worn",
+      "commonness": "common",
+      "fits": {
+        "clunk-takeup": "hallmark",
+        "drive-slack": "hallmark",
+        "transfer-noise": "sometimes"
+      },
+      "keywords": [
+        "input gear",
+        "mainshaft splines",
+        "output shaft splines",
+        "clunk under seats",
+        "gearbox to transfer box"
+      ],
+      "why": "The gearbox mainshaft passes into the transfer box and drives its input gear through splines. On many R380 and LT230 pairs these splines get too little oil, fret and wear. The result is a clunk from under the seats, in the middle of the vehicle, each time the drive is taken up or released, and growing slack in the drive. If the splines strip completely there is no drive at all, in any gear, and it cannot be mended at the roadside.",
+      "quickTest": {
+        "steps": [
+          "This test finds slack that is in front of the handbrake drum.",
+          "Park on level ground, engine off. Chock a wheel front and back. Handbrake on hard.",
+          "Put the transfer lever in neutral: the middle position, between high and low.",
+          "Start the engine and select fourth gear in the main gearbox.",
+          "Let the clutch up gently and press it again, several times. Nothing underneath should turn. A knock from the middle of the vehicle each time points to these splines.",
+          {
+            "text": "The sure check is to take off the round cover plate on the back of the transfer box, in line with the gearbox shaft, and look at the end of the shaft and gear. Rust-red paste, and a gear that rocks on the shaft, confirm it. Oil will run out: drain it first.",
+            "checkManual": true
+          }
+        ],
+        "pass": "No knock from the middle of the vehicle, and clean, oily splines with no rocking if the cover is off.",
+        "fail": "A knock from under the seats with the transfer box in neutral, or red paste and a gear that rocks on the shaft.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "also": [
+          "Wheel chocks",
+          "A helper to listen underneath from the side"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for worn splines. The vehicle can usually still be driven, gently, for a long way before they strip, but nobody can tell you how far. Plan the repair at the next proper workshop, avoid hard take-offs, towing and low-range crawling, and know that when they go there is no drive at all.",
+      "workshop": {
+        "summary": "Remove the transfer box and renew the input gear, and the gearbox mainshaft if its splines are worn.",
+        "garage": "Clunk and slack in the drive from the middle of the vehicle. I suspect worn splines between the R380 mainshaft and the LT230 input gear. Please inspect through the rear cover plate. If worn, fit the later cross-drilled input gear and tell me the state of the mainshaft.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The gearbox passes its drive to the box behind it through a shaft with ridges that plugs into a gear. When the ridges wear, there is a clunk from under the seats each time you pull away or lift off. It gets slowly worse. If the ridges wear away completely the vehicle will not move at all.",
+          "Clunk from under the seats on pulling away: the join between the two gearboxes may be worn. It needs a garage."
+        ],
+        "breakdown": [
+          "Block a wheel and put the handbrake on.",
+          "Put the short gear lever in the middle, in neutral.",
+          "Start the engine and put the main gearbox in fourth.",
+          "Let the clutch pedal up and down gently.",
+          "Listen for a knock from the middle of the vehicle."
+        ],
+        "why": "The mainshaft and the input gear are separate parts, each on its own bearings, joined only by the splines. Any small misalignment makes the splines slide on each other every turn. Without oil that sliding is fretting wear. Later input gears were cross-drilled to feed oil to the splines."
+      },
+      "stuck": {
+        "ifStop": "Stop the engine, select neutral in both boxes. If the cover plate was removed, refit it with sealant and refill the transfer box to the level plug before driving.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The clunk is under the seats but the splines look good",
+            "steps": [
+              "Open LT230 transfer box leaks and wear."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "centre-diff-wear"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot tell where the knock comes from",
+            "steps": [
+              "Have the helper lie beside the vehicle, not under it, and listen at the gearbox, then at each axle, while you take up drive gently against the chocks and release.",
+              "A long screwdriver held to the ear and to the casing makes the source clearer. Keep clear of the shafts."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Drive has been lost completely, in every gear and both ranges",
+            "steps": [
+              "Check first that the transfer lever is not in neutral, and that a half shaft or propeller shaft has not broken: engage the diff lock and try again.",
+              "If the gearbox turns but the transfer box does not, the splines have stripped. The vehicle needs a tow."
+            ],
+            "unsafe": "There is no roadside repair. With no drive the handbrake still works, because it is behind the fault."
+          }
+        ]
+      }
+    },
+    {
+      "id": "axle-diff-backlash",
+      "title": "Slack inside an axle: differential gears, pinion bearings or half shaft inner splines",
+      "commonness": "occasional",
+      "fits": {
+        "clunk-takeup": "sometimes",
+        "drive-slack": "often",
+        "diff-leak": "sometimes"
+      },
+      "keywords": [
+        "diff backlash",
+        "pinion play",
+        "diff whine",
+        "crown wheel"
+      ],
+      "why": "Every axle has some slack between its gears, and an old axle has more. It becomes a fault when it grows, when it comes with a whine or rumble, or when the input flange at the nose of the axle can be moved up and down or in and out. Low or contaminated oil is the usual cause. Your rear axle is the heavy Salisbury type and is rarely the culprit. The front axle is the lighter Rover type.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels on the axle you are not testing. Handbrake off, transfer box in neutral.",
+          "Grip the propeller shaft close to the axle and turn it back and forth. Some free turn is normal. Compare front and rear, and note it for next time.",
+          "Grip the flange at the nose of the axle and try to lift it and push it in and out. There should be no movement in those directions.",
+          "Look for oil at the pinion seal behind the flange, and check the oil level at the filler plug.",
+          "Drive slowly past a wall with the window open. A whine that changes between drive and overrun is in an axle."
+        ],
+        "pass": "Only a small free turn, no lift or in-and-out movement at the flange, a correct oil level and no whine.",
+        "fail": "The flange lifts or moves in and out, the free turn is large and growing, the oil is low or metallic, or the axle whines.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set"
+        ],
+        "also": [
+          "Wheel chocks",
+          "Torch"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for a worn differential. Keep the oil at the level and clean, drive gently, and never tighten the pinion flange nut to take out play. If the axle fails, its propeller shaft can be removed and the vehicle driven on the other axle with the diff lock engaged.",
+      "workshop": {
+        "summary": "Have the axle inspected and the differential overhauled or exchanged.",
+        "garage": "Clunk and slack in the drive, with play at the axle input flange. Please check the pinion bearings and the differential backlash and tell me what it needs.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 480
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Inside each axle is a set of gears. Old gears have some slack. If the slack is large, or the axle whines, or the flange at the front of the axle can be wobbled, the axle is worn inside. Check its oil. The repair is a garage job.",
+          "Slack and a whine from an axle, or a flange that wobbles: worn inside. Check the oil level. Garage job."
+        ],
+        "breakdown": [
+          "Block the wheels and let the handbrake off.",
+          "Turn the drive shaft near the axle back and forth by hand.",
+          "Try to lift the flange it bolts to.",
+          "Check the axle oil level.",
+          "Listen for a whine when driving."
+        ],
+        "why": "The crown wheel and pinion are set to a precise backlash and the pinion bearings to a precise preload. On the Salisbury axle the preload is set with a collapsible spacer, which is why the flange nut is never tightened to cure a leak or play: doing so crushes the spacer further and overloads the bearings."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Apply the handbrake before removing the chocks.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The oil level is low",
+            "steps": [
+              "Open Gearbox, transfer box and axle oil changes and top up or change the oil."
+            ],
+            "see": {
+              "job": "driveline-oils"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "I am tempted to tighten the big nut in the middle of the flange",
+            "steps": [
+              "Do not. That nut sets the load on the pinion bearings.",
+              "A weeping pinion seal or play at the flange needs the bearings assessed, not the nut tightened."
+            ],
+            "unsafe": "Overtightening the pinion nut on this axle destroys the pinion bearings within a short distance."
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "There are large pieces of metal in the oil, or the axle bangs and locks",
+            "steps": [
+              "Do not drive on that axle. Remove its propeller shaft and both half shafts or driving members if you can, engage the diff lock and drive on the other axle."
+            ],
+            "unsafe": "A broken tooth can jam the gears and lock the axle while moving."
+          }
+        ]
+      }
+    },
+    {
+      "id": "propshaft-uj-pointer",
+      "title": "Propeller shaft universal joint worn",
+      "commonness": "very common",
+      "fits": {
+        "clunk-takeup": "often",
+        "speed-squeak": "often",
+        "vibration-speed": "often"
+      },
+      "why": "A worn universal joint is the commonest single cause of a clunk on take-up, often with a squeak that rises with speed or a vibration. It has its own entry, with the repair job.",
+      "quickTest": {
+        "steps": [
+          "Chock the wheels, handbrake off, transfer box in neutral.",
+          "Grip the shaft each side of every joint and twist and lift. Look for rust-red dust at the cups."
+        ],
+        "pass": "No movement in any joint.",
+        "fail": "Movement, a notchy feel or red dust at a joint.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Wheel chocks"
+        ]
+      },
+      "fieldFix": "yes",
+      "noSafeBush": "Open Wheel bearing, swivel pin and propshaft UJ wear for the bush fix.",
+      "workshop": {
+        "summary": "Renew the joint.",
+        "garage": "Clunk on take-up. A propeller shaft universal joint has play. Please renew it.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "job": "propshaft-uj",
+      "seeFault": "wheel-bearing-swivel-uj",
+      "explain": {
+        "simpler": [
+          "The drive shafts under the vehicle have a cross-shaped joint at each end. A worn one clunks. Grip the shaft each side of the joint and twist.",
+          "Twist the joints on the drive shafts. Any play: worn joint."
+        ],
+        "breakdown": [
+          "Block the wheels and let the handbrake off.",
+          "Grip the shaft each side of a joint.",
+          "Twist and lift.",
+          "Do every joint."
+        ],
+        "why": "The joint carries all the drive on four small needle bearings. Once the grease is gone they wear quickly."
+      },
+      "stuck": {
+        "ifStop": "Apply the handbrake before removing the chocks.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "A joint has play",
+            "steps": [
+              "Open Propshaft UJ replacement."
+            ],
+            "see": {
+              "job": "propshaft-uj"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lt230-pointer",
+      "title": "Wear inside the transfer box",
+      "commonness": "occasional",
+      "fits": {
+        "clunk-takeup": "sometimes",
+        "drive-slack": "sometimes",
+        "transfer-noise": "often"
+      },
+      "why": "Slack in the centre differential or worn bearings in the transfer box can give a clunk from the middle of the vehicle. It has its own entry.",
+      "quickTest": {
+        "steps": [
+          "Check the transfer box oil level at the filler plug on the side of the box.",
+          "Listen for a whine or rattle from under the seats that changes between high and low range."
+        ],
+        "pass": "Oil at the level and no noise from the box.",
+        "fail": "Low oil, metal in the oil, or noise from the box.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 15,
+        "also": [
+          "Wheel chocks"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "Open LT230 transfer box leaks and wear.",
+      "workshop": {
+        "summary": "Have the transfer box inspected.",
+        "garage": "Clunk and noise from the transfer box. Please check the oil for metal and inspect the box.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 480
+      },
+      "seeFault": "lt230",
+      "explain": {
+        "simpler": [
+          "The box behind the gearbox may be worn inside. Check its oil and listen to it.",
+          "Check the oil in the box behind the gearbox."
+        ],
+        "breakdown": [
+          "Find the filler plug on the side of the box behind the gearbox.",
+          "Check that oil is up to the hole."
+        ],
+        "why": "The transfer box has its own oil and its own differential. Both wear if the level is low."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The oil is low or the box is noisy",
+            "steps": [
+              "Open LT230 transfer box leaks and wear."
+            ],
+            "see": {
+              "fault": "lt230",
+              "cause": "oil-low-breather"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "propshaft-nuts-turn",
+      "text": "Can any propeller shaft flange nut be turned with a spanner, or is there a gap or rust dust at a flange joint?",
+      "help": "Chock the wheels first. Check all four flange joints, front shaft and rear shaft.",
+      "yes": {
+        "propshaft-bolts-loose": "confirms"
+      },
+      "no": {
+        "propshaft-bolts-loose": "rulesOut"
+      }
+    },
+    {
+      "id": "uj-play",
+      "text": "Gripping the propeller shaft either side of a universal joint and twisting and lifting, is there any movement in the joint itself?",
+      "help": "Chock the wheels, handbrake off, transfer box in neutral. Do every joint on both shafts. A good joint has no movement that you can feel or see, and no rust-red dust round its cups.",
+      "yes": {
+        "propshaft-uj-pointer": "confirms"
+      },
+      "no": {
+        "propshaft-uj-pointer": "weakens"
+      }
+    },
+    {
+      "id": "clunk-from-rear-axle",
+      "text": "Does the clunk come from the back axle, rather than from under the seats?",
+      "help": "Have a helper listen from beside the vehicle, at the back axle and then level with the seats, while you take up drive gently and release it.",
+      "yes": {
+        "a-frame-ball-joint": "supports",
+        "rear-link-bushes": "supports",
+        "drive-flange-splines": "supports",
+        "gearbox-transfer-splines": "weakens",
+        "lt230-pointer": "weakens",
+        "front-arm-bushes": "weakens"
+      },
+      "no": {
+        "gearbox-transfer-splines": "supports",
+        "lt230-pointer": "supports",
+        "a-frame-ball-joint": "weakens",
+        "drive-flange-splines": "weakens"
+      }
+    },
+    {
+      "id": "clunk-on-braking-too",
+      "text": "Is there also a knock when braking, or over bumps, and not only when drive is taken up?",
+      "help": "Brake gently and then firmly at low speed on a quiet road, and drive slowly over a bump.",
+      "yes": {
+        "rear-link-bushes": "supports",
+        "front-arm-bushes": "supports",
+        "a-frame-ball-joint": "supports",
+        "gearbox-transfer-splines": "weakens",
+        "drive-flange-splines": "weakens"
+      },
+      "no": {
+        "gearbox-transfer-splines": "supports",
+        "drive-flange-splines": "supports"
+      }
+    },
+    {
+      "id": "a-frame-pin-moves",
+      "text": "Levering under the A-frame joint on top of the back axle, does the ball pin move up and down?",
+      "help": "Chock the front wheels. Put the bar between the A-frame bracket and the bracket on the axle.",
+      "yes": {
+        "a-frame-ball-joint": "confirms"
+      },
+      "no": {
+        "a-frame-ball-joint": "weakens"
+      }
+    },
+    {
+      "id": "flange-rust-dust",
+      "text": "Is there rust-red dust or paste round the centre of a rear hub, under its dust cap, or does the shaft end move before the hub does?",
+      "help": "Lever off the dust cap in the centre of each rear hub. Have a helper rock the vehicle against the chocks, in gear, engine off, while you watch the end of the shaft against the driving member round it.",
+      "yes": {
+        "drive-flange-splines": "confirms"
+      },
+      "no": {
+        "drive-flange-splines": "weakens"
+      }
+    },
+    {
+      "id": "knock-in-transfer-neutral",
+      "text": "With the transfer box in neutral and the main gearbox in fourth, is there a knock from the middle of the vehicle each time the clutch is let up and pressed?",
+      "help": "Wheels chocked, handbrake on. Nothing underneath should turn. Have a helper listen from beside the vehicle.",
+      "yes": {
+        "gearbox-transfer-splines": "confirms",
+        "a-frame-ball-joint": "weakens",
+        "rear-link-bushes": "weakens",
+        "drive-flange-splines": "weakens",
+        "axle-diff-backlash": "weakens"
+      },
+      "no": {
+        "gearbox-transfer-splines": "weakens"
+      }
+    }
+  ]
+}

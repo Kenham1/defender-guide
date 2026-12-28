@@ -25,6 +25,9 @@
     "content/faults/aux-belt.json",
     "content/faults/oil-pressure.json",
     "content/faults/starter-charging.json",
+    "content/faults/takeup-clunk.json",
+    "content/faults/lt230.json",
+    "content/faults/wheel-bearing-swivel-uj.json",
     "content/jobs/fuel-filter-bleed.json",
     "content/jobs/engine-oil.json",
     "content/jobs/front-wheel-bearing.json",
@@ -33,6 +36,10 @@
     "content/jobs/clutch-master.json",
     "content/jobs/coolant-glow.json",
     "content/jobs/belts.json",
+    "content/jobs/rear-wheel-bearing.json",
+    "content/jobs/propshaft-uj.json",
+    "content/jobs/driveline-oils.json",
+    "content/jobs/brakes.json",
     "content/diagrams/fuel-filter.svg",
     "content/diagrams/lift-pump.svg",
     "content/diagrams/oil-change.svg",
@@ -42,6 +49,10 @@
     "content/diagrams/cooling-fill-drain.svg",
     "content/diagrams/glow-plugs.svg",
     "content/diagrams/belt-drive-principle.svg",
-    "content/diagrams/belt-tensioner-marks.svg"
+    "content/diagrams/belt-tensioner-marks.svg",
+    "content/diagrams/rear-hub.svg",
+    "content/diagrams/propshaft-uj.svg",
+    "content/diagrams/oil-level-plugs.svg",
+    "content/diagrams/brake-bleed.svg"
   ]
 }

@@ -1,0 +1,1223 @@
+{
+  "schema": "job/1",
+  "id": "propshaft-uj",
+  "number": 5,
+  "title": "Propshaft UJ replacement (front and rear)",
+  "system": "transmission",
+  "summary": "Take the propeller shaft off, drive out the worn universal joint, fit a new one and grease it. The method is the same for all four joints on the two shafts. Mark everything first: a shaft that goes back together out of line vibrates.",
+  "vehicleNote": "You carry two universal joints in each of two sizes, sixteen propeller shaft nuts and bolts, the UJ bolt tool, circlip pliers, a grease gun and multipurpose grease. You do not carry spare circlips other than those that come with the joints, or a vice or press, so this job uses sockets and a hammer. Your parts note says that the smaller joint is thought to be the correct one: measure before starting.",
+  "manual": "Likely the Propeller shafts section: 'Propeller shaft' (description, remove and refit, and overhaul). The greasing interval is in the Maintenance section. The overhaul page was not found in the manual index used to write this job.",
+  "minutes": 150,
+  "difficulty": 3,
+  "safety": [
+    "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+    "The vehicle stays on its wheels on level ground. If a wheel has to be lifted to turn a shaft, put an axle stand under the axle.",
+    "Wear eye protection when striking cups and sockets and when removing circlips.",
+    "Keep fingers out from between the yokes when the joint is swung.",
+    "With the rear shaft off there is no handbrake. Leave the chocks in place until the shaft is back on and the handbrake is applied.",
+    "Never run the engine in gear with a propeller shaft hanging from one end."
+  ],
+  "tools": [
+    "uj-bolt-tool",
+    "spanner-set",
+    "socket-set",
+    "hammer",
+    "rubber-mallet",
+    "punch-set",
+    "circlip-pliers",
+    "pliers-large",
+    "wire-brush-drill",
+    "metal-file",
+    "grease-gun",
+    "torque-wrench",
+    "tape-measure",
+    "tarp",
+    "safety-glasses"
+  ],
+  "parts": [
+    "uj-75",
+    "uj-82",
+    "propshaft-bolts"
+  ],
+  "consumables": [
+    "multipurpose-grease",
+    "blue-roll",
+    "wire-thin",
+    "loctite",
+    "wd40"
+  ],
+  "also": [
+    "Wheel chocks, rocks or timber",
+    "Paint, a paint pen or nail varnish for marking",
+    "A solid block or flat rock to work on"
+  ],
+  "before": [
+    "Measure the worn joint and check that one of the spares matches before undoing anything.",
+    "Each shaft has two joints. If one is worn, check the other while the shaft is off.",
+    "Choose a clean spot and lay out the tarp. Needle rollers lost in sand cannot be found.",
+    "A joint that is only dry, with no play, may need nothing more than grease."
+  ],
+  "steps": [
+    {
+      "id": "make-safe",
+      "title": "Park, chock every wheel and find the worn joint",
+      "do": [
+        "Park on firm, level ground. Engine off, key out.",
+        "Chock wheels front and back so that the vehicle cannot roll either way. The vehicle stays on its wheels for this job.",
+        "Release the handbrake and put the transfer lever in neutral.",
+        "Grip each shaft either side of each joint, twist and lift. Find which joint or joints have play, rust-red dust or a seized feel.",
+        "Lay out the tools, the tarp and both sizes of spare joint."
+      ],
+      "warning": "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+      "expect": "The vehicle cannot roll, and you know which joint is to be changed.",
+      "mistake": "Relying on the handbrake. It works on the rear propeller shaft, so it holds nothing once that shaft is off.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground and block the wheels on both sides so that the vehicle cannot roll. Let the handbrake off. Then twist each joint on the two drive shafts underneath to find the loose one.",
+          "Flat ground. Wheels blocked both ways. Handbrake off. Find the loose joint."
+        ],
+        "breakdown": [
+          "Choose flat, hard ground.",
+          "Put a chock or rock in front of a wheel and behind it. Do the same at another wheel.",
+          "Let the handbrake off and move the short lever to its middle position.",
+          "Slide under and grip the front drive shaft each side of a joint.",
+          "Twist and lift. Any click or movement in the joint is wear.",
+          "Do the same at the other three joints."
+        ],
+        "why": "The handbrake on this vehicle is a drum on the back of the transfer box, acting on the rear shaft. Releasing it takes the load off the joints so that play can be felt, and the chocks do its job in the meantime."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Apply the handbrake, select a gear, and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No joint has any play",
+            "steps": [
+              "Do not change a joint that is tight and smooth. Grease all of them and look at the sliding joints."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj",
+              "cause": "propshaft-slip-joint"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot tell which joint it is",
+            "steps": [
+              "Wipe each joint clean. Rust-red dust or a bright ring round a cup marks the dry one.",
+              "A joint that is stiff shows when the shaft is off and the joint is swung by hand."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "measure",
+      "title": "Check that a spare joint fits before starting",
+      "do": [
+        "Clean the worn joint. Measure across it from the outside of one bearing cup to the outside of the opposite cup.",
+        "Measure the diameter of a cup.",
+        "Compare with the two sizes of spare you carry and with the part number in the manual: [[uj-part-number]].",
+        "Check that the circlips supplied with the new joint match the old ones: on the outside of the yoke or inside it.",
+        "Do not go on unless one of the spares matches."
+      ],
+      "checkManual": true,
+      "needs": [
+        "tape-measure",
+        "uj-75",
+        "uj-82"
+      ],
+      "expect": "One of the spare joints matches the old one across the cups and in cup diameter.",
+      "mistake": "Taking the old joint apart and then finding that neither spare fits. The old joint is destroyed in removal.",
+      "explain": {
+        "simpler": [
+          "Before taking anything apart, measure the old joint and check that one of your new joints is the same size.",
+          "Measure the old joint. Pick the new one that matches. If none matches, stop."
+        ],
+        "breakdown": [
+          "Wipe the joint clean.",
+          "Hold the tape measure across the joint, from the end of one cup to the end of the one opposite.",
+          "Measure across the round end of one cup.",
+          "Do the same on each new joint.",
+          "Choose the one that matches."
+        ],
+        "why": "Land Rover propeller shafts were made with more than one size of joint, and a vehicle built from a kit may have either. You carry two sizes. A joint that is the wrong width cannot be made to fit."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Apply the handbrake, select a gear, and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "Neither spare joint matches",
+            "steps": [
+              "Do not dismantle the old joint.",
+              "Grease it if it will take grease. If it has serious play, take that shaft off and drive on the other: see the bush fix."
+            ],
+            "unsafe": "A joint of the wrong size cannot be retained by its circlips and will come apart."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark",
+      "title": "Mark everything before undoing it",
+      "do": [
+        "With paint or a punch, make a mark across each flange joint: one mark on the shaft flange and one in line with it on the axle or transfer box flange.",
+        "Make a mark across the sliding joint, on both halves of the shaft, so that it goes back on the same spline if it comes apart.",
+        "Mark across the joint you are changing, on both yokes, so that you can see how the two were lined up.",
+        "Note which end of the shaft has the sliding joint."
+      ],
+      "diagram": {
+        "id": "propshaft-uj",
+        "caption": "Make the marks shown as number 9 across each flange joint and across the sliding joint.",
+        "labels": [
+          "Flanged yoke. Four nuts and bolts hold it to the axle or the transfer box",
+          "Cross (journal spider): four arms at right angles",
+          "Bearing cup, full of needle rollers. One sits on each arm of the cross",
+          "Circlip. It sits in a groove and stops the cup moving outwards",
+          "Grease nipple on the cross",
+          "Yoke on the end of the shaft tube",
+          "Rubber gaiter over the sliding splines",
+          "Grease nipple for the sliding joint",
+          "Paint marks you make before taking anything apart"
+        ]
+      },
+      "expect": "Clear marks at both flanges, across the sliding joint and across the worn joint.",
+      "mistake": "Marking nothing, and letting the sliding joint pull apart. The front shaft is built with its two joints deliberately out of line, and it cannot be put right by eye.",
+      "explain": {
+        "simpler": [
+          "Put paint marks across every join before you undo it, so that everything goes back exactly as it was.",
+          "Paint a line across each join. Then everything goes back the same way."
+        ],
+        "breakdown": [
+          "Clean a patch at each end of the shaft where it bolts on.",
+          "Paint one line that crosses from the shaft flange onto the flange it is bolted to.",
+          "Find the rubber sleeve on the shaft. Paint a line along the shaft that crosses from one half to the other.",
+          "Paint a line across the worn joint from one fork to the other.",
+          "Take a photo of each mark."
+        ],
+        "why": "The workshop manual says that the front shaft is phased: the joints at its two ends are deliberately set out of line with each other to cope with the angles it works at. The rear shaft is not. If either shaft is put together on a different spline, it vibrates."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Apply the handbrake, select a gear, and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There are already marks or arrows on the shaft",
+            "steps": [
+              "Use them, but add your own in a different colour so that there is no doubt.",
+              "If old marks do not line up now, photograph them. The shaft may already be together wrongly."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "shaft-off",
+      "title": "Unbolt the shaft and take it off",
+      "do": [
+        "Undo the four nuts at one end with the UJ bolt tool on the nut and a spanner on the bolt head.",
+        "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again.",
+        "Undo the four nuts at the other end. At the transfer box end of the rear shaft, the bolts pass through the handbrake drum.",
+        "Support the shaft with one hand as the last bolt comes out. Push it together at the sliding joint to clear the flange, and lower it.",
+        "Do not let the sliding joint pull apart. Tie it with wire or a zip tie if it is loose."
+      ],
+      "warning": "The handbrake works on the transmission, not on the wheels. With a propeller shaft off, a wheel jacked up or the transfer box in neutral it holds nothing. Chock wheels front and back before anything else.",
+      "needs": [
+        "uj-bolt-tool",
+        "spanner-set",
+        "wire-thin",
+        "tarp",
+        "rubber-mallet"
+      ],
+      "expect": "The shaft is out, in one piece, lying on the tarp.",
+      "mistake": "Letting the shaft hang from one end. Its weight bends the joint to its limit and damages it.",
+      "explain": {
+        "simpler": [
+          "Undo the four nuts at each end of the shaft and lower it out. Hold it up as the last bolt comes out. Do not let its two halves slide apart.",
+          "Four nuts each end. Hold the shaft. Lower it out in one piece."
+        ],
+        "breakdown": [
+          "Fit the special tool on a nut and a spanner on the bolt head.",
+          "Undo it and keep the nut and bolt.",
+          "Do the others at that end.",
+          "Do the four at the other end, holding the shaft up for the last one.",
+          "Squeeze the shaft shorter and drop it clear.",
+          "Lay it on the tarp."
+        ],
+        "why": "The nuts sit close to the yoke, which is why a thin special tool is used. The shaft is balanced as a unit and its sliding joint lets it shorten just enough to come off the flange spigots."
+      },
+      "stuck": {
+        "ifStop": "A propeller shaft is off. The vehicle can be moved only with the diff lock engaged, and with the rear shaft off there is no handbrake. Keep the wheels chocked. See the bush fix for this job before driving anywhere.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A nut will not move or the bolt turns with it",
+            "needs": [
+              "wd40"
+            ],
+            "steps": [
+              "Soak the thread with penetrating oil and wait.",
+              "Hold the bolt head with a ring spanner that fits exactly.",
+              "A nut that is rounded can be split with a sharp chisel across one flat. You carry spare nuts and bolts."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The flange is stuck on its spigot",
+            "steps": [
+              "Tap the yoke sideways with the rubber mallet. Do not lever against the oil seal housing.",
+              "Do not hit the shaft tube: a dent puts it out of balance."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "circlips-out",
+      "title": "Remove the four circlips",
+      "do": [
+        "Clean the paint, rust and dirt from the ends of the four bearing cups and their circlips.",
+        "Tap the end of each cup inwards a little with a hammer and a drift. This takes the load off the circlip.",
+        "Remove each circlip with circlip pliers. Wear eye protection.",
+        "Check that each groove is clear all the way round."
+      ],
+      "needs": [
+        "circlip-pliers",
+        "hammer",
+        "punch-set",
+        "wire-brush-drill",
+        "safety-glasses"
+      ],
+      "diagram": {
+        "id": "propshaft-uj",
+        "caption": "The circlips are number 4. There is one at the outer end of each cup, number 3.",
+        "labels": [
+          "Flanged yoke. Four nuts and bolts hold it to the axle or the transfer box",
+          "Cross (journal spider): four arms at right angles",
+          "Bearing cup, full of needle rollers. One sits on each arm of the cross",
+          "Circlip. It sits in a groove and stops the cup moving outwards",
+          "Grease nipple on the cross",
+          "Yoke on the end of the shaft tube",
+          "Rubber gaiter over the sliding splines",
+          "Grease nipple for the sliding joint",
+          "Paint marks you make before taking anything apart"
+        ]
+      },
+      "expect": "Four circlips are out, and the four grooves are clean.",
+      "mistake": "Trying to press a cup out with a circlip still in. The yoke ear bends or the groove is torn out.",
+      "explain": {
+        "simpler": [
+          "Clean the ends of the joint. Tap each cup in a little, then take out the spring clip that holds it. There are four.",
+          "Clean. Tap each cup in a touch. Four clips out."
+        ],
+        "breakdown": [
+          "Scrape and wire-brush the end of each cup.",
+          "Find the clip: a springy ring in a groove at the end of each cup.",
+          "Give the cup a light tap inwards.",
+          "Squeeze the clip with the pliers and lift it out.",
+          "Do all four."
+        ],
+        "why": "The cups are pushed outwards against their circlips by years of use and rust. A light tap inwards frees the clip so that it comes out without a fight."
+      },
+      "stuck": {
+        "ifStop": "The joint is apart and the shaft cannot be refitted. Wrap the open yokes and the new joint in a clean bag. The vehicle can be moved only on the other shaft, with the diff lock engaged: see the bush fix.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No circlip pliers",
+            "for": "circlip-pliers",
+            "steps": [
+              "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+              "Walk it round and out with a second screwdriver.",
+              "Hold a rag over it so that it cannot fly."
+            ],
+            "risk": "A bent circlip must not be reused."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A circlip breaks or is too rusty to grip",
+            "steps": [
+              "Drive a small punch against one end of it to turn it in its groove, then lever the end up with a small screwdriver.",
+              "New circlips come with the new joint."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cups-out",
+      "title": "Drive the old cups out",
+      "do": [
+        "Rest the yoke on a socket large enough for a cup to pass into, standing on something solid. The cross must be free to move down.",
+        "Place a socket slightly smaller than a cup on the top cup, and drive it down with the hammer. The bottom cup is pushed out into the large socket.",
+        "When it has come as far as it will, grip the bottom cup with pliers and twist it out.",
+        "Turn the yoke over and drive the cross back the other way to push out the opposite cup.",
+        "Tilt the cross out of that yoke. Do the same for the other yoke.",
+        "Keep one old cup: it helps when fitting the new ones."
+      ],
+      "warning": "Wear eye protection. Hardened cups and sockets can chip when struck.",
+      "needs": [
+        "socket-set",
+        "hammer",
+        "pliers-large",
+        "safety-glasses"
+      ],
+      "expect": "The cross and all four cups are out, and the yokes are not bent.",
+      "mistake": "Hitting the yoke ears, or supporting the yoke on its ears so that the blows close them together. A bent yoke makes the new joint stiff and it fails early.",
+      "explain": {
+        "simpler": [
+          "Stand the joint on a large socket and knock the top cup down with a smaller socket and a hammer. The bottom cup comes out into the large socket. Turn it over and do the other side. Then the same for the other fork.",
+          "Big socket underneath. Small socket on top. Hammer the cups through and pull them out."
+        ],
+        "breakdown": [
+          "Find a socket bigger than a cup and one a little smaller than a cup.",
+          "Stand the big one on a rock or a block, open end up.",
+          "Rest the fork on it with a cup over the opening.",
+          "Put the small socket on the top cup and hit it squarely.",
+          "When the bottom cup sticks out, twist it off with pliers.",
+          "Turn the fork over and repeat.",
+          "Lift the cross out."
+        ],
+        "why": "The cups are a tight push fit in the yoke. Driving one cup inwards moves the cross, which pushes the opposite cup out. No press is needed, only a solid support and square blows."
+      },
+      "stuck": {
+        "ifStop": "The joint is apart and the shaft cannot be refitted. Wrap the open yokes and the new joint in a clean bag. The vehicle can be moved only on the other shaft, with the diff lock engaged: see the bush fix.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A cup is rusted solid in the yoke",
+            "needs": [
+              "wd40"
+            ],
+            "steps": [
+              "Soak it with penetrating oil and give it time.",
+              "Heat may be used on the yoke ear only, off the vehicle, well away from fuel and the rubber gaiter.",
+              "Strike squarely and firmly. Many light taps only peen it in."
+            ],
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The cup comes part of the way and stops",
+            "steps": [
+              "That is normal: the cross has reached the yoke.",
+              "Grip the exposed cup with pliers and twist it off, or drive the cross back the other way and repeat with a small spacer, such as a nut, between the cross and the cup."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A yoke ear is bent, cracked or its bore is oval",
+            "steps": [
+              "Offer a new cup to the bore. It should be a firm push fit, not loose.",
+              "A cup that drops in, or a cracked ear, means the shaft is scrap."
+            ],
+            "unsafe": "A cup that is loose in its yoke comes out. Do not fit the shaft. Drive on the other shaft with the diff lock in."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-yokes",
+      "title": "Clean and check the yokes",
+      "do": [
+        "Clean the four bores and the circlip grooves with the wire brush and a rag.",
+        "Remove any burr at the edge of a bore with the file, lightly.",
+        "Check each ear for cracks and check that the bores are round.",
+        "Look at the sliding joint gaiter and the other joint on the shaft while it is off."
+      ],
+      "needs": [
+        "wire-brush-drill",
+        "metal-file",
+        "blue-roll"
+      ],
+      "expect": "Four clean, round bores with sharp, clean circlip grooves.",
+      "mistake": "Leaving rust in the bores. The new cup goes in crooked and its needle rollers are knocked out of place.",
+      "explain": {
+        "simpler": [
+          "Clean the four holes in the forks, and the grooves in them, until they are bright. Smooth off any sharp lip.",
+          "Clean the holes and grooves until bright."
+        ],
+        "breakdown": [
+          "Wire-brush inside each hole.",
+          "Pick the rust out of each groove.",
+          "Rub off any raised lip with the file.",
+          "Wipe everything clean.",
+          "Look for cracks."
+        ],
+        "why": "The new cups have to slide in dead straight. Rust or a burr tilts them, and a tilted cup either jams or lets a needle roller fall across the bottom of it."
+      },
+      "stuck": {
+        "ifStop": "The joint is apart and the shaft cannot be refitted. Wrap the open yokes and the new joint in a clean bag. The vehicle can be moved only on the other shaft, with the diff lock engaged: see the bush fix.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No wire brush",
+            "for": "wire-brush-drill",
+            "steps": [
+              "Scrape with an old screwdriver and finish with a coarse rag and brake cleaner. It is slower but does the same."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No file",
+            "for": "metal-file",
+            "steps": [
+              "Rub a burr down with the abrasive side of a stone or with fine abrasive paper wrapped round a flat bar."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The other joint on this shaft has play too",
+            "steps": [
+              "Change it now, while the shaft is off, if you have another joint of the right size."
+            ],
+            "see": {
+              "job": "propshaft-uj"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "prepare-new",
+      "title": "Prepare the new joint",
+      "do": [
+        "Unwrap the new joint on a clean surface. Pull the four cups off the cross carefully, keeping them upright.",
+        "Look into each cup. Every needle roller must be standing against the wall, held by grease, with none lying across the bottom.",
+        "If the cups are dry, smear grease round the rollers to hold them.",
+        "Check that the rubber seals are on the arms of the cross or in the cups.",
+        "Screw the grease nipple into the cross if it is supplied loose."
+      ],
+      "needs": [
+        "multipurpose-grease",
+        "blue-roll"
+      ],
+      "expect": "Four cups with every roller in place, and a cross with its seals and grease nipple.",
+      "mistake": "Tipping a cup over or dropping it. One roller out of place, trapped under the arm of the cross, stops the cup going fully in and the circlip will not fit.",
+      "explain": {
+        "simpler": [
+          "Take the four caps off the new joint without tipping them. Inside each is a ring of tiny rollers. They must all be standing up round the wall.",
+          "Caps off, kept upright. Check the tiny rollers are all standing round the inside."
+        ],
+        "breakdown": [
+          "Lay a clean rag on the tarp.",
+          "Pull one cap straight off the new cross.",
+          "Look inside it. The small rollers should line the wall evenly.",
+          "Stand it open end up.",
+          "Do the other three.",
+          "Fit the grease nipple if it is loose in the box."
+        ],
+        "why": "The needle rollers are held only by grease until the arm of the cross is inside them. This is the step that decides whether the joint goes together first time."
+      },
+      "stuck": {
+        "ifStop": "The joint is apart and the shaft cannot be refitted. Wrap the open yokes and the new joint in a clean bag. The vehicle can be moved only on the other shaft, with the diff lock engaged: see the bush fix.",
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No grease at all",
+            "for": "multipurpose-grease",
+            "steps": [
+              "Do not put a wheel bearing or a universal joint together dry.",
+              "Clean engine oil is a short stand-in on a pivot or a thread. It is not a stand-in inside a bearing."
+            ],
+            "unsafe": "A bearing or joint run without grease overheats and breaks up within a few kilometres."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A roller has fallen out",
+            "steps": [
+              "Count the rollers in a good cup.",
+              "Stick the loose one back against the wall with grease, using a small screwdriver, and count again."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-cross",
+      "title": "Fit the cross and cups to the first yoke",
+      "do": [
+        "Hold the cross in the yoke with its grease nipple pointing the same way as on the old joint: towards the shaft, where the gun can reach it.",
+        "Start one cup squarely in its bore by hand.",
+        "Lift the cross so that its arm enters the cup and keeps the rollers in place. Tap the cup in, keeping the arm inside it, until the circlip groove is just clear.",
+        "Fit the circlip.",
+        "Turn the yoke over. Start the opposite cup, guide the arm into it, and tap it in until its groove is clear. Fit the circlip.",
+        "Check that both circlips are fully in their grooves."
+      ],
+      "checkManual": true,
+      "needs": [
+        "hammer",
+        "circlip-pliers",
+        "socket-set",
+        "safety-glasses"
+      ],
+      "diagram": {
+        "id": "propshaft-uj",
+        "caption": "The cross is number 2, a cup number 3, a circlip number 4 and the grease nipple number 5.",
+        "labels": [
+          "Flanged yoke. Four nuts and bolts hold it to the axle or the transfer box",
+          "Cross (journal spider): four arms at right angles",
+          "Bearing cup, full of needle rollers. One sits on each arm of the cross",
+          "Circlip. It sits in a groove and stops the cup moving outwards",
+          "Grease nipple on the cross",
+          "Yoke on the end of the shaft tube",
+          "Rubber gaiter over the sliding splines",
+          "Grease nipple for the sliding joint",
+          "Paint marks you make before taking anything apart"
+        ]
+      },
+      "expect": "Two cups in, two circlips seated, and the cross swings freely in the yoke.",
+      "mistake": "Driving a cup in without the arm of the cross inside it. A roller drops, and the cup stops short of the groove.",
+      "explain": {
+        "simpler": [
+          "Put the cross in the fork. Push one cap into its hole while holding the cross up inside it, tap it in and fit its clip. Then do the opposite cap the same way.",
+          "Cross in the fork. Cap in, with the cross arm inside it. Clip on. Then the opposite cap."
+        ],
+        "breakdown": [
+          "Hold the cross inside the fork.",
+          "Push a cap into one hole with your thumb to start it.",
+          "Push the cross towards that cap so that its arm goes inside.",
+          "Tap the cap in with the hammer on an old cup or a socket.",
+          "Stop when the groove shows. Fit the clip.",
+          "Turn over and do the other side.",
+          "Swing the cross: it should move easily."
+        ],
+        "why": "With the arm of the cross inside the cup, the rollers cannot fall inwards. The cup only needs to go in until the circlip groove is exposed. Further in squeezes the seals and makes the joint stiff."
+      },
+      "stuck": {
+        "ifStop": "The joint is apart and the shaft cannot be refitted. Wrap the open yokes and the new joint in a clean bag. The vehicle can be moved only on the other shaft, with the diff lock engaged: see the bush fix.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No circlip pliers",
+            "for": "circlip-pliers",
+            "steps": [
+              "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+              "Walk it round and out with a second screwdriver.",
+              "Hold a rag over it so that it cannot fly."
+            ],
+            "risk": "A bent circlip must not be reused."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A cup will not go in far enough for the circlip",
+            "steps": [
+              "Do not force it. A roller has fallen across the bottom of the cup.",
+              "Drive the cup back out, put the roller back, and start again."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I do not know which way the grease nipple should point",
+            "steps": [
+              "It must be reachable with the grease gun when the shaft is on the vehicle.",
+              "Compare with the other joint on the same shaft and with the manual drawing."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-second",
+      "title": "Join the second yoke and free the joint",
+      "do": [
+        "Bring the second yoke over the other two arms of the cross, lined up with the marks you made.",
+        "Fit the last two cups and circlips in the same way, guiding each arm into its cup.",
+        "Swing the joint in both directions. It should move smoothly, with a light, even drag.",
+        "If it is stiff, tap each yoke ear lightly, beside the cup, to settle the cups back against their circlips.",
+        "Check all four circlips once more."
+      ],
+      "needs": [
+        "hammer",
+        "circlip-pliers",
+        "safety-glasses"
+      ],
+      "expect": "The joint swings freely both ways, with no play and no tight spot, and four circlips are seated.",
+      "mistake": "Leaving the joint stiff. A joint that binds vibrates and wears out quickly.",
+      "explain": {
+        "simpler": [
+          "Fit the other fork over the cross the same way, with the last two caps and clips. Then swing the joint. If it is stiff, tap the forks lightly to free it.",
+          "Second fork on. Two more caps and clips. Swing it. Tap the forks if stiff."
+        ],
+        "breakdown": [
+          "Line up your paint marks.",
+          "Slide the second fork over the cross.",
+          "Fit a cap and its clip.",
+          "Fit the last cap and its clip.",
+          "Swing the joint up and down and side to side.",
+          "If it drags, tap the fork beside each cap and try again."
+        ],
+        "why": "Driving the cups in leaves them pressed against the cross. A light tap on the yoke lets each cup spring back to rest against its circlip, which centres the cross and frees the joint."
+      },
+      "stuck": {
+        "ifStop": "The joint is apart and the shaft cannot be refitted. Wrap the open yokes and the new joint in a clean bag. The vehicle can be moved only on the other shaft, with the diff lock engaged: see the bush fix.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No circlip pliers",
+            "for": "circlip-pliers",
+            "steps": [
+              "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+              "Walk it round and out with a second screwdriver.",
+              "Hold a rag over it so that it cannot fly."
+            ],
+            "risk": "A bent circlip must not be reused."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The joint is still stiff after tapping",
+            "steps": [
+              "One cup has a roller out of place, or a cup is in crooked.",
+              "Take the circlips off again, drive the cups out and check each one."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "grease",
+      "title": "Grease the joints and the sliding joint",
+      "do": [
+        "Wipe each grease nipple clean.",
+        "Pump grease into the new joint until it just shows at all four seals.",
+        "Grease the other joint on the shaft the same way.",
+        "Grease the sliding joint through its nipple. Stop when the gaiter begins to fill. Do not burst it.",
+        "Wipe off the surplus."
+      ],
+      "needs": [
+        "grease-gun",
+        "multipurpose-grease",
+        "blue-roll"
+      ],
+      "expect": "Fresh grease shows at all four seals of each joint.",
+      "mistake": "Fitting a new joint and leaving it with only the grease it came with. The manual treats greasing the shafts as routine maintenance: [[propshaft-grease-interval]].",
+      "explain": {
+        "simpler": [
+          "Pump grease into the small nipple on each joint until a little shows at the seals. Grease the sliding part of the shaft too.",
+          "Grease each joint until it shows. Grease the sliding part."
+        ],
+        "breakdown": [
+          "Wipe the nipple.",
+          "Push the grease gun onto it squarely.",
+          "Pump until grease appears at the edge of the caps.",
+          "Do the other joint.",
+          "Find the nipple next to the rubber sleeve and give it a few pumps.",
+          "Wipe up."
+        ],
+        "why": "Grease reaching all four seals proves that the passages in the cross are open and every cup is full. The manual asks for the sliding joints to be greased more often in sand and severe conditions."
+      },
+      "stuck": {
+        "ifStop": "The joint is together. The shaft still has to be refitted before the vehicle can be driven normally.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "No grease gun, or it will not pump",
+            "for": "grease-gun",
+            "steps": [
+              "Grease cannot be forced through a nipple without a gun.",
+              "Most fuel stations and tyre repair stalls have one and will grease the shafts for a small charge.",
+              "Until then keep the joints clean and write the missed greasing in the job notes."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No grease at all",
+            "for": "multipurpose-grease",
+            "steps": [
+              "Do not put a wheel bearing or a universal joint together dry.",
+              "Clean engine oil is a short stand-in on a pivot or a thread. It is not a stand-in inside a bearing."
+            ],
+            "unsafe": "A bearing or joint run without grease overheats and breaks up within a few kilometres."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Grease comes out of only one or two seals",
+            "steps": [
+              "Flex the joint while pumping. That usually opens the other passages.",
+              "If one seal never shows grease, that cup may be dry: take it out and check it."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The nipple will not take grease",
+            "steps": [
+              "Press the ball in the nipple with a pin to free it, or unscrew the nipple and clean it."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "shaft-on",
+      "title": "Refit the shaft",
+      "do": [
+        "Clean the flange faces and spigots.",
+        "Offer the shaft up the same way round as it came off, with the sliding joint on its marks.",
+        "Line up the flange marks and fit the bolts and new nuts at both ends.",
+        "Tighten the nuts evenly: [[propshaft-flange-bolt-torque]].",
+        "Check that the sliding joint marks are still in line."
+      ],
+      "checkManual": true,
+      "needs": [
+        "uj-bolt-tool",
+        "spanner-set",
+        "torque-wrench",
+        "propshaft-bolts",
+        "loctite"
+      ],
+      "expect": "The shaft is on, every mark lines up, and all eight nuts are tight.",
+      "mistake": "Refitting the shaft the other way round, or with the sliding joint on a different spline. It will vibrate.",
+      "explain": {
+        "simpler": [
+          "Lift the shaft back into place, the same way round, with all your paint marks lined up. Fit the bolts with new nuts and tighten them.",
+          "Shaft back the same way round. Marks lined up. New nuts on tight."
+        ],
+        "breakdown": [
+          "Wipe the faces that bolt together.",
+          "Lift the shaft up, squeezing it shorter to get it between the flanges.",
+          "Turn it until your paint lines meet.",
+          "Push in the bolts and start the nuts by hand.",
+          "Tighten the four at each end, going round twice.",
+          "Look at the paint line across the sliding part."
+        ],
+        "why": "The flange nuts are self-locking and lose their grip each time they are undone, which is why new ones are fitted. Clean faces let the flange sit flat, so the shaft runs true."
+      },
+      "stuck": {
+        "ifStop": "The shaft is on. Do not drive until every nut is tight.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No propshaft bolt tool",
+            "for": "uj-bolt-tool",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "The nuts sit close to the yoke, where a normal socket will not go on.",
+              "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+              "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench that fits on these nuts",
+            "for": "torque-wrench",
+            "steps": [
+              "There is little room for a torque wrench here in any case.",
+              "Tighten each nut firmly with the tool or a ring spanner, going round twice.",
+              "Paint a line across each nut and bolt end so that any movement shows."
+            ],
+            "risk": "Check the paint lines after the first drive and daily for a few days."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new propeller shaft nuts and bolts",
+            "for": "propshaft-bolts",
+            "steps": [
+              "Reuse the old ones if the threads are clean and the nuts still grip as they are run on.",
+              "A self-locking nut that spins on freely by hand has lost its grip: use thread lock on it."
+            ],
+            "limits": "Check the nuts after the first 50 km (30 miles), and fit new ones when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No thread lock",
+            "for": "loctite",
+            "steps": [
+              "Clean the thread dry and tighten the fixing fully.",
+              "Paint a line across the bolt head and onto the part, so that any movement shows."
+            ],
+            "risk": "Check the paint line daily for the first week."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The marks at the two flanges cannot both be lined up",
+            "steps": [
+              "The sliding joint has moved round on its splines. Pull it apart, turn it to its mark and push it together again."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "title": "Road test and recheck",
+      "do": [
+        "Apply the handbrake, select a range and a gear, and only then remove the chocks.",
+        "Drive slowly at first, then up through the speeds. Listen for a knock and feel for vibration.",
+        "After about 50 km (30 miles), check the flange nuts and look at the new joint for a thrown circlip or grease flung out.",
+        "Add the job to the Service log, with the size of joint fitted."
+      ],
+      "expect": "No knock, no squeak and no new vibration. The nuts are still tight at the recheck.",
+      "mistake": "Not rechecking the nuts. A flange that works loose wrecks its bolt holes within a short distance.",
+      "explain": {
+        "simpler": [
+          "Put the handbrake on before taking the blocks away. Drive gently and feel for any shake. Check the nuts again after a short trip.",
+          "Handbrake on. Blocks away. Test drive. Recheck the nuts."
+        ],
+        "breakdown": [
+          "Pull the handbrake on and put the short lever back in high.",
+          "Take the chocks away.",
+          "Drive slowly and listen.",
+          "Speed up gradually and feel for a shake.",
+          "After the next drive, check the eight nuts."
+        ],
+        "why": "A new joint that is free and correctly seated is silent. Vibration that was not there before means the shaft has gone back on a different spline or the wrong way round."
+      },
+      "stuck": {
+        "ifStop": "The job is finished apart from the recheck.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is a new vibration",
+            "steps": [
+              "Check the marks: flanges, sliding joint and yokes.",
+              "Check that the new joint swings freely and that no circlip is missing.",
+              "If the marks were lost, try the sliding joint one spline at a time. For the front shaft, compare with the manual drawing of its phasing."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The original noise is still there",
+            "steps": [
+              "Open Diagnose and choose the symptoms again."
+            ],
+            "see": {
+              "fault": "wheel-bearing-swivel-uj"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "The new joint has no play and swings freely.",
+      "All four circlips are seated in their grooves.",
+      "Grease has shown at all four seals.",
+      "All marks line up and the flange nuts are tight.",
+      "No knock on take-up, no squeak and no new vibration on the road.",
+      "The nuts are still tight after about 50 km (30 miles)."
+    ],
+    "ifNot": "A new vibration means that the shaft is together out of line or the joint is stiff: check the marks and swing the joint. A knock that remains is in another joint, the sliding splines or elsewhere in the drive line: open Clunk on take-up. A circlip that has come out means that a cup was not fully home: stop and refit it."
+  },
+  "bush": {
+    "achieves": "Gets you to the next town when a joint has failed and cannot be replaced: the damaged shaft comes off and the vehicle is driven on the other one.",
+    "steps": [
+      "Chock the wheels front and back. With the rear shaft off, the handbrake holds nothing.",
+      "Mark the flanges and take the damaged shaft off complete. Keep the nuts and bolts.",
+      "Engage the diff lock: move the transfer lever sideways and check that the warning light comes on. Without the lock the vehicle will not move, and trying to drive damages the centre differential.",
+      "With the rear shaft off, park in gear, in low range, with a wheel chocked every time you stop.",
+      "Drive gently. Take wide, slow turns on hard ground."
+    ],
+    "lastsFor": "To the next town where the joint can be changed. It is not a way to carry on travelling.",
+    "risks": [
+      "All the drive goes through one axle and one set of half shafts.",
+      "With the rear shaft off there is no handbrake.",
+      "With the diff lock in on hard ground, steering is heavy and the tyres scrub.",
+      "Front-wheel drive only on a steep, loose climb has little grip."
+    ],
+    "maxSpeed": "About 60 km/h (40 mph). Guidance only.",
+    "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Keep the distance as short as you can.",
+    "difficulty": 2,
+    "minutes": 45,
+    "tools": [
+      "uj-bolt-tool",
+      "spanner-set"
+    ]
+  },
+  "garage": "Please renew the universal joint with play on this propeller shaft, check the other joints and the sliding splines, and grease both shafts. I have new joints in two sizes and new nuts and bolts with me.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No propshaft bolt tool",
+        "for": "uj-bolt-tool",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "The nuts sit close to the yoke, where a normal socket will not go on.",
+          "Use a ring spanner on the nut and a second spanner on the bolt head to stop it turning.",
+          "To turn a shaft by hand, one wheel on that axle has to be clear of the ground, on a stand, with the other wheels chocked, the handbrake off and the transfer box in neutral. Or roll the vehicle a short way and chock it again."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No spanner that fits",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "Use a socket where there is room for one.",
+          "The adjustable spanner, set tight on the flats, will do for a fixing that is not seized."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No socket that fits",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "Use a ring spanner of the same size. An open-ended spanner is the last choice on a tight fixing: it rounds the corners."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No hammer",
+        "for": "hammer",
+        "needs": [
+          "rubber-mallet"
+        ],
+        "steps": [
+          "Use the mallet, the wheel brace or a stout piece of hardwood."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No rubber mallet",
+        "for": "rubber-mallet",
+        "needs": [
+          "hammer"
+        ],
+        "steps": [
+          "Use the hammer with a block of wood held between it and the part."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No punch",
+        "for": "punch-set",
+        "steps": [
+          "Use a long bolt or a piece of steel bar with a flat end.",
+          "Do not hit a screwdriver tip: it is brittle and can shatter."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No circlip pliers",
+        "for": "circlip-pliers",
+        "steps": [
+          "Work a small flat screwdriver under one end of the circlip and lever it out of its groove.",
+          "Walk it round and out with a second screwdriver.",
+          "Hold a rag over it so that it cannot fly."
+        ],
+        "risk": "A bent circlip must not be reused."
+      },
+      {
+        "kind": "substitute",
+        "title": "No large pliers",
+        "for": "pliers-large",
+        "needs": [
+          "pliers-medium"
+        ],
+        "steps": [
+          "Any pliers that grip will do."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No wire brush",
+        "for": "wire-brush-drill",
+        "steps": [
+          "Scrape with an old screwdriver and finish with a coarse rag and brake cleaner. It is slower but does the same."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No file",
+        "for": "metal-file",
+        "steps": [
+          "Rub a burr down with the abrasive side of a stone or with fine abrasive paper wrapped round a flat bar."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "No grease gun, or it will not pump",
+        "for": "grease-gun",
+        "steps": [
+          "Grease cannot be forced through a nipple without a gun.",
+          "Most fuel stations and tyre repair stalls have one and will grease the shafts for a small charge.",
+          "Until then keep the joints clean and write the missed greasing in the job notes."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No torque wrench to hand",
+        "for": "torque-wrench",
+        "steps": [
+          "Tighten evenly and firmly by hand with a normal-length spanner or ratchet. Do not add a tube for leverage.",
+          "Mark the bolt head and the part with a paint line so that any movement shows."
+        ],
+        "risk": "Hand-tight is a guess. Check the fixing after the first drive, and again with a torque wrench when you can."
+      },
+      {
+        "kind": "substitute",
+        "title": "No tape measure",
+        "for": "tape-measure",
+        "steps": [
+          "Hold the old part against the new one and compare them directly."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No tarp",
+        "for": "tarp",
+        "steps": [
+          "Any clean sheet, a flattened cardboard box or a floor mat keeps parts out of the dirt."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing.",
+          "Keep your face out of the line of the hammer and away from anything under spring load."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "stop",
+        "title": "No heat near the gaiter, the seals or the fuel tank",
+        "steps": [
+          "Heat may only be used on a bare yoke, with the shaft off the vehicle and well away from fuel.",
+          "Never heat a joint that still has its rubber seals, or the sliding joint with its gaiter."
+        ],
+        "unsafe": "Grease and rubber burn, and the rear shaft runs close to the fuel tank."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No spare joint of this size",
+        "for": "uj-75",
+        "steps": [
+          "Measure the old joint across its cups and compare it with both spares before starting.",
+          "If neither fits, do not dismantle the old joint. Take the shaft off and drive on the other one with the diff lock in. See the bush fix."
+        ],
+        "limits": "Driving on one shaft is for reaching the next town only."
+      },
+      {
+        "kind": "bush",
+        "title": "No spare joint of the larger size",
+        "for": "uj-82",
+        "steps": [
+          "Measure the old joint across its cups and compare it with both spares before starting.",
+          "If neither fits, do not dismantle the old joint. Take the shaft off and drive on the other one with the diff lock in. See the bush fix."
+        ],
+        "limits": "Driving on one shaft is for reaching the next town only."
+      },
+      {
+        "kind": "bush",
+        "title": "No new propeller shaft nuts and bolts",
+        "for": "propshaft-bolts",
+        "steps": [
+          "Reuse the old ones if the threads are clean and the nuts still grip as they are run on.",
+          "A self-locking nut that spins on freely by hand has lost its grip: use thread lock on it."
+        ],
+        "limits": "Check the nuts after the first 50 km (30 miles), and fit new ones when you can."
+      },
+      {
+        "kind": "stop",
+        "title": "No grease at all",
+        "for": "multipurpose-grease",
+        "steps": [
+          "Do not put a wheel bearing or a universal joint together dry.",
+          "Clean engine oil is a short stand-in on a pivot or a thread. It is not a stand-in inside a bearing."
+        ],
+        "unsafe": "A bearing or joint run without grease overheats and breaks up within a few kilometres."
+      },
+      {
+        "kind": "substitute",
+        "title": "No paper roll",
+        "for": "blue-roll",
+        "steps": [
+          "Any clean rag that does not shed fluff."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No wire to hang the caliper",
+        "for": "wire-thin",
+        "needs": [
+          "zip-ties"
+        ],
+        "steps": [
+          "Use zip ties linked together, or strong cord. The caliper must not hang on its hose or pipe."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No thread lock",
+        "for": "loctite",
+        "steps": [
+          "Clean the thread dry and tighten the fixing fully.",
+          "Paint a line across the bolt head and onto the part, so that any movement shows."
+        ],
+        "risk": "Check the paint line daily for the first week."
+      },
+      {
+        "kind": "substitute",
+        "title": "No penetrating oil",
+        "for": "wd40",
+        "steps": [
+          "A few drops of diesel or thin oil on the thread, left to soak, does the same job more slowly.",
+          "Keep it well away from brake discs, pads, shoes and rubber seals."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was assembled from a kit and may have parts from different years.",
+          "Stop, clean the parts and compare them with the drawings in the workshop manual before going further."
+        ],
+        "checkManual": true
+      }
+    ],
+    "damage": [
+      {
+        "kind": "stop",
+        "title": "The shaft tube is dented or a balance weight is missing",
+        "steps": [
+          "A dented tube cannot be balanced and may fail. Fit it only to reach a town, at low speed, or drive on the other shaft."
+        ],
+        "unsafe": "A shaft that fails at speed flails under the vehicle."
+      }
+    ]
+  }
+}
