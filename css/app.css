@@ -857,3 +857,65 @@ html[data-theme="sunlight"] .diagram-art .d-flow { stroke: #0a5a1c; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- stage 7: notes, photos, values, service log, backup, own entries ---------- */
+
+.form select, .form input[type="date"] {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 12px 14px;
+  background: var(--bg);
+  color: var(--text);
+  border: var(--line-width) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 17px;
+}
+.form input[type="date"] { -webkit-appearance: none; appearance: none; text-align: left; }
+.form input[type="checkbox"] { width: 28px; min-height: 28px; height: 28px; padding: 0; flex: none; accent-color: var(--accent); }
+.check-line { display: flex; align-items: center; gap: 12px; min-height: var(--tap); font-weight: 400; }
+
+/* A <label> styled as a button, used to open the file or photo picker. */
+.file-btn { cursor: pointer; }
+.sr-only:focus-visible + .file-btn, .file-btn:has(+ .sr-only:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.summary-text {
+  width: 100%;
+  min-height: 280px;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: var(--line-width) solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
+.photo-tile {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 6px;
+  background: var(--surface);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text); text-decoration: none;
+}
+.photo-tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; background: var(--surface-2); display: block; }
+.photo-caption { font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.photo-full { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; border-radius: var(--radius-sm); background: var(--surface-2); }
+.photo-missing { min-height: 120px; padding: 16px; color: var(--bad); }
+
+.count { font-size: 14px; font-weight: 700; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+.figure-flag-ok { color: var(--ok); }
+.figure-flag-no { color: var(--warn); }
+
+.due-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.due-list li { display: flex; flex-direction: column; gap: 6px; }
+.due-list li + li { padding-top: 12px; border-top: var(--line-width) solid var(--line); }
+.due-what { font-weight: 800; }
+.due-group .inline-actions .btn { flex: 0 1 auto; }
+.segmented-3 { grid-template-columns: 1fr 1fr 1fr; }

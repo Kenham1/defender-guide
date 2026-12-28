@@ -13,8 +13,8 @@ How to clear an item:
 
 1. Read the entry in the guide with the workshop manual open at the section named.
 2. Correct the wording in the content file if it is wrong.
-3. Type each figure into Verified values when that screen is built (stage 7). Until then
-   every figure shows as UNVERIFIED.
+3. Type each figure into the guide: More, Verified values. Until you do, it shows as
+   UNVERIFIED wherever it is used.
 4. When you are satisfied with an entry, change its status in `content/status.json` to `reviewed`.
 
 ## Fault 1: Head gasket failure

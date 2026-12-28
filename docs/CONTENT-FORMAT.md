@@ -41,7 +41,7 @@ Any key that starts with `_` (for example `_readme`) is ignored, so you can leav
   typed straight into a sentence is flagged. Add it to `content/values.json` with
   `"value": null` and refer to it in the text as `[[its-id]]`. The app shows it as
   "UNVERIFIED - check workshop manual" until you type the real figure into the Verified values
-  screen (stage 7), after which it shows as "VERIFIED (my manual)".
+  screen (More, Verified values), after which it shows as "VERIFIED (my manual)".
 - Every fault needs at least one safety warning.
 - Every cause needs exactly one of `bush` (a bush fix with its limits) or `noSafeBush`
   (a sentence saying why there is none).
@@ -72,7 +72,21 @@ Any key that starts with `_` (for example `_readme`) is ignored, so you can leav
 4. If it needs a symptom chip that does not exist, add one to `content/symptoms.json`.
 5. Run the checks, change `VERSION` in `sw.js`, upload.
 
-An in-app form for adding faults and jobs is part of stage 7.
+## Adding a fault or a job on the phone
+
+More, My own faults and jobs has a form for each, and a box to paste a filled-in
+template. The entry is checked against the same schema as the built-in files and is
+refused, with the reasons listed, if something is missing. Nothing needs uploading.
+
+- It is stored with your records on that device, not in the `content` folder, so it is
+  in your backup file and not on the website.
+- It shows the tag "My own entry", has no review status, and its text is not searched
+  for typed-in figures. Check anything you write against the workshop manual.
+- It cannot replace a built-in fault or job. Its id starts with `my-`.
+- To make it part of the guide for good: open it, tap "Copy as JSON", and on a laptop
+  save the text as a file in `content/faults` or `content/jobs`. Then follow the
+  numbered steps for adding a fault or a job in this file. The checker will then hold it to the
+  full rules, including "no figures in the text".
 
 ## Fault fields
 
