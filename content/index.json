@@ -10,8 +10,15 @@
     "content/stuck.json",
     "content/faults/air-in-fuel.json",
     "content/faults/lift-pump.json",
+    "content/faults/head-gasket.json",
+    "content/faults/cracked-head.json",
+    "content/faults/timing-drive.json",
     "content/jobs/fuel-filter-bleed.json",
+    "content/jobs/engine-oil.json",
+    "content/jobs/front-wheel-bearing.json",
     "content/diagrams/fuel-filter.svg",
-    "content/diagrams/lift-pump.svg"
+    "content/diagrams/lift-pump.svg",
+    "content/diagrams/oil-change.svg",
+    "content/diagrams/front-hub.svg"
   ]
 }

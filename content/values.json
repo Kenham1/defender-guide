@@ -71,6 +71,266 @@
       "unit": "Nm",
       "value": null,
       "manual": "Likely section 19, Fuel system (injection pump), or section 06, Torque values"
+    },
+    {
+      "id": "sump-drain-plug-torque",
+      "label": "Sump drain plug torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Maintenance section: 'Renew engine oil and filter'"
+    },
+    {
+      "id": "oil-filter-tightening",
+      "label": "Oil filter: how far to tighten by hand after the seal touches",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Maintenance section: 'Renew engine oil and filter'. Often printed on the filter as well"
+    },
+    {
+      "id": "engine-oil-grade",
+      "label": "Engine oil grade and specification",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Lubricants, fluids and capacities section: recommended lubricants",
+      "note": "Choose the grade for the air temperatures you are driving in."
+    },
+    {
+      "id": "oil-filter-part-number",
+      "label": "Oil filter part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, engine lubrication section. Not in the workshop manual"
+    },
+    {
+      "id": "oil-change-interval",
+      "label": "Engine oil and filter change interval",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Maintenance section: service schedule and special operating conditions",
+      "note": "Dusty, hot or heavy-load use normally calls for a shorter interval than the standard one."
+    },
+    {
+      "id": "head-bolt-tightening",
+      "label": "Cylinder head bolt tightening: torque, angle stages and sequence",
+      "kind": "torque",
+      "value": null,
+      "manual": "Likely the Engine section (cylinder head gasket), or the torque values at the end of that section",
+      "note": "Tightened in several stages, part by torque and part by angle, in a set order. The manual shows the order in a drawing."
+    },
+    {
+      "id": "head-bolt-reuse-limit",
+      "label": "How many times cylinder head bolts may be reused",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Engine section (cylinder head gasket), or the torque values at the end of that section"
+    },
+    {
+      "id": "head-gasket-thickness",
+      "label": "Head gasket thickness grade (number of identification holes)",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Engine section (cylinder head gasket), or the torque values at the end of that section",
+      "note": "Read from the gasket that comes off: the new one must match it."
+    },
+    {
+      "id": "head-warp-limit",
+      "label": "Cylinder head face: maximum allowed warp",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the engine overhaul manual, cylinder head section. May not be in the vehicle workshop manual"
+    },
+    {
+      "id": "head-skim-limit",
+      "label": "Cylinder head: maximum that may be machined off",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the engine overhaul manual, cylinder head section. May not be in the vehicle workshop manual"
+    },
+    {
+      "id": "valve-clearance",
+      "label": "Valve (tappet) clearance, inlet and exhaust",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the Engine section: 'Valve clearances - check and adjust', or Engine tuning data"
+    },
+    {
+      "id": "rocker-shaft-tightening",
+      "label": "Rocker shaft fixings: torque and angle",
+      "kind": "torque",
+      "value": null,
+      "manual": "Likely the Engine section (cylinder head gasket), or the torque values at the end of that section"
+    },
+    {
+      "id": "compression-pressure",
+      "label": "Cylinder compression pressure and allowed difference between cylinders",
+      "kind": "pressure",
+      "unit": "bar",
+      "value": null,
+      "manual": "Likely the Engine section: 'Cylinder compression test'"
+    },
+    {
+      "id": "expansion-cap-pressure",
+      "label": "Expansion tank cap pressure rating",
+      "kind": "pressure",
+      "unit": "bar",
+      "value": null,
+      "manual": "Likely the Cooling system section, or General specification data. Often stamped on the cap"
+    },
+    {
+      "id": "coolant-capacity",
+      "label": "Cooling system capacity",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Likely the Lubricants, fluids and capacities section"
+    },
+    {
+      "id": "injector-clamp-torque",
+      "label": "Injector clamp nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Fuel injectors', or its torque values"
+    },
+    {
+      "id": "crank-pulley-bolt-torque",
+      "label": "Crankshaft pulley bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Engine section: 'Crankshaft pulley', or its torque values",
+      "note": "A high figure. The manual procedure uses a tool to hold the crankshaft, and thread-locking compound."
+    },
+    {
+      "id": "injection-timing",
+      "label": "Injection pump timing setting and method",
+      "kind": "timing",
+      "value": null,
+      "manual": "Likely the Fuel system section (injection pump) and the Engine section ('Camshaft drive belt')",
+      "note": "The manual method is for the standard belt. The Zeus gear instructions, which are not carried, may differ."
+    },
+    {
+      "id": "timing-belt-interval",
+      "label": "Timing belt change interval (standard engine only)",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Maintenance section: service schedule",
+      "note": "Does not apply while the Zeus timing gears are fitted."
+    },
+    {
+      "id": "hub-nut-seating-torque",
+      "label": "Hub adjusting nut: first tightening, to seat the bearings",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+    },
+    {
+      "id": "hub-nut-back-off",
+      "label": "Hub adjusting nut: how far to back off after seating",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+    },
+    {
+      "id": "hub-nut-final-torque",
+      "label": "Hub adjusting nut: final setting torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+    },
+    {
+      "id": "hub-end-float",
+      "label": "Hub bearing end float",
+      "kind": "end-float",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+    },
+    {
+      "id": "hub-locknut-torque",
+      "label": "Hub locknut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+    },
+    {
+      "id": "drive-member-bolt-torque",
+      "label": "Hub driving member (drive flange) bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values"
+    },
+    {
+      "id": "driveshaft-end-play",
+      "label": "Front drive shaft end play at the driving member",
+      "kind": "end-float",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values",
+      "note": "Set with shims under the circlip. Measuring it needs a dial gauge, which is not on the carried list."
+    },
+    {
+      "id": "front-caliper-bolt-torque",
+      "label": "Front brake caliper bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values, or the Brakes section"
+    },
+    {
+      "id": "disc-to-hub-bolt-torque",
+      "label": "Brake disc to hub bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub' overhaul",
+      "note": "Only needed if the disc is separated from the hub."
+    },
+    {
+      "id": "wheel-nut-torque",
+      "label": "Road wheel nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Front hub assembly', or its torque values. Differs between steel, alloy and heavy duty wheels"
+    },
+    {
+      "id": "wheel-bearing-part-number",
+      "label": "Hub wheel bearing part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, front axle section. Not in the workshop manual"
+    },
+    {
+      "id": "hub-seal-part-number",
+      "label": "Hub grease seal part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, front axle section. Not in the workshop manual"
+    },
+    {
+      "id": "swivel-housing-lubricant",
+      "label": "Swivel pin housing: oil or one-shot grease, and quantity",
+      "kind": "capacity",
+      "value": null,
+      "manual": "Likely the Maintenance section: 'Renew swivel pin housing oil', and Lubricants, fluids and capacities",
+      "note": "Later housings are filled with grease for life and have no level or drain plug."
+    },
+    {
+      "id": "swivel-pin-preload",
+      "label": "Swivel pin bearing preload (pull to turn the housing, measured with a spring balance)",
+      "kind": "preload",
+      "value": null,
+      "manual": "Likely the Front axle and final drive section: 'Swivel pin housing' overhaul",
+      "note": "Set with shims under the top swivel pin."
     }
   ]
 }

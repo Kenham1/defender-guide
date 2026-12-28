@@ -158,7 +158,6 @@
       "term": "Drain tap",
       "means": "A small tap or plug at the bottom of the fuel filter for letting out the water that collects there.",
       "also": [
-        "drain plug",
         "water drain"
       ],
       "see": [
@@ -845,6 +844,509 @@
       "id": "quick-test",
       "term": "Quick test",
       "means": "A short check that shows whether one possible cause is the real one, before you take anything apart."
+    },
+    {
+      "id": "cylinder-head",
+      "term": "Cylinder head",
+      "means": "The large aluminium casting bolted on top of the engine block. It holds the valves, injectors and glow plugs and closes the top of the cylinders. It is damaged by overheating.",
+      "see": [
+        "head-gasket",
+        "engine-block"
+      ]
+    },
+    {
+      "id": "engine-block",
+      "term": "Engine block",
+      "means": "The main iron casting of the engine. The pistons move up and down in cylinders bored into it.",
+      "see": [
+        "cylinder-head",
+        "sump"
+      ]
+    },
+    {
+      "id": "head-gasket",
+      "term": "Head gasket",
+      "means": "The flat seal clamped between the cylinder head and the engine block. It has to keep combustion gas, coolant and oil apart. When it fails, one of them leaks into another or to the outside.",
+      "also": [
+        "cylinder head gasket"
+      ],
+      "see": [
+        "cylinder-head",
+        "gasket",
+        "chuffing"
+      ]
+    },
+    {
+      "id": "chuffing",
+      "term": "Chuffing",
+      "means": "A soft, regular puffing noise in time with the engine, like a small steam engine. It is gas escaping from one cylinder each time it fires.",
+      "also": [
+        "chuff",
+        "puffing"
+      ],
+      "see": [
+        "head-gasket"
+      ]
+    },
+    {
+      "id": "pushrod",
+      "term": "Pushrod",
+      "means": "A thin steel rod, one per valve, that carries the lift of the camshaft up through the block and head to the rocker.",
+      "see": [
+        "rocker",
+        "camshaft",
+        "pushrod-tube"
+      ]
+    },
+    {
+      "id": "pushrod-tube",
+      "term": "Pushrod tube",
+      "means": "The passage through the head and block that a pushrod runs in. It opens into the inside of the engine, so gas that leaks into it comes out at the breather.",
+      "also": [
+        "pushrod hole"
+      ],
+      "see": [
+        "pushrod",
+        "breather"
+      ]
+    },
+    {
+      "id": "rocker",
+      "term": "Rocker",
+      "means": "A small pivoting arm on top of the head. One end is pushed up by the pushrod and the other end pushes the valve open.",
+      "also": [
+        "rocker arm"
+      ],
+      "see": [
+        "pushrod",
+        "rocker-cover",
+        "valve-clearance"
+      ]
+    },
+    {
+      "id": "rocker-cover",
+      "term": "Rocker cover",
+      "means": "The lid on top of the engine, over the rockers. The oil filler cap is on it. Its gasket is a common place for oil leaks.",
+      "also": [
+        "valve cover"
+      ],
+      "see": [
+        "rocker",
+        "breather"
+      ]
+    },
+    {
+      "id": "breather",
+      "term": "Breather",
+      "means": "A hose from the rocker cover that lets fumes out of the inside of the engine. A little fume is normal. Strong pulses or heavy fumes are not.",
+      "also": [
+        "crankcase breather"
+      ],
+      "see": [
+        "rocker-cover"
+      ]
+    },
+    {
+      "id": "valve-clearance",
+      "term": "Valve clearance",
+      "means": "The small gap between a rocker and its valve when the valve is shut. It is set with a feeler gauge and has to be reset after the head has been off.",
+      "also": [
+        "tappet clearance",
+        "tappets"
+      ],
+      "see": [
+        "rocker",
+        "clearance"
+      ]
+    },
+    {
+      "id": "compression",
+      "term": "Compression",
+      "means": "The squeezing of air in a cylinder as the piston rises. A diesel relies on it to make the heat that lights the fuel. A cylinder with low compression is weak or will not fire.",
+      "also": [
+        "compression test"
+      ],
+      "see": [
+        "fire",
+        "head-gasket"
+      ]
+    },
+    {
+      "id": "hydraulic-lock",
+      "term": "Hydraulic lock",
+      "means": "When a cylinder has liquid in it, such as coolant, the piston cannot rise because liquid cannot be squashed. The engine stops dead. Forcing it bends a connecting rod.",
+      "also": [
+        "hydrolock"
+      ],
+      "see": [
+        "connecting-rod"
+      ]
+    },
+    {
+      "id": "connecting-rod",
+      "term": "Connecting rod",
+      "means": "The steel rod that joins a piston to the crankshaft.",
+      "also": [
+        "con rod"
+      ],
+      "see": [
+        "hydraulic-lock"
+      ]
+    },
+    {
+      "id": "warp",
+      "term": "Warped",
+      "means": "Bent out of flat. A cylinder head that has been overheated can warp, and then a gasket cannot seal against it.",
+      "also": [
+        "warp",
+        "distorted"
+      ],
+      "see": [
+        "skim",
+        "cylinder-head"
+      ]
+    },
+    {
+      "id": "skim",
+      "term": "Skim",
+      "means": "To machine a thin layer off the face of a cylinder head so that it is flat again. A machine shop job, with a limit on how much may be removed.",
+      "also": [
+        "skimming",
+        "resurface"
+      ],
+      "see": [
+        "warp"
+      ]
+    },
+    {
+      "id": "pressure-test",
+      "term": "Pressure test",
+      "means": "A machine shop test for cracks: the coolant passages of the bare head are sealed and pressurised, and leaks show as bubbles.",
+      "see": [
+        "cylinder-head"
+      ]
+    },
+    {
+      "id": "angle-tightening",
+      "term": "Angle tightening",
+      "means": "Tightening a bolt first to a torque figure and then by a set further angle of turn. Used on head bolts, which stretch slightly. It needs an angle gauge, or careful marking.",
+      "also": [
+        "torque and angle",
+        "stretch bolts"
+      ],
+      "see": [
+        "torque"
+      ]
+    },
+    {
+      "id": "expansion-tank",
+      "term": "Expansion tank",
+      "means": "The plastic bottle in the engine bay where coolant is checked and topped up. Its cap holds the cooling system under pressure. Never open it hot.",
+      "also": [
+        "header tank",
+        "coolant bottle"
+      ],
+      "see": [
+        "coolant",
+        "top-hose"
+      ]
+    },
+    {
+      "id": "top-hose",
+      "term": "Top hose",
+      "means": "The thick rubber hose from the top of the engine to the top of the radiator. Squeezing it shows how much pressure is in the cooling system.",
+      "see": [
+        "expansion-tank"
+      ]
+    },
+    {
+      "id": "coolant",
+      "term": "Coolant",
+      "means": "The water and antifreeze mix that carries heat from the engine to the radiator. It is poisonous.",
+      "also": [
+        "antifreeze"
+      ],
+      "see": [
+        "expansion-tank",
+        "water-pump"
+      ]
+    },
+    {
+      "id": "water-pump",
+      "term": "Water pump",
+      "means": "A belt-driven pump on the front of the engine that circulates the coolant.",
+      "also": [
+        "coolant pump"
+      ],
+      "see": [
+        "p-gasket",
+        "aux-belt"
+      ]
+    },
+    {
+      "id": "p-gasket",
+      "term": "P-gasket",
+      "means": "A gasket shaped like the letter P, behind the water pump area at the front of the engine. It is a well-known 300Tdi coolant leak, and a leak there can empty the system.",
+      "see": [
+        "water-pump"
+      ]
+    },
+    {
+      "id": "thermostat",
+      "term": "Thermostat",
+      "means": "A valve that keeps coolant in the engine until it is warm, then opens to let it flow to the radiator.",
+      "see": [
+        "coolant"
+      ]
+    },
+    {
+      "id": "timing-case",
+      "term": "Timing case",
+      "means": "The housing on the front of the engine that covers the timing drive. With a belt it is dry inside. With the Zeus gears it holds engine oil.",
+      "also": [
+        "timing cover",
+        "timing chest"
+      ],
+      "see": [
+        "zeus-gears",
+        "timing-belt"
+      ]
+    },
+    {
+      "id": "tensioner",
+      "term": "Tensioner",
+      "means": "A sprung arm with a pulley that keeps a belt tight. Its bearing wears and becomes noisy.",
+      "also": [
+        "belt tensioner"
+      ],
+      "see": [
+        "aux-belt",
+        "idler-pulley"
+      ]
+    },
+    {
+      "id": "idler-pulley",
+      "term": "Idler pulley",
+      "means": "A plain pulley that only guides a belt. Its bearing can become noisy or seize.",
+      "also": [
+        "idler"
+      ],
+      "see": [
+        "tensioner"
+      ]
+    },
+    {
+      "id": "keyway",
+      "term": "Keyway",
+      "means": "A slot cut in a shaft. A small steel key sits in it and in a matching slot in the pulley or gear, so that the two turn together.",
+      "also": [
+        "woodruff key"
+      ],
+      "see": [
+        "crank-pulley"
+      ]
+    },
+    {
+      "id": "crank-seal",
+      "term": "Crankshaft seal",
+      "means": "A rubber seal round the crankshaft where it comes out of the engine. The front one sits behind the crankshaft pulley.",
+      "also": [
+        "front crank seal",
+        "front oil seal"
+      ],
+      "see": [
+        "crank-pulley",
+        "timing-case"
+      ]
+    },
+    {
+      "id": "oil-filter",
+      "term": "Oil filter",
+      "means": "A throwaway canister screwed onto the engine that traps dirt from the engine oil. Changed with the oil.",
+      "see": [
+        "sump",
+        "drain-plug"
+      ]
+    },
+    {
+      "id": "drain-plug",
+      "term": "Drain plug",
+      "means": "A large bolt at the lowest point of a sump or casing. Removing it lets the oil out. It seals with a soft washer.",
+      "also": [
+        "sump plug"
+      ],
+      "see": [
+        "sump",
+        "sealing-washer"
+      ]
+    },
+    {
+      "id": "oil-light",
+      "term": "Oil warning light",
+      "means": "The red oil can light on the dash. It means there is not enough oil pressure. If it comes on with the engine running, stop the engine at once.",
+      "also": [
+        "oil pressure light"
+      ],
+      "see": [
+        "dipstick"
+      ]
+    },
+    {
+      "id": "runaway",
+      "term": "Diesel runaway",
+      "means": "When a diesel engine starts burning its own oil as fuel and races out of control. The key will not stop it. Stall it in top gear with the brakes hard on.",
+      "also": [
+        "engine runaway"
+      ],
+      "see": [
+        "breather"
+      ]
+    },
+    {
+      "id": "stub-axle",
+      "term": "Stub axle",
+      "means": "The fixed hollow shaft bolted to the swivel housing. The hub turns on it on two bearings, and the drive shaft passes through its centre.",
+      "see": [
+        "hub",
+        "swivel-housing",
+        "wheel-bearing"
+      ]
+    },
+    {
+      "id": "wheel-bearing",
+      "term": "Wheel bearing",
+      "means": "One of the two taper roller bearings in each hub that let the wheel turn. Each is a cone with rollers, and a separate outer ring called a race.",
+      "also": [
+        "hub bearing",
+        "taper roller bearing"
+      ],
+      "see": [
+        "race",
+        "hub",
+        "stub-axle"
+      ]
+    },
+    {
+      "id": "race",
+      "term": "Race",
+      "means": "The hard steel outer ring that a bearing's rollers run in. It is pressed into the hub and is replaced together with the bearing.",
+      "also": [
+        "bearing cup",
+        "bearing track",
+        "outer race"
+      ],
+      "see": [
+        "wheel-bearing"
+      ]
+    },
+    {
+      "id": "grease-seal",
+      "term": "Grease seal",
+      "means": "A rubber-lipped ring pressed into the back of the hub. It keeps grease in and water and dust out.",
+      "also": [
+        "hub seal"
+      ],
+      "see": [
+        "hub"
+      ]
+    },
+    {
+      "id": "driving-member",
+      "term": "Driving member",
+      "means": "The round plate bolted to the outer face of the hub with five bolts. It is splined to the drive shaft, and it is what makes the wheel turn.",
+      "also": [
+        "drive flange",
+        "drive member"
+      ],
+      "see": [
+        "hub",
+        "drive-shaft"
+      ]
+    },
+    {
+      "id": "drive-shaft",
+      "term": "Drive shaft",
+      "means": "The shaft inside the axle that carries the drive from the differential out to the wheel.",
+      "also": [
+        "half shaft",
+        "axle shaft"
+      ],
+      "see": [
+        "driving-member"
+      ]
+    },
+    {
+      "id": "circlip",
+      "term": "Circlip",
+      "means": "A springy steel ring that snaps into a groove to stop a part sliding along a shaft. Removed with circlip pliers. It can fly off, so wear eye protection.",
+      "also": [
+        "snap ring"
+      ],
+      "see": [
+        "shim"
+      ]
+    },
+    {
+      "id": "shim",
+      "term": "Shim",
+      "means": "A thin metal washer of exact thickness, used to set a small gap.",
+      "see": [
+        "end-float",
+        "circlip"
+      ]
+    },
+    {
+      "id": "lock-washer",
+      "term": "Lock washer",
+      "means": "A thin washer with tabs. A tab is bent against a flat of the nut so that the nut cannot turn.",
+      "also": [
+        "tab washer",
+        "lock tab washer"
+      ],
+      "see": [
+        "locknut"
+      ]
+    },
+    {
+      "id": "locknut",
+      "term": "Locknut",
+      "means": "A second nut tightened against the first so that neither can move.",
+      "also": [
+        "lock nut"
+      ],
+      "see": [
+        "lock-washer"
+      ]
+    },
+    {
+      "id": "caliper",
+      "term": "Brake caliper",
+      "means": "The heavy block that straddles the brake disc and squeezes the pads onto it. It is fed by a flexible brake hose.",
+      "see": [
+        "brake-disc"
+      ]
+    },
+    {
+      "id": "brake-disc",
+      "term": "Brake disc",
+      "means": "The steel disc bolted to the hub that the pads grip. Keep grease and oil off it.",
+      "also": [
+        "rotor"
+      ],
+      "see": [
+        "caliper"
+      ]
+    },
+    {
+      "id": "swivel-pin",
+      "term": "Swivel pin",
+      "means": "One of two pins, top and bottom, that the front swivel housing turns on when the wheels steer. Wear here gives play that stays when the brake is applied.",
+      "also": [
+        "king pin"
+      ],
+      "see": [
+        "swivel-housing"
+      ]
     }
   ]
 }

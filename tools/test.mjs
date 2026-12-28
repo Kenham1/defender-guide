@@ -729,6 +729,131 @@ test('saved stuck state for a step that no longer exists is dropped', () => {
   equal(p.blocked, null);
 });
 
+/* ---------- stage 5: first batch of content ---------- */
+
+const likely = (extra) => rank(kb, session({ sort: 'likely', ...extra }));
+const top = (extra) => likely(extra).causes[0].key;
+
+test('the first batch is loaded: faults 1 to 5 and jobs 1 to 3', () => {
+  for (const id of ['head-gasket', 'cracked-head', 'timing-drive', 'air-in-fuel', 'lift-pump']) ok(kb.faults.has(id), 'fault ' + id);
+  for (const id of ['engine-oil', 'fuel-filter-bleed', 'front-wheel-bearing']) ok(kb.jobs.has(id), 'job ' + id);
+  equal([...kb.faults.values()].map((f) => f.number).sort(), [1, 2, 3, 4, 5]);
+  equal([...kb.jobs.values()].map((j) => j.number).sort(), [1, 2, 3]);
+});
+
+test('every fault and job in the batch is marked as needing review', () => {
+  const status = read('content/status.json');
+  const ids = [...[...kb.faults.keys()].map((id) => 'fault/' + id), ...[...kb.jobs.keys()].map((id) => 'job/' + id)];
+  for (const id of ids) {
+    const row = status.entries.find((e) => e.id === id);
+    ok(row, 'no status entry for ' + id);
+    equal(row.status, 'general knowledge - needs my review', id);
+  }
+});
+
+test('every figure used by the content is listed and still empty', () => {
+  const values = read('content/values.json');
+  ok(values.values.length >= 40, 'figures listed');
+  for (const v of values.values) equal(v.value, null, v.id);
+});
+
+test('chuffing puts a gasket blown to a pushrod tube first', () => {
+  equal(top({ symptoms: ['chuffing'] }), 'head-gasket/blown-to-pushrod-tube');
+  equal(top({ symptoms: ['chuffing'], answers: { 'filler-puffs': 'yes' } }), 'head-gasket/blown-to-pushrod-tube');
+});
+
+test('soot at an injector moves the chuff away from the gasket', () => {
+  equal(top({ symptoms: ['chuffing'], answers: { 'soot-at-injector': 'yes', 'filler-puffs': 'no' } }), 'head-gasket/chuff-not-gasket');
+});
+
+test('hard hoses point at gas in the coolant, and a repeat failure points at the head', () => {
+  const first = likely({ symptoms: ['hoses-hard', 'coolant-loss'] }).causes.slice(0, 2).map((c) => c.key).sort();
+  equal(first, ['cracked-head/crack-gas-to-coolant', 'head-gasket/gas-into-coolant']);
+  const again = top({ symptoms: ['hoses-hard', 'coolant-loss'], answers: { 'overheated-recently': 'yes', 'gasket-already-changed': 'yes' } });
+  ok(again.startsWith('cracked-head/'), 'got ' + again);
+});
+
+test('a front-of-engine noise that stops with the belt off is not the timing gears', () => {
+  equal(top({ symptoms: ['timing-noise', 'front-rumble'], answers: { 'noise-gone-belt-off': 'yes' } }), 'timing-drive/noise-is-auxiliary');
+  equal(top({ symptoms: ['timing-noise', 'front-rumble'], answers: { 'noise-gone-belt-off': 'no', 'pulley-wobble': 'yes' } }), 'timing-drive/crank-pulley-loose');
+});
+
+test('the timing belt entry never ranks above the gear entries on this vehicle', () => {
+  for (const symptoms of [['timing-noise'], ['cuts-out', 'cranks-no-start'], ['oil-leak-timing']]) {
+    const rows = likely({ symptoms }).causes.map((c) => c.key);
+    const at = rows.indexOf('timing-drive/belt-reference');
+    if (at === -1) continue;
+    const gear = rows.findIndex((k) => k.startsWith('timing-drive/') && k !== 'timing-drive/belt-reference');
+    ok(gear !== -1 && gear < at, symptoms.join('+') + ': ' + rows.join(', '));
+  }
+});
+
+test('the timing failure warning only shows once a sudden stop is reported', () => {
+  const plain = rank(kb, session({ symptoms: ['cranks-no-start'] }));
+  ok(!plain.stops.some((s) => /Timing drive/.test(s.title)), 'warning shown too early');
+  const sudden = rank(kb, session({ symptoms: ['cranks-no-start', 'cuts-out'], answers: { 'stopped-suddenly': 'yes' } }));
+  ok(sudden.stops.some((s) => /Timing drive/.test(s.title)), 'warning missing');
+});
+
+test('one follow-up answer on its own does not mark a head or gasket cause as confirmed by guesswork', () => {
+  const row = (r, key) => r.causes.find((c) => c.key === key);
+  const a = likely({ symptoms: ['chuffing'], answers: { 'filler-puffs': 'yes' } });
+  equal(row(a, 'head-gasket/blown-to-pushrod-tube').band, 'likely');
+  const b = likely({ symptoms: ['hoses-hard'], answers: { 'hose-hard-cold': 'yes' } });
+  equal(row(b, 'head-gasket/gas-into-coolant').band, 'likely');
+  const c = likely({ symptoms: ['hoses-hard'], answers: { 'gasket-already-changed': 'yes' } });
+  ok(row(c, 'cracked-head/head-warped').band !== 'confirmed');
+});
+
+test('typed descriptions of the new faults find their symptom chips', () => {
+  const found = (text) => detectSymptoms(kb, text).map((s) => s.id || s);
+  ok(found('chuffing noise from back of engine and oil blowing out').includes('chuffing'));
+  ok(found('top hose rock hard and coolant pushed out').includes('hoses-hard'));
+  ok(found('whine from front of engine got louder').includes('timing-noise'));
+  ok(found('mayonnaise under oil cap').includes('oil-coolant-mix'));
+  ok(found('droning wheel that changes on corners').includes('wheel-rumble'));
+});
+
+test('every cause and every job gives a bush fix or says there is no safe one, never both', () => {
+  const one = (x, where) => ok(Boolean(x.bush) !== Boolean(x.noSafeBush), where);
+  for (const f of kb.faults.values()) for (const c of f.causes) one(c, f.id + ' / ' + c.id);
+  for (const j of kb.jobs.values()) one(j, j.id);
+});
+
+test('every bush fix in the new content says what it achieves, how long it lasts, its risks and its limits', () => {
+  const check = (b, where) => {
+    if (!b) return;
+    for (const field of ['achieves', 'lastsFor', 'risks', 'maxSpeed', 'maxDistance']) ok(b[field] && b[field].length, where + ': ' + field);
+  };
+  for (const id of ['head-gasket', 'cracked-head', 'timing-drive']) for (const c of kb.faults.get(id).causes) check(c.bush, id + ' / ' + c.id);
+  for (const id of ['engine-oil', 'front-wheel-bearing']) check(kb.jobs.get(id).bush, id);
+});
+
+test('every step of the new jobs has all three explanation layers and stuck help', () => {
+  for (const id of ['engine-oil', 'front-wheel-bearing']) {
+    const j = kb.jobs.get(id);
+    for (const step of j.steps) {
+      ok(step.explain && step.explain.simpler && step.explain.simpler.length && step.explain.breakdown && step.explain.why, id + ' / ' + step.id + ': explain');
+    }
+    ok(Object.keys(j.stuck || {}).length >= 4, id + ': job stuck help');
+  }
+});
+
+test('each drawing named by a step is loaded and has a pin for every label', () => {
+  let seen = 0;
+  for (const j of kb.jobs.values()) {
+    for (const step of j.steps) {
+      if (!step.diagram) continue;
+      const drawing = kb.diagrams.get(step.diagram.id);
+      ok(drawing, j.id + ' / ' + step.id + ': ' + step.diagram.id);
+      equal(drawing.pins.length, (step.diagram.labels || []).length, j.id + ' / ' + step.id + ': pins and labels');
+      seen += 1;
+    }
+  }
+  ok(seen >= 8, 'steps with drawings: ' + seen);
+  for (const id of ['oil-change', 'front-hub']) ok(kb.diagrams.has(id), id);
+});
+
 /* ---------- report ---------- */
 
 console.log('\nDefender field guide tests\n');

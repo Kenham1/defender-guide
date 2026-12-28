@@ -313,7 +313,9 @@
         "puffing noise",
         "blowing noise from head",
         "ticking exhaust leak",
-        "chuff chuff"
+        "chuff chuff",
+        "oil blowing out at the head",
+        "blowing from back of engine"
       ]
     },
     {
@@ -349,7 +351,10 @@
         "tensioner noise",
         "rumbling pulley",
         "grinding from belt area",
-        "water pump noise"
+        "water pump noise",
+        "wobbling crank pulley",
+        "bottom pulley wobbling",
+        "knocking from bottom pulley"
       ]
     },
     {
@@ -361,7 +366,10 @@
         "timing gear rattle",
         "rattle from timing case",
         "whine from front cover",
-        "timing belt noise"
+        "timing belt noise",
+        "whine from front of engine",
+        "gear whine",
+        "whirring from front of engine"
       ]
     },
     {
@@ -626,7 +634,8 @@
         "running hot",
         "temperature gauge red",
         "engine too hot",
-        "boiling"
+        "boiling",
+        "engine boiled"
       ],
       "stop": "Stop as soon as it is safe and let the engine cool. Never open the coolant cap while it is hot: scalding coolant can spray out. Driving on while overheating can crack the cylinder head."
     },
@@ -671,7 +680,8 @@
         "coolant blown out",
         "expansion tank overflowing",
         "hard top hose",
-        "coolant forced out"
+        "coolant forced out",
+        "top hose rock hard"
       ]
     },
     {

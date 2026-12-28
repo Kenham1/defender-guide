@@ -1,0 +1,1377 @@
+{
+  "schema": "fault/1",
+  "id": "head-gasket",
+  "number": 1,
+  "title": "Head gasket failure",
+  "system": "engine",
+  "summary": "The head gasket seals the cylinder head to the engine block. On the 300Tdi it most often fails at the back, between the rear cylinder and the pushrod tube beside it, which gives a regular chuffing and blows fumes and oil out of the breather. It can also leak gas into the coolant, coolant into a cylinder, or between two cylinders. It usually follows overheating.",
+  "vehicleNote": "You carry a head gasket, a set of used head bolts, a rocker cover gasket, a thermostat and its housing gasket, and coolant for topping up. You do not carry a top-end gasket set, a manifold gasket or an angle gauge. The carried gasket only suits this engine if its thickness grade matches the one that comes off, which you cannot know until the head is off. The timing drive is by Zeus gears, so the manual steps about the timing belt do not apply, and the head can come off without disturbing the timing gears.",
+  "keywords": [
+    "head gasket",
+    "gasket",
+    "chuffing",
+    "blown gasket",
+    "pressurising",
+    "cylinder head"
+  ],
+  "safety": [
+    "Never open the expansion tank cap on a hot engine. Coolant under pressure comes out as scalding steam. Wait until the top hose is cool enough to hold.",
+    "Keep hands, sleeves, rags and tools away from the fan and the auxiliary belt whenever the engine is running.",
+    "If the starter stops dead or the engine will not turn, do not force it. A cylinder may be full of coolant, and forcing it bends a connecting rod.",
+    "Fuel leaves the injector pipes at very high pressure and can go through skin. Never feel for a leak there with your hand.",
+    "Exhaust gas and breather fumes are poisonous. Run the engine in the open air only.",
+    "Coolant is poisonous and tastes sweet to animals and children. Catch it and wipe up spills.",
+    "The cylinder head is heavy and awkward. Lift it with a helper."
+  ],
+  "causes": [
+    {
+      "id": "blown-to-pushrod-tube",
+      "title": "Gasket blown from a cylinder into a pushrod tube (usually no. 4)",
+      "commonness": "very common",
+      "fits": {
+        "chuffing": "hallmark",
+        "breather-fumes": "hallmark",
+        "oil-leak-top": "often",
+        "head-joint-weep": "sometimes",
+        "power-loss-general": "sometimes",
+        "misfire": "sometimes",
+        "hard-start-cold": "sometimes"
+      },
+      "keywords": [
+        "head gasket",
+        "gasket blown",
+        "chuffing at the back",
+        "number four cylinder",
+        "puffing from oil filler",
+        "pushrod tube"
+      ],
+      "why": "On this engine the gasket most often lets go at the back, between the rear cylinder and the pushrod tube beside it. Each time that cylinder fires, a puff of gas escapes into the engine instead of pushing the piston. You hear it as a regular chuff, and it comes out of the breather and the oil filler as pulses of fumes, often carrying oil with it.",
+      "quickTest": {
+        "steps": [
+          "Warm the engine and leave it idling, in the open air, handbrake on and out of gear.",
+          "Listen along the top of the engine. A length of hose held to your ear, with the other end moved along the head joint, shows where the chuff is loudest. Keep the hose away from the fan and belt.",
+          "Take off the oil filler cap and hold your flat hand just above the hole.",
+          "Feel whether the fumes come as a steady light flow, or as strong separate puffs in a regular rhythm."
+        ],
+        "pass": "A light, steady flow of fumes and no regular chuff.",
+        "fail": "Strong, separate puffs in a regular rhythm, in time with a chuffing that is loudest at the back of the head.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "About a metre (3 ft) of any hose, to listen with"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps the vehicle moving to a place where the head can come off. It repairs nothing.",
+        "steps": [
+          "Check the engine oil and the coolant, and top up both.",
+          "Check that the breather hose from the rocker cover is clear and connected, so that the gas has a way out.",
+          "Drive at low revs and light throttle. Change down early on hills.",
+          "Check oil and coolant at every stop. Wipe off blown oil so that you can see whether it is getting worse.",
+          "Stop driving if coolant starts to disappear, the temperature rises, or the chuff suddenly gets much louder."
+        ],
+        "lastsFor": "Days to weeks of gentle driving if it stays as it is. It can get worse at any time.",
+        "risks": [
+          "The escaping gas cuts a groove in the head and block faces. The longer you drive, the more likely the head needs machining.",
+          "Oil is blown out, so the level can fall quickly.",
+          "The leak can spread to a coolant passage, which then causes overheating."
+        ],
+        "maxSpeed": "Moderate speed, light throttle: about 80 km/h (50 mph) or less. Guidance only.",
+        "maxDistance": "To the nearest workshop that can do the job, or a safe place to do it yourself. Check oil and coolant after the first 20 km (12 miles), then about every 100 km (60 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "parts": [
+          "engine-oil-topup",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the head gasket, after checking the head for warp and cracks. You carry the gasket and a set of used head bolts. You do not carry an angle gauge or a top-end gasket set.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed. Please remove the head, check it for warp and cracks before fitting a new gasket of the same thickness grade, and tell me what you find. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "Let the engine idle. Take off the oil filler cap and feel the fumes with your hand. Steady and light is normal. Strong puffs in a rhythm point to the gasket.",
+          "Engine running. Oil cap off. Hand over the hole. Puff, puff, puff in a rhythm is the fault."
+        ],
+        "breakdown": [
+          "Park in the open air. Handbrake on, out of gear.",
+          "Start the engine and let it idle.",
+          "Find the oil filler cap on top of the engine and unscrew it. A little oil mist is normal.",
+          "Hold your flat hand a few fingers above the hole.",
+          "Count: a healthy engine gives a soft, even flow. A blown gasket gives one hard puff, a gap, then another.",
+          "Refit the cap.",
+          "Listen at the back of the engine, near the bulkhead, for a chuff in the same rhythm."
+        ],
+        "why": "Gas that leaks past the gasket into a pushrod tube ends up inside the engine, and the only way out is the breather and the filler. One leaking cylinder gives one puff each time it fires, which is why the rhythm matters. Steady fumes come from all the cylinders at once and point to general wear instead."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There are fumes, but I cannot tell whether they pulse",
+            "steps": [
+              "Hold a sheet of blue roll loosely over the filler hole.",
+              "A steady flow makes it lift and stay lifted. Pulses make it flutter in a regular beat.",
+              "Compare the beat with the chuffing sound."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "I hear a chuff, but the fumes at the filler are light and steady",
+            "steps": [
+              "Then the gas is probably escaping to the outside, not into the engine.",
+              "Check the injector seats and the exhaust manifold joint next."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "chuff-not-gasket"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Heavy fumes, but steady, with no rhythm",
+            "steps": [
+              "Steady heavy fumes come from wear in all the cylinders, or from a blocked breather.",
+              "Check that the breather hose from the rocker cover is not kinked or blocked.",
+              "If the engine also uses oil and smokes blue, the wear is general. That needs a garage to measure."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "Oil is being blown out of the dipstick tube or the filler",
+            "steps": [
+              "That is the pressure from the leaking gas.",
+              "Check the oil level now and top up.",
+              "Make sure the dipstick is pushed fully home.",
+              "Check the level at every stop from now on."
+            ],
+            "risk": "An engine that pumps its oil out can run low between stops. Low oil ruins the bearings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gas-into-coolant",
+      "title": "Gasket leaking combustion gas into the coolant",
+      "commonness": "common",
+      "fits": {
+        "hoses-hard": "hallmark",
+        "coolant-bubbles": "hallmark",
+        "coolant-loss": "often",
+        "overheating": "often",
+        "hot-under-load": "often",
+        "heater-cold": "sometimes",
+        "white-smoke-hot": "sometimes"
+      },
+      "keywords": [
+        "hoses hard",
+        "pressurising coolant",
+        "coolant pushed out",
+        "bubbles in expansion tank",
+        "blowing coolant out"
+      ],
+      "why": "When the gasket fails between a cylinder and a coolant passage, each firing stroke pumps a little gas into the coolant. The gas pressurises the system far beyond normal, so the hoses go rock hard and coolant is pushed out of the expansion tank. The gas also collects as bubbles that stop the coolant from circulating, so the engine runs hot, mostly under load.",
+      "quickTest": {
+        "steps": [
+          "Do this from cold. Squeeze the top radiator hose: it should be soft.",
+          "Take off the expansion tank cap, check the level, and refit the cap.",
+          "Start the engine and let it idle, keeping clear of the fan and belt.",
+          "Squeeze the top hose again after a minute or two, while it is still cool to the touch.",
+          "Stop the engine. With the engine still cool, take the cap off again, restart, and watch the coolant in the tank for a steady stream of small bubbles. Raise the revs a little and watch whether the bubbles increase."
+        ],
+        "pass": "The hose stays soft until the engine is warm, and there is no steady stream of bubbles.",
+        "fail": "The hose goes hard while the engine is still cool, or bubbles keep coming and increase with revs, or coolant is pushed out of the tank.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you move the vehicle in short stages when gas is being pumped into the coolant. Running with no pressure in the system stops the hoses bursting and the coolant being forced out.",
+        "steps": [
+          "Let the engine cool until you can hold a hand on the top hose. Never open the expansion tank cap hot.",
+          "Top up the coolant. Plain clean water is acceptable for this.",
+          "Refit the expansion tank cap loosely, to its first stop only, so that gas can escape instead of building pressure. Tie a rag round it to catch spray.",
+          "Drive at low revs and light throttle. Use a low gear on hills rather than a wide throttle.",
+          "Watch the temperature gauge all the time. At the first rise above normal, stop, idle for a short time if the gauge allows, then switch off and let it cool.",
+          "Check and top up the coolant at every stop, once it has cooled. Carry as much water as you can.",
+          {
+            "text": "Running with the cap loose is field practice, not a workshop manual procedure.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "Hours to a few days of gentle driving, if the leak is small. It can get worse without warning.",
+        "risks": [
+          "With no pressure the coolant boils at a lower temperature, so the engine overheats more easily.",
+          "Each further overheat makes a cracked or warped head more likely, and turns a gasket job into a new head.",
+          "Coolant can spray from the loose cap. Keep faces and hands away.",
+          "The temperature gauge reads low if the coolant has been lost, because the sender is then in steam. A falling gauge with a hot-smelling engine is a reason to stop."
+        ],
+        "maxSpeed": "Low revs and light throttle only: about 60 km/h (40 mph) or less on the flat. Guidance only.",
+        "maxDistance": "Short hops between cooling stops, to the nearest place where the head can come off. Check the coolant after the first 10 km (6 miles), then at least every 30 km (20 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "parts": [
+          "coolant-topup"
+        ],
+        "also": [
+          "Drinking water or any clean water",
+          "Rag"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the head gasket, and have the head checked for warp and cracks before it goes back on. Gas in the coolant is the fault most likely to have damaged the head as well.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed. Please remove the head, check it for warp and cracks before fitting a new gasket of the same thickness grade, and tell me what you find. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "Start from cold. Squeeze the big top hose. If it goes hard before the engine is warm, gas from the engine is getting into the coolant.",
+          "Cold engine. Squeeze the top hose: soft. Start it. Squeeze again after a minute: hard means the fault."
+        ],
+        "breakdown": [
+          "Wait until the engine is fully cold, for example first thing in the morning.",
+          "Find the top hose: the thick rubber hose from the top of the engine to the top of the radiator.",
+          "Squeeze it. It should give easily.",
+          "Start the engine. Keep hands and sleeves away from the fan and belt.",
+          "After a minute or two, stop the engine and squeeze the hose again.",
+          "If it is hard, but still cool enough to hold, that is gas pressure, not heat.",
+          "For the bubble check, only take the cap off while everything is still cool."
+        ],
+        "why": "A sound cooling system only builds pressure as it heats up. Pressure that appears within a minute or two of a cold start cannot come from heat, so it must be combustion gas. That is why the test has to be done cold."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A few bubbles at first, then they stop",
+            "steps": [
+              "A few bubbles after topping up are only trapped air working its way out.",
+              "Run the engine a little longer and watch again.",
+              "Bubbles that never stop, and get faster with revs, are the fault."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The hose only goes hard when the engine is hot",
+            "steps": [
+              "That is normal pressure from heat.",
+              "If the engine still runs hot or loses coolant, look at the ordinary overheating causes next."
+            ],
+            "see": {
+              "fault": "overheating"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The gasket has been changed before and the same thing has come back",
+            "steps": [
+              "Then the head itself is probably cracked or warped.",
+              "Open the cracked head fault."
+            ],
+            "see": {
+              "fault": "cracked-head"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Coolant sprays or steam comes out when the cap is loosened",
+            "steps": [
+              "Let go and step back.",
+              "Leave the cap alone until the engine is fully cold."
+            ],
+            "unsafe": "Coolant in a hot, pressurised system is well above the boiling point of water. It flashes into steam as the cap comes off and causes deep burns."
+          }
+        ]
+      }
+    },
+    {
+      "id": "coolant-into-cylinder",
+      "title": "Gasket leaking coolant into a cylinder",
+      "commonness": "occasional",
+      "fits": {
+        "white-smoke-hot": "hallmark",
+        "coolant-loss": "often",
+        "white-smoke-cold": "often",
+        "misfire": "sometimes",
+        "hard-start-cold": "sometimes",
+        "no-crank": "sometimes"
+      },
+      "keywords": [
+        "white steam",
+        "sweet smell exhaust",
+        "coolant disappearing",
+        "hydraulic lock",
+        "engine locked"
+      ],
+      "why": "If the gasket fails between a coolant passage and a cylinder, coolant seeps into that cylinder, mostly after the engine is switched off while the system is still under pressure. It burns off as sweet-smelling white steam that does not clear when the engine is warm. Enough coolant in a cylinder stops the piston dead, because liquid cannot be squashed.",
+      "quickTest": {
+        "steps": [
+          "Mark the coolant level in the expansion tank with the engine cold, and check it again next morning before starting.",
+          "Before the first start of the day, turn the engine two full turns by hand with a socket and breaker bar on the crankshaft pulley bolt, in its normal direction. Key out, out of gear.",
+          "Start the engine and watch the exhaust. Smell it from a safe distance.",
+          "Watch again once the engine is fully warm."
+        ],
+        "pass": "The level holds overnight, the engine turns freely by hand, and any white smoke clears as it warms up.",
+        "fail": "The level drops with no outside leak, and the exhaust gives white steam with a sweet smell that carries on when warm. Or the engine comes up against a solid stop when turned by hand.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set",
+          "breaker-bar"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Reduces the amount of coolant forced into the cylinder, so that the vehicle can be moved a short distance. It repairs nothing.",
+        "steps": [
+          "Run with the expansion tank cap fitted loosely, to its first stop, so that the system holds no pressure after you switch off. See the limits below.",
+          "Before every cold start, turn the engine two full turns by hand to check that no cylinder is full.",
+          "Top up with clean water and watch the temperature gauge all the time.",
+          "Park nose-up overnight if you can, so that less coolant sits above the back cylinders.",
+          {
+            "text": "This is field practice, not a workshop manual procedure.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "A day or two at most. Treat it as a way to reach help.",
+        "risks": [
+          "A cylinder can still fill overnight. Starting on a full cylinder bends a connecting rod.",
+          "Coolant washes the oil off the cylinder wall and gets into the engine oil.",
+          "With no pressure, the coolant boils sooner."
+        ],
+        "maxSpeed": "Low revs and light throttle only: about 60 km/h (40 mph) or less. Guidance only.",
+        "maxDistance": "Only as far as the nearest place where the head can come off. Check the coolant every 30 km (20 miles) or less. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set",
+          "breaker-bar"
+        ],
+        "parts": [
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the head gasket and have the head checked for cracks. If the engine has ever locked solid on coolant, ask for the connecting rods to be checked as well.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed. Please remove the head, check it for warp and cracks before fitting a new gasket of the same thickness grade, and tell me what you find. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts. Coolant is getting into a cylinder.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "stop": "If the starter stops dead or the engine will not turn by hand, do not keep trying. A cylinder may be full of coolant, and forcing it bends a connecting rod.",
+      "explain": {
+        "simpler": [
+          "Check whether coolant disappears overnight with no leak outside, and whether the exhaust gives sweet-smelling white steam even when warm. Turn the engine by hand before the first start, to be sure no cylinder is full of coolant.",
+          "Is the coolant going down with no drips? Is the exhaust steamy and sweet-smelling when warm? Then coolant is getting into the engine."
+        ],
+        "breakdown": [
+          "Evening: with the engine cold, put a mark on the expansion tank at the coolant level.",
+          "Morning: look at the mark before you start. Lower means coolant has gone somewhere.",
+          "Look under the engine and round the hoses for drips. None means it went inside.",
+          "Put a socket and bar on the big bolt in the middle of the lowest pulley at the front of the engine.",
+          "Turn it slowly, two full turns, in the direction the engine normally runs. It should turn with even, springy resistance.",
+          "A dead stop that will not give means liquid in a cylinder. Do not force it and do not use the starter.",
+          "If it turns freely, start the engine and watch the exhaust."
+        ],
+        "why": "Coolant in a cylinder is the most dangerous kind of gasket leak, because a piston that meets liquid stops instantly and the starter or the other cylinders can bend the connecting rod. Turning the engine gently by hand finds the liquid without doing that damage."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits the crankshaft pulley bolt",
+            "for": "socket-set",
+            "steps": [
+              "Put the gearbox in top gear with the handbrake off, on level ground, wheels chocked loosely.",
+              "Rock the vehicle forward by hand a short way. The wheels turn the engine slowly.",
+              "If the vehicle moves and the engine turns, no cylinder is locked.",
+              "Put the handbrake back on and take it out of gear."
+            ],
+            "risk": "Only on level ground, with a second person at the handbrake."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The engine comes up against a solid stop",
+            "steps": [
+              "Do not use the starter.",
+              "The liquid has to be let out first: the glow plugs or injectors come out, and the engine is turned over by hand to push the coolant out of the holes.",
+              "If you are not confident doing that, get help."
+            ],
+            "unsafe": "Forcing an engine with liquid in a cylinder bends a connecting rod. That is an engine rebuild."
+          },
+          {
+            "kind": "method",
+            "title": "White smoke on a cold start that clears within a few minutes",
+            "steps": [
+              "That is normal for a cold diesel, or a glow plug fault.",
+              "Coolant steam smells sweet and does not clear when the engine is hot."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Coolant is going down, but the exhaust is clean",
+            "steps": [
+              "It may be being pushed out of the expansion tank instead.",
+              "Do the cold hose test next."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "blown-between-cylinders",
+      "title": "Gasket blown between two cylinders",
+      "commonness": "occasional",
+      "fits": {
+        "power-loss-general": "hallmark",
+        "misfire": "often",
+        "hard-start-cold": "often",
+        "white-smoke-cold": "sometimes",
+        "black-smoke": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "low compression",
+        "two cylinders down",
+        "lumpy idle",
+        "shaking at idle"
+      ],
+      "why": "The narrow strip of gasket between two neighbouring cylinders can burn through. Both cylinders then leak into each other and lose compression. A diesel needs compression to fire, so the engine is hard to start, shakes at idle and is down on power, often with no coolant loss and no outside noise.",
+      "quickTest": {
+        "steps": [
+          "Warm the engine and let it idle. Wear eye protection and wrap a rag round the joint you are working on.",
+          "With a spanner that fits exactly, loosen the pipe nut on one injector about half a turn, listen to the engine, then tighten it again.",
+          "A healthy cylinder makes the idle drop and roughen when its fuel is cut. A weak one makes little difference.",
+          "Repeat on each injector in turn and note which cylinders are weak."
+        ],
+        "pass": "All four cylinders make the idle drop by about the same amount.",
+        "fail": "Two cylinders next to each other both make little or no difference.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 3,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "safety-glasses",
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Nothing can be patched. This is a way of nursing the engine to a workshop.",
+        "steps": [
+          "Check the oil and coolant levels.",
+          "Keep the battery well charged: the engine will need longer cranking to start.",
+          "Drive at low revs and light throttle, and expect less power on hills.",
+          "Stop if coolant loss, overheating or a loud chuff appears: the leak has spread."
+        ],
+        "lastsFor": "Days of gentle driving, getting slowly worse.",
+        "risks": [
+          "Starting gets harder as it burns further, and can strand you on a cold morning.",
+          "The hot gas burns into the head and block faces, so the head may need machining.",
+          "Unburnt fuel washes oil off the cylinder walls."
+        ],
+        "maxSpeed": "Moderate speed, light throttle: about 80 km/h (50 mph) or less. Guidance only.",
+        "maxDistance": "To the nearest workshop that can do the job. Check oil and coolant about every 100 km (60 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "workshop": {
+        "summary": "Confirm with a compression test: [[compression-pressure]]. Then replace the head gasket and have the head face checked where it burned through.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed. Please remove the head, check it for warp and cracks before fitting a new gasket of the same thickness grade, and tell me what you find. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts. Two neighbouring cylinders seem weak. Please do a compression test first.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "Cut the fuel to one cylinder at a time by loosening its injector pipe nut a little. A good cylinder makes the engine stumble. If two neighbours make no difference, the gasket between them has probably gone.",
+          "Loosen one injector pipe nut a little. Does the engine run worse? Good cylinder. No change? Weak cylinder. Tighten it and try the next."
+        ],
+        "breakdown": [
+          "Find the four injectors on the side of the head, each with a thin steel pipe ending in a nut.",
+          "Put on eye protection and wrap a rag round the first nut.",
+          "With the engine idling, loosen that nut about half a turn. Fuel will seep into the rag.",
+          "Listen. The idle should drop and go lumpy.",
+          "Tighten the nut again and wait for the idle to settle.",
+          "Do the same on the other three, and write down which made a difference.",
+          "Wipe up the fuel when you finish."
+        ],
+        "why": "Loosening the pipe nut lets the fuel escape instead of going into the cylinder, so that cylinder stops working. If the engine does not notice, the cylinder was not doing much work in the first place. Two weak cylinders side by side share one strip of gasket, which is the likely reason."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No spanner that fits the pipe nuts exactly",
+            "for": "spanner-set",
+            "steps": [
+              "Do not use an adjustable spanner or pliers on injector pipe nuts.",
+              "Skip this test and rely on the symptoms, or have a compression test done."
+            ],
+            "unsafe": "These nuts round off easily and the pipes kink. A damaged injector pipe leaks fuel at very high pressure."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Only one cylinder is weak",
+            "steps": [
+              "One weak cylinder on its own is more likely an injector, a valve or a glow plug than the gasket.",
+              "Look at the injector fault next."
+            ],
+            "see": {
+              "fault": "injectors"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot hear any difference on any cylinder",
+            "steps": [
+              "Raise the idle slightly by resting a foot on the pedal, or ask a helper to hold it steady.",
+              "Loosen the nut a little further, up to one full turn.",
+              "If still nothing changes on any cylinder, the test is not telling you anything. Ask for a compression test."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The engine runs worse after the test",
+            "steps": [
+              "Air has got into a pipe.",
+              "Tighten all four nuts, then run the engine at a fast idle for a few minutes. It clears itself."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Fuel sprays as a fine mist from a pipe or nut",
+            "steps": [
+              "Stop the engine.",
+              "Tighten the nut. If the pipe itself is cracked, it must be replaced before the engine runs again."
+            ],
+            "unsafe": "A fine spray of diesel onto a hot manifold or turbo can catch fire, and the jet can go through skin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "joint-weep",
+      "title": "Oil or coolant weeping at the head joint, engine otherwise healthy",
+      "commonness": "common",
+      "fits": {
+        "head-joint-weep": "hallmark",
+        "oil-leak-top": "often",
+        "coolant-loss": "sometimes"
+      },
+      "keywords": [
+        "weeping head gasket",
+        "oil at head joint",
+        "damp along the head"
+      ],
+      "why": "An old gasket can weep a little oil or coolant along the outside of the joint without having blown. The engine runs normally and nothing is pressurising. Oil from the rocker cover higher up also runs down and collects on the same ledge, so the first thing to settle is where the wet starts.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold, clean the side of the head and block with brake cleaner and blue roll until it is dry.",
+          "Dust the area lightly with fine dry dust or flour.",
+          "Run the engine until warm, then stop it.",
+          "Find the highest point where the dust has turned dark and wet."
+        ],
+        "pass": "The wet starts above the joint line: at the rocker cover, an injector or a manifold. The gasket is not the source.",
+        "fail": "The wet starts exactly on the line between the head and the block.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "brake-cleaner",
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you carry on with a weep that is not getting worse.",
+        "steps": [
+          "Wipe the area clean so that any change shows.",
+          "Check oil and coolant every morning and top up.",
+          "Do not try to tighten the head bolts. They are tightened by angle in a set order, and extra tightening can crack the head or break a bolt.",
+          "Look again at each fuel stop. A weep that becomes a drip or a chuff needs the proper repair."
+        ],
+        "lastsFor": "Often months, if it stays a weep.",
+        "risks": [
+          "It can turn into a full gasket failure, usually after a hot, hard climb.",
+          "Oil on the outside of the engine collects dust and hides other leaks."
+        ],
+        "maxSpeed": "No special limit while the engine runs normally and holds its coolant.",
+        "maxDistance": "No fixed limit. Check levels daily. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "engine-oil-topup",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "A weep on its own does not need the head off straight away. Replace the gasket when the weep becomes a drip, or at the next time the head has to come off.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "There is a weep at the head joint, but the engine runs well and holds its coolant. Please confirm where it starts before any work is done.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "explain": {
+        "simpler": [
+          "Clean the side of the engine, dust it, run it, and see where the first wet patch appears. Oil runs downhill, so the highest wet point is the leak.",
+          "Clean it. Dust it. Run it. Look for the top of the wet patch. That is where it leaks."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Spray brake cleaner on a wad of blue roll and wipe the side of the head and block clean and dry.",
+          "Puff or sprinkle a little dry dust over the clean metal.",
+          "Start the engine and let it warm up for ten minutes or so.",
+          "Stop it and look with a torch.",
+          "Follow any dark trail upwards to where it begins.",
+          "The line where the head meets the block is the gasket. Anything above it is something else."
+        ],
+        "why": "A leak is easy to blame on the head gasket when the oil has really come from the rocker cover above it. Cleaning first and finding the highest wet point avoids taking the head off for a leak that a cheap rocker cover gasket would cure."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Wipe with a rag damped with a little diesel, then wipe dry with clean blue roll.",
+              "Let it dry fully before dusting."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wet starts at the rocker cover",
+            "steps": [
+              "That is a top-end oil leak, not the head gasket.",
+              "You carry a rocker cover gasket."
+            ],
+            "see": {
+              "fault": "top-end-oil-leaks"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Everything is wet and I cannot tell where it starts",
+            "steps": [
+              "Clean it again and run the engine for a shorter time.",
+              "Look every couple of minutes, so that you catch the first wet spot before it spreads."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "check",
+            "title": "The weep is coolant and the level is dropping steadily",
+            "steps": [
+              "Do the cold hose test, to see whether the system is being pressurised.",
+              "A weep that has become a steady loss means the gasket is on its way out."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chuff-not-gasket",
+      "title": "Chuffing from an injector seat or the exhaust manifold, not the gasket",
+      "commonness": "common",
+      "fits": {
+        "chuffing": "often",
+        "black-smoke": "sometimes",
+        "whistle": "sometimes",
+        "fuel-leak": "sometimes"
+      },
+      "keywords": [
+        "injector blowing",
+        "injector seat",
+        "exhaust manifold blowing",
+        "ticking when cold",
+        "soot round injector"
+      ],
+      "why": "Two other leaks make almost the same noise as a blown gasket. An injector that is not sealing on its seat washer lets gas chuff up past it, leaving black, sooty or wet marks round its base. A leaking exhaust manifold or turbo joint ticks or chuffs, mostly when cold, and leaves soot tracks. Both are much smaller jobs than a head gasket.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold and stopped, look round the base of each injector and along the exhaust manifold joint for black soot tracks or wet, tarry deposits.",
+          "Start the engine and let it idle.",
+          "Dab a little engine oil or soapy water round the base of each injector with a small brush or a twist of blue roll. Keep fingers clear.",
+          "Watch for bubbles or spitting in time with the chuff.",
+          "Listen for whether the noise is loudest when cold and fades as the engine warms up."
+        ],
+        "pass": "No soot, no bubbles at any injector, and the noise does not change as the engine warms.",
+        "fail": "Bubbles or spitting at an injector base, or soot tracks at the manifold with a noise that fades when hot.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "tools": [
+          "blue-roll"
+        ],
+        "also": [
+          "A little engine oil or soapy water",
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you carry on with a small outside gas leak until it can be fixed properly.",
+        "steps": [
+          "Injector: with the engine cold, check that the injector clamp nut is not loose. If it is, tighten it: [[injector-clamp-torque]]. Do not overtighten.",
+          "Exhaust manifold: check that no manifold nut has come loose or fallen off, and tighten any loose ones evenly.",
+          "Keep the windows open if fumes reach the cab.",
+          "Look at the leak at each stop. Growing soot means it is getting worse."
+        ],
+        "lastsFor": "Weeks, for a small leak. A leaking injector seat slowly burns the seat in the head.",
+        "risks": [
+          "Exhaust fumes in the cab are poisonous. Ventilate.",
+          "A leaking injector seat left for long can burn the head, which then needs machining.",
+          "Hot gas can damage wiring and hoses near the leak."
+        ],
+        "maxSpeed": "No special limit for a small leak. Slow down if fumes reach the cab.",
+        "maxDistance": "No fixed limit. Check at every fuel stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Injector: remove it, clean the seat, fit a new seat washer and refit: [[injector-clamp-torque]]. Manifold: fit a new manifold gasket and check the manifold face for warp.",
+        "steps": [
+          "Injector: clean round it first so that no dirt falls in. Undo the pipe and the clamp, and lift the injector out.",
+          "Hook out the old seat washer. Make sure there is only one, and that it has come out.",
+          "Clean the seat in the head, fit a new washer the right way up, and refit the injector: [[injector-clamp-torque]].",
+          {
+            "text": "Which way up the washer goes, and the tightening figure, are in the manual.",
+            "checkManual": true
+          },
+          "Manifold: this needs the manifold gasket, which is not on your carried list."
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "New injector seat washer (not on your carried list)",
+          "Manifold gasket (not on your carried list)"
+        ],
+        "garage": "There is a chuffing leak at an injector seat or the exhaust manifold, not at the head gasket. Please reseat the injector with a new washer, or fit a new manifold gasket.",
+        "difficulty": 3,
+        "minutes": 90
+      },
+      "explain": {
+        "simpler": [
+          "Look for black sooty marks round the injectors and the exhaust manifold. With the engine idling, wet round each injector with a little oil. Bubbles mean that injector is leaking.",
+          "Black marks round an injector? Bubbles when you wet it? That is the leak, and it is not the head gasket."
+        ],
+        "breakdown": [
+          "Engine cold and stopped. Find the four injectors and the exhaust manifold.",
+          "Shine a torch round the base of each injector. Clean metal is good. Black, crusty or wet is a leak.",
+          "Look along the joint between the exhaust manifold and the head for black streaks.",
+          "Start the engine and let it idle.",
+          "Put a drop of oil round the base of each injector in turn.",
+          "Watch: oil that bubbles or spits in a rhythm shows gas coming up past the injector.",
+          "Note whether the chuff gets quieter as the engine warms. Exhaust leaks often close up when hot."
+        ],
+        "why": "A head gasket is a major job, and these two leaks sound the same from the driving seat. Gas escaping to the outside leaves soot. Gas escaping into the engine comes out of the oil filler instead. Checking for soot first can save taking the head off for nothing."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No soot and no bubbles, but the chuff is still there",
+            "steps": [
+              "Then the gas is not escaping to the outside.",
+              "Do the oil filler test next."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "blown-to-pushrod-tube"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot reach or see the injector bases",
+            "steps": [
+              "Use a phone camera with its light on, held down beside the head.",
+              "Wipe each base with a clean piece of blue roll on a stick. Black on the paper means soot."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "Diesel is wet round an injector or on the manifold",
+            "steps": [
+              "Stop the engine and let it cool.",
+              "Find where the fuel is coming from before running the engine again."
+            ],
+            "unsafe": "Diesel on a hot exhaust manifold or turbo can catch fire."
+          }
+        ]
+      }
+    },
+    {
+      "id": "oil-coolant-mixing",
+      "title": "Oil and coolant mixing",
+      "commonness": "rare",
+      "fits": {
+        "oil-coolant-mix": "hallmark",
+        "coolant-loss": "often",
+        "oil-level-rising": "sometimes",
+        "overheating": "sometimes"
+      },
+      "keywords": [
+        "mayonnaise",
+        "milky oil",
+        "oil in coolant",
+        "oil in expansion tank",
+        "creamy oil"
+      ],
+      "why": "Less often, the gasket fails between an oil passage and a coolant passage. Oil in the coolant shows as a brown scum in the expansion tank. Coolant in the oil turns it creamy, like milky coffee, and oil in that state does not protect the bearings.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold, take off the expansion tank cap and look at the surface of the coolant for brown scum or an oily film.",
+          "Pull the dipstick and look at the oil. Check the level against where it was.",
+          "Take off the oil filler cap and look at its underside."
+        ],
+        "pass": "Clean coolant, and clear brown or black oil at the usual level.",
+        "fail": "Oily scum on the coolant, or creamy sludge on the dipstick or under the filler cap, or an oil level that has risen.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "fieldFix": "no",
+      "noSafeBush": "No safe bush option if the oil is milky: the engine should not run. If there is only a light oil film on the coolant and the oil itself is clean, treat it like gas in the coolant: drive gently in short stages and check both levels at every stop.",
+      "workshop": {
+        "summary": "Replace the head gasket, have the head checked for cracks, flush the cooling system, and change the engine oil and filter. If the oil was milky, change it again after a short running period.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed. Please remove the head, check it for warp and cracks before fitting a new gasket of the same thickness grade, and tell me what you find. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts. Oil and coolant are mixing.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "stop": "Do not run the engine if the oil is creamy or milky. Oil mixed with coolant ruins the bearings quickly.",
+      "explain": {
+        "simpler": [
+          "Look in the expansion tank for oily scum. Look at the dipstick and under the oil filler cap for creamy sludge. Either one means oil and coolant are mixing.",
+          "Oil floating on the coolant? Oil that looks like milky coffee? Both are bad."
+        ],
+        "breakdown": [
+          "Engine cold. Take off the expansion tank cap.",
+          "Look at the top of the coolant. It should be clean and one colour.",
+          "Pull out the dipstick and wipe it on white blue roll.",
+          "Clear brown or black is normal. Pale, creamy or frothy is not.",
+          "Unscrew the oil filler cap and look underneath it.",
+          "Compare the oil level with the last time you checked."
+        ],
+        "why": "Oil and coolant run through separate passages in the head and block, with only the gasket between them. Coolant in the oil is the serious direction, because watery oil cannot hold the bearings apart and they fail within a short distance."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is a small smear of cream under the filler cap only",
+            "steps": [
+              "A small smear under the cap, with clean oil on the dipstick, can be condensation from short runs in cold, damp weather.",
+              "Wipe it off and look again after a long run.",
+              "Cream on the dipstick as well is the real fault."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The oil level is rising, but it smells of diesel, not coolant",
+            "steps": [
+              "Diesel in the oil makes it thin and smelly, not creamy.",
+              "Look at the lift pump diaphragm instead."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "diaphragm-split"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The oil is creamy or frothy",
+            "steps": [
+              "Do not run the engine.",
+              "It needs the leak repaired and the oil and filter changed before it runs again."
+            ],
+            "unsafe": "Oil mixed with coolant does not lubricate. The crankshaft bearings can fail within minutes under load."
+          }
+        ]
+      }
+    },
+    {
+      "id": "head-damaged",
+      "title": "The head itself is cracked or warped",
+      "commonness": "occasional",
+      "fits": {
+        "hoses-hard": "often",
+        "coolant-bubbles": "often",
+        "overheating": "often",
+        "coolant-loss": "often",
+        "white-smoke-hot": "sometimes",
+        "oil-coolant-mix": "sometimes"
+      },
+      "keywords": [
+        "cracked head",
+        "warped head",
+        "gasket failed again"
+      ],
+      "why": "A cracked or warped head gives the same signs as a blown gasket, and the two often come together after an overheat. The difference only shows when the head is off. The usual clues are a history of serious overheating, or a new gasket that failed again soon after it was fitted.",
+      "quickTest": {
+        "steps": [
+          "Think back: has the engine been badly overheated, with the gauge in the red, steam, or the coolant boiled away?",
+          "Check the service history and your log: has the head gasket been changed before, and how long did it last?",
+          "Do the cold hose test from the cause \"Gasket leaking combustion gas into the coolant\"."
+        ],
+        "pass": "No serious overheat, and this is the first gasket trouble.",
+        "fail": "A serious overheat, or a gasket that has already been changed and has failed again.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for a cracked or warped head. The only field option is the same as for gas in the coolant: run with no pressure in the cooling system, in short stages, to reach a workshop. It is described under \"Gasket leaking combustion gas into the coolant\".",
+      "workshop": {
+        "summary": "Remove the head and take it to a machine shop for a pressure test and a check of the face. A warped head can be machined within the limit: [[head-skim-limit]]. A cracked head is normally replaced.",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed. Please remove the head, check it for warp and cracks before fitting a new gasket of the same thickness grade, and tell me what you find. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts. The engine has been overheated, so please have the head pressure tested and checked for warp before refitting it.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "seeFault": "cracked-head",
+      "explain": {
+        "simpler": [
+          "Ask two questions. Has the engine been badly overheated? Has the gasket already been changed and failed again? A yes to either means the head itself is probably damaged.",
+          "Did it boil? Did a new gasket fail again? Then suspect the head, not only the gasket."
+        ],
+        "breakdown": [
+          "Remember any time the gauge went into the red or steam came out.",
+          "Look in your service log for a head gasket change.",
+          "If there was one, work out how far the vehicle went before the trouble came back.",
+          "A gasket on a sound head lasts for years. One that fails again quickly was fitted to a damaged head."
+        ],
+        "why": "A new gasket cannot seal against a head that is bent or cracked. Knowing this before the head comes off means the job can be planned near a machine shop, not attempted at the roadside with the one gasket you carry."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "I do not know the history of this engine",
+            "steps": [
+              "Then assume the head may be damaged, and plan to have it checked when it comes off.",
+              "The cracked head fault lists what to look for."
+            ],
+            "see": {
+              "fault": "cracked-head"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "chuff-stays-hot",
+      "text": "Is the chuff still there once the engine is fully warm, and louder when the engine is pulling hard?",
+      "help": "Listen with the bonnet up at idle, cold and then hot. A chuff is a soft, regular puff, like a small steam engine. A gasket chuff is usually loudest at the back of the head near the bulkhead and does not go away. A small exhaust manifold leak often ticks when cold and goes quiet as the metal warms and closes up.",
+      "yes": {
+        "blown-to-pushrod-tube": "supports"
+      },
+      "no": {
+        "blown-to-pushrod-tube": "weakens",
+        "chuff-not-gasket": "supports"
+      }
+    },
+    {
+      "id": "filler-puffs",
+      "text": "With the engine idling and the oil filler cap off, do fumes come out in strong, regular puffs?",
+      "help": "Hold a flat hand just above the filler hole. Steady light fumes are normal. Strong separate puffs in a rhythm are not.",
+      "yes": {
+        "blown-to-pushrod-tube": "supports",
+        "chuff-not-gasket": "weakens"
+      },
+      "no": {
+        "blown-to-pushrod-tube": "weakens",
+        "chuff-not-gasket": "supports"
+      }
+    },
+    {
+      "id": "soot-at-injector",
+      "text": "Are there black sooty or wet marks round the base of an injector, or along the exhaust manifold joint?",
+      "help": "Look with a torch, engine cold. Soot is dry and black. A leaking injector seat often leaves a wet, tarry ring.",
+      "yes": {
+        "chuff-not-gasket": "confirms"
+      },
+      "no": {
+        "chuff-not-gasket": "weakens"
+      }
+    },
+    {
+      "id": "hose-hard-cold",
+      "text": "From a cold start, does the top radiator hose go rock hard within a couple of minutes, before the engine is warm?",
+      "help": "Squeeze the top hose before starting: it should be soft. Start the engine and squeeze it again after a minute or two, keeping clear of the fan and belt. Hard while still cool to the touch means gas is being pumped into the coolant.",
+      "yes": {
+        "gas-into-coolant": "supports",
+        "head-damaged": "supports"
+      },
+      "no": {
+        "gas-into-coolant": "weakens",
+        "head-damaged": "weakens"
+      }
+    },
+    {
+      "id": "coolant-drops-no-leak",
+      "text": "Is coolant being lost with no leak that you can find outside the engine?",
+      "help": "Check the level in the expansion tank cold, each morning. Look for drips or dried coolant trails at the radiator, hoses, water pump and the front of the engine. Dried coolant leaves a pale crust.",
+      "yes": {
+        "gas-into-coolant": "supports",
+        "coolant-into-cylinder": "supports",
+        "head-damaged": "supports",
+        "joint-weep": "weakens"
+      },
+      "no": {
+        "coolant-into-cylinder": "weakens",
+        "gas-into-coolant": "weakens"
+      }
+    },
+    {
+      "id": "overheated-recently",
+      "text": "Has the engine overheated badly: gauge in the red, steam, or coolant boiled away?",
+      "help": "Think back over the last few weeks, not only today. One serious overheat is enough to damage the gasket or the head.",
+      "yes": {
+        "head-damaged": "supports",
+        "gas-into-coolant": "supports",
+        "coolant-into-cylinder": "supports"
+      },
+      "no": {
+        "head-damaged": "weakens"
+      }
+    },
+    {
+      "id": "gasket-already-changed",
+      "text": "Has the head gasket already been changed for this fault, and the fault come back?",
+      "help": "Check your service log and any history that came with the vehicle. A new gasket on a sound head normally lasts for years. One that fails again soon usually means the head is not flat or is cracked.",
+      "yes": {
+        "head-damaged": "supports",
+        "gas-into-coolant": "weakens",
+        "coolant-into-cylinder": "weakens",
+        "blown-to-pushrod-tube": "weakens",
+        "blown-between-cylinders": "weakens"
+      },
+      "no": {
+        "head-damaged": "weakens"
+      }
+    },
+    {
+      "id": "starter-locks",
+      "text": "Has the starter ever stopped dead, as if the engine were locked, and then turned normally later?",
+      "help": "This is different from a flat battery, where the starter turns slowly or clicks. A locked engine stops the starter with a thud. It means there is liquid in a cylinder. It does not say whether the gasket or the head let it in.",
+      "yes": {
+        "coolant-into-cylinder": "supports",
+        "head-damaged": "supports"
+      },
+      "no": {
+        "coolant-into-cylinder": "weakens"
+      }
+    },
+    {
+      "id": "milky-oil",
+      "text": "Is there creamy, coffee-coloured sludge on the dipstick or under the oil filler cap?",
+      "help": "Pull the dipstick and take off the oil filler cap. Clean oil is brown or black and clear. Oil mixed with coolant looks like milky coffee or mayonnaise.",
+      "yes": {
+        "oil-coolant-mixing": "confirms"
+      },
+      "no": {
+        "oil-coolant-mixing": "rulesOut"
+      }
+    }
+  ]
+}

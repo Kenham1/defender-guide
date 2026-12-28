@@ -6,11 +6,12 @@ Land Rover Defender 110 300Tdi (R380, LT230, Salisbury rear axle, Zeus timing ge
 It is a Progressive Web App written in plain HTML, CSS and JavaScript. There is no
 build step, no framework, no account, no API and no network use once it is installed.
 
-Current stage: 4 of 7. Built so far: the offline shell, the content checker, the
+Current stage: 5 of 7. Built so far: the offline shell, the content checker, the
 diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
-the three explanation layers on every step and quick test, and the glossary. The
-remaining faults and jobs, notes, log, verified values and backup arrive in later
-stages and show as "Not built yet" in the app.
+the three explanation layers on every step and quick test, the glossary, and the first
+batch of content: faults 1 to 5 and jobs 1 to 3. Every fault and job is a draft that
+needs your review: see `docs/REVIEW.md`. The remaining faults and jobs, notes, log,
+verified values and backup arrive in later stages and show as "Not built yet" in the app.
 
 ## Folder structure
 
@@ -52,10 +53,12 @@ defender-guide/
   docs/CONTENT-FORMAT.md  How to write and edit content. Not part of the running app
   docs/fault-template.json  A fault to copy. Not part of the running app
   docs/job-template.json    A job to copy. Not part of the running app
+  docs/REVIEW.md          Review sheet: everything still to check against the manual. Not part of the running app
   icons/                  App icons
   tools/check.mjs         Pre-upload check. Not part of the running app
   tools/test.mjs          Tests for the checker, the diagnosis engine, the walkthrough and the stuck help. Not part of the running app
-  package.json            Lets Node.js run the two tools. Nothing to install
+  tools/review.mjs        Rewrites docs/REVIEW.md from the content. Not part of the running app
+  package.json            Lets Node.js run the tools. Nothing to install
   README.md               This file. Not part of the running app
 ```
 
@@ -183,15 +186,40 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.
 15. More, Content check: no errors, and counts shown for stuck help, explanation layers
     and glossary.
 
+## Content review checklist (stage 5)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.5.0.
+Have the paper workshop manual and `docs/REVIEW.md` to hand.
+
+1. Home shows version 0.5.0 and stage 5 ticked.
+2. More, Content check: no errors, 5 faults and 3 jobs, all listed as needing your review.
+3. Diagnose: tap "Chuffing or puffing from the engine". A gasket blown into a pushrod
+   tube is listed first. Answer the follow-up questions and watch the list re-order.
+4. Diagnose: start again and tap "Coolant hoses rock hard". Gas in the coolant from the
+   gasket or from a cracked head comes first. Answer "yes" to a recent overheat and to
+   a gasket already changed: the cracked or warped head moves up.
+5. Diagnose: start again and tap "Whine or rattle from the timing cover". The first
+   question asks whether the noise goes with the auxiliary belt off.
+6. Open any cause. Switch between Bush and Workshop at the top and read both.
+7. Jobs: open "Engine oil and filter". Read Before you start, then step through it.
+   The drawing shows six numbered parts.
+8. Jobs: open "Front wheel bearing replacement and hub adjustment". The drawing shows twelve
+   numbered parts. Step 8 asks you to look at which hub nut type is fitted.
+9. On any new step, try Explain simpler, Break this down, Why, and Stuck.
+10. Read each fault and job against the manual section it names. Note anything wrong,
+    anything that does not match your vehicle, and anything missing.
+11. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 3 and 8.
+
 ## Edit and publish a change
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.4.0` to `0.4.1`. Without this, phones will not notice the change.
+   `0.5.0` to `0.5.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`
    and `node tools/test.mjs` from the guide folder. Both should end with "0 failed".
+   After a content change, `node tools/review.mjs` rewrites the review sheet.
 5. Upload the changed files to GitHub the same way as before.
 6. Wait up to 10 minutes, open the guide online, and tap Update now when the
    "Update available" bar appears. Your notes are not touched.

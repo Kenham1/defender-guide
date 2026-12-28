@@ -16,6 +16,31 @@
       "id": "job/fuel-filter-bleed",
       "status": "general knowledge - needs my review",
       "note": "Draft written to test the guided walkthrough. Based on the workshop manual procedure for the fuel filter and priming. Stuck branches and explanation layers added in stage 4, also from general knowledge."
+    },
+    {
+      "id": "fault/head-gasket",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 5 draft from general knowledge. The repair outline follows the workshop manual cylinder head gasket procedure. Bush options are field practice, not from the manual."
+    },
+    {
+      "id": "fault/cracked-head",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 5 draft from general knowledge. Head testing and machining are garage only. Bush options are field practice, not from the manual."
+    },
+    {
+      "id": "fault/timing-drive",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 5 draft from general knowledge. Written for the Zeus gear conversion with no Zeus instructions to hand: everything about the gear case needs checking against the kit maker instructions. The belt entry is for reference only."
+    },
+    {
+      "id": "job/engine-oil",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 5 draft. Step order follows the workshop manual: renew engine oil and filter. The oil filter position and anything about the Zeus gear case need checking on the vehicle."
+    },
+    {
+      "id": "job/front-wheel-bearing",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 5 draft. Step order follows the workshop manual front hub remove, overhaul and refit procedures for the two-nut hub. Confirm the hub nut type and the swivel housing lubricant on the vehicle."
     }
   ]
 }

@@ -1,0 +1,1270 @@
+{
+  "schema": "job/1",
+  "id": "engine-oil",
+  "number": 1,
+  "title": "Engine oil and filter",
+  "system": "engine",
+  "summary": "Drain the old engine oil, fit a new oil filter and refill to the dipstick mark. On this vehicle the same oil also lubricates the Zeus timing gears, so clean oil at the right level matters more than usual.",
+  "vehicleNote": "You carry spare oil filters and a small amount of oil for topping up, and you buy the oil for a full change when it is due. The Zeus timing gear case shares the engine oil and has always been changed along with it. No jack is needed: the vehicle stays on its wheels.",
+  "manual": "Likely the Maintenance section: 'Renew engine oil and filter'. Grade and capacity are in the Lubricants, fluids and capacities section.",
+  "minutes": 60,
+  "difficulty": 1,
+  "safety": [
+    "Hot oil scalds. Drain it warm, not hot, and keep your arm and face out of the stream.",
+    "Used engine oil is harmful to skin. Wear gloves and wash afterwards.",
+    "Park on level ground, handbrake on, a wheel chocked, key out. Do not jack the vehicle for this job.",
+    "The engine must not be cranked while it is empty. Disconnect the starter battery, or keep the key in your pocket.",
+    "The exhaust and turbocharger stay hot long after the engine stops. Keep arms clear when reaching for the filter.",
+    "Keep hands, sleeves and rags away from the fan and the auxiliary belt whenever the engine is running.",
+    "Oil on the ground is slippery and poisons soil and water. Catch all of it."
+  ],
+  "tools": [
+    "socket-set",
+    "spanner-set",
+    "torque-wrench",
+    "safety-glasses"
+  ],
+  "parts": [
+    "oil-filter"
+  ],
+  "consumables": [
+    "engine-oil-full",
+    "blue-roll",
+    "gloves-soft"
+  ],
+  "also": [
+    "New sealing washer for the drain plug",
+    "Drain container that holds more than the oil capacity",
+    "Filter strap wrench or chain wrench",
+    "Funnel",
+    "Wheel chocks, rocks or timber",
+    "Torch"
+  ],
+  "before": [
+    "Check that you have enough oil for a full fill before draining: [[engine-oil-capacity]]. Your carried top-up oil is not enough on its own.",
+    "Compare the new filter with the one fitted before you take anything apart: [[oil-filter-part-number]].",
+    "The strap wrench is only needed if the old filter is too tight to undo by hand.",
+    "Keep the empty new-oil containers: the old oil goes into them.",
+    "Only changing the filter? Skip the drain steps, fit the filter and top up."
+  ],
+  "steps": [
+    {
+      "id": "make-safe",
+      "title": "Park level and make safe",
+      "do": [
+        "Park on firm, level ground. The level reading at the end is only right if the vehicle is level.",
+        "Handbrake on, out of gear, and chock a wheel.",
+        "Lay out the tools, the new filter, the new oil and the drain container where you can reach them from underneath.",
+        "Check that the container holds more than the full oil capacity: [[engine-oil-capacity]]."
+      ],
+      "needs": [
+        "gloves-soft",
+        "blue-roll"
+      ],
+      "expect": "The vehicle cannot roll, and everything you need is within reach.",
+      "mistake": "Starting with a container that is too small. Once the plug is out the oil cannot be stopped, and the overflow goes on the ground.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground, put the handbrake on and block a wheel. Get everything ready before you start, including something big enough to catch all the old oil.",
+          "Flat ground. Handbrake on. Wheel blocked. Tools, new oil, new filter and a big bowl ready."
+        ],
+        "breakdown": [
+          "Choose ground that is flat and firm.",
+          "Pull the handbrake on hard and leave the gearbox in neutral.",
+          "Put a chock, rock or block of wood against a wheel, front and back.",
+          "Put the drain container, the tools, gloves and blue roll beside the engine.",
+          "Check that you have enough new oil for a full fill before you drain anything."
+        ],
+        "why": "There is no jack in this job: the vehicle stands on its wheels, which is the safest way to work underneath it. Level ground matters because the dipstick reads the oil in a tilted sump wrongly, and you would then overfill or underfill."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no level ground",
+            "steps": [
+              "Do the job where you are if you must, but drive to level ground before the final level check.",
+              "Until then, put in a little less than the full amount, and top up after the level check."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No container big enough",
+            "steps": [
+              "Cut the side out of a large water or oil container laid flat.",
+              "Or use two containers and swap them part-way: screw the plug back in by hand while you change over.",
+              "A pit dug in the ground and lined with a bin bag or tarp is a last resort. Lift the bag out and decant it afterwards."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "find-parts",
+      "title": "Find the drain plug, filter, dipstick and filler",
+      "do": [
+        "Find the oil filler cap on top of the engine and the dipstick on the side.",
+        "Look under the engine for the sump and its drain plug.",
+        "Find the oil filter: a canister screwed upwards onto the side of the engine, low down. On most engines of this type it is on the same side as the turbocharger.",
+        "Check that the new filter matches the old one: same thread, same seal diameter, similar height: [[oil-filter-part-number]].",
+        "Check which socket or spanner fits the drain plug exactly."
+      ],
+      "checkManual": true,
+      "needs": [
+        "socket-set",
+        "oil-filter"
+      ],
+      "diagram": {
+        "id": "oil-change",
+        "caption": "The parts used in this job. Positions are simplified.",
+        "labels": [
+          "Oil filler cap, on top of the engine",
+          "Dipstick, with a lower and an upper mark",
+          "Oil filter: a canister screwed on from below",
+          "Sump: the oil tank at the bottom of the engine",
+          "Drain plug and its sealing washer",
+          "Container to catch the old oil"
+        ]
+      },
+      "expect": "You have found all four, the new filter matches, and you have a tool that fits the drain plug with no slack.",
+      "mistake": "Mistaking a gearbox or transfer box drain plug for the engine one. The engine sump is directly under the engine, ahead of the gearbox.",
+      "explain": {
+        "simpler": [
+          "Before starting, find the four things you will touch: the cap where oil goes in, the dipstick, the plug where oil comes out, and the oil filter. Hold the new filter beside the old one to check it is the same.",
+          "Find where the oil goes in, where it comes out, the dipstick and the filter. Check the new filter looks the same as the old one."
+        ],
+        "breakdown": [
+          "Open the bonnet. Find the round cap on top of the engine, usually marked with an oil can.",
+          "Find the dipstick: a loop or handle on a thin tube at the side of the engine.",
+          "Look underneath, just behind the front axle, for the lowest metal pan on the engine. That is the sump.",
+          "Find the single large plug at its lowest point.",
+          "Find the filter canister on the side of the engine.",
+          "Hold the new filter next to it and compare the size and the rubber ring.",
+          "Try your sockets on the drain plug until one fits snugly."
+        ],
+        "why": "Finding everything first avoids the two classic mistakes: draining the wrong component, and draining the engine before discovering that the new filter does not fit or that no tool fits the plug."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The new filter does not match the old one",
+            "steps": [
+              "Do not fit it.",
+              "You can still change the oil and keep the old filter on. Tap \"I don't have the part\" on the stuck screen."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "I cannot find the oil filter",
+            "steps": [
+              "This vehicle was assembled from a kit, so parts may sit differently from the manual drawing.",
+              "Follow the two metal oil cooler pipes from the radiator back to the engine: they end at the filter head.",
+              "Compare with the drawing in your workshop manual."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "warm-oil",
+      "title": "Warm the oil",
+      "do": [
+        "Run the engine for a few minutes, or do the job soon after a drive.",
+        "The oil should be warm, not scalding. If you have just driven hard, wait about 20 minutes.",
+        "Switch off and take the key out."
+      ],
+      "warning": "Hot oil burns. Warm is enough.",
+      "expect": "The sump feels warm to the back of a gloved hand, not too hot to touch.",
+      "mistake": "Draining straight after a long, hard drive. The oil is then hot enough to burn skin at once.",
+      "explain": {
+        "simpler": [
+          "Warm oil runs out faster and takes more dirt with it. Run the engine for a few minutes first, then switch off.",
+          "Run the engine a few minutes. Switch off. Key out."
+        ],
+        "breakdown": [
+          "Start the engine and let it idle for about five minutes from cold.",
+          "Switch off and take the key out.",
+          "Touch the sump briefly with the back of a gloved hand.",
+          "If it is too hot to keep your hand on, wait and try again."
+        ],
+        "why": "Cold oil is thick: it drains slowly and leaves more old oil and dirt behind. Very hot oil drains best but burns. Warm is the safe middle."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The engine will not run, so I cannot warm the oil",
+            "steps": [
+              "Drain it cold. It works, only more slowly.",
+              "Leave the plug out for at least half an hour."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "The oil is milky, or the level is far above the upper mark",
+            "steps": [
+              "Do not run the engine to warm it.",
+              "Drain it cold, and find out why before refilling: coolant or diesel is getting into the oil."
+            ],
+            "unsafe": "Oil mixed with coolant or thinned with diesel does not protect the bearings. Running the engine on it can ruin them.",
+            "see": {
+              "fault": "head-gasket",
+              "cause": "oil-coolant-mixing"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "battery-off",
+      "title": "Disconnect the starter battery",
+      "do": [
+        "Disconnect the negative lead of the starter battery, as the manual asks.",
+        "Tuck the lead away so that it cannot spring back onto the terminal.",
+        "The leisure battery and solar charger are a separate circuit and can stay connected."
+      ],
+      "needs": [
+        "spanner-set"
+      ],
+      "expect": "The ignition warning lights stay off when the key is turned.",
+      "mistake": "Leaving the battery connected and the key in. If someone cranks the engine while the sump is empty, the bearings run dry.",
+      "explain": {
+        "simpler": [
+          "Take the negative lead off the starter battery, so that nobody can start the engine while it has no oil in it.",
+          "Unhook the battery so the engine cannot be started by mistake."
+        ],
+        "breakdown": [
+          "Find the starter battery.",
+          "Find the terminal marked with a minus sign.",
+          "Loosen its clamp with a spanner and lift the lead off.",
+          "Push the lead to one side, or wrap its end in a rag.",
+          "Turn the key to check that nothing lights up, then take the key out."
+        ],
+        "why": "An engine with no oil is damaged within seconds of being cranked. Disconnecting the battery makes that impossible, which matters most when a second person is around who might try to help."
+      },
+      "stuck": {
+        "ifStop": "Only the battery lead is off. Reconnect it and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The terminal clamp will not come off",
+            "steps": [
+              "Loosen the clamp nut a few more turns.",
+              "Twist the clamp gently from side to side while lifting. Do not lever against the battery case.",
+              "If it will not move, leave it connected. Keep the key in your pocket and tell everyone nearby not to touch the ignition."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I would rather not disconnect it, because of the radio code or other settings",
+            "steps": [
+              "The step is there to stop the engine being cranked with no oil.",
+              "If you work alone, the key in your pocket does the same job."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-filler",
+      "title": "Open the filler cap and check the plug moves",
+      "do": [
+        "Unscrew the oil filler cap and rest it loosely on the hole to keep dust out.",
+        "Put the drain container under the drain plug.",
+        "With the socket fully on, crack the drain plug loose by a quarter of a turn, then stop."
+      ],
+      "needs": [
+        "socket-set"
+      ],
+      "diagram": {
+        "id": "oil-change",
+        "caption": "The filler cap is number 1. The drain plug is number 5.",
+        "labels": [
+          "Oil filler cap, on top of the engine",
+          "Dipstick, with a lower and an upper mark",
+          "Oil filter: a canister screwed on from below",
+          "Sump: the oil tank at the bottom of the engine",
+          "Drain plug and its sealing washer",
+          "Container to catch the old oil"
+        ]
+      },
+      "expect": "The filler cap comes off, and the drain plug moves without the socket slipping.",
+      "mistake": "Draining the engine and then finding that the filler cap is stuck. Always prove that you can refill before you drain.",
+      "explain": {
+        "simpler": [
+          "Take the oil filler cap off first, so that you know you can put new oil in. Then loosen the drain plug just a little, to check it will come undone.",
+          "Take the top cap off. Loosen the bottom plug a little. Stop there."
+        ],
+        "breakdown": [
+          "Unscrew the cap on top of the engine. Leave it sitting loosely on the hole.",
+          "Slide the container under the plug.",
+          "Push the socket squarely onto the plug.",
+          "Looking up at the plug, pull the handle anticlockwise.",
+          "As soon as it moves, stop."
+        ],
+        "why": "An open filler lets air in at the top, so the oil runs out faster and more smoothly. Checking both ends first means you never have an empty engine that you cannot refill."
+      },
+      "stuck": {
+        "ifStop": "The plug is only cracked loose. Nip it up again and the vehicle is as it was.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The drain plug will not move",
+            "needs": [
+              "breaker-bar"
+            ],
+            "steps": [
+              "Check the direction: anticlockwise looking up at the plug.",
+              "Use a six-point socket if you have one, pushed fully on.",
+              "Fit the breaker bar and pull steadily. A sharp tap on the end of the bar with the heel of your hand often breaks it free.",
+              "Do not use heat: the sump is full of oil."
+            ],
+            "risk": "A socket that slips rounds the plug. If it starts to slip, stop and use a better-fitting tool."
+          },
+          {
+            "kind": "method",
+            "title": "The plug is rounded",
+            "needs": [
+              "bolt-extractors"
+            ],
+            "steps": [
+              "Hammer the nearest size of bolt extractor socket onto the plug head.",
+              "Turn it out steadily.",
+              "Do not refit a rounded plug if you can avoid it. If there is no spare, file two flats on it so that a spanner grips next time, and replace it at the next town."
+            ]
+          },
+          {
+            "kind": "bush",
+            "title": "The plug will not come out at all: suck the oil out through the dipstick tube",
+            "needs": [
+              "syphon-hose"
+            ],
+            "steps": [
+              "This only works if a thin tube can be pushed down the dipstick tube to the bottom of the sump.",
+              "Warm the oil well first.",
+              "It is slow and leaves more old oil behind than draining does.",
+              "Change the filter as normal."
+            ],
+            "risk": "A tube that is too soft kinks or comes off inside the sump. Mark its length against the dipstick first.",
+            "limits": "A stopgap. Have the plug removed and replaced at a workshop before the next oil change."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The plug head is already rounded",
+            "steps": [
+              "Stop before making it worse.",
+              "Tap \"A fastener is seized or rounded\" on the stuck screen."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "drain",
+      "title": "Drain the old oil",
+      "do": [
+        "Put on gloves. Position the container a little towards the side the plug faces: the oil comes out in an arc at first.",
+        "Unscrew the plug by hand, pressing it inwards as you turn, so that the oil stays in until the last thread.",
+        "Pull the plug away quickly and let the oil run.",
+        "Let it drain for at least 15 minutes, until it only drips.",
+        "The Zeus gear case shares this oil. Whether it holds oil that needs a separate drain is not something the Land Rover manual covers."
+      ],
+      "warning": "The oil may be hot. Keep your arm out of the stream and wear gloves and eye protection.",
+      "checkManual": true,
+      "needs": [
+        "gloves-soft",
+        "safety-glasses"
+      ],
+      "expect": "A strong stream at first, slowing to a drip. The amount should be close to the full capacity: [[engine-oil-capacity]].",
+      "mistake": "Dropping the plug into the container of hot oil, or losing the washer. Fish them out with a magnet or pliers once the oil has cooled, not with fingers.",
+      "explain": {
+        "simpler": [
+          "Unscrew the plug the rest of the way with your fingers, pushing in as you turn. Pull it away fast when it comes free and let all the oil run into the container.",
+          "Unscrew the plug by hand. Pull it away. Let the oil run out until it only drips."
+        ],
+        "breakdown": [
+          "Put gloves on.",
+          "Hold the container so that its middle is a hand's width towards where the plug points.",
+          "Turn the plug anticlockwise with your fingers while pushing it up into the sump.",
+          "When you feel it come off the last thread, move it and your hand away sideways.",
+          "Move the container as the stream slows and falls more vertically.",
+          "Leave it to drip while you look at the old oil."
+        ],
+        "why": "The longer it drains, the less old, dirty oil stays behind to mix with the new. The first rush comes out with force, which is why the container starts off to one side."
+      },
+      "stuck": {
+        "ifStop": "The plug is out and the engine is empty. It must not be started. Refit the plug by hand so that dust cannot get in, and leave a note on the steering wheel.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "Much less oil came out than the capacity",
+            "steps": [
+              "The engine was low on oil.",
+              "Look for the reason before the next long drive: an outside leak, or oil being burned.",
+              "Check the level more often from now on."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "More oil came out than the capacity, and it is thin and smells of diesel",
+            "steps": [
+              "Diesel is getting into the oil.",
+              "The usual cause is a split lift pump diaphragm. You carry a spare lift pump.",
+              "Fix that before running on the new oil."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "diaphragm-split"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I am not sure the Zeus gear case has drained",
+            "steps": [
+              "You have said that changing the engine oil has always changed the gear case oil as well.",
+              "Give it extra time to drain, and look round the bottom of the gear case for a separate drain plug.",
+              "If there is one, do not open it without the Zeus instructions. Ask the kit maker when you next have signal."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspect-oil",
+      "title": "Look at the old oil and the plug",
+      "do": [
+        "Wipe the drain plug and look at its tip. Some plugs are magnetic.",
+        "Dip a piece of blue roll in the old oil and look at it in sunlight.",
+        "Smell the oil.",
+        "Write what you see in the job notes."
+      ],
+      "needs": [
+        "blue-roll"
+      ],
+      "expect": "Black or dark brown oil that feels slippery. A faint grey paste on a magnetic plug is normal wear.",
+      "mistake": "Skipping this. The old oil is the only free look inside the engine and the timing gear case that you get.",
+      "explain": {
+        "simpler": [
+          "Before you throw the old oil away, look at it. Shiny bits, a milky colour or a diesel smell each point to a fault.",
+          "Look at the old oil. Glitter, milk colour or diesel smell are bad signs."
+        ],
+        "breakdown": [
+          "Wipe the plug with clean blue roll and look at what comes off.",
+          "Dip a clean piece of blue roll into the oil and hold it up in the sun.",
+          "Look for bright flakes or glitter.",
+          "Look for a pale, creamy colour.",
+          "Smell it: old oil smells burnt, not like fuel.",
+          "Rub a drop between finger and thumb. It should feel slippery, not gritty and not watery."
+        ],
+        "why": "Bright steel flakes mean a part is breaking up, and on this engine the timing gears share the oil. Creamy oil means coolant is getting in. A diesel smell and thin oil mean fuel is getting in. Each is far cheaper to deal with when found now than after it has damaged the engine."
+      },
+      "stuck": {
+        "ifStop": "The plug is out and the engine is empty. It must not be started.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "There are bright metal flakes or glitter in the oil",
+            "steps": [
+              "Finish the oil change, so that the engine has clean oil.",
+              "Do not set off on a long drive. Open the timing drive fault and check the noise at the timing case.",
+              "Keep a sample of the old oil in a clean jar to show a garage."
+            ],
+            "unsafe": "Metal in the oil means a gear or bearing is failing. Carrying on can wreck the engine.",
+            "see": {
+              "fault": "timing-drive",
+              "cause": "gear-drive-worn"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The oil is creamy or milky",
+            "steps": [
+              "Coolant is getting into the oil.",
+              "Finish the oil change, but do not drive until you have worked through the head gasket fault."
+            ],
+            "unsafe": "Oil mixed with coolant does not protect the bearings.",
+            "see": {
+              "fault": "head-gasket",
+              "cause": "oil-coolant-mixing"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "There is fine grey paste on the plug, but no flakes",
+            "steps": [
+              "That is normal wear, collected over the whole oil change interval.",
+              "Wipe it off and carry on."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "refit-plug",
+      "title": "Refit the drain plug",
+      "do": [
+        "Wipe the plug and the face round the hole in the sump.",
+        "Fit a new sealing washer to the plug.",
+        "Start the plug by hand. It should turn easily for several turns.",
+        "Tighten it: [[sump-drain-plug-torque]].",
+        "Wipe the area dry, so that a leak shows later."
+      ],
+      "checkManual": true,
+      "needs": [
+        "socket-set",
+        "torque-wrench",
+        "blue-roll"
+      ],
+      "expect": "The plug screws in smoothly by hand, then tightens firmly against the washer.",
+      "mistake": "Forcing a plug that has started crooked. The sump thread strips, and the plug then never seals. If it does not turn easily by hand, take it out and start again.",
+      "explain": {
+        "simpler": [
+          "Clean the plug, put a new washer on it, screw it in by hand and then tighten it with the spanner to the figure in the manual.",
+          "New washer on the plug. Screw it in by hand. Tighten it with the tool."
+        ],
+        "breakdown": [
+          "Wipe the plug threads clean.",
+          "Take off the old washer. Make sure it is not stuck to the sump instead.",
+          "Slide the new washer on.",
+          "Wipe the face round the hole.",
+          "Screw the plug in with your fingers until the washer touches.",
+          "Tighten with the torque wrench to the manual figure.",
+          "Wipe everything dry."
+        ],
+        "why": "The washer is soft metal that squashes to make the seal, so it only works properly once. The thread in the sump is easy to damage, which is why the plug is always started by hand and never overtightened."
+      },
+      "stuck": {
+        "ifStop": "The plug is back in, but there is no oil in the engine. It must not be started. Leave a note on the steering wheel.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench: tighten by feel",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten with a normal-length spanner or ratchet held near the middle of the handle.",
+              "Stop when the plug is firmly tight and the washer has been squeezed. Do not lean on it.",
+              "Check for drips after the engine has run, and again next morning."
+            ],
+            "risk": "Too tight strips the sump thread. Too loose drips. Firm, with one hand, is the aim."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new sealing washer",
+            "steps": [
+              "Reuse the old washer if it is not cracked or deeply grooved. Turn it over so that the unused face meets the sump.",
+              "A copper washer can be softened again: heat it to dull red with the blow torch, well away from the vehicle and the oil, and let it cool.",
+              "A few turns of PTFE tape on the plug thread helps a tired washer to seal.",
+              "Check for drips after running, and at the next few stops."
+            ],
+            "risk": "A reused washer may weep. A weep is acceptable for a while. A drip is not.",
+            "limits": "Fit a new washer at the next oil change."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The plug will not start in the thread",
+            "steps": [
+              "Wipe both threads and look for dirt or a burr.",
+              "Hold the plug square to the sump and turn it gently anticlockwise until you feel a small click, then clockwise.",
+              "Never use the spanner until it has gone in several turns by hand."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "The plug keeps turning and never goes tight",
+            "steps": [
+              "The thread in the sump is stripped.",
+              "Do not fill the engine. Tap \"I found a leak or damage\" on the stuck screen."
+            ],
+            "unsafe": "A plug in a stripped thread can fall out while driving. The engine then loses all its oil within moments."
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "The sump thread is stripped",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "Wrap the plug thread with several turns of PTFE tape and screw it in gently until it grips.",
+              "If it will not grip at all, a slightly oversize self-tapping sump plug from a parts shop is the usual roadside repair.",
+              "Fill with oil and watch the plug closely with the engine idling.",
+              "Put a paint mark across the plug and the sump so that you can see if it turns."
+            ],
+            "risk": "The plug can work loose. If the oil light comes on, stop the engine at once.",
+            "limits": "To the nearest workshop only, at low speed, checking the plug every 20 km (12 miles). The proper repair is a thread insert or a new sump."
+          }
+        ]
+      }
+    },
+    {
+      "id": "remove-filter",
+      "title": "Remove the old oil filter",
+      "do": [
+        "Move the container under the oil filter.",
+        "Unscrew the filter: anticlockwise, looking up at it from below. Try by hand first.",
+        "If it is too tight, use a strap wrench near the base of the canister.",
+        "Lower it open end up. It is full of oil.",
+        "Tip it into the container, and check that its rubber ring came away with it."
+      ],
+      "warning": "The exhaust and turbocharger may be close to the filter and may still be hot.",
+      "needs": [
+        "blue-roll",
+        "gloves-soft"
+      ],
+      "diagram": {
+        "id": "oil-change",
+        "caption": "The oil filter is number 3.",
+        "labels": [
+          "Oil filler cap, on top of the engine",
+          "Dipstick, with a lower and an upper mark",
+          "Oil filter: a canister screwed on from below",
+          "Sump: the oil tank at the bottom of the engine",
+          "Drain plug and its sealing washer",
+          "Container to catch the old oil"
+        ]
+      },
+      "expect": "The filter unscrews and oil runs down its side into the container. The rubber ring is on the old filter.",
+      "mistake": "Leaving the old rubber ring stuck to the engine. The new filter then sits on two rings, and the oil is pumped out when the engine starts.",
+      "explain": {
+        "simpler": [
+          "Unscrew the oil filter by hand, or with a strap wrench if it is tight. It is full of oil, so keep it upright as you lower it. Check that its rubber ring came off with it.",
+          "Unscrew the filter. Keep it upright. Check the rubber ring is on it."
+        ],
+        "breakdown": [
+          "Slide the container under the filter.",
+          "Wipe your hands and the canister dry, for grip.",
+          "Looking up from below, turn the canister anticlockwise.",
+          "If it will not move, wrap the strap wrench round it close to the engine end and pull.",
+          "Once it is loose, spin it off by hand, holding it upright.",
+          "Pour the oil out of it into the container.",
+          "Look at the open end: there should be one rubber ring in its groove."
+        ],
+        "why": "The filter holds the dirt taken out of the oil since the last change. A new fill of oil pushed through an old, loaded filter gets dirty at once, which is why oil and filter are changed together."
+      },
+      "stuck": {
+        "ifStop": "The filter is off and the engine is empty. It must not be started. Screw the new filter on loosely to keep dust out.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No strap wrench: improvise a grip",
+            "needs": [
+              "sandpaper"
+            ],
+            "steps": [
+              "Wrap sandpaper round the canister, grit side in, and grip through it with both hands.",
+              "Or loop a belt, a ratchet strap or a length of rope twice round the canister and pull on the free end, so that it tightens as you pull.",
+              "Large water pump pliers on the base of the canister also work."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "Last resort: drive a screwdriver through the canister",
+            "needs": [
+              "screwdriver-set",
+              "hammer"
+            ],
+            "steps": [
+              "Only do this if you have a new filter to fit.",
+              "Hammer a large screwdriver right through the canister, near its closed end and well away from the engine.",
+              "Use the screwdriver as a lever to unscrew it."
+            ],
+            "risk": "Oil pours out of the holes, and the canister can tear instead of turning. Once pierced, the filter cannot be reused."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The filter will not move even with a wrench",
+            "steps": [
+              "Check the direction again: anticlockwise looking up from below.",
+              "Move the strap as close to the engine end as possible, where the canister is strongest.",
+              "Do not use heat near the filter.",
+              "If it still will not move and you have a new filter, use the screwdriver method under \"I don't have the tool\"."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The rubber ring is not on the old filter",
+            "steps": [
+              "It is stuck to the filter head on the engine.",
+              "Peel it off with a fingernail. Do not use a screwdriver on the sealing face."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Oil is running down my arm and over the engine",
+            "steps": [
+              "Wrap blue roll round the base of the filter before the last turns.",
+              "Wipe the engine and anything rubber clean afterwards."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "clean-face",
+      "title": "Clean the filter seat",
+      "do": [
+        "Wipe the flat sealing face on the engine where the filter seals, with clean blue roll.",
+        "Run a fingertip round it to check that no old rubber ring or grit is left.",
+        "Wipe the threaded stub."
+      ],
+      "needs": [
+        "blue-roll"
+      ],
+      "expect": "A clean, smooth, bare metal ring with nothing stuck to it.",
+      "mistake": "Wiping with a dirty or fluffy rag. Grit or threads on the seat end up on the clean side of the filter, or stop the ring sealing.",
+      "explain": {
+        "simpler": [
+          "Wipe the flat ring on the engine where the filter sits. Feel it with a finger to make sure the old rubber ring is not still stuck there.",
+          "Wipe the place where the filter sits. Make sure the old ring is gone."
+        ],
+        "breakdown": [
+          "Take a clean piece of blue roll.",
+          "Wipe the flat ring-shaped face round the threaded stub.",
+          "Feel all the way round with a clean fingertip.",
+          "If you feel a soft raised ring, that is the old seal. Peel it off.",
+          "Wipe once more with a fresh piece."
+        ],
+        "why": "The new filter seals only by its rubber ring pressing on this face. Anything between the two, even a grain of sand, makes a path for oil to escape under pressure."
+      },
+      "stuck": {
+        "ifStop": "The filter is off and the engine is empty. It must not be started. Screw the new filter on loosely to keep dust out.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The sealing face is scored or pitted",
+            "steps": [
+              "Light marks are sealed by the rubber ring.",
+              "A deep groove across the face may weep. Fit the filter, and watch that spot closely when the engine first runs."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-filter",
+      "title": "Fit the new oil filter",
+      "do": [
+        "Smear clean engine oil on the rubber ring of the new filter.",
+        "Optional: pour clean oil into the new filter until it is about two-thirds full. It then builds oil pressure sooner at the first start.",
+        "Screw the filter on by hand until the rubber ring just touches the engine.",
+        "Tighten it by hand only, by the further amount that the manual or the filter states: [[oil-filter-tightening]]."
+      ],
+      "checkManual": true,
+      "needs": [
+        "oil-filter",
+        "engine-oil-full"
+      ],
+      "diagram": {
+        "id": "oil-change",
+        "caption": "The oil filter is number 3. The rubber ring is on its top face.",
+        "labels": [
+          "Oil filler cap, on top of the engine",
+          "Dipstick, with a lower and an upper mark",
+          "Oil filter: a canister screwed on from below",
+          "Sump: the oil tank at the bottom of the engine",
+          "Drain plug and its sealing washer",
+          "Container to catch the old oil"
+        ]
+      },
+      "expect": "The filter spins on freely, the ring touches, and it then tightens firmly by hand.",
+      "mistake": "Tightening the filter with a wrench. It crushes the ring, and the filter is then very hard to remove next time.",
+      "explain": {
+        "simpler": [
+          "Wet the rubber ring of the new filter with clean oil. Screw it on by hand until the ring touches, then tighten it a little more by hand. Never use a tool to tighten it.",
+          "Oil the rubber ring. Screw the filter on by hand. Tighten by hand only."
+        ],
+        "breakdown": [
+          "Dip a clean finger in new oil and wipe it round the rubber ring.",
+          "If you like, part-fill the filter with new oil and keep it upright.",
+          "Offer it up to the threaded stub, square on.",
+          "Spin it clockwise, looking up from below, until you feel the ring touch.",
+          "Mark the canister with a pen or a dab of dirt at that point.",
+          "Tighten further by hand by the amount stated.",
+          "Wipe the canister dry."
+        ],
+        "why": "A dry rubber ring grabs and twists as it tightens, and then leaks. Oil lets it slide and seat evenly. Hand tightening is enough because oil pressure and heat pull the ring tighter in service."
+      },
+      "stuck": {
+        "ifStop": "The new filter is on, but there is no oil in the engine. It must not be started. Leave a note on the steering wheel.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new filter that fits: keep the old one",
+            "for": "oil-filter",
+            "steps": [
+              "If the old filter is still on, leave it on and change only the oil.",
+              "If it is already off and undamaged, check its rubber ring, oil the ring and refit it by hand.",
+              "Never refit a filter that has been pierced or crushed.",
+              "Fit a new filter as soon as you can buy one. It can be changed on its own, with a top-up afterwards."
+            ],
+            "risk": "An old filter is partly blocked. When it blocks fully, a valve lets oil bypass it unfiltered.",
+            "limits": "Temporary. Change the filter at the first town with parts."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The filter will not screw on, or goes tight after one turn",
+            "steps": [
+              "It is the wrong thread, or it has started crooked.",
+              "Take it off and compare the threads with the old filter.",
+              "Do not force it. If it is the wrong filter, refit the old one."
+            ],
+            "unsafe": "A cross-threaded filter can blow off under oil pressure. The engine then loses its oil within moments."
+          },
+          {
+            "kind": "method",
+            "title": "The filter has no instructions printed on it",
+            "steps": [
+              "Look the figure up in the manual: [[oil-filter-tightening]].",
+              "Without either, tighten as firmly as you can with one clean, dry hand and no tool. Then check carefully for leaks at the first start."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fill",
+      "title": "Fill with new oil",
+      "do": [
+        "Check once more that the drain plug is tight and the filter is on.",
+        "Use the grade in the manual: [[engine-oil-grade]].",
+        "Pour in about three-quarters of the stated capacity: [[engine-oil-capacity]]. Pour slowly, so that it does not back up and spill.",
+        "Wait a few minutes for it to run down, then check the dipstick.",
+        "Add a little at a time until the level is just below the upper mark. The filter will take some when the engine first runs."
+      ],
+      "checkManual": true,
+      "needs": [
+        "engine-oil-full",
+        "blue-roll"
+      ],
+      "diagram": {
+        "id": "oil-change",
+        "caption": "The dipstick is number 2. Fill to its upper mark, not above.",
+        "labels": [
+          "Oil filler cap, on top of the engine",
+          "Dipstick, with a lower and an upper mark",
+          "Oil filter: a canister screwed on from below",
+          "Sump: the oil tank at the bottom of the engine",
+          "Drain plug and its sealing washer",
+          "Container to catch the old oil"
+        ]
+      },
+      "expect": "The dipstick shows clean oil between the marks, close to the upper one.",
+      "mistake": "Pouring in the whole stated amount without checking. If some old oil stayed in, the engine is then overfilled. Too much oil is harmful on a turbo diesel.",
+      "explain": {
+        "simpler": [
+          "Pour in most of the new oil, wait, and check the dipstick. Then add a little at a time until it reaches near the top mark. Do not go over it.",
+          "Pour in most of the oil. Check the dipstick. Add a bit more until it is near the top mark."
+        ],
+        "breakdown": [
+          "Look underneath: plug in, filter on.",
+          "Put a funnel in the filler hole, or cut the top off a plastic bottle to make one.",
+          "Pour in most of the oil, slowly.",
+          "Wait three or four minutes.",
+          "Pull the dipstick, wipe it, push it fully home, and pull it again.",
+          "Read where the oil comes to between the two marks.",
+          "Add small amounts and recheck until it is just under the upper mark."
+        ],
+        "why": "The dipstick, not the bottle, tells you what is in the engine. An overfilled diesel can throw oil into the breather and burn it as fuel, which in the worst case makes the engine race on its own oil."
+      },
+      "stuck": {
+        "ifStop": "There is new oil in the engine. Do not start it until the level is between the marks and the filler cap is on.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No funnel",
+            "steps": [
+              "Cut the top third off a clean plastic bottle and use it upside down.",
+              "Or roll a sheet of clean card or a cut-open plastic bottle into a chute.",
+              "Wipe up any spill on the engine before starting."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "Not enough new oil for a full fill",
+            "for": "engine-oil-full",
+            "steps": [
+              "Best: do not drain. If you have not started, top up instead and do the full change when you can buy oil.",
+              "If the engine is already drained, fill as far as you can. The level must reach at least the lower mark before the engine runs.",
+              "If it will not reach the lower mark, do not start. Clean, settled oil poured carefully off the top of the drained oil is better than too little, as a last resort.",
+              "Any engine oil of roughly the right kind is better than too little oil."
+            ],
+            "risk": "Running below the lower mark starves the oil pump on hills and corners.",
+            "limits": "Top up to the upper mark at the first chance, and do the oil change again properly as soon as you can buy oil."
+          },
+          {
+            "kind": "substitute",
+            "title": "The correct grade is not sold here",
+            "steps": [
+              "Use a diesel engine oil of the nearest thickness you can find.",
+              "Any clean oil made for diesel engines is far better than old or low oil.",
+              "Note what you used in the service log, and go back to the correct grade at the next change."
+            ],
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The dipstick is hard to read with clean oil",
+            "steps": [
+              "New oil is almost clear.",
+              "Lay the dipstick flat on a piece of blue roll: the wet length leaves a mark.",
+              "Or tilt it in the light and look for where the shine ends."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "I have overfilled it above the upper mark",
+            "steps": [
+              "Do not start the engine.",
+              "Loosen the drain plug and let a little out into a clean container, then recheck.",
+              "Or draw some out through the dipstick tube with a thin hose."
+            ],
+            "unsafe": "A badly overfilled turbo diesel can draw oil into the intake and run away on it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "start-check",
+      "title": "Start the engine and check for leaks",
+      "do": [
+        "Refit the filler cap and the dipstick. Take every rag and tool out of the engine bay.",
+        "Reconnect the battery lead.",
+        "Start the engine and let it idle. Do not rev it.",
+        "Watch the oil warning light: it should go out within a few seconds.",
+        "Look under the engine at the filter and the drain plug for drips.",
+        "Idle for a minute or two, then switch off."
+      ],
+      "warning": "Keep hands, sleeves and rags away from the fan and belt while the engine runs.",
+      "needs": [
+        "spanner-set"
+      ],
+      "expect": "The oil light goes out within a few seconds, the engine sounds normal, and the filter and plug stay dry.",
+      "mistake": "Revving the engine straight away. The turbocharger spins very fast and needs oil pressure first. Wait for the light to go out.",
+      "explain": {
+        "simpler": [
+          "Put the cap back, reconnect the battery and start the engine. Let it tick over. The oil light must go out in a few seconds. Look underneath for drips.",
+          "Start the engine. Do not rev. Oil light off? No drips? Good."
+        ],
+        "breakdown": [
+          "Screw the filler cap on and push the dipstick home.",
+          "Check that nothing is left in the engine bay or under the vehicle.",
+          "Refit the battery lead and tighten its clamp.",
+          "Turn the key and watch the red oil light as the engine starts.",
+          "Count the seconds until it goes out.",
+          "Get out and look under the engine with a torch.",
+          "Switch off after a minute or two."
+        ],
+        "why": "The new filter starts empty or part empty, so the oil light stays on a moment longer than usual while it fills. The bearings and the turbocharger have only a film of oil until pressure arrives, which is why the engine idles until the light is out."
+      },
+      "stuck": {
+        "ifStop": "The engine has new oil. If the light went out and there are no leaks, the vehicle can be driven. Check the level before you do.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The oil light stays on",
+            "steps": [
+              "Switch off at once.",
+              "Check the dipstick, and look underneath for a pool of oil.",
+              "Check that the filter is tight and has only one rubber ring.",
+              "Try once more. If the light still stays on, do not run the engine again."
+            ],
+            "unsafe": "No oil pressure destroys the crankshaft bearings and the turbocharger in well under a minute."
+          },
+          {
+            "kind": "method",
+            "title": "Oil is weeping at the filter",
+            "steps": [
+              "Switch off.",
+              "Tighten the filter a little more by hand.",
+              "If it still weeps, take it off and check for a second rubber ring or dirt on the seat."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Oil is dripping from the drain plug",
+            "steps": [
+              "Switch off.",
+              "Check the plug is tight: [[sump-drain-plug-torque]].",
+              "If it still drips, the washer is not sealing. It will have to be drained and redone, or watched and topped up until the next change."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "recheck-level",
+      "title": "Recheck the level",
+      "do": [
+        "Wait about five minutes after switching off, so that the oil runs back to the sump.",
+        "Pull the dipstick, wipe it, push it fully home and pull it again.",
+        "Top up to the upper mark. Do not go above it.",
+        "Refit the dipstick and the filler cap."
+      ],
+      "needs": [
+        "engine-oil-full",
+        "blue-roll"
+      ],
+      "diagram": {
+        "id": "oil-change",
+        "caption": "The dipstick is number 2.",
+        "labels": [
+          "Oil filler cap, on top of the engine",
+          "Dipstick, with a lower and an upper mark",
+          "Oil filter: a canister screwed on from below",
+          "Sump: the oil tank at the bottom of the engine",
+          "Drain plug and its sealing washer",
+          "Container to catch the old oil"
+        ]
+      },
+      "expect": "The level is at or just under the upper mark, on level ground.",
+      "mistake": "Checking straight after switching off. Oil is still up in the engine, so the reading is low and you overfill.",
+      "explain": {
+        "simpler": [
+          "Wait five minutes, then check the dipstick again. The level will have dropped a little because the new filter has filled. Top up to the top mark.",
+          "Wait five minutes. Check the dipstick. Top up to the top mark."
+        ],
+        "breakdown": [
+          "Wait five minutes with the engine off.",
+          "Pull out the dipstick and wipe it clean.",
+          "Push it all the way in, then pull it out again.",
+          "Read the level.",
+          "Add a little oil if needed, wait a minute, and check again.",
+          "Push the dipstick home and tighten the filler cap."
+        ],
+        "why": "Running the engine fills the new filter and the oil passages, which takes oil out of the sump. The level you set before starting is therefore always a little high compared with the true running level."
+      },
+      "stuck": {
+        "ifStop": "The oil change is done apart from the level check. Do not drive far until the level is between the marks.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The level has dropped a long way",
+            "steps": [
+              "Look underneath for a leak at the filter or the plug.",
+              "If it is dry, the filter and the Zeus gear case have simply filled. Top up and check again after a short drive."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "title": "Clean up and record it",
+      "do": [
+        "Pour the old oil into the empty oil containers and seal them. Bag the old filter.",
+        "Hand them in at a garage or fuel station. Never pour oil on the ground or into water.",
+        "Wipe spilt oil off the engine, the exhaust and the chassis.",
+        "Add the job to the Service log with the date and the mileage. The next change is due at the interval in the manual: [[oil-change-interval]].",
+        "Check the level and look for drips again after the first drive and the next morning."
+      ],
+      "expect": "A clean engine bay, old oil sealed up, and a new entry in the Service log.",
+      "mistake": "Leaving oil on the exhaust. It smokes when hot and can alarm you into thinking that something is wrong.",
+      "explain": {
+        "simpler": [
+          "Put the old oil in the empty cans, wipe up, and write down the date and mileage. Check for drips again after the first drive.",
+          "Old oil into the empty cans. Wipe up. Write it down. Check for drips tomorrow."
+        ],
+        "breakdown": [
+          "Use the funnel to pour the old oil into the empty new-oil containers.",
+          "Screw the lids on and put the old filter in a bag.",
+          "Wipe the engine and the exhaust.",
+          "Open the Service log in this app and add the oil change, with today's mileage.",
+          "Note that you have used a spare oil filter, so that you can buy another.",
+          "After the first drive, look under the engine and check the dipstick once more."
+        ],
+        "why": "Used engine oil is poisonous to soil and water, and it takes very little to spoil a water source. The log entry is what tells you when the next change is due, and dusty, hot, heavy work shortens the interval."
+      },
+      "stuck": {
+        "ifStop": "The job is finished apart from tidying up.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is nowhere to hand in the old oil",
+            "steps": [
+              "Carry it sealed until there is. Workshops in most towns take used oil, and many reuse it.",
+              "Never burn it or pour it away."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "The oil light goes out within a few seconds of starting.",
+      "The level is at the upper mark on the dipstick, on level ground, five minutes after switching off.",
+      "The filter and the drain plug are dry after the engine has run.",
+      "They are still dry, and the level has not moved, after the first drive and the next morning."
+    ],
+    "ifNot": "If the oil light stays on, switch off at once and check the level, the filter and the plug. If there is a drip, find it before driving: a doubled rubber ring on the filter is the usual cause of a big leak, and the plug washer of a small one. If the level keeps dropping with no drip, open Diagnose and choose the oil or smoke symptoms that fit."
+  },
+  "bush": {
+    "achieves": "Keeps the engine protected when you cannot do a full change: not enough oil, or no filter that fits.",
+    "steps": [
+      "Not enough oil: do not drain. Top up to the upper mark and carry on.",
+      "No filter that fits: change the oil and leave the old filter on.",
+      "Oil contaminated with diesel or coolant, and no new oil: do not run the engine. Find and fix the cause first.",
+      "Any clean diesel engine oil of roughly the right thickness is better than old, thin or low oil.",
+      "Write in the Service log what was and was not done."
+    ],
+    "lastsFor": "Until the next place that sells the right oil and filter.",
+    "risks": [
+      "Overdue oil protects less well, and the timing gears on this engine share it.",
+      "An old filter may be bypassing, so the oil is no longer being cleaned.",
+      "A different oil grade may change the oil pressure when hot. Watch the oil light at idle."
+    ],
+    "maxSpeed": "No special limit if the level is right and the oil light behaves normally.",
+    "maxDistance": "To the next town with the right oil and filter. Check the level every morning. This is a cautious checking interval, not a guaranteed safe distance."
+  },
+  "garage": "Please change the engine oil and oil filter and fit a new sump plug washer. This is a 300Tdi with Zeus timing gears that share the engine oil. Please tell me if you see metal in the old oil. I have a spare oil filter with me.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No socket that fits the drain plug",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "Use a ring spanner that fits the plug exactly.",
+          "Avoid an open-ended or adjustable spanner on the plug: they round it."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No spanner for the battery terminal",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "A small socket fits the terminal clamp nut.",
+          "Or leave the battery connected, keep the key in your pocket and tell everyone not to touch the ignition."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No torque wrench: tighten the drain plug by feel",
+        "for": "torque-wrench",
+        "steps": [
+          "Tighten with a normal-length spanner or ratchet, with one hand.",
+          "Stop when it is firmly tight and the washer is squeezed. Do not lean on it.",
+          "Check for drips after running, and again next morning."
+        ],
+        "risk": "Too tight strips the sump thread. Too loose drips."
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing.",
+          "Keep your face out from under the plug and the filter when they come off."
+        ],
+        "risk": "Hot oil in the eye needs washing out with a lot of clean water at once."
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Let the oil cool further before draining, so that it cannot burn.",
+          "Wash with soap and water straight afterwards. Used oil is harmful with repeated skin contact."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No blue roll: use clean cloth that does not shed",
+        "for": "blue-roll",
+        "steps": [
+          "Use clean cotton cloth, such as an old shirt.",
+          "Keep one clean piece back for the filter seat."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "stop",
+        "title": "No heat on the sump, the plug or the filter",
+        "steps": [
+          "Do not use the blow torch anywhere under the engine during this job.",
+          "Use a well-fitting tool, more leverage and patience."
+        ],
+        "unsafe": "Hot oil and oil vapour catch fire, and the sump and filter head are easily damaged by heat."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No new oil filter",
+        "for": "oil-filter",
+        "steps": [
+          "Change the oil and keep the old filter on.",
+          "Fit a new filter as soon as you can buy one."
+        ],
+        "risk": "An old filter is partly blocked and cleans the new oil less well.",
+        "limits": "Temporary. Change the filter at the first town with parts."
+      },
+      {
+        "kind": "bush",
+        "title": "Not enough new oil for a full fill",
+        "for": "engine-oil-full",
+        "steps": [
+          "Do not drain the engine. Top up to the upper mark with what you have.",
+          "Do the full change when you can buy enough oil.",
+          "You have said that you buy the oil for a full change when it is due, and carry only a top-up."
+        ],
+        "limits": "Overdue oil is far better than too little oil. Change it at the next town."
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "The engine has no oil pressure after the change",
+        "steps": [
+          "Switch off at once.",
+          "Check the level, the filter and the drain plug.",
+          "If all three are right and the light still stays on, stop. This needs a mechanic."
+        ]
+      }
+    ],
+    "damage": [
+      {
+        "kind": "stop",
+        "title": "Oil is pouring out",
+        "steps": [
+          "Switch off at once.",
+          "Find where it comes from: usually a doubled rubber ring on the filter, or the drain plug.",
+          "Put it right and refill before starting again."
+        ],
+        "unsafe": "An engine that loses its oil is destroyed within moments of running."
+      }
+    ]
+  }
+}

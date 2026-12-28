@@ -1,0 +1,912 @@
+{
+  "schema": "fault/1",
+  "id": "cracked-head",
+  "number": 2,
+  "title": "Cracked cylinder head after overheating",
+  "system": "engine",
+  "summary": "The 300Tdi has an aluminium head that does not tolerate overheating. One serious overheat can crack or warp it. The signs are the same as a blown head gasket, so this fault is mostly about deciding, from the history and a few checks, whether a new gasket is likely to be enough or whether the head needs a machine shop. Testing and machining a head cannot be done in the field.",
+  "vehicleNote": "You carry one head gasket and a set of used head bolts. Do not use them at the roadside on a head that may be cracked or warped: plan the job where the head can be measured and, if needed, pressure tested first. The timing drive is by Zeus gears, so the manual steps about the timing belt do not apply.",
+  "keywords": [
+    "cracked head",
+    "warped head",
+    "overheated",
+    "boiled",
+    "head skim",
+    "pressure test"
+  ],
+  "safety": [
+    "Never open the expansion tank cap on a hot engine. Coolant under pressure comes out as scalding steam. Wait until the top hose is cool enough to hold.",
+    "Keep hands, sleeves, rags and tools away from the fan and the auxiliary belt whenever the engine is running.",
+    "If the starter stops dead or the engine will not turn, do not force it. A cylinder may be full of coolant, and forcing it bends a connecting rod.",
+    "Fuel leaves the injector pipes at very high pressure and can go through skin. Never feel for a leak there with your hand.",
+    "Exhaust gas and breather fumes are poisonous. Run the engine in the open air only.",
+    "Coolant is poisonous and tastes sweet to animals and children. Catch it and wipe up spills.",
+    "The cylinder head is heavy and awkward. Lift it with a helper."
+  ],
+  "causes": [
+    {
+      "id": "crack-gas-to-coolant",
+      "title": "Head cracked: combustion gas getting into the coolant",
+      "commonness": "occasional",
+      "fits": {
+        "hoses-hard": "often",
+        "coolant-bubbles": "often",
+        "coolant-loss": "often",
+        "overheating": "often",
+        "hot-under-load": "often",
+        "heater-cold": "sometimes"
+      },
+      "keywords": [
+        "cracked head",
+        "head cracked",
+        "pressurising when hot",
+        "coolant pushed out"
+      ],
+      "why": "An aluminium head that has been badly overheated can crack, most often between the valve seats or into a coolant passage. Gas then leaks through the crack into the coolant, exactly as it does with a blown gasket: the hoses go hard from cold, bubbles rise in the tank and coolant is pushed out. Some cracks only open when the head is hot, so the engine can behave well for the first few minutes and then start to pressurise.",
+      "quickTest": {
+        "steps": [
+          "From cold, squeeze the top radiator hose: it should be soft. Start the engine and squeeze it again after a minute or two.",
+          "If it stays soft, drive until fully warm, then idle and watch whether the hoses become much harder than they normally are, or coolant is pushed out of the expansion tank. Do not open the cap.",
+          "Think back: has the engine been badly overheated, and has the head gasket already been changed for this same fault?"
+        ],
+        "pass": "No pressure from cold, normal pressure when hot, and no history of a serious overheat.",
+        "fail": "The system pressurises, cold or hot, and there has been a serious overheat or a gasket change that did not cure it.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you move the vehicle in short stages to a workshop with a head that is leaking gas into the coolant. Running with no pressure in the system stops the hoses bursting and the coolant being forced out.",
+        "steps": [
+          "Let the engine cool until you can hold a hand on the top hose. Never open the expansion tank cap hot.",
+          "Top up the coolant. Plain clean water is acceptable for this.",
+          "Refit the expansion tank cap loosely, to its first stop only, so that gas can escape instead of building pressure. Tie a rag round it to catch spray.",
+          "Drive at low revs and light throttle. Use a low gear on hills rather than a wide throttle.",
+          "Watch the temperature gauge all the time. At the first rise above normal, stop, idle for a short time if the gauge allows, then switch off and let it cool.",
+          "Check and top up the coolant at every stop, once it has cooled. Carry as much water as you can.",
+          {
+            "text": "Running with the cap loose is field practice, not a workshop manual procedure.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "Hours to a few days of gentle driving, if the leak is small. It can get worse without warning.",
+        "risks": [
+          "With no pressure the coolant boils at a lower temperature, so the engine overheats more easily.",
+          "Each further overheat makes a cracked or warped head more likely, and turns a gasket job into a new head.",
+          "Coolant can spray from the loose cap. Keep faces and hands away.",
+          "The temperature gauge reads low if the coolant has been lost, because the sender is then in steam. A falling gauge with a hot-smelling engine is a reason to stop."
+        ],
+        "maxSpeed": "Low revs and light throttle only: about 60 km/h (40 mph) or less on the flat. Guidance only.",
+        "maxDistance": "Short hops between cooling stops, to the nearest place where the head can come off. Check the coolant after the first 10 km (6 miles), then at least every 30 km (20 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "parts": [
+          "coolant-topup"
+        ],
+        "also": [
+          "Drinking water or any clean water",
+          "Rag"
+        ]
+      },
+      "workshop": {
+        "summary": "Remove the head and have it pressure tested. A cracked head is normally replaced, not repaired.",
+        "steps": [
+          "Remove the head as for a head gasket change.",
+          "Take the bare head to an engine machine shop. Ask for a pressure test for cracks and a flatness check of the face.",
+          "A warped head can be machined flat if it stays within the limit: [[head-skim-limit]]. Machining changes how far the valves and pistons sit from the face, so the shop must check that against the manual.",
+          "A cracked head is normally replaced. A crack that reaches a coolant passage is not a repair to trust.",
+          "Refit with a new gasket of the correct thickness grade for the measured piston height, new or in-limit bolts, and the full tightening sequence: [[head-bolt-tightening]].",
+          {
+            "text": "Choosing the gasket grade after machining or with a different head is a measuring job. Follow the manual.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar"
+        ],
+        "specialTools": [
+          "Machine shop pressure test and surface grinder",
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Dial gauge, to measure piston height for the gasket grade"
+        ],
+        "also": [
+          "Top-end gasket set (not on your carried list)",
+          "A replacement head if the old one is cracked"
+        ],
+        "garage": "The engine has been overheated and I think the cylinder head is cracked or warped. Please remove the head and have it pressure tested and checked for flatness at a machine shop before anything is refitted. Please also find and fix what caused the overheating. This engine has Zeus timing gears, not a belt.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 900
+      },
+      "explain": {
+        "simpler": [
+          "Squeeze the top hose from cold, then again when hot. If it goes much harder than normal and coolant is pushed out, gas is leaking into the coolant. If the engine has boiled in the past, the head is the likely cause.",
+          "Hard hoses and coolant pushed out, on an engine that has boiled before: suspect a cracked head."
+        ],
+        "breakdown": [
+          "Start with a cold engine. Squeeze the top hose. Soft is right.",
+          "Start the engine. Keep clear of the fan and belt.",
+          "After a minute or two, squeeze again. Hard now means gas is getting in.",
+          "If it was still soft, go for a drive until the engine is at normal temperature.",
+          "Stop and idle. Look at the expansion tank without opening it. Is coolant being pushed out of the overflow?",
+          "Feel the top hose through a rag. Rock hard, like a full tyre, is too much.",
+          "Add what you know of the history: any boiling, any earlier gasket change."
+        ],
+        "why": "From the outside, a crack and a blown gasket give the same signs. The history tells them apart: a head that has been boiled, or a new gasket that failed again, points at the metal and not the gasket. That changes the plan, because a cracked head needs a machine shop or a replacement head."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "It pressurises, but the engine has never overheated as far as I know",
+            "steps": [
+              "Then the gasket alone is more likely.",
+              "Open the head gasket fault and work through it."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot tell whether the hose is harder than normal",
+            "steps": [
+              "Compare it with how it feels on a normal day. If you have never checked, there is nothing to compare with.",
+              "Rely on the other signs: coolant pushed out of the tank, a steady stream of bubbles from cold, and coolant loss with no leak."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A hose has burst or blown off",
+            "steps": [
+              "Stop the engine at once.",
+              "Let everything cool before touching it.",
+              "Refit or patch the hose, refill, and from then on run with the cap loose as described in the bush option."
+            ],
+            "unsafe": "Running with no coolant overheats the engine within a short distance and can seize it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "head-warped",
+      "title": "Head warped: a new gasket will not seal",
+      "commonness": "occasional",
+      "fits": {
+        "hoses-hard": "sometimes",
+        "coolant-loss": "sometimes",
+        "head-joint-weep": "sometimes",
+        "chuffing": "sometimes",
+        "overheating": "sometimes",
+        "oil-coolant-mix": "sometimes"
+      },
+      "keywords": [
+        "warped head",
+        "head skim",
+        "gasket failed again",
+        "head not flat"
+      ],
+      "why": "Overheating can bend the head so that its face is no longer flat. The gasket is then clamped hard in some places and hardly at all in others, so it leaks or blows again, sometimes within days of being changed. A warp cannot be seen with the head on the engine.",
+      "quickTest": {
+        "steps": [
+          "Check your log and the service history: has the head gasket been changed, and was the head measured or machined at the time?",
+          "Work out how far the vehicle went between that gasket change and the fault coming back.",
+          "Look along the head joint for weeps of oil or coolant in more than one place."
+        ],
+        "pass": "No gasket change in the history, or the head was checked and the gasket lasted a long time.",
+        "fail": "A gasket was fitted without the head being checked, and the fault came back soon afterwards.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair for a warped head, and tightening the head bolts further does not help and can break them. The only field option is to run with no pressure in the cooling system, in short stages, to reach a workshop. It is described under \"Head cracked: combustion gas getting into the coolant\".",
+      "workshop": {
+        "summary": "Remove the head and measure the face with a straight edge and feeler gauges: [[head-warp-limit]]. If it is out of limit, have it machined within the allowed amount: [[head-skim-limit]], or replace it.",
+        "steps": [
+          "Remove the head as for a head gasket change.",
+          "Take the bare head to an engine machine shop. Ask for a pressure test for cracks and a flatness check of the face.",
+          "A warped head can be machined flat if it stays within the limit: [[head-skim-limit]]. Machining changes how far the valves and pistons sit from the face, so the shop must check that against the manual.",
+          "A cracked head is normally replaced. A crack that reaches a coolant passage is not a repair to trust.",
+          "Refit with a new gasket of the correct thickness grade for the measured piston height, new or in-limit bolts, and the full tightening sequence: [[head-bolt-tightening]].",
+          {
+            "text": "Choosing the gasket grade after machining or with a different head is a measuring job. Follow the manual.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar"
+        ],
+        "specialTools": [
+          "Machine shop pressure test and surface grinder",
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Dial gauge, to measure piston height for the gasket grade"
+        ],
+        "also": [
+          "Top-end gasket set (not on your carried list)",
+          "A replacement head if the old one is cracked"
+        ],
+        "garage": "The engine has been overheated and I think the cylinder head is cracked or warped. Please remove the head and have it pressure tested and checked for flatness at a machine shop before anything is refitted. Please also find and fix what caused the overheating. This engine has Zeus timing gears, not a belt.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 900
+      },
+      "explain": {
+        "simpler": [
+          "A bent head cannot be seen from outside. The clue is in the history: a new gasket that leaked again soon after was probably fitted to a bent head.",
+          "New gasket, same fault again soon after? The head is probably bent."
+        ],
+        "breakdown": [
+          "Find out when the head gasket was last changed.",
+          "Find out whether anyone checked the head for flatness at the time.",
+          "Work out the distance driven since then.",
+          "A short distance, with no check done, points to a warped head.",
+          "With the head off, a steel straight edge laid across the face and a feeler gauge slid underneath shows the gap."
+        ],
+        "why": "A head gasket can only take up a very small unevenness. If the head is bent by more than that, no gasket will hold, and fitting your one spare at the roadside wastes it. Knowing this first means the head goes to a machine shop before the new gasket goes on."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no history for this engine",
+            "steps": [
+              "Then you cannot tell from outside.",
+              "Plan the job so that the head can be measured before the new gasket is fitted: a good steel rule on edge and feeler gauges are the least you need.",
+              "The allowed warp is in the manual: [[head-warp-limit]]."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The head is off and I have no proper straight edge",
+            "steps": [
+              "A long steel rule on its edge, or the edge of a new spirit level, is a rough stand-in.",
+              "Lay it along the face lengthways, across, and corner to corner. Hold a torch behind it and look for light under the edge.",
+              "Any gap that you can clearly see light through, on a clean face, is reason to take the head to a machine shop."
+            ],
+            "risk": "A rule that is not truly straight gives a false result. Treat this as a rough check only."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crack-coolant-to-cylinder",
+      "title": "Head cracked: coolant getting into a cylinder",
+      "commonness": "occasional",
+      "fits": {
+        "white-smoke-hot": "hallmark",
+        "coolant-loss": "often",
+        "no-crank": "sometimes",
+        "misfire": "sometimes",
+        "hard-start-cold": "sometimes",
+        "white-smoke-cold": "sometimes"
+      },
+      "keywords": [
+        "white steam",
+        "sweet smell",
+        "hydraulic lock",
+        "engine locked",
+        "coolant in cylinder"
+      ],
+      "why": "A crack between a coolant passage and a cylinder or port lets coolant run into the engine, mostly after it is switched off hot. It burns off as sweet-smelling white steam. If enough collects, the piston meets solid liquid and the starter stops dead.",
+      "quickTest": {
+        "steps": [
+          "Mark the coolant level cold in the evening and check it before the first start next morning.",
+          "Before the first start of the day, turn the engine two full turns by hand with a socket and breaker bar on the crankshaft pulley bolt, in its normal direction. Key out, out of gear.",
+          "Start the engine and watch for white steam with a sweet smell that carries on when the engine is hot."
+        ],
+        "pass": "The level holds, the engine turns freely by hand, and the exhaust is clear when warm.",
+        "fail": "The level drops with no outside leak and the exhaust steams when hot, or the engine comes up against a solid stop when turned by hand.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set",
+          "breaker-bar"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Reduces the amount of coolant forced into the cylinder, so that the vehicle can be moved a short distance. It repairs nothing.",
+        "steps": [
+          "Run with the expansion tank cap fitted loosely, to its first stop, so that the system holds no pressure after you switch off.",
+          "Before every cold start, turn the engine two full turns by hand to check that no cylinder is full.",
+          "Top up with clean water and watch the temperature gauge all the time.",
+          {
+            "text": "This is field practice, not a workshop manual procedure.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "A day or two at most. Treat it as a way to reach help.",
+        "risks": [
+          "A cylinder can still fill overnight. Starting on a full cylinder bends a connecting rod.",
+          "Coolant washes the oil off the cylinder wall and gets into the engine oil.",
+          "With no pressure, the coolant boils sooner."
+        ],
+        "maxSpeed": "Low revs and light throttle only: about 60 km/h (40 mph) or less. Guidance only.",
+        "maxDistance": "Only as far as the nearest place where the head can come off. Check the coolant every 30 km (20 miles) or less. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set",
+          "breaker-bar"
+        ],
+        "parts": [
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Remove the head and have it pressure tested. If the engine has ever locked solid on coolant, the connecting rods must be checked as well.",
+        "steps": [
+          "Remove the head as for a head gasket change.",
+          "Take the bare head to an engine machine shop. Ask for a pressure test for cracks and a flatness check of the face.",
+          "A warped head can be machined flat if it stays within the limit: [[head-skim-limit]]. Machining changes how far the valves and pistons sit from the face, so the shop must check that against the manual.",
+          "A cracked head is normally replaced. A crack that reaches a coolant passage is not a repair to trust.",
+          "Refit with a new gasket of the correct thickness grade for the measured piston height, new or in-limit bolts, and the full tightening sequence: [[head-bolt-tightening]].",
+          {
+            "text": "Choosing the gasket grade after machining or with a different head is a measuring job. Follow the manual.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar"
+        ],
+        "specialTools": [
+          "Machine shop pressure test and surface grinder",
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Dial gauge, to measure piston height for the gasket grade"
+        ],
+        "also": [
+          "Top-end gasket set (not on your carried list)",
+          "A replacement head if the old one is cracked"
+        ],
+        "garage": "The engine has been overheated and I think the cylinder head is cracked or warped. Please remove the head and have it pressure tested and checked for flatness at a machine shop before anything is refitted. Please also find and fix what caused the overheating. This engine has Zeus timing gears, not a belt. Coolant is getting into a cylinder.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 900
+      },
+      "stop": "If the starter stops dead or the engine will not turn by hand, do not keep trying. A cylinder may be full of coolant, and forcing it bends a connecting rod.",
+      "explain": {
+        "simpler": [
+          "Does coolant vanish overnight with no drips? Does the exhaust steam and smell sweet when hot? Then coolant is getting into the engine. Always turn the engine by hand before the first start.",
+          "Coolant going down, no drips, steamy exhaust: coolant is leaking inside. Turn the engine by hand before you start it."
+        ],
+        "breakdown": [
+          "Evening: mark the coolant level on the tank.",
+          "Morning: check the mark, and look under the engine for drips.",
+          "Fit a socket and bar to the bolt in the centre of the bottom pulley.",
+          "Turn slowly for two full turns in the normal running direction.",
+          "A dead stop means liquid in a cylinder. Do not force it and do not use the starter.",
+          "If it turns freely, start it and watch the exhaust until the engine is hot."
+        ],
+        "why": "Liquid cannot be squashed. If a piston comes up against a cylinder holding coolant, something has to give, and it is usually the connecting rod. Turning by hand is slow and gentle enough to find the liquid without bending anything."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits the crankshaft pulley bolt",
+            "for": "socket-set",
+            "steps": [
+              "Put the gearbox in top gear with the handbrake off, on level ground.",
+              "Rock the vehicle forward by hand a short way. The wheels turn the engine slowly.",
+              "If the vehicle rolls and the engine turns, no cylinder is locked.",
+              "Put the handbrake back on and take it out of gear."
+            ],
+            "risk": "Only on level ground, with a second person at the handbrake."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The engine comes up against a solid stop",
+            "steps": [
+              "Do not use the starter.",
+              "The liquid has to be let out first: the glow plugs or injectors come out and the engine is turned by hand to push the coolant out of the holes.",
+              "If you are not confident doing that, get help."
+            ],
+            "unsafe": "Forcing an engine with liquid in a cylinder bends a connecting rod. That is an engine rebuild."
+          },
+          {
+            "kind": "method",
+            "title": "White smoke that clears within a few minutes of a cold start",
+            "steps": [
+              "That is normal for a cold diesel, or a glow plug fault.",
+              "Coolant steam smells sweet and does not clear when the engine is hot."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gasket-only",
+      "title": "Only the gasket has failed: the head is sound",
+      "commonness": "common",
+      "fits": {
+        "chuffing": "often",
+        "breather-fumes": "often",
+        "hoses-hard": "often",
+        "coolant-bubbles": "sometimes",
+        "coolant-loss": "sometimes",
+        "overheating": "sometimes"
+      },
+      "keywords": [
+        "just the gasket",
+        "head gasket only"
+      ],
+      "why": "Most engines with these signs have a failed gasket and nothing worse, particularly if the engine was never run for long with the gauge in the red. A gasket that has failed for the first time, on an engine with no boiling in its history, is usually cured by a new gasket.",
+      "quickTest": {
+        "steps": [
+          "Think back over the history: no serious overheat, and no earlier gasket change for this fault.",
+          "Work through the head gasket fault to find which kind of gasket failure it is."
+        ],
+        "pass": "There has been a serious overheat, or the gasket has already been changed once. The head needs checking.",
+        "fail": "No serious overheat and no earlier gasket change. The gasket alone is the likely fault.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps the vehicle moving to a place where the head can come off. It repairs nothing.",
+        "steps": [
+          "Follow the bush option for the kind of gasket failure you have, in the head gasket fault.",
+          "Check oil and coolant at every stop.",
+          "Do not let the engine overheat again. One more overheat can turn a gasket job into a new head."
+        ],
+        "lastsFor": "Days to weeks of gentle driving, depending on the kind of failure.",
+        "risks": [
+          "Each kind of gasket failure has its own risks. Read them in the head gasket fault.",
+          "Any further overheating risks cracking or warping the head."
+        ],
+        "maxSpeed": "Light throttle, moderate speed: about 80 km/h (50 mph) or less. Lower if coolant is being lost. Guidance only.",
+        "maxDistance": "To the nearest workshop that can do the job. Check oil and coolant after the first 20 km (12 miles), then about every 100 km (60 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "engine-oil-topup",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the head gasket. Check the head for warp with a straight edge while it is off, even with a clean history: [[head-warp-limit]].",
+        "steps": [
+          "This is a long job: allow a full day or more. Read the whole manual procedure before starting.",
+          "Disconnect the battery and drain the coolant when cold.",
+          "Remove what the manual lists to free the head: air cleaner, breather hoses, injector pipes and injectors, glow plugs, coolant hoses at the thermostat, the inlet manifold, the exhaust manifold with the turbocharger, and the heater hoses.",
+          "Remove the rocker cover and the rocker shaft. Keep the pushrods and valve stem caps in order so that each goes back where it came from.",
+          "Slacken the head bolts evenly, in the order the manual shows, and lift the head off with a helper. It is heavy.",
+          "Read the thickness grade of the old gasket before you throw it away: [[head-gasket-thickness]]. The new gasket must be the same grade.",
+          "Clean both faces without scratching them. Look for the track where the gas escaped, and for cracks between the valve seats.",
+          "Check the head face for warp with a straight edge: [[head-warp-limit]]. A warped or cracked head must go to a machine shop. Do not fit a new gasket to it.",
+          "Fit the gasket dry, the right way up and the right way round, onto the dowels. Lower the head on.",
+          "Check how many times the bolts have been used: [[head-bolt-reuse-limit]]. Oil the threads lightly and tighten in the stages and order in the manual: [[head-bolt-tightening]].",
+          "Refit the valve stem caps, pushrods and rocker shaft: [[rocker-shaft-tightening]]. Set the valve clearances: [[valve-clearance]].",
+          "Refit everything else with new gaskets, refill and bleed the cooling system, bleed the fuel system, and check for leaks with the engine running."
+        ],
+        "parts": [
+          "head-gasket",
+          "head-bolts-used",
+          "rocker-cover-gasket",
+          "thermostat-housing-gasket",
+          "coolant-full"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "breaker-bar",
+          "blade-scraper"
+        ],
+        "specialTools": [
+          "Angle gauge for the head bolts (not on your carried list)",
+          "Straight edge and feeler gauges, to check the head face"
+        ],
+        "also": [
+          "Top-end gasket set, including the manifold gasket (not on your carried list)",
+          "A helper to lift the head"
+        ],
+        "garage": "I think the head gasket has failed, and the engine has not been badly overheated. Please check the head for flatness while it is off. This engine has Zeus timing gears, not a belt. I carry a head gasket and a set of head bolts.",
+        "difficulty": 5,
+        "minutes": 600
+      },
+      "seeFault": "head-gasket",
+      "explain": {
+        "simpler": [
+          "If the engine has never boiled and the gasket has never been changed, the gasket alone is the likely fault. Use the head gasket fault.",
+          "Never boiled, first gasket trouble: probably only the gasket."
+        ],
+        "breakdown": [
+          "Ask whether the gauge has ever been in the red, or steam has come out.",
+          "Ask whether a head gasket has been fitted before.",
+          "Two answers of no make the gasket alone most likely.",
+          "Open the head gasket fault and follow it."
+        ],
+        "why": "Sending a head to a machine shop costs time and money and is not always possible where you are. A clean history is a fair reason to expect a straightforward gasket job, as long as the head is still checked with a straight edge once it is off."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot be sure about the history",
+            "steps": [
+              "Then treat the head as suspect.",
+              "Plan the job so that the head can be measured, and ideally pressure tested, before the new gasket goes on."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "overheat-cause-remains",
+      "title": "Whatever caused the overheat is still there",
+      "commonness": "very common",
+      "fits": {
+        "coolant-leak-front": "hallmark",
+        "overheating": "often",
+        "coolant-loss": "often",
+        "hot-at-idle": "sometimes",
+        "hot-under-load": "sometimes",
+        "heater-cold": "sometimes"
+      },
+      "keywords": [
+        "why did it overheat",
+        "cause of overheating",
+        "coolant leak front",
+        "p gasket"
+      ],
+      "why": "Heads do not crack on their own. Something let the engine overheat first: a leak at the front of the engine that lost the coolant, a failed water pump, a blocked radiator, a fan coupling that no longer drives, or a stuck thermostat. If that is not found and fixed, a repaired head will be damaged again. On this engine a common starting point is a coolant leak at the gasket behind the water pump area, which can empty the system without the gauge showing it.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold, look all round the front of the engine, the water pump, the hoses and the radiator for wet coolant or pale dried crust.",
+          "Check that the radiator fins are not blocked with mud, seeds or insects, on both faces.",
+          "With the engine stopped, turn the fan by hand. A coupling that spins freely with no drag at all, or one that is locked solid, is suspect.",
+          "Check that the auxiliary belt is tight and drives the water pump pulley."
+        ],
+        "pass": "No outside leak, a clean radiator, a fan with some drag and a sound belt.",
+        "fail": "A leak, a blocked radiator, a fan with no drag or a slipping belt.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops the engine overheating again while you get to a place where it can be repaired properly.",
+        "steps": [
+          "Find the outside leak if there is one, and stop or slow it: tighten the hose clip, or replace the hose clip from your spares.",
+          "Clean mud and seeds out of the radiator fins with water and a soft brush, from the engine side outwards.",
+          "Top up the coolant with clean water.",
+          "Drive with one eye on the gauge and stop at the first rise above normal.",
+          "Remember that the gauge reads low when the coolant has gone. Check the level by eye at every stop, once cool."
+        ],
+        "lastsFor": "Depends on the cause. A tightened clip can last for good. A leaking gasket only gets worse.",
+        "risks": [
+          "A gauge sender sitting in steam reads low, so an engine with no coolant can look normal on the gauge until it seizes.",
+          "Plain water has no protection against corrosion. Put the correct coolant mix back as soon as you can."
+        ],
+        "maxSpeed": "Light throttle. Slow down further on hills and in heat. Guidance only.",
+        "maxDistance": "Check the coolant level after the first 10 km (6 miles), then every 50 km (30 miles) until it holds steady. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "parts": [
+          "hose-clips",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Find and repair the cause of the overheating before, or together with, the head repair. You carry a water pump and gasket, a P-gasket, a thermostat and housing gasket, and a coolant cap.",
+        "parts": [
+          "water-pump",
+          "water-pump-gasket",
+          "p-gasket",
+          "thermostat",
+          "thermostat-housing-gasket",
+          "coolant-cap"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set"
+        ],
+        "garage": "The engine overheated. Please find out why before repairing the head: check for coolant leaks at the front of the engine, the water pump, radiator, fan coupling and thermostat.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "seeFault": "overheating",
+      "explain": {
+        "simpler": [
+          "Something made the engine overheat in the first place. Look for a coolant leak, a dirty radiator, a fan that does not pull, or a loose belt. Fix that as well, or the head will be damaged again.",
+          "Find out why it got hot. Leak? Dirty radiator? Fan? Belt? Fix that too."
+        ],
+        "breakdown": [
+          "Engine cold and stopped, key out.",
+          "Look round the front of the engine with a torch for green, blue, pink or white crusty trails.",
+          "Look through the grille at the radiator. Mud or seeds packed in the fins block the air.",
+          "Turn the fan by hand. It should turn with a smooth, slight drag.",
+          "Press the belt on its longest run. It should feel tight.",
+          "Write down what you find in the job notes."
+        ],
+        "why": "A cracked head is a result, not a starting point. If the original cause is left alone, the next overheat is only a matter of time, and it will damage the repaired or replacement head in the same way."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "I have found a coolant leak at the front of the engine",
+            "steps": [
+              "That is the likely cause of the overheat.",
+              "You carry a water pump, its gasket and a P-gasket."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Nothing is leaking and everything looks sound",
+            "steps": [
+              "The cause may be inside: a stuck thermostat or a radiator blocked internally.",
+              "Work through the overheating fault."
+            ],
+            "see": {
+              "fault": "overheating"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "seizure-damage",
+      "title": "Pistons or bores damaged by the overheat",
+      "commonness": "occasional",
+      "fits": {
+        "breather-fumes": "often",
+        "blue-smoke": "often",
+        "engine-knock": "sometimes",
+        "power-loss-general": "sometimes",
+        "hard-start-cold": "sometimes",
+        "oil-in-intake": "sometimes"
+      },
+      "keywords": [
+        "seized",
+        "nipped up",
+        "scored bores",
+        "piston damage",
+        "burning oil after overheat"
+      ],
+      "why": "An engine run with no coolant gets hot enough for the pistons to swell and scuff against the cylinder walls. Afterwards it breathes heavily, burns oil, starts badly and may knock. A new head or gasket does not cure this, so it is worth knowing before spending money on the top of the engine.",
+      "quickTest": {
+        "steps": [
+          "Warm the engine and let it idle. Take off the oil filler cap and feel the fumes: heavy and steady, not in separate puffs.",
+          "Watch the exhaust when a helper revs the engine after a spell of idling: a cloud of blue smoke.",
+          "Check your oil top-up record: how much is it using?",
+          "Listen for a new, deeper knock that was not there before the overheat."
+        ],
+        "pass": "Light fumes, no blue smoke, normal oil use and no new knock.",
+        "fail": "Heavy steady fumes, blue smoke, heavy oil use or a new knock since the overheat.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Nothing can be patched. This is a way of nursing a tired engine to a place where it can be assessed.",
+        "steps": [
+          "Check the oil every morning and at every fuel stop, and top up. Carry more oil than usual.",
+          "Drive at low revs and light throttle.",
+          "Keep the cooling system full and watch the gauge.",
+          "Stop for good if a heavy knock starts, the oil light comes on, or the power drops suddenly."
+        ],
+        "lastsFor": "Unknown. Some scuffed engines run for a long time while using oil. Others fail soon.",
+        "risks": [
+          "Oil use can rise quickly. Running low on oil finishes the engine.",
+          "A scuffed piston can seize again under load or in heat.",
+          "A diesel that breathes its own oil mist can run away on it. If the revs rise on their own, stall it in top gear with the brakes on."
+        ],
+        "maxSpeed": "Low revs, light throttle: about 70 km/h (45 mph) or less. Guidance only.",
+        "maxDistance": "To the nearest workshop that can assess it. Check the oil after the first 20 km (12 miles), then at least every 100 km (60 miles). This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Have the engine assessed: a compression test on all cylinders: [[compression-pressure]], and a look at the bores with the head off. Scuffed pistons and bores mean an engine rebuild or a replacement engine.",
+        "specialTools": [
+          "Diesel compression tester"
+        ],
+        "garage": "The engine was run very hot and now breathes heavily and burns oil. Please do a compression test, and inspect the bores when the head is off, before any money is spent on the head.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 120
+      },
+      "explain": {
+        "simpler": [
+          "After a bad overheat, check whether the engine now smokes blue, uses a lot of oil, blows heavy steady fumes from the oil filler, or knocks. Those point to damage lower down, which a head repair will not cure.",
+          "Blue smoke, heavy fumes, lots of oil used, new knock: the damage is below the head."
+        ],
+        "breakdown": [
+          "Warm the engine up and let it idle.",
+          "Take the oil filler cap off and feel the fumes. Heavy and steady is the bad sign here.",
+          "Let it idle for a few minutes, then ask a helper to rev it while you watch the exhaust.",
+          "Blue-grey smoke that hangs in the air is burning oil.",
+          "Look at how much oil you have added since the overheat.",
+          "Listen for any knock that is new."
+        ],
+        "why": "The head is only half of what an overheat can damage. If the pistons and cylinder walls are scuffed, the engine needs a rebuild whatever is done to the head. A compression test before the head comes off, and a look at the bores once it is off, stops you paying twice."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The fumes come in separate puffs, not steadily",
+            "steps": [
+              "Puffs in a rhythm come from one cylinder leaking, which is more like a gasket.",
+              "Do the oil filler test in the head gasket fault."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "blown-to-pushrod-tube"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Blue smoke, but the engine has not overheated",
+            "steps": [
+              "Blue smoke without an overheat is more likely the turbocharger or general wear.",
+              "Look at the turbocharger fault."
+            ],
+            "see": {
+              "fault": "turbo-boost"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "There is a heavy knock that gets louder with load",
+            "steps": [
+              "Stop the engine.",
+              "Check the oil level and look at the oil for metal glitter.",
+              "Do not drive on it. Arrange a tow."
+            ],
+            "unsafe": "A heavy knock is a part about to fail. If it lets go at speed, the engine can lock and the damage becomes total."
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "overheated-recently",
+      "text": "Has the engine overheated badly: gauge in the red, steam, or coolant boiled away?",
+      "help": "Think back over the last few weeks, not only today. One serious overheat is enough to damage the gasket or the head.",
+      "yes": {
+        "crack-gas-to-coolant": "supports",
+        "head-warped": "supports",
+        "crack-coolant-to-cylinder": "supports",
+        "seizure-damage": "supports",
+        "overheat-cause-remains": "supports",
+        "gasket-only": "weakens"
+      },
+      "no": {
+        "crack-gas-to-coolant": "weakens",
+        "head-warped": "weakens",
+        "crack-coolant-to-cylinder": "weakens",
+        "seizure-damage": "weakens",
+        "gasket-only": "supports"
+      }
+    },
+    {
+      "id": "gasket-already-changed",
+      "text": "Has the head gasket already been changed for this fault, and the fault come back?",
+      "help": "Check your service log and any history that came with the vehicle. A new gasket on a sound head normally lasts for years. One that fails again soon usually means the head is not flat or is cracked.",
+      "yes": {
+        "head-warped": "supports",
+        "crack-gas-to-coolant": "supports",
+        "gasket-only": "weakens"
+      },
+      "no": {
+        "head-warped": "weakens",
+        "gasket-only": "supports"
+      }
+    },
+    {
+      "id": "hose-hard-cold",
+      "text": "From a cold start, does the top radiator hose go rock hard within a couple of minutes, before the engine is warm?",
+      "help": "Squeeze the top hose before starting: it should be soft. Start the engine and squeeze it again after a minute or two, keeping clear of the fan and belt. Hard while still cool to the touch means gas is being pumped into the coolant.",
+      "yes": {
+        "crack-gas-to-coolant": "supports",
+        "head-warped": "supports",
+        "gasket-only": "supports",
+        "overheat-cause-remains": "weakens"
+      },
+      "no": {
+        "crack-gas-to-coolant": "weakens"
+      }
+    },
+    {
+      "id": "coolant-drops-no-leak",
+      "text": "Is coolant being lost with no leak that you can find outside the engine?",
+      "help": "Check the level in the expansion tank cold, each morning. Look for drips or dried coolant trails at the radiator, hoses, water pump and the front of the engine. Dried coolant leaves a pale crust.",
+      "yes": {
+        "crack-gas-to-coolant": "supports",
+        "crack-coolant-to-cylinder": "supports",
+        "overheat-cause-remains": "weakens"
+      },
+      "no": {
+        "overheat-cause-remains": "supports",
+        "crack-coolant-to-cylinder": "weakens"
+      }
+    },
+    {
+      "id": "starter-locks",
+      "text": "Has the starter ever stopped dead, as if the engine were locked, and then turned normally later?",
+      "help": "This is different from a flat battery, where the starter turns slowly or clicks. A locked engine stops the starter with a thud. It means there is liquid in a cylinder. It does not say whether the gasket or the head let it in.",
+      "yes": {
+        "crack-coolant-to-cylinder": "supports"
+      },
+      "no": {
+        "crack-coolant-to-cylinder": "weakens"
+      }
+    },
+    {
+      "id": "steady-fumes",
+      "text": "With the engine warm and idling, are the fumes from the oil filler heavy and steady, with blue exhaust smoke as well?",
+      "help": "Take the oil filler cap off at idle. Heavy steady fumes with blue smoke point to worn or damaged pistons and bores. Separate puffs in a rhythm point to a gasket.",
+      "yes": {
+        "seizure-damage": "supports"
+      },
+      "no": {
+        "seizure-damage": "weakens"
+      }
+    }
+  ]
+}

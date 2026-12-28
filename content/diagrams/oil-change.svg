@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 250">
+  <!-- Simplified engine seen from the side, for the oil change. Original drawing for this guide. Not to scale. -->
+  <!-- rocker cover -->
+  <rect class="d-body" x="78" y="34" width="150" height="22" rx="6"/>
+  <!-- filler cap -->
+  <rect class="d-hi" x="112" y="22" width="28" height="12" rx="3"/>
+  <!-- head and block -->
+  <rect class="d-body" x="72" y="56" width="162" height="26" rx="2"/>
+  <rect class="d-body" x="72" y="82" width="162" height="62" rx="2"/>
+  <path class="d-thin" d="M72 82 H234"/>
+  <!-- dipstick tube and handle -->
+  <path class="d-line" d="M246 60 L226 150"/>
+  <circle class="d-hi" cx="247" cy="55" r="6"/>
+  <!-- dipstick enlarged, with marks -->
+  <path class="d-line" d="M290 70 V150"/>
+  <path class="d-hi" d="M283 108 H297 M283 132 H297"/>
+  <path class="d-thin" d="M253 58 L284 72"/>
+  <!-- sump -->
+  <path class="d-body" d="M76 144 H230 V160 L196 186 H108 L76 164 Z"/>
+  <!-- oil level in sump -->
+  <path class="d-thin" d="M86 158 H220"/>
+  <!-- drain plug -->
+  <rect class="d-hi" x="146" y="186" width="16" height="9" rx="2"/>
+  <path class="d-hi" d="M141 186 H167"/>
+  <!-- oil filter, hanging from the filter head -->
+  <rect class="d-body" x="30" y="92" width="42" height="12" rx="2"/>
+  <rect class="d-hi" x="33" y="104" width="34" height="48" rx="6"/>
+  <path class="d-thin" d="M40 142 V150 M50 142 V150 M60 142 V150"/>
+  <!-- container -->
+  <path class="d-thin" d="M96 214 L106 240 H204 L214 214"/>
+  <path class="d-thin" d="M154 198 V208"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M163 20 L142 26"/>
+  <path class="d-lead" d="M290 44 V66"/>
+  <path class="d-lead" d="M22 170 L38 152"/>
+  <path class="d-lead" d="M252 176 L226 166"/>
+  <path class="d-lead" d="M196 204 L166 192"/>
+  <path class="d-lead" d="M240 228 L212 226"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="174" cy="17" r="11"/><text x="174" y="17">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="290" cy="33" r="11"/><text x="290" y="33">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="17" cy="180" r="11"/><text x="17" y="180">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="262" cy="180" r="11"/><text x="262" y="180">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="206" cy="208" r="11"/><text x="206" y="208">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="251" cy="229" r="11"/><text x="251" y="229">6</text></g>
+</svg>

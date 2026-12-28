@@ -1,0 +1,1018 @@
+{
+  "schema": "fault/1",
+  "id": "timing-drive",
+  "number": 3,
+  "title": "Timing drive: wear, misalignment or failure",
+  "system": "engine",
+  "summary": "The timing drive turns the camshaft and the injection pump in step with the crankshaft. A standard 300Tdi uses a rubber belt. This vehicle has Zeus gears instead, which do not stretch or snap like a belt but still depend on clean engine oil and sound bearings. Most noises at the front of the engine turn out to be the auxiliary belt drive or a loose crankshaft pulley, so those are checked first.",
+  "vehicleNote": "Zeus timing gears are fitted, in a sealed case that shares the engine oil. A steady gear whirr is normal. The case has never been opened and you do not carry the Zeus instructions, so any job that opens it is treated as garage only, with the kit maker's instructions. You carry an auxiliary belt, a water pump and thread-locking compound. You do not carry a timing belt kit, a front crankshaft seal or a pulley puller.",
+  "keywords": [
+    "timing",
+    "timing belt",
+    "timing gears",
+    "zeus",
+    "cam belt",
+    "front of engine noise",
+    "crank pulley"
+  ],
+  "safety": [
+    "Keep hands, sleeves, hair, rags and tools away from the fan, the pulleys and the auxiliary belt whenever the engine is running. Never reach in to feel for a noise.",
+    "Take the key out before putting a hand or a tool on any pulley, and before turning the engine by hand.",
+    "If the engine stopped suddenly with a bang, do not crank it again until the timing drive has been checked. Cranking can turn bent pushrods into broken pistons.",
+    "With the auxiliary belt off there is no water pump and no charging. Run the engine for a very short time only, from cold.",
+    "Hot oil scalds. Let the engine cool before working round the timing case or the sump.",
+    "Used engine oil is harmful to skin. Wear gloves and wash afterwards."
+  ],
+  "causes": [
+    {
+      "id": "noise-is-auxiliary",
+      "title": "The noise is from the auxiliary belt drive, not the timing drive",
+      "commonness": "very common",
+      "fits": {
+        "belt-squeal": "hallmark",
+        "front-rumble": "often",
+        "timing-noise": "often",
+        "charge-light": "sometimes",
+        "overheating": "sometimes"
+      },
+      "keywords": [
+        "belt squeal",
+        "tensioner bearing",
+        "idler pulley",
+        "alternator bearing",
+        "chirping",
+        "squeaking"
+      ],
+      "why": "The auxiliary belt runs just in front of the timing case and drives the water pump, alternator, power steering pump and fan. A worn tensioner or idler bearing, a dry alternator bearing or a failing water pump makes a rumble, chirp or squeal that seems to come from the timing case. It is far more common than a timing drive fault and much cheaper to fix, so rule it out first.",
+      "quickTest": {
+        "steps": [
+          "Engine cold and stopped, key out. Sketch or photograph the route of the auxiliary belt.",
+          "Release the tensioner with a ring spanner and slip the belt off the pulleys.",
+          "Spin each pulley by hand: tensioner, idler, alternator, water pump, power steering pump, fan. Feel for roughness and rock each one for play.",
+          "With the belt still off, start the engine from cold and run it for no more than about 30 seconds. Listen for whether the noise has gone.",
+          "Stop the engine and refit the belt on the route you recorded.",
+          {
+            "text": "Where the spanner goes on the tensioner, and which way it turns, are in the manual.",
+            "checkManual": true
+          }
+        ],
+        "pass": "The noise is still there with the belt off, and every pulley spins smoothly.",
+        "fail": "The noise is gone with the belt off, or one pulley is rough, noisy or loose.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 25,
+        "tools": [
+          "spanner-set"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the belt drive working until the noisy part can be replaced.",
+        "steps": [
+          "Fit the spare auxiliary belt if the old one is cracked, glazed or frayed.",
+          "A noisy tensioner or idler bearing that still turns smoothly can be left for now. Check it at every stop for heat and play.",
+          "If a tensioner or idler bearing is rough or loose and you have no spare, drive gently and check it often. If it seizes, the belt comes off.",
+          "Keep the old belt as an emergency spare."
+        ],
+        "lastsFor": "A noisy bearing can last weeks, or fail the same day. A new belt lasts as normal.",
+        "risks": [
+          "If the belt comes off you lose the water pump, the alternator and the power steering at once. Stop as soon as it is safe, before the engine overheats.",
+          "A seized pulley can shred the belt, and the pieces can damage hoses and wiring."
+        ],
+        "maxSpeed": "No special limit. Stop at once if the battery light comes on or the steering goes heavy.",
+        "maxDistance": "Check the noisy part at every fuel stop until it is replaced. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "spanner-set"
+        ],
+        "parts": [
+          "aux-belt"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the noisy part: the tensioner, the idler pulley, the alternator bearings, the water pump, or the belt itself. You carry an auxiliary belt and a water pump.",
+        "parts": [
+          "aux-belt",
+          "water-pump",
+          "water-pump-gasket"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ],
+        "also": [
+          "Tensioner or idler pulley (not on your carried list)"
+        ],
+        "garage": "There is a noise at the front of the engine that stops when the auxiliary belt is taken off. Please find which pulley bearing is rough and replace it. This vehicle has Zeus timing gears in a sealed case that shares the engine oil. The Land Rover manual only covers the standard belt, and I do not have the Zeus fitting instructions with me.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "seeFault": "aux-belt",
+      "explain": {
+        "simpler": [
+          "Take the outside belt off and run the engine for a few seconds. If the noise has gone, it was the belt or one of the things it drives, not the timing gears.",
+          "Belt off. Short run. Noise gone? Then it is not the timing drive."
+        ],
+        "breakdown": [
+          "Let the engine go cold and take the key out.",
+          "Take a photo of how the belt runs round the pulleys.",
+          "Put a ring spanner on the tensioner and lever it against its spring until the belt goes slack.",
+          "Slide the belt off the nearest smooth pulley and let the tensioner back gently.",
+          "Spin every pulley with your fingers. Smooth and quiet is good. Gritty, noisy or wobbly is bad.",
+          "Start the engine and count to thirty, listening. Then switch off.",
+          "Refit the belt using your photo, and check that it sits in every groove."
+        ],
+        "why": "With the belt off, nothing on the outside of the engine is turning except the crankshaft pulley. Any noise that remains has to come from inside. Any noise that stops was made by something the belt drives. One short test separates a cheap fault from an expensive one."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No ring spanner that fits the tensioner",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "A socket on the ratchet or breaker bar does the same job.",
+              "Pull steadily, and keep fingers out from between the belt and the pulleys."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The tensioner will not move",
+            "steps": [
+              "Check that you are turning it the right way: it only moves one way against its spring.",
+              "Use a longer spanner for more leverage, and pull steadily.",
+              "A tensioner that is truly seized is itself the fault. The belt may have to be cut off, so only do that if you have the spare belt to hand."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The noise is still there with the belt off",
+            "steps": [
+              "Then it is coming from the engine itself.",
+              "Look at the timing gear and crankshaft pulley causes next."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "gear-drive-worn"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Every pulley feels smooth, but the noise goes away with the belt off",
+            "steps": [
+              "A bearing can feel smooth by hand and still be noisy under load.",
+              "Look at the belt itself for glazing, cracks or a frayed edge. You carry a spare.",
+              "Check the pulleys for a build-up of mud or rubber in the grooves.",
+              "If the noise comes back after a new belt, listen at each part in turn with a length of hose held to your ear, well clear of the belt."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The water pump pulley rocks, or coolant is weeping from behind it",
+            "steps": [
+              "The water pump bearing is failing.",
+              "Do not drive far on it. You carry a spare pump and gasket."
+            ],
+            "unsafe": "A water pump that fails stops the coolant circulating and can throw the belt. The engine overheats within a short distance.",
+            "see": {
+              "fault": "water-pump-p-gasket"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "crank-pulley-loose",
+      "title": "Crankshaft pulley bolt working loose",
+      "commonness": "occasional",
+      "fits": {
+        "front-rumble": "often",
+        "engine-knock": "often",
+        "timing-noise": "often",
+        "belt-squeal": "sometimes",
+        "oil-leak-timing": "sometimes"
+      },
+      "keywords": [
+        "crank pulley",
+        "crankshaft pulley bolt",
+        "bottom pulley loose",
+        "knock at idle",
+        "wobbling pulley",
+        "harmonic damper"
+      ],
+      "why": "The crankshaft pulley is held on the nose of the crankshaft by one large bolt. On the 300Tdi this bolt is known to work loose if it was not tightened fully the last time it was off. The pulley then rocks on its key, giving a knock or rattle at idle from low down at the front, and a visible wobble. Left alone it wears the keyway in the crankshaft, which cannot be repaired in the field, and the pulley can come off.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped, key out. Grip the crankshaft pulley, the lowest and largest pulley at the front, with both hands.",
+          "Try to rock it and to twist it back and forth against the engine. There should be no movement of the pulley that the engine does not follow.",
+          "Look round the centre bolt and behind the pulley for fine rust-red dust or shiny rubbed metal.",
+          "Start the engine and, standing well clear to one side, watch the pulley at idle for wobble."
+        ],
+        "pass": "The pulley is solid, runs true, and there is no red dust.",
+        "fail": "The pulley can be rocked or twisted on the crankshaft, wobbles at idle, or has red dust round its centre.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Clamps the pulley again so that the vehicle can be driven to a workshop. It does not repair a worn key or keyway.",
+        "steps": [
+          "Key out. Get the best access you can from underneath or through the cowl. The fan may have to come off.",
+          "Lock the engine: top gear, handbrake hard on, wheels chocked, and a helper pressing the footbrake.",
+          "Tighten the bolt with the breaker bar as far as you safely can. If the bolt comes out, clean it, add thread-locking compound and refit it.",
+          "The proper figure is high: [[crank-pulley-bolt-torque]]. Your torque wrench may not reach it. Get it checked at the first workshop.",
+          "Put a paint mark across the bolt head and the pulley, so that you can see at a glance whether it has moved.",
+          {
+            "text": "Locking the engine through the gearbox is field practice. The manual uses a holding tool.",
+            "checkManual": true
+          }
+        ],
+        "lastsFor": "Unknown. If the key and keyway are undamaged and the bolt is truly tight, it can hold for good. If they are worn, it will loosen again.",
+        "risks": [
+          "If the keyway is already worn, the bolt loosens again, sometimes within a day.",
+          "Locking the engine through the gearbox loads the drivetrain. Pull steadily. Do not jerk or jump on the bar.",
+          "A breaker bar that slips off under full force causes injuries. Make sure the socket is fully on and brace yourself."
+        ],
+        "maxSpeed": "Low revs: about 70 km/h (45 mph) or less until the bolt has been torqued properly. Guidance only.",
+        "maxDistance": "Check the paint mark after the first 10 km (6 miles), then every 100 km (60 miles). To the nearest workshop with the right tools. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 3,
+        "minutes": 60,
+        "tools": [
+          "socket-set",
+          "breaker-bar",
+          "fan-spanner"
+        ],
+        "parts": [
+          "loctite"
+        ]
+      },
+      "workshop": {
+        "summary": "Remove the pulley and inspect the key and the keyway in the crankshaft nose. If they are undamaged, refit with thread-locking compound and tighten fully: [[crank-pulley-bolt-torque]]. If the keyway is worn, the crankshaft needs specialist repair or replacement.",
+        "steps": [
+          "Remove the fan and cowl as needed for access.",
+          {
+            "text": "The fan coupling thread direction is in the manual. Check it before applying force.",
+            "checkManual": true
+          },
+          "Lock the crankshaft by the method in the manual, undo the bolt and draw the pulley off.",
+          "Inspect the key, the keyway and the pulley bore. Any step or looseness in the keyway is damage.",
+          "Clean the threads. Refit with thread-locking compound and tighten: [[crank-pulley-bolt-torque]].",
+          {
+            "text": "The manual uses a special tool to hold the crankshaft, and the figure is high.",
+            "checkManual": true
+          }
+        ],
+        "tools": [
+          "socket-set",
+          "breaker-bar",
+          "torque-wrench",
+          "fan-spanner"
+        ],
+        "specialTools": [
+          "Crankshaft holding tool",
+          "Pulley puller (not on your carried list)"
+        ],
+        "also": [
+          "Thread-locking compound (carried)"
+        ],
+        "garage": "The crankshaft pulley is loose on the crankshaft. Please remove it and check the key and keyway for wear before refitting with the bolt at full torque. This vehicle has Zeus timing gears in a sealed case that shares the engine oil. The Land Rover manual only covers the standard belt, and I do not have the Zeus fitting instructions with me.",
+        "difficulty": 4,
+        "minutes": 180
+      },
+      "stop": "Do not keep driving with a crankshaft pulley that rocks. It wears the crankshaft keyway, and the pulley can come off.",
+      "explain": {
+        "simpler": [
+          "With the engine off, grab the big bottom pulley and try to wobble it. It must be completely solid. Any rocking, or red dust round its middle, means the bolt is loose.",
+          "Engine off. Wobble the bottom pulley. Any movement at all is the fault."
+        ],
+        "breakdown": [
+          "Take the key out.",
+          "Find the largest pulley, low down at the front of the engine.",
+          "Hold it with both hands at opposite edges.",
+          "Push one edge towards the engine and pull the other away. Then swap. Feel for a click or a rock.",
+          "Try to twist it a little each way.",
+          "Shine a torch at the centre. Rust-red powder there is metal being rubbed away.",
+          "Then start the engine, stand to the side, and look at whether the pulley runs true or wobbles."
+        ],
+        "why": "The pulley should behave as if it were part of the crankshaft. A loose one hammers its small steel key against the slot in the crankshaft thousands of times a minute. Catching it while only the bolt is loose means a tightening job. Catching it late means a damaged crankshaft."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The pulley feels solid, but the outer ring looks as if it wobbles",
+            "steps": [
+              "Some pulleys have an outer ring bonded to the centre with rubber, to damp vibration.",
+              "Put a paint mark across the centre and the outer ring, run the engine, and look again. If the two marks have moved apart, the rubber has let go.",
+              "A pulley whose rubber has failed needs replacing. It is not the bolt."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Solid pulley, no dust, but the knock is still there",
+            "steps": [
+              "Then look at the timing gears next.",
+              "A deep knock that gets worse under load is more serious. Check the oil level and pressure light first."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "gear-drive-worn"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The pulley rocks clearly, or the bolt can be turned by hand",
+            "steps": [
+              "Do not run the engine again until the bolt has been tightened.",
+              "Follow the bush option. Then recheck after a short run."
+            ],
+            "unsafe": "A pulley that comes off at speed destroys the radiator and fan, and the engine loses its water pump and charging at once."
+          }
+        ]
+      }
+    },
+    {
+      "id": "timing-case-oil-leak",
+      "title": "Oil leaking from the timing case or the front crankshaft seal",
+      "commonness": "common",
+      "fits": {
+        "oil-leak-timing": "hallmark",
+        "belt-squeal": "sometimes",
+        "front-rumble": "sometimes"
+      },
+      "keywords": [
+        "front crank seal",
+        "timing cover leak",
+        "oil at front of engine",
+        "oil on belt"
+      ],
+      "why": "With the standard belt the timing case is dry, and oil at the bottom of it means a leaking crankshaft or camshaft seal. With the Zeus gears the case is full of oil mist from the engine, so its cover joint and the seal where the crankshaft comes out are all holding back engine oil. A leak there loses engine oil directly, and oil thrown onto the auxiliary belt makes it slip.",
+      "quickTest": {
+        "steps": [
+          "With the engine cold, clean the front of the engine, the timing case joint and the area behind the crankshaft pulley with brake cleaner and blue roll.",
+          "Dust the clean area lightly with fine dry dust or flour.",
+          "Run the engine for ten minutes, then stop it and look with a torch for the highest and furthest-forward wet point.",
+          "Check the engine oil level, and note how much it drops over the next few days."
+        ],
+        "pass": "The front of the engine stays dry. The oil is coming from higher up or further back.",
+        "fail": "Fresh oil appears at the timing case joint, or is flung in a line from behind the crankshaft pulley.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you carry on with a slow leak by keeping the oil level up.",
+        "steps": [
+          "Check the oil level every morning and at every fuel stop. Top up to the upper mark.",
+          "Work out how much oil it loses per day, and carry at least three times that.",
+          "Wipe oil off the auxiliary belt and pulleys with brake cleaner on a rag, engine stopped.",
+          "Do not smear sealant over the outside of the joint and trust it. It rarely holds against oil.",
+          "Look again daily. A leak that suddenly gets worse needs the proper repair."
+        ],
+        "lastsFor": "Weeks, for a slow leak, if the level is kept up.",
+        "risks": [
+          "An oily auxiliary belt slips and can come off.",
+          "The leak can get worse suddenly if a seal lip fails completely.",
+          "Oil on the underside collects dust and can drip onto the exhaust, which smokes but rarely burns."
+        ],
+        "maxSpeed": "No special limit while the level is being kept up.",
+        "maxDistance": "Check the oil at every fuel stop, and more often if it is losing more than a little. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "parts": [
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Replace the front crankshaft seal, or reseal the timing case. On this vehicle that means opening the Zeus gear case, which should be done with the Zeus instructions to hand so that the gear timing is not lost.",
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "specialTools": [
+          "Pulley puller (not on your carried list)",
+          "Crankshaft holding tool"
+        ],
+        "also": [
+          "Front crankshaft seal (not on your carried list)",
+          "Zeus fitting instructions (not carried)"
+        ],
+        "garage": "Oil is leaking from the timing case area at the front of the engine. Please find whether it is the front crankshaft seal or the case joint. This vehicle has Zeus timing gears in a sealed case that shares the engine oil. The Land Rover manual only covers the standard belt, and I do not have the Zeus fitting instructions with me. Please do not open the gear case without those instructions.",
+        "garageOnly": true,
+        "difficulty": 4,
+        "minutes": 300
+      },
+      "explain": {
+        "simpler": [
+          "Clean the front of the engine, dust it, run it, and see where fresh oil first shows. A line of oil thrown out from behind the bottom pulley is the front seal.",
+          "Clean it. Dust it. Run it. See where the oil starts."
+        ],
+        "breakdown": [
+          "Let the engine cool.",
+          "Wipe the front of the engine clean and dry, including behind the bottom pulley as far as you can reach.",
+          "Sprinkle a little dry dust on the clean metal.",
+          "Run the engine for ten minutes and switch off.",
+          "Look with a torch. Dark, wet dust shows fresh oil.",
+          "Oil flung outwards in a line or ring comes from something that spins: the seal behind the pulley.",
+          "Oil that creeps down from a joint line comes from the case joint."
+        ],
+        "why": "On this engine the timing case is part of the oil system, so a leak here is a loss of engine oil and not just a mess. Knowing whether it is the seal or the joint tells a garage what to order before the case is opened."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Wipe with a rag damped with a little diesel, then wipe dry with clean blue roll.",
+              "Let it dry fully before dusting."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The oil starts higher up, at the rocker cover or the vacuum pump",
+            "steps": [
+              "Oil runs down and back along the engine, so a leak higher up often looks like a timing case leak.",
+              "Look at the top-end oil leak fault."
+            ],
+            "see": {
+              "fault": "top-end-oil-leaks"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Oil drips from the bottom of the timing case, but I cannot see where it starts",
+            "steps": [
+              "Hold a piece of clean card behind the crankshaft pulley for a few seconds with the engine idling, keeping your hand well clear.",
+              "A line of oil spots across the card shows oil being flung from the seal."
+            ],
+            "risk": "Keep the card and your hand away from the belt and the pulley edge."
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The oil level is dropping fast, or the oil light flickers",
+            "steps": [
+              "Stop and top up to the mark before driving any further.",
+              "If you cannot keep the level between the marks from one stop to the next, do not drive."
+            ],
+            "unsafe": "Low oil starves the bearings and the timing gears. The damage is done in minutes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gear-drive-worn",
+      "title": "Timing gears worn, damaged or short of oil",
+      "commonness": "occasional",
+      "fits": {
+        "timing-noise": "hallmark",
+        "front-rumble": "often",
+        "engine-knock": "sometimes",
+        "oil-light-flicker": "sometimes"
+      },
+      "keywords": [
+        "zeus gears",
+        "gear whine",
+        "timing gear noise",
+        "whirring",
+        "rattle at idle",
+        "gear drive"
+      ],
+      "why": "Gear drives always make some noise: a steady whirr or whine is normal for the Zeus conversion. What matters is a change. A whine that has become harsher or louder, a new rattle at idle, or a growl that follows engine speed can mean a worn gear, a failing idler bearing or a shortage of oil in the case. Because the gears share the engine oil, low or dirty oil affects them first.",
+      "quickTest": {
+        "steps": [
+          "Check the engine oil level and top up if it is low. Note whether the noise changes after topping up.",
+          "Rule out the auxiliary drive with the belt-off test, and check that the crankshaft pulley is tight.",
+          "Listen with a length of hose held to your ear and the other end against the timing case, keeping well clear of the belt. Compare with the same hose against the rocker cover and the block.",
+          "At the next oil change, look at the drained oil and the filter in sunlight for metal glitter."
+        ],
+        "pass": "The noise is the same steady whirr as always, the oil is at the mark and there is no glitter in it.",
+        "fail": "The noise has clearly changed and is loudest at the timing case, or there is metal glitter in the oil.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 30,
+        "also": [
+          "About a metre (3 ft) of any hose, to listen with"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Gives the gears the best chance of lasting until the case can be inspected.",
+        "steps": [
+          "Bring the engine oil to the upper mark.",
+          "If the oil is old, thin or dirty, change the oil and filter now. That also lets you check for glitter.",
+          "Drive at steady, moderate revs. Avoid labouring the engine at very low revs and avoid high revs.",
+          "Listen at every start. Record the noise on your phone each morning from the same place, so that you can compare.",
+          "Stop for good if the noise gets suddenly worse or glitter appears in the oil."
+        ],
+        "lastsFor": "Unknown. A noise that stays the same may last a long time. One that keeps changing will not.",
+        "risks": [
+          "If a gear or idler bearing fails, the engine stops at once and is likely to be badly damaged.",
+          "There is no way to see the wear without opening the case."
+        ],
+        "maxSpeed": "Moderate revs and light throttle: about 80 km/h (50 mph) or less. Guidance only.",
+        "maxDistance": "To the nearest workshop that can open the case, checking the oil at every fuel stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 60,
+        "parts": [
+          "engine-oil-topup",
+          "oil-filter"
+        ]
+      },
+      "workshop": {
+        "summary": "Open the gear case and inspect the gears, the idler bearings and the oil feed. This must be done with the Zeus instructions, because the gear timing marks and backlash settings are specific to the kit.",
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "Zeus fitting instructions (not carried)"
+        ],
+        "garage": "The timing gear noise has changed. Please check the engine oil first, then inspect the gear case if needed. This vehicle has Zeus timing gears in a sealed case that shares the engine oil. The Land Rover manual only covers the standard belt, and I do not have the Zeus fitting instructions with me. Please contact the kit maker for the timing marks and settings before opening it.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 480
+      },
+      "job": "engine-oil",
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Some gear noise is normal on this engine. Worry if it changes. Check the oil level first, then make sure the noise is not the outside belt or the bottom pulley, then listen at the timing case through a hose.",
+          "Has the noise changed? Check the oil. Rule out the belt. Listen at the front case with a hose."
+        ],
+        "breakdown": [
+          "Park on level ground, engine off for five minutes, and read the dipstick. Top up if needed.",
+          "Start the engine and listen. Is the noise different from before?",
+          "Do the belt-off test described under the auxiliary belt cause.",
+          "Check the bottom pulley for looseness, engine off.",
+          "With the engine idling, hold one end of a hose to your ear and touch the other end to the timing case, away from anything moving.",
+          "Move the hose end to the rocker cover and then the side of the block, and compare the loudness.",
+          "At the next oil change, pour the last of the old oil through a rag and look for glitter."
+        ],
+        "why": "You cannot see inside the gear case without opening it, and opening it without the maker's instructions risks losing the timing. So the field checks work from the outside: oil first, because it is the easiest thing to put right, then the other things at the front of the engine that make similar noises."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I do not know what the normal noise sounded like",
+            "steps": [
+              "Then you cannot judge a change by ear today.",
+              "Check the oil level and condition, rule out the belt and pulley, and look for glitter at the next oil change.",
+              "If all are good, record the noise on your phone now, at idle and at a fast idle, from the same spot. Use that as the reference from now on."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The noise is loudest at the rocker cover, not the timing case",
+            "steps": [
+              "That points to the valve gear: a loose tappet adjuster or a lost valve stem cap.",
+              "The valve clearances can be checked with the rocker cover off: [[valve-clearance]]. You carry valve stem caps and a rocker cover gasket."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "The noise went away after topping up the oil",
+            "steps": [
+              "The gears were short of oil.",
+              "Find out why the level was low, and change the oil and filter soon so that you can check it for glitter."
+            ],
+            "see": {
+              "job": "engine-oil"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "There is metal glitter in the oil, or the noise is getting worse quickly",
+            "steps": [
+              "Stop driving.",
+              "Bright steel flakes mean a gear or bearing is breaking up.",
+              "Arrange recovery to a workshop that can open the gear case."
+            ],
+            "unsafe": "If a timing gear fails while the engine is running, the valves and pistons can collide. That ruins the engine."
+          }
+        ]
+      }
+    },
+    {
+      "id": "timing-out",
+      "title": "Injection timing set wrongly after recent work",
+      "commonness": "occasional",
+      "fits": {
+        "power-loss-general": "often",
+        "black-smoke": "often",
+        "white-smoke-cold": "often",
+        "hard-start-cold": "often",
+        "engine-knock": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "injection timing",
+        "pump timing",
+        "timing out",
+        "after pump work",
+        "diesel knock"
+      ],
+      "why": "With gears, the timing cannot drift the way it does with a stretched or jumped belt. It can only be wrong if it was set wrongly, or if the injection pump has been moved on its mounting. So this cause fits when the running changed straight after work on the injection pump, the timing case or the cylinder head. Late timing gives white smoke, poor starting and no power. Early timing gives a hard diesel knock and black smoke.",
+      "quickTest": {
+        "steps": [
+          "Check the service log: did the trouble start straight after work on the injection pump, the timing case or the head?",
+          "Look at the three fixings that hold the injection pump to the timing case. Clean, bright marks beside the nuts or washers show that the pump has been moved.",
+          "Listen to the engine when cold: a much harder, sharper knock than before, or the opposite, a soft and smoky idle."
+        ],
+        "pass": "No recent work, the pump fixings are undisturbed, and the engine sounds as it always has.",
+        "fail": "The trouble started straight after work in this area, or the pump fixings show fresh marks.",
+        "ifPass": "rulesOut",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush repair. Do not slacken the injection pump and turn it by guesswork: without the timing pins there is no reference, and a small movement makes a large change. If the engine starts and runs, drive gently at low revs to a workshop. If it knocks hard, do not drive it.",
+      "workshop": {
+        "summary": "Check and reset the injection pump timing: [[injection-timing]]. The manual method uses timing pins for the flywheel and the pump, and is written for the belt engine. The Zeus kit may need its own method.",
+        "specialTools": [
+          "Flywheel timing pin",
+          "Injection pump timing pin"
+        ],
+        "also": [
+          "Zeus fitting instructions (not carried)"
+        ],
+        "garage": "The engine has run badly since work was done on the pump or timing. Please check the injection pump timing with the proper pins. This vehicle has Zeus timing gears in a sealed case that shares the engine oil. The Land Rover manual only covers the standard belt, and I do not have the Zeus fitting instructions with me.",
+        "garageOnly": true,
+        "difficulty": 4,
+        "minutes": 180
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "On this engine the timing can only be wrong if someone set it wrongly or moved the pump. Did the trouble start straight after work on the pump or the front of the engine? Are there fresh marks where the pump bolts on?",
+          "Did it start after someone worked on it? Fresh marks at the pump bolts? Then the timing may have been set wrong."
+        ],
+        "breakdown": [
+          "Look in your service log for the last work on the engine.",
+          "Compare the date with when the trouble started.",
+          "Find the injection pump on the side of the engine, and the nuts that hold it to the timing case.",
+          "Shine a torch at the washers. A clean bright crescent beside one shows that the pump has been turned.",
+          "Listen to a cold start: harsh knock, or soft, smoky and slow."
+        ],
+        "why": "Gears have no slack to take up and nothing to stretch, so the timing stays where it was put. That is why the history matters more than any measurement you can make in the field: if nobody has touched it, the timing is very unlikely to be the fault."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Nobody has worked on it, but the engine smokes and lacks power",
+            "steps": [
+              "Then timing is unlikely.",
+              "Look at fuel supply, the air filter and boost leaks first."
+            ],
+            "see": {
+              "fault": "lift-pump"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "I am tempted to slacken the pump and turn it a little",
+            "steps": [
+              "Do not.",
+              "Without the timing pins there is no reference, and a small movement changes the timing a lot.",
+              "If a garage has just moved it, take it back to them."
+            ],
+            "unsafe": "Timing that is too far advanced can damage pistons. Too far retarded, and the engine may not start again."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gear-failure-sudden",
+      "title": "Timing drive has failed: engine stopped suddenly",
+      "commonness": "rare",
+      "fits": {
+        "cuts-out": "often",
+        "cranks-no-start": "sometimes",
+        "timing-noise": "sometimes",
+        "no-crank": "sometimes"
+      },
+      "keywords": [
+        "stopped with a bang",
+        "timing failed",
+        "no compression",
+        "spins over fast",
+        "bent pushrods",
+        "snapped belt"
+      ],
+      "why": "If the drive from the crankshaft to the camshaft breaks, the engine stops at once, often with a clatter. The valves stop moving while the pistons carry on, and they collide. On this engine the pushrods usually bend first and take most of the damage. Afterwards the engine either cranks over unusually fast and evenly, because there is no compression, or stops dead against a jammed valve.",
+      "quickTest": {
+        "steps": [
+          "Do not crank the engine yet.",
+          "Take off the oil filler cap. You can usually see part of a rocker through the hole. If not, take off the rocker cover.",
+          "Key out. Turn the engine slowly by hand, a quarter of a turn at a time, with a socket and breaker bar on the crankshaft pulley bolt. Stop at any solid resistance.",
+          "Watch whether the rockers move as the engine turns."
+        ],
+        "pass": "The rockers rise and fall as the engine turns. The cam drive is intact.",
+        "fail": "The crankshaft turns but the rockers stay still, or the engine comes up against a solid stop.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "socket-set",
+          "breaker-bar"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "No safe bush option. An engine whose timing drive has failed must not be cranked or tow-started. It needs recovery to a workshop.",
+      "workshop": {
+        "summary": "Remove the rocker cover and the gear case to find what has failed. Expect bent pushrods and possibly broken rockers. The head should come off to check the valves and piston crowns before the engine is run.",
+        "parts": [
+          "rocker-cover-gasket",
+          "head-gasket",
+          "valve-stem-caps"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "Pushrods and rockers as needed",
+          "Zeus fitting instructions (not carried)"
+        ],
+        "garage": "The engine stopped suddenly and the valve gear does not move when the engine is turned by hand. Please do not crank it. This vehicle has Zeus timing gears in a sealed case that shares the engine oil. The Land Rover manual only covers the standard belt, and I do not have the Zeus fitting instructions with me. The pushrods, rockers, valves and pistons need checking.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 900
+      },
+      "stop": "If the engine stopped suddenly with a clatter, do not crank it or tow-start it. Check by hand first that the valve gear still moves.",
+      "explain": {
+        "simpler": [
+          "If the engine stopped suddenly, do not use the starter. Look in through the oil filler at the valve gear, and turn the engine slowly by hand. If the parts under the cap do not move, the drive to the camshaft has broken.",
+          "Do not crank it. Turn it by hand and look in the oil filler. Nothing moving in there means the timing drive has broken."
+        ],
+        "breakdown": [
+          "Leave the key out.",
+          "Unscrew the oil filler cap and shine a torch in. Find a rocker: a small arm that tips up and down.",
+          "Put a socket and breaker bar on the bolt in the middle of the bottom pulley.",
+          "Turn it slowly in the normal running direction, a little at a time.",
+          "Ask a helper to watch the rocker, or watch it yourself between moves.",
+          "If you feel a solid stop, do not push through it. Stop there.",
+          "Moving rockers mean the drive is intact, and the cause is something else."
+        ],
+        "why": "A starter motor is strong enough to push a piston into an open valve again and again. Turning by hand finds the same fault with almost no force, so whatever has survived stays undamaged. It also tells a recovery driver or garage what they are dealing with before they arrive."
+      },
+      "stuck": {
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No socket that fits the crankshaft pulley bolt",
+            "for": "socket-set",
+            "steps": [
+              "Top gear, handbrake off, level ground. Rock the vehicle forward by hand a very short way while a helper watches the rocker.",
+              "Stop at once if the vehicle will not roll."
+            ],
+            "risk": "Only on level ground, with a second person ready at the handbrake. This applies more force than a bar, so move very slowly."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The rockers move normally",
+            "steps": [
+              "The timing drive is intact.",
+              "An engine that cut out and now cranks without starting is far more likely to have a fuel or stop solenoid fault."
+            ],
+            "see": {
+              "fault": "air-in-fuel"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot see a rocker through the filler hole",
+            "steps": [
+              "Take off the rocker cover. It is held by a few fixings on top and lifts off.",
+              "You carry a spare rocker cover gasket if the old one tears.",
+              "Cover the open top of the engine against dust while you work."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "The rockers do not move, or the engine is locked",
+            "steps": [
+              "Stop. Do not crank it and do not tow-start it.",
+              "Arrange recovery. If the vehicle must be towed, tow it in neutral with the transfer box in neutral as well."
+            ],
+            "unsafe": "Every further turn can bend more valves and damage pistons. Towing in gear turns the engine and does the same."
+          }
+        ]
+      }
+    },
+    {
+      "id": "belt-reference",
+      "title": "Standard timing belt worn or misaligned (not fitted to this vehicle)",
+      "commonness": "rare",
+      "fits": {
+        "oil-leak-timing": "sometimes",
+        "timing-noise": "sometimes",
+        "cuts-out": "sometimes"
+      },
+      "keywords": [
+        "timing belt",
+        "cam belt",
+        "belt misalignment",
+        "belt dust",
+        "belt change"
+      ],
+      "why": "For reference only: this vehicle has Zeus gears in place of the belt. A standard 300Tdi drives its camshaft and injection pump with a toothed rubber belt in a dry case. Early engines were known for the belt running off line and wearing along one edge, and any belt fails if it is left past its change interval or soaked in oil from a leaking seal. This entry is here in case the gears are ever replaced with a belt, or you are helping with another vehicle.",
+      "quickTest": {
+        "steps": [
+          "Confirm what is fitted. Your vehicle notes say Zeus gears. A belt engine has a dry timing case with a small drain hole at the bottom.",
+          "On a belt engine, look at that drain hole for black rubber dust or fibres, or for oil.",
+          "Check the service history for the date and distance of the last belt change."
+        ],
+        "pass": "Zeus gears are fitted: this cause does not apply.",
+        "fail": "A belt is fitted, and there is rubber dust or oil at the drain hole, or the belt is past its change interval.",
+        "ifPass": "rulesOut",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "No safe bush option. A worn or oil-soaked timing belt cannot be patched, and running on it risks the whole engine. This does not apply to this vehicle while the Zeus gears are fitted.",
+      "workshop": {
+        "summary": "On a belt engine: replace the belt, tensioner and idler as a set, with the timing locked by the pins, at the interval in the manual: [[timing-belt-interval]]. Cure any oil leak into the case at the same time.",
+        "specialTools": [
+          "Flywheel timing pin",
+          "Injection pump timing pin",
+          "Crankshaft pulley puller"
+        ],
+        "also": [
+          "Timing belt kit (not carried: not needed for this vehicle)"
+        ],
+        "garage": "Please replace the timing belt, tensioner and idler, check the belt alignment, and fix any oil seal leaking into the timing case.",
+        "garageOnly": true,
+        "difficulty": 4,
+        "minutes": 360
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "This is only for engines with the standard rubber timing belt. Yours has gears, so it does not apply. On a belt engine, black dust or oil at the little hole under the timing case is the warning sign.",
+          "Your engine has gears, not a belt. Skip this one."
+        ],
+        "breakdown": [
+          "Check your vehicle notes: Zeus gears are fitted.",
+          "On a belt engine, find the small hole at the bottom of the timing case.",
+          "Look there for black dust, rubber fibres or oil.",
+          "Check when the belt was last changed."
+        ],
+        "why": "A timing belt gives little warning before it fails, and when it does the valves and pistons collide. The drain hole is the only place where the inside of the case shows itself without taking anything apart."
+      },
+      "stuck": {
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure what is fitted to my engine",
+            "steps": [
+              "Check the vehicle screen in this app, and any paperwork from the conversion.",
+              "A gear conversion makes a steady whirr at the front of the engine that a belt engine does not.",
+              "If still unsure, ask a garage to look. Do not open the case to find out."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "noise-gone-belt-off",
+      "text": "With the auxiliary belt taken off, and the engine run for a few seconds from cold, has the noise gone?",
+      "help": "Run for no more than about 30 seconds: with the belt off there is no water pump. Refit the belt afterwards.",
+      "yes": {
+        "noise-is-auxiliary": "confirms",
+        "gear-drive-worn": "rulesOut",
+        "crank-pulley-loose": "weakens"
+      },
+      "no": {
+        "noise-is-auxiliary": "rulesOut",
+        "gear-drive-worn": "supports",
+        "crank-pulley-loose": "supports"
+      }
+    },
+    {
+      "id": "pulley-wobble",
+      "text": "With the engine stopped, can the crankshaft pulley be rocked or twisted on the crankshaft, or is there rust-red dust round its centre?",
+      "help": "Key out. Grip the lowest, largest pulley with both hands and try to rock and twist it. It should be completely solid.",
+      "yes": {
+        "crank-pulley-loose": "confirms"
+      },
+      "no": {
+        "crank-pulley-loose": "rulesOut"
+      }
+    },
+    {
+      "id": "noise-changed",
+      "text": "Has the noise from the front of the engine changed recently: louder, harsher, or with a new rattle or knock?",
+      "help": "A steady whirr from the timing gears is normal on this vehicle. What matters is a change from how it has always sounded.",
+      "yes": {
+        "gear-drive-worn": "supports",
+        "crank-pulley-loose": "supports",
+        "noise-is-auxiliary": "supports"
+      },
+      "no": {
+        "gear-drive-worn": "weakens",
+        "crank-pulley-loose": "weakens"
+      }
+    },
+    {
+      "id": "worked-on-recently",
+      "text": "Did the trouble start straight after work on the injection pump, the timing case or the cylinder head?",
+      "help": "Check the service log. Work in this area is the only way the timing can change on a gear-driven engine.",
+      "yes": {
+        "timing-out": "supports",
+        "crank-pulley-loose": "supports",
+        "timing-case-oil-leak": "supports"
+      },
+      "no": {
+        "timing-out": "rulesOut"
+      }
+    },
+    {
+      "id": "stopped-suddenly",
+      "text": "Did the engine stop suddenly while running, with a clatter or bang, and now will not start?",
+      "help": "This is different from an engine that fades and dies, or one that stops when the key is turned.",
+      "yes": {
+        "gear-failure-sudden": "supports",
+        "belt-reference": "supports"
+      },
+      "no": {
+        "gear-failure-sudden": "rulesOut"
+      }
+    },
+    {
+      "id": "oil-at-front",
+      "text": "Is there fresh oil at the front of the engine, at the timing case joint or behind the crankshaft pulley?",
+      "help": "Look with a torch from above and below. Oil flung in a line from behind the pulley points to the front crankshaft seal. Check that the oil is not running down from higher up: the rocker cover or the vacuum pump.",
+      "yes": {
+        "timing-case-oil-leak": "supports"
+      },
+      "no": {
+        "timing-case-oil-leak": "rulesOut"
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 236">
+  <!-- Front hub parts spread out along the axle line, outside of the vehicle on the left. Original drawing for this guide. Not to scale. -->
+  <path class="d-thin" d="M6 118 H314" stroke-dasharray="6 4"/>
+  <!-- 1 dust cap -->
+  <path class="d-body" d="M10 104 Q10 100 16 100 H24 V136 H16 Q10 136 10 132 Z"/>
+  <!-- 2 circlip and shims -->
+  <path class="d-hi" d="M34 106 V130"/>
+  <path class="d-line" d="M40 104 V132"/>
+  <!-- 3 driving member -->
+  <path class="d-body" d="M50 84 H56 V104 H70 V132 H56 V152 H50 Z"/>
+  <path class="d-thin" d="M46 90 H50 M46 146 H50"/>
+  <!-- 4 locknut -->
+  <rect class="d-body" x="80" y="98" width="8" height="40" rx="1"/>
+  <!-- 5 lock washer -->
+  <path class="d-hi" d="M97 94 V142 M97 94 h-4 M97 142 h4"/>
+  <!-- 6 adjusting nut -->
+  <rect class="d-body" x="106" y="98" width="8" height="40" rx="1"/>
+  <!-- 7 spacing washer -->
+  <path class="d-line" d="M123 96 V140"/>
+  <path class="d-thin" d="M123 118 h5"/>
+  <!-- 8 outer bearing -->
+  <path class="d-hi" d="M134 100 L148 94 V142 L134 136 Z"/>
+  <!-- 9 hub with brake disc -->
+  <path class="d-body" d="M160 88 H176 V80 H186 V88 H212 V148 H186 V156 H176 V148 H160 Z"/>
+  <path class="d-line" d="M198 30 V88 M204 30 V88 M198 148 V206 M204 148 V206 M198 30 H204 M198 206 H204"/>
+  <path class="d-thin" d="M166 72 V80 M166 156 V164"/>
+  <!-- 10 inner bearing -->
+  <path class="d-hi" d="M236 100 L222 94 V142 L236 136 Z"/>
+  <!-- 11 grease seal -->
+  <rect class="d-body" x="246" y="92" width="7" height="52" rx="2"/>
+  <!-- 12 stub axle -->
+  <path class="d-body" d="M264 106 H292 V84 H300 V152 H292 V130 H264 Z"/>
+  <path class="d-thin" d="M268 106 V130 M272 106 V130 M276 106 V130"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M17 62 V98"/>
+  <path class="d-lead" d="M37 170 V134"/>
+  <path class="d-lead" d="M58 62 V82"/>
+  <path class="d-lead" d="M82 170 L84 140"/>
+  <path class="d-lead" d="M97 62 V92"/>
+  <path class="d-lead" d="M112 170 L110 140"/>
+  <path class="d-lead" d="M124 62 V94"/>
+  <path class="d-lead" d="M141 170 V140"/>
+  <path class="d-lead" d="M168 54 V86"/>
+  <path class="d-lead" d="M229 170 V140"/>
+  <path class="d-lead" d="M249 62 V90"/>
+  <path class="d-lead" d="M280 170 V132"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="17" cy="51" r="11"/><text x="17" y="51">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="37" cy="181" r="11"/><text x="37" y="181">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="58" cy="51" r="11"/><text x="58" y="51">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="80" cy="181" r="11"/><text x="80" y="181">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="97" cy="51" r="11"/><text x="97" y="51">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="114" cy="181" r="11"/><text x="114" y="181">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="124" cy="51" r="11"/><text x="124" y="51">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="141" cy="181" r="11"/><text x="141" y="181">8</text></g>
+  <g class="d-pin" data-pin="9"><circle cx="168" cy="43" r="11"/><text x="168" y="43">9</text></g>
+  <g class="d-pin" data-pin="10"><circle cx="229" cy="181" r="11"/><text x="229" y="181">10</text></g>
+  <g class="d-pin" data-pin="11"><circle cx="249" cy="51" r="11"/><text x="249" y="51">11</text></g>
+  <g class="d-pin" data-pin="12"><circle cx="280" cy="181" r="11"/><text x="280" y="181">12</text></g>
+</svg>
