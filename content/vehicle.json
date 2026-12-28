@@ -1,0 +1,62 @@
+{
+  "schema": "vehicle/1",
+  "summary": "Land Rover Defender 110, 300Tdi, right-hand drive. Non-standard build, so treat catalogue part numbers with care.",
+  "sections": [
+    {
+      "title": "Identity",
+      "items": [
+        { "label": "Model", "value": "Defender 110, 300Tdi, right-hand drive" },
+        { "label": "Origin", "value": "CKD / rest-of-world specification, a cancelled export order bought in the UK and built in the UK by the first owner", "note": "Not registered by Land Rover. Registered by the owner after a special MOT." },
+        { "label": "Dates", "value": "Bought 1998 or 1999, first registered 2001" },
+        { "label": "Body", "value": "Built as a single-cab pick-up, converted from new to a 3-door station wagon / van" },
+        { "label": "Roof", "value": "Pop-top roof conversion by AW4x4" }
+      ]
+    },
+    {
+      "title": "Engine",
+      "items": [
+        { "label": "Engine", "value": "300Tdi with mechanical injection pump. No ECU." },
+        { "label": "Timing drive", "value": "Zeus timing gears. No timing belt is fitted.", "note": "Sealed housing fed by engine oil, so its oil is renewed with each engine oil change. Never opened by the owner. No Zeus instructions carried." },
+        { "label": "EGR", "value": "Removed" },
+        { "label": "Cooling and intake", "value": "Standard radiator and intercooler" },
+        { "label": "Air conditioning", "value": "Not fitted" },
+        { "label": "Fuel tanks", "value": "Main tank plus a secondary tank that pumps fuel across to the main tank" }
+      ]
+    },
+    {
+      "title": "Transmission and axles",
+      "items": [
+        { "label": "Gearbox", "value": "R380 five-speed manual" },
+        { "label": "Transfer box", "value": "LT230" },
+        { "label": "Rear axle", "value": "Salisbury, late type, with Ashcroft half shafts" },
+        { "label": "Rear differential cover", "value": "Aftermarket ARB cover with a dipstick", "note": "Set the oil level with the dipstick, not by filling to the plug hole." }
+      ]
+    },
+    {
+      "title": "Brakes, suspension and wheels",
+      "items": [
+        { "label": "Front brakes", "value": "Vented discs" },
+        { "label": "Rear brakes", "value": "Discs" },
+        { "label": "ABS", "value": "Not fitted" },
+        { "label": "Springs", "value": "Standard coil springs, with air bags inside the rear springs" },
+        { "label": "Shock absorbers", "value": "Old Man Emu, exact model not recorded" },
+        { "label": "Wheels and tyres", "value": "15 inch wheels, BFGoodrich KO2 31.5x10.5R15", "note": "Tyre size as recorded by the owner." }
+      ]
+    },
+    {
+      "title": "Electrical",
+      "items": [
+        { "label": "Starter battery", "value": "Optima YellowTop" },
+        { "label": "Leisure battery", "value": "Renogy 100 Ah lithium" },
+        { "label": "Alternator", "value": "Hella 100 A, uprated" },
+        { "label": "Solar", "value": "Renogy 200 W roof panel with MPPT charge controller" },
+        { "label": "Winch", "value": "Front winch fitted" },
+        { "label": "Radio", "value": "Kenwood DMX5023DABS, aftermarket" }
+      ]
+    }
+  ],
+  "open_items": [
+    { "text": "Fluid drip down the clutch pedal. Probable clutch master cylinder leak. No repair recorded.", "recorded": "November 2026" },
+    { "text": "Rear pinion seal bought. The type of pinion flange fitted has not been identified yet.", "recorded": "November 2026" }
+  ]
+}

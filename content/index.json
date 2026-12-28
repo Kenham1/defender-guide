@@ -1,0 +1,6 @@
+{
+  "_readme": "Every content file must be listed here, or it will not be stored for offline use. After adding a file, change VERSION at the top of sw.js.",
+  "files": [
+    "content/vehicle.json"
+  ]
+}
