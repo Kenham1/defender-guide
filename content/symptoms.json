@@ -54,7 +54,10 @@
         "nothing when key turned",
         "will not turn over",
         "wont crank",
-        "no crank"
+        "no crank",
+        "solenoid click",
+        "starter solenoid",
+        "starter motor dead"
       ]
     },
     {
@@ -67,6 +70,18 @@
         "sluggish starter",
         "laboured cranking",
         "flat battery"
+      ]
+    },
+    {
+      "id": "starter-whirr",
+      "label": "Starter spins or whirrs but the engine does not turn",
+      "group": "starting",
+      "keywords": [
+        "starter spinning",
+        "starter whirring",
+        "starter not engaging",
+        "starter free wheeling",
+        "bendix not engaging"
       ]
     },
     {
@@ -386,7 +401,10 @@
         "water pump noise",
         "wobbling crank pulley",
         "bottom pulley wobbling",
-        "knocking from bottom pulley"
+        "knocking from bottom pulley",
+        "tensioner bearing",
+        "alternator bearing",
+        "idler bearing"
       ]
     },
     {
@@ -414,6 +432,20 @@
         "hammering",
         "heavy knock",
         "tapping from engine"
+      ]
+    },
+    {
+      "id": "tappet-tick",
+      "label": "Light ticking or tapping from the top of the engine",
+      "group": "noise",
+      "keywords": [
+        "tappet noise",
+        "ticking",
+        "tapping from rocker cover",
+        "noisy tappets",
+        "valve stem cap",
+        "top end tick",
+        "sewing machine noise"
       ]
     },
     {
@@ -494,7 +526,10 @@
         "coolant drip behind pulley",
         "p gasket leak",
         "pink crust front of engine",
-        "coolant on timing cover"
+        "coolant on timing cover",
+        "coolant dripping water pump",
+        "coolant behind water pump",
+        "coolant front of block"
       ]
     },
     {
@@ -518,7 +553,11 @@
         "oil on top of engine",
         "oil around injectors",
         "oily engine",
-        "oil on manifold side"
+        "oil on manifold side",
+        "oil leak side of engine",
+        "vacuum pump leak",
+        "oil on rocker cover",
+        "oil down back of engine"
       ]
     },
     {
@@ -676,9 +715,26 @@
         "temperature gauge red",
         "engine too hot",
         "boiling",
-        "engine boiled"
+        "engine boiled",
+        "thermostat stuck",
+        "radiator blocked"
       ],
       "stop": "Stop as soon as it is safe and let the engine cool. Never open the coolant cap while it is hot: scalding coolant can spray out. Driving on while overheating can crack the cylinder head."
+    },
+    {
+      "id": "belt-off",
+      "label": "Fan belt broken or come off",
+      "group": "temperature",
+      "keywords": [
+        "fan belt broken",
+        "belt snapped",
+        "belt came off",
+        "belt thrown",
+        "auxiliary belt broken",
+        "serpentine belt off",
+        "lost the belt"
+      ],
+      "stop": "Stop the engine. With the belt off the water pump is not turning, and the engine will overheat within minutes even though the gauge may not show it."
     },
     {
       "id": "hot-under-load",
@@ -698,7 +754,14 @@
       "keywords": [
         "hot in traffic",
         "hot at idle",
-        "temperature climbs when stopped"
+        "temperature climbs when stopped",
+        "viscous fan",
+        "fan not working",
+        "fan coupling",
+        "temperature climbs in traffic",
+        "gauge climbs in traffic",
+        "overheats when stopped",
+        "hot at tickover"
       ]
     },
     {
@@ -766,7 +829,10 @@
       "keywords": [
         "oil pressure light flickering",
         "oil light at tickover",
-        "oil light when hot"
+        "oil light when hot",
+        "low oil pressure",
+        "oil pressure low at idle",
+        "oil light at idle"
       ]
     },
     {
@@ -788,7 +854,10 @@
         "battery light on",
         "alternator light",
         "not charging",
-        "ignition light glowing"
+        "ignition light glowing",
+        "alternator not charging",
+        "alternator failed",
+        "red battery light"
       ]
     },
     {
@@ -963,6 +1032,17 @@
       ]
     },
     {
+      "id": "steering-heavy",
+      "label": "Steering suddenly heavy",
+      "group": "driveline",
+      "keywords": [
+        "heavy steering",
+        "no power steering",
+        "power steering gone",
+        "steering stiff"
+      ]
+    },
+    {
       "id": "vibration-speed",
       "label": "Vibration through the vehicle at speed",
       "group": "driveline",
@@ -1004,9 +1084,23 @@
         "hard brake pedal",
         "no servo assistance",
         "heavy brakes",
-        "brakes need a big push"
+        "brakes need a big push",
+        "vacuum pump",
+        "servo not working",
+        "brake servo"
       ],
       "stop": "Braking distances are much longer without servo help. Slow right down and leave a big gap until it is fixed."
+    },
+    {
+      "id": "brake-hiss",
+      "label": "Hiss from the brake pedal or servo",
+      "group": "brakes",
+      "keywords": [
+        "servo hiss",
+        "vacuum leak",
+        "hissing when braking",
+        "air noise brake pedal"
+      ]
     }
   ]
 }

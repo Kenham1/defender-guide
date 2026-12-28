@@ -202,8 +202,8 @@ test('"most likely first" puts the highest score on top', () => {
 
 test('an answer can rule a cause out, and it moves to the ruled-out list', () => {
   const result = rank(kb, session({ symptoms: ['cranks-no-start'], answers: { 'cranks-normal-speed': 'yes' } }));
-  ok(!keys(result.causes).includes('air-in-fuel/slow-cranking'));
-  ok(keys(result.ruledOut).includes('air-in-fuel/slow-cranking'));
+  ok(!keys(result.causes).includes('starter-charging/battery-low'));
+  ok(keys(result.ruledOut).includes('starter-charging/battery-low'));
 });
 
 test('an answer can confirm a cause, and it goes to the top', () => {
@@ -237,7 +237,7 @@ test('a quick-test result re-ranks: pass rules out, fail confirms', () => {
 });
 
 test('a confirming finding beats an earlier rule-out, and the conflict is flagged', () => {
-  const key = 'air-in-fuel/slow-cranking';
+  const key = 'starter-charging/battery-low';
   const result = rank(kb, session({ symptoms: ['cranks-no-start'], answers: { 'cranks-normal-speed': 'yes' }, tests: { [key]: 'fail' } }));
   const row = result.causes.find((r) => r.key === key);
   ok(row && row.confirmed && row.conflict);
@@ -778,7 +778,10 @@ test('hard hoses point at gas in the coolant, and a repeat failure points at the
 });
 
 test('a front-of-engine noise that stops with the belt off is not the timing gears', () => {
-  equal(top({ symptoms: ['timing-noise', 'front-rumble'], answers: { 'noise-gone-belt-off': 'yes' } }), 'timing-drive/noise-is-auxiliary');
+  const quiet = likely({ symptoms: ['timing-noise', 'front-rumble'], answers: { 'noise-gone-belt-off': 'yes' } });
+  ok(quiet.causes[0].key.startsWith('aux-belt/'), 'the auxiliary belt fault leads: ' + quiet.causes[0].key);
+  ok(!quiet.causes.some((c) => c.key === 'timing-drive/noise-is-auxiliary'), 'the pointer is dropped once the belt fault is listed');
+  ok(quiet.ruledOut.some((c) => c.key === 'timing-drive/gear-drive-worn'), 'the gears are ruled out');
   equal(top({ symptoms: ['timing-noise', 'front-rumble'], answers: { 'noise-gone-belt-off': 'no', 'pulley-wobble': 'yes' } }), 'timing-drive/crank-pulley-loose');
 });
 
@@ -1181,6 +1184,128 @@ test('everyday words do not pull in glossary entries they do not mean', () => {
   ok(!plain.includes('fire'), 'start, catch and fire risk are not the engine firing');
   const meant = stuck.termsIn(kb.glossary, ['Disconnect the battery earth lead. The engine fires and runs.']).map((t) => t.id);
   ok(meant.includes('earth') && meant.includes('fire'), 'real uses are still found');
+});
+
+test('the third batch is loaded: faults 10 to 16 and job 11', () => {
+  const want = { 'top-end-oil-leaks': 10, overheating: 11, 'water-pump-p-gasket': 12, 'vacuum-pump': 13, 'aux-belt': 14, 'oil-pressure': 15, 'starter-charging': 16 };
+  for (const [id, number] of Object.entries(want)) equal(kb.faults.get(id) && kb.faults.get(id).number, number, id);
+  equal(kb.jobs.get('belts').number, 11);
+  for (const id of ['belt-drive-principle', 'belt-tensioner-marks']) ok(kb.diagrams.has(id), 'drawing ' + id);
+});
+
+test('a broken belt, a red oil light and a hard brake pedal each raise a stop warning', () => {
+  for (const id of ['belt-off', 'oil-light-on', 'brake-pedal-hard', 'overheating']) ok(kb.symptoms.get(id).stop, id);
+  for (const [fault, cause] of [['aux-belt', 'belt-broken'], ['aux-belt', 'tensioner-bearing'], ['oil-pressure', 'pressure-lost'], ['oil-pressure', 'strainer-or-relief'], ['water-pump-p-gasket', 'pump-bearing'], ['vacuum-pump', 'pump-knock']]) {
+    ok(causeOf(fault, cause).stop, fault + '/' + cause + ' carries a stop warning');
+  }
+  for (const [fault, cause] of [['aux-belt', 'belt-broken'], ['oil-pressure', 'pressure-lost'], ['oil-pressure', 'strainer-or-relief']]) {
+    const c = causeOf(fault, cause);
+    ok(c.noSafeBush && !c.bush, fault + '/' + cause + ' has no bush fix');
+  }
+});
+
+test('overheating starts with the cheap checks and keeps the head gasket in view', () => {
+  const r = likely({ symptoms: ['overheating'] });
+  const keysLikely = r.causes.filter((c) => c.band === 'likely').map((c) => c.key);
+  for (const key of ['overheating/coolant-low', 'overheating/radiator-fins', 'overheating/thermostat-closed', 'head-gasket/gas-into-coolant']) ok(keysLikely.includes(key), key);
+  equal(top({ symptoms: ['hot-at-idle'] }), 'overheating/viscous-fan');
+  equal(top({ symptoms: ['hot-under-load'] }), 'overheating/radiator-fins');
+  equal(top({ symptoms: ['runs-cold'] }), 'overheating/thermostat-open');
+});
+
+test('a coolant drip at the front lists the pump seal and the P-gasket together, not one above the other by guesswork', () => {
+  const r = likely({ symptoms: ['coolant-leak-front'] });
+  for (const id of ['pump-seal', 'p-gasket', 'hose-or-clip']) equal(band(r, 'water-pump-p-gasket/' + id), 'likely', id);
+  ok(r.question, 'a follow-up question is asked');
+});
+
+test('a hard brake pedal leads to the vacuum side, and the servo page says the brakes still work', () => {
+  const r = likely({ symptoms: ['brake-pedal-hard'] });
+  ok(r.causes[0].key.startsWith('vacuum-pump/'), r.causes[0].key);
+  for (const id of ['pump-worn', 'vacuum-hose']) equal(band(r, 'vacuum-pump/' + id), 'likely', id);
+  const f = kb.faults.get('vacuum-pump');
+  ok(f.safety.some((s) => /still work/.test(s)), 'brakes still work, with a much harder push');
+});
+
+test('belt noise points at the belt first, and a rumble at the tensioner bearing', () => {
+  equal(top({ symptoms: ['belt-squeal'] }), 'aux-belt/belt-worn');
+  equal(top({ symptoms: ['front-rumble'] }), 'aux-belt/tensioner-bearing');
+  equal(top({ symptoms: ['belt-off'] }), 'aux-belt/belt-broken');
+  equal(top({ symptoms: ['steering-heavy', 'charge-light'] }), 'aux-belt/belt-broken');
+  equal(causeOf('aux-belt', 'belt-worn').job, 'belts');
+});
+
+test('a flickering oil light checks the level and the switch before blaming the engine', () => {
+  const r = likely({ symptoms: ['oil-light-flicker'] });
+  for (const id of ['switch-or-wiring', 'oil-level-low', 'engine-worn']) equal(band(r, 'oil-pressure/' + id), 'likely', id);
+  const worn = causeOf('oil-pressure', 'engine-worn');
+  ok(worn.workshop.garageOnly, 'a worn engine is a workshop job');
+  equal(top({ symptoms: ['oil-light-on'] }), 'oil-pressure/oil-level-low');
+});
+
+test('starting faults work from the battery outwards', () => {
+  equal(top({ symptoms: ['slow-crank'] }), 'starter-charging/battery-low');
+  equal(top({ symptoms: ['starter-whirr'] }), 'starter-charging/starter-motor');
+  equal(top({ symptoms: ['charge-light'] }), 'starter-charging/alternator-fault');
+  const r = likely({ symptoms: ['no-crank'] });
+  for (const id of ['starter-solenoid', 'terminals-earth', 'battery-low']) equal(band(r, 'starter-charging/' + id), 'likely', id);
+  const brisk = likely({ symptoms: ['cranks-no-start'], answers: { 'cranks-normal-speed': 'yes' } });
+  ok(brisk.ruledOut.some((c) => c.key === 'starter-charging/battery-low'), 'brisk cranking rules the battery out');
+});
+
+test('typed descriptions of the third batch find their chips', () => {
+  const found = (text) => detectSymptoms(kb, text).map((d) => d.id);
+  ok(found('fan belt snapped').includes('belt-off'), 'belt-off');
+  ok(found('brake pedal rock hard').includes('brake-pedal-hard'), 'brake-pedal-hard');
+  ok(found('oil light flickers at idle when hot').includes('oil-light-flicker'), 'oil-light-flicker');
+  ok(found('starter just clicks').includes('no-crank'), 'no-crank');
+  ok(found('red battery light on').includes('charge-light'), 'charge-light');
+  ok(found('coolant dripping behind the water pump').includes('coolant-leak-front'), 'coolant-leak-front');
+  ok(found('ticking from the rocker cover').includes('tappet-tick'), 'tappet-tick');
+  ok(found('temperature gauge climbs in traffic').includes('hot-at-idle'), 'hot-at-idle');
+});
+
+test('the belt job says there is no timing belt on this engine and never tells you to open the gear cover', () => {
+  const j = kb.jobs.get('belts');
+  const all = j.steps.map((s) => s.do.map(stepText).join(' ')).join(' ');
+  ok(/There is no timing belt to inspect or change/.test(all), 'no timing belt');
+  ok(/\[\[timing-belt-interval\]\]/.test(all), 'interval is a placeholder');
+  ok(j.safety.some((s) => /Do not open the timing gear cover/.test(s)), 'cover stays closed');
+  ok(/workshop job/.test(all), 'timing belt change is a workshop job');
+});
+
+test('the belt job disconnects the battery first, records the route, and can stop after the inspection', () => {
+  const j = kb.jobs.get('belts');
+  const ids = j.steps.map((s) => s.id);
+  const order = ['make-safe', 'inspect-belt', 'check-marks', 'record-route', 'fan-cowl', 'release-tensioner', 'compare-belts', 'spin-pulleys', 'check-tensioner', 'fit-belt', 'check-seating', 'run-check', 'timing-gears', 'finish'];
+  for (const id of order) ok(ids.includes(id), 'step ' + id);
+  for (let i = 1; i < order.length; i += 1) ok(ids.indexOf(order[i - 1]) < ids.indexOf(order[i]), order[i - 1] + ' before ' + order[i]);
+  const step = (id) => j.steps.find((s) => s.id === id);
+  ok(/battery earth/.test(step('make-safe').do.map(stepText).join(' ')), 'battery off');
+  for (const id of ['fan-cowl', 'release-tensioner', 'compare-belts', 'spin-pulleys', 'check-tensioner', 'fit-belt']) ok(step(id).skipIf, id + ' can be skipped');
+  for (const id of ['make-safe', 'inspect-belt', 'check-marks', 'check-seating', 'run-check', 'timing-gears']) ok(!step(id).skipIf, id + ' always applies');
+  ok(/ring spanner/.test(step('release-tensioner').do.map(stepText).join(' ')), 'ring spanner');
+  ok(step('release-tensioner').checkManual && step('fan-cowl').checkManual && step('check-marks').checkManual, 'unsure steps are marked');
+  ok(/not the route on your engine/.test(step('record-route').diagram.caption), 'drawing is not the true route');
+  ok(/\[\[aux-belt-part-number\]\]/.test(step('compare-belts').do.map(stepText).join(' ')), 'part number is a placeholder');
+});
+
+test('the belt job has a way forward without a new belt, and none that runs the engine with no belt', () => {
+  const j = kb.jobs.get('belts');
+  equal(kb.inventory.get('aux-belt').carried, true);
+  equal(kb.inventory.get('tensioner-bearing').carried, false);
+  const branches = Object.values(j.stuck).filter(Array.isArray).flat();
+  const noBelt = branches.find((b) => b.for === 'aux-belt');
+  ok(noBelt && noBelt.limits && noBelt.steps.some((t) => /cannot be run/.test(stepText(t))), 'no belt');
+  ok(j.bush.steps.some((t) => /no safe improvised belt/.test(stepText(t))), 'no improvised belt');
+});
+
+test('the words added for the third batch are found in their own steps', () => {
+  const ids = (lines) => stuck.termsIn(kb.glossary, lines).map((t) => t.id);
+  const got = ids(['Check the brake servo and its non-return valve.', 'The alternator brushes are worn.', 'Read the tensioner wear lines.', 'The oil pressure switch is cheap.']);
+  for (const id of ['servo', 'non-return-valve', 'alternator', 'brushes', 'wear-lines', 'oil-pressure-switch']) ok(got.includes(id), id);
+  const plain = ids(['Brush the dust off the seat and drain the washing-up bowl.']);
+  ok(!plain.includes('brushes') && !plain.includes('battery-drain'), 'brush and drain are everyday words here');
 });
 
 /* ---------- report ---------- */

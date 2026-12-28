@@ -581,7 +581,6 @@
       "title": "Whatever caused the overheat is still there",
       "commonness": "very common",
       "fits": {
-        "coolant-leak-front": "hallmark",
         "overheating": "often",
         "coolant-loss": "often",
         "hot-at-idle": "sometimes",

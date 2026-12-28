@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280">
+  <!-- How a ribbed auxiliary belt drive works: a driving pulley, a driven pulley, a sprung tensioner and one belt. Original drawing for this guide. Not to scale. A principle only: this is NOT the pulley layout or the belt route of the 300Tdi engine. -->
+  <path class="d-body" d="M205.3 41.0 L169.9 108.5 L182.1 115.5 L222.7 51.0 Z"/>
+  <circle class="d-body" cx="214" cy="46" r="18"/>
+  <circle class="d-thin" cx="214" cy="46" r="10"/>
+  <circle class="d-body" cx="92" cy="186" r="46"/>
+  <circle class="d-thin" cx="92" cy="186" r="38.6"/>
+  <circle class="d-thin" cx="92" cy="186" r="31.3"/>
+  <circle class="d-line" cx="92" cy="186" r="5"/>
+  <circle class="d-body" cx="258" cy="128" r="28"/>
+  <circle class="d-thin" cx="258" cy="128" r="23.5"/>
+  <circle class="d-thin" cx="258" cy="128" r="19.0"/>
+  <circle class="d-line" cx="258" cy="128" r="5"/>
+  <circle class="d-hi" cx="176" cy="112" r="18"/>
+  <path class="d-line" d="M171.0 109.0 l5 -3 l5 3 v6 l-5 3 l-5 -3 Z"/>
+  <path class="d-line" d="M111.5 227.6 L269.9 153.3"/>
+  <path class="d-line" d="M86.8 140.3 L178.0 129.9"/>
+  <path class="d-line" d="M182.8 128.6 L247.3 102.1"/>
+  <path class="d-hi" d="M180.8 209.5 L211.6 195.0 M200.5 192.5 L211.6 195.0 L206.5 205.2"/>
+  <rect class="d-body" x="236" y="214" width="84" height="13" rx="2"/>
+  <path class="d-hi" d="M236 227 l7 12 l7 -12 l7 12 l7 -12 l7 12 l7 -12 l7 12 l7 -12 l7 12 l7 -12 l7 12 l7 -12"/>
+  <path class="d-lead" d="M34 112 L58 152"/>
+  <path class="d-lead" d="M310 84 L278 110"/>
+  <path class="d-lead" d="M132 60 L162 98"/>
+  <path class="d-lead" d="M262 26 L232 42"/>
+  <path class="d-lead" d="M196 160 L180 117"/>
+  <path class="d-lead" d="M152 258 L192 208"/>
+  <path class="d-lead" d="M250 262 L264 238"/>
+  <path class="d-lead" d="M318 190 L304 214"/>
+  <path class="d-lead" d="M96 96 L130 132"/>
+  <g class="d-pin" data-pin="1"><circle cx="30" cy="102" r="11"/><text x="30" y="102">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="316" cy="76" r="11"/><text x="316" y="76">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="126" cy="50" r="11"/><text x="126" y="50">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="272" cy="22" r="11"/><text x="272" y="22">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="202" cy="168" r="11"/><text x="202" y="168">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="148" cy="264" r="11"/><text x="148" y="264">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="240" cy="264" r="11"/><text x="240" y="264">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="322" cy="180" r="11"/><text x="322" y="180">8</text></g>
+  <g class="d-pin" data-pin="9"><circle cx="90" cy="86" r="11"/><text x="90" y="86">9</text></g>
+</svg>

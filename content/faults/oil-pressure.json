@@ -1,0 +1,1429 @@
+{
+  "schema": "fault/1",
+  "id": "oil-pressure",
+  "number": 15,
+  "title": "Oil pressure light flicker at hot idle",
+  "system": "engine",
+  "summary": "A light that flickers only at a hot idle and goes out with a touch of revs is common on an older 300Tdi. Work through the cheap causes first: oil level, oil condition, the switch and its wire, idle speed and the filter. If those are right, the engine is worn and can be managed. A light that stays on above idle, or comes with a new noise, is different: stop the engine at once. The only real measurement is a gauge in place of the switch, which any workshop can do.",
+  "vehicleNote": "You carry one oil filter and enough oil to top up, not a full fill. Your list shows no oil pressure switch in stock and no pressure gauge. The bottom-end gasket set is opened and may be incomplete. Your timing gears are lubricated by the engine oil. You have no fitting instructions for them, so how the oil reaches the gear case is not known here. Look at the gear case and any pipe to it for leaks whenever you look for an oil leak.",
+  "keywords": [
+    "oil pressure",
+    "oil light",
+    "oil warning light",
+    "low oil pressure",
+    "flicker at idle"
+  ],
+  "safety": [
+    "If the oil light comes on and stays on above idle, stop the engine at once. Do not drive on to a better place. An engine with no oil pressure is destroyed in under a minute.",
+    "Engine oil on a hot exhaust manifold or turbo smokes and can catch fire. Wipe spilt oil away before running the engine.",
+    "The exhaust manifold and turbo stay hot enough to burn for a long time after the engine stops. Let them cool before reaching in.",
+    "If you have to go underneath, support the vehicle on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack.",
+    "Used engine oil harms skin. Wear gloves and wash it off.",
+    "An engine overfilled with diesel-thinned oil can run away. If the oil level is well above the maximum mark, or the engine has ever raced by itself, do not start it. A diesel can run away on its own oil, and the key will not stop it."
+  ],
+  "causes": [
+    {
+      "id": "oil-level-low",
+      "title": "Engine oil level low",
+      "commonness": "very common",
+      "fits": {
+        "oil-light-flicker": "often",
+        "oil-light-on": "often"
+      },
+      "keywords": [
+        "low oil",
+        "oil level low",
+        "no oil on dipstick",
+        "light flickers on corners",
+        "needs oil"
+      ],
+      "why": "When the level is low, the oil pump pick-up can suck air: on corners, under braking, on steep slopes, or at idle when hot oil has all drained down. The light flickers at first and only in those moments. It is the first thing to check because it takes two minutes and is the one cause you can cure on the spot.",
+      "quickTest": {
+        "steps": [
+          "Check the oil level on level ground, engine stopped for at least five minutes, dipstick wiped and dipped twice.",
+          "The level should be between the two marks.",
+          "Look at the oil on the dipstick: its colour, whether it feels thin, and whether it smells of diesel.",
+          "If it is low, look under the engine and along the underside of the vehicle for where it went."
+        ],
+        "pass": "The level is between the marks.",
+        "fail": "The level is at or below the lower mark, or there is no oil on the dipstick.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "tools": [
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores the level so that the pump is fed.",
+        "steps": [
+          "Top up to the upper mark with the oil you carry.",
+          "Check the level again after the first hour of driving.",
+          "Check the engine oil level every morning and at every fuel stop."
+        ],
+        "lastsFor": "A proper repair for the light. The leak or consumption still has to be found.",
+        "risks": [
+          "If the level keeps dropping fast, something is seriously wrong. Stop and look."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level at every stop until you know how fast it is being lost.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Top up to the upper mark, then find out where the oil is going.",
+        "steps": [
+          "Top up through the filler in the rocker cover, a little at a time, to the upper mark. Do not overfill: [[engine-oil-grade]].",
+          "Start the engine. The light should go out within a second or two.",
+          "Look for the leak: rocker cover, vacuum pump, sump joint, oil filter, oil cooler pipes to the radiator, the timing gear case, the back of the engine.",
+          "If there is no leak, the engine is burning it. Note how much it uses in the service log."
+        ],
+        "parts": [
+          "engine-oil-topup"
+        ],
+        "tools": [
+          "blue-roll",
+          "funnel-filter"
+        ],
+        "garage": "Oil light flickering with a low oil level. Topped up. Please check for leaks and oil consumption.",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "explain": {
+        "simpler": [
+          "The engine is short of oil. When there is too little, the pump sucks air instead of oil for a moment and the warning light flickers. Check the dipstick and top it up.",
+          "Check the dipstick. Low: top up now, then find the leak."
+        ],
+        "breakdown": [
+          "Park on level ground and stop the engine.",
+          "Wait five minutes.",
+          "Pull the dipstick, wipe it, push it fully in and pull it again.",
+          "Read the level against the two marks.",
+          "Top up if it is low."
+        ],
+        "why": "The pump can only pump what reaches its pick-up at the bottom of the sump. Oil is flung about by cornering and slopes, and some of it is always up in the engine. With a low level there are moments when the pick-up is uncovered, and the pressure drops for exactly that long."
+      },
+      "stuck": {
+        "ifStop": "If the oil light comes on and stays on above idle, stop the engine at once. Do not drive on to a better place. An engine with no oil pressure is destroyed in under a minute.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No funnel",
+            "for": "funnel-filter",
+            "steps": [
+              "Cut the bottom off a clean plastic bottle and use the neck as a funnel, or pour slowly down a clean screwdriver held in the filler."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No paper roll",
+            "for": "blue-roll",
+            "steps": [
+              "Any clean rag that does not shed fluff."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "Not enough of the right oil to top up",
+            "for": "engine-oil-topup",
+            "steps": [
+              "Any engine oil is better than a low level. Use whatever diesel engine oil you can buy, then petrol engine oil, in that order.",
+              "In a real emergency, clean gear oil or automatic transmission fluid will keep the pick-up covered for a short, gentle drive.",
+              "Note what went in. Change the oil and filter at the next town."
+            ],
+            "limits": "Mixed engine oils are fine until the next change. Anything that is not engine oil is a get-you-out measure only: low revs, light load, and a full change as soon as possible.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The level is correct and the light still flickers",
+            "steps": [
+              "Check the switch and its wire next."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "switch-or-wiring"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The level is above the upper mark",
+            "steps": [
+              "Something is getting into the oil. Read Oil thinned by diesel, heat or age."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "oil-diluted"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "Oil is pouring out underneath",
+            "steps": [
+              "Stop the engine. Find the source: the filter seal, a cooler pipe, the drain plug, a holed sump."
+            ],
+            "unsafe": "The sump can empty in a few minutes. Do not restart until the leak is closed and the level is restored."
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch-or-wiring",
+      "title": "Oil pressure switch failing, or its wire chafed",
+      "commonness": "common",
+      "fits": {
+        "oil-light-flicker": "hallmark",
+        "oil-light-on": "sometimes"
+      },
+      "keywords": [
+        "oil pressure switch",
+        "oil pressure sender",
+        "oil light wire",
+        "oil light flickers randomly",
+        "switch leaking oil"
+      ],
+      "why": "The light is worked by a small switch screwed into the engine, joined to the dashboard by a single wire. The switch earths the wire when pressure is low. Old switches fail: they leak oil through their own body, or switch at the wrong pressure. A wire that has chafed through and touches the engine lights the lamp whatever the pressure. Both give a flicker that does not follow any pattern of temperature or speed, with an engine that sounds perfectly normal.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped. Find the oil pressure switch: a small unit with a single wire, screwed into the oil filter housing area. The manual, Engine section: Engine oil pressure test, shows where.",
+          "Look at the switch body and its plug. Oil weeping out of the switch body or into the plug means the switch has failed inside.",
+          "Follow the wire back as far as you can. Look for bare copper, a crushed section, or a place where it rubs on metal.",
+          "With the engine idling and the light flickering, wiggle the plug and the wire. If the light follows your hand, the fault is there. Keep clear of the fan and belt.",
+          "Pull the plug off the switch and hold it clear of any metal, ignition on. The light should go out. If it stays on, the wire is touching earth somewhere."
+        ],
+        "pass": "The switch is dry, the wire is sound, and the light goes out with the plug off.",
+        "fail": "The switch is oily, the light follows the wire when wiggled, or the light stays on with the plug off.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Repairs a chafed wire, or manages a suspect switch until it can be tested.",
+        "steps": [
+          "Repair and re-route a damaged wire.",
+          "Leave a suspect switch connected.",
+          "Check the oil level daily and listen to the engine.",
+          "Have the pressure measured with a gauge at the first workshop."
+        ],
+        "lastsFor": "A wire repair is permanent. A suspect switch is not resolved until the pressure is measured.",
+        "risks": [
+          "If the pressure really is low, the engine is being damaged while you assume it is the switch."
+        ],
+        "maxSpeed": "Moderate revs. No long hot idling.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. To the first workshop with a gauge.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "wire-strippers"
+        ],
+        "parts": [
+          "wire-thin",
+          "electrical-tape",
+          "zip-ties"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the oil pressure switch, or repair the wire.",
+        "steps": [
+          "The real test is a pressure gauge screwed in place of the oil pressure switch, with the engine warm and idling: [[oil-pressure-idle]]. You do not carry a gauge. Most workshops have one, and it takes ten minutes.",
+          "If the pressure is correct, renew the switch: pull off the plug, unscrew the switch with a deep socket or spanner, and fit the new one with its sealing washer: [[oil-pressure-switch-torque]].",
+          "For a chafed wire: cut out the damaged part, join in new wire, insulate it, and tie it clear of whatever rubbed it.",
+          "Run the engine and check for leaks at the switch."
+        ],
+        "parts": [
+          "wire-thin",
+          "butt-splices",
+          "electrical-tape",
+          "zip-ties"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "wire-strippers",
+          "side-cutters"
+        ],
+        "also": [
+          "A new oil pressure switch. Your list shows none in stock"
+        ],
+        "garage": "Oil light flickers with a correct oil level and a quiet engine. Please test the oil pressure with a gauge and renew the oil pressure switch if the pressure is correct.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The warning light is worked by a small switch on the engine with one wire. If the switch is worn out or the wire is rubbed through, the light flickers even though the oil is fine. Look for oil on the switch and for a damaged wire.",
+          "Engine sounds normal, level is right, light flickers anyhow: suspect the little switch or its wire. Look at them and wiggle the wire."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Find the small switch with one wire near the oil filter.",
+          "Look for oil on it.",
+          "Follow the wire and look for damage.",
+          "With the engine idling, wiggle the wire and watch the light."
+        ],
+        "why": "The light cannot tell you how much pressure there is, only whether it is above the point where the switch opens. A switch that has drifted, or a wire that touches earth, gives the same signal as a real loss. That is why the gauge test matters: it is the only direct measurement."
+      },
+      "stuck": {
+        "ifStop": "Never assume that the switch is at fault and carry on. If the oil light comes on and stays on above idle, stop the engine at once. Do not drive on to a better place. An engine with no oil pressure is destroyed in under a minute.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits the switch",
+            "for": "spanner-set",
+            "needs": [
+              "adjustable-spanner"
+            ],
+            "steps": [
+              "An adjustable spanner on the hexagon works. Do not grip the plastic body."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No deep socket",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use an open spanner on the hexagon."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No wire strippers",
+            "for": "wire-strippers",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Score lightly round the insulation with a knife and pull it off. Do not nick the copper."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No side cutters",
+            "for": "side-cutters",
+            "needs": [
+              "pliers-medium"
+            ],
+            "steps": [
+              "Use the cutting jaws of the pliers, or a knife."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new switch",
+            "steps": [
+              "There is no safe way to do without the warning. Leave the old switch connected.",
+              "Until it is tested with a gauge, treat the engine as if the pressure may really be low: keep the revs up a little at idle, avoid long hot idling, and check the oil level daily.",
+              "Listen to the engine. Any new knock or rattle with the light on means stop."
+            ],
+            "limits": "A flickering light with a quiet engine and a full sump is usually the switch. Usually is not always. Have the pressure measured at the first workshop."
+          },
+          {
+            "kind": "bush",
+            "title": "The switch is leaking oil and there is no spare",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "If it leaks at the thread, remove it, wrap the thread with two turns of PTFE tape, keeping the tape off the first thread, and refit.",
+              "If it leaks through its own body it cannot be sealed. Wipe it, keep the oil topped up and replace it at the next town."
+            ],
+            "limits": "A switch leaking through its body can let go and pump oil out. Check it at every stop."
+          },
+          {
+            "kind": "bush",
+            "title": "No spare wire",
+            "for": "wire-thin",
+            "steps": [
+              "Wrap the bare section with insulating tape and tie it clear of the metal."
+            ],
+            "limits": "Sound if the copper is not broken."
+          },
+          {
+            "kind": "bush",
+            "title": "No butt splices",
+            "for": "butt-splices",
+            "steps": [
+              "Twist the bared ends together firmly, fold the joint flat and wrap it tightly with tape. Solder it if you have the iron out."
+            ],
+            "limits": "Replace with a proper joint when you can."
+          },
+          {
+            "kind": "bush",
+            "title": "No insulating tape",
+            "for": "electrical-tape",
+            "steps": [
+              "Use heat-shrink sleeve, or any tape over a wrap of clean plastic."
+            ],
+            "limits": "Temporary."
+          },
+          {
+            "kind": "bush",
+            "title": "No zip ties",
+            "for": "zip-ties",
+            "steps": [
+              "Tie the wire clear with a twist of wire or string."
+            ],
+            "limits": "Temporary."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The engine has started to knock, rattle or tap while the light is on",
+            "steps": [
+              "Stop the engine now."
+            ],
+            "unsafe": "The warning is real. Running on destroys the bearings."
+          },
+          {
+            "kind": "check",
+            "title": "The switch and wire are sound",
+            "steps": [
+              "The pressure really is low at idle. Read on."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "engine-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "oil-diluted",
+      "title": "Oil thinned by diesel, heat or age",
+      "commonness": "common",
+      "fits": {
+        "oil-light-flicker": "often",
+        "oil-level-rising": "sometimes"
+      },
+      "keywords": [
+        "oil thin",
+        "diesel in oil",
+        "oil level rising",
+        "oil overdue",
+        "wrong oil",
+        "oil smells of diesel"
+      ],
+      "why": "Thin oil leaks out of the bearings faster than the pump can supply it at idle. Oil thins when it is very hot, when it is long overdue for a change, when the wrong grade has been used, and above all when diesel gets into it. Diesel in the sump comes from a split lift pump diaphragm or a worn injection pump seal: the level rises, and the oil smells of fuel and feels watery. That is serious, because diluted oil does not protect the bearings.",
+      "quickTest": {
+        "steps": [
+          "Check the oil level on level ground, engine stopped for at least five minutes, dipstick wiped and dipped twice.",
+          "Is the level above the upper mark, or higher than when you last checked?",
+          "Smell the dipstick. Diesel has a sharp fuel smell that clean oil does not.",
+          "Put a drop of oil from the dipstick on a piece of paper next to a drop of fresh oil. Diluted oil spreads quickly into a wide, pale ring.",
+          "Check the service log: how long since the last oil change, and which oil went in."
+        ],
+        "pass": "The level is steady, the oil smells of oil, and it is within its change interval.",
+        "fail": "The level has risen, it smells of diesel, it spreads thin on paper, or it is long overdue.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Limits the damage from thin oil until it can be changed.",
+        "steps": [
+          "Cure any fuel leak into the sump first.",
+          "Keep the revs moderate and avoid labouring the engine.",
+          "Do not let it idle for long when hot.",
+          "Change the oil and filter at the first place that sells the right oil."
+        ],
+        "lastsFor": "Only until the next town.",
+        "risks": [
+          "Thin oil wears bearings quickly.",
+          "A sump overfilled with diesel can cause a runaway."
+        ],
+        "maxSpeed": "Moderate.",
+        "maxDistance": "To the next town with oil for sale.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Cure the source of any dilution, then change the oil and filter.",
+        "steps": [
+          "If the level is rising, find out why first: open Failing lift pump and read Lift pump diaphragm split.",
+          "Change the oil and filter: follow the job Engine oil and filter. [[engine-oil-grade]], [[engine-oil-capacity]].",
+          "Check the level daily afterwards. If it rises again, the source has not been cured."
+        ],
+        "parts": [
+          "oil-filter"
+        ],
+        "also": [
+          "A full fill of engine oil, which you buy for the job"
+        ],
+        "garage": "Oil light flickers at hot idle. Oil level rising and smells of diesel. Please find the source of fuel in the oil and change the oil and filter.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "job": "engine-oil",
+      "explain": {
+        "simpler": [
+          "Oil that has gone thin cannot hold its pressure when the engine is hot and ticking over. It goes thin if it is old, or if diesel is leaking into it. Smell the dipstick: if it smells of diesel, or the level has gone up, that is the cause.",
+          "Smell the dipstick. Diesel smell or a rising level: fuel is getting into the oil. Fix that, then change the oil."
+        ],
+        "breakdown": [
+          "Check the oil level.",
+          "Notice if it is higher than before.",
+          "Smell the dipstick.",
+          "Put a drop on paper beside a drop of new oil.",
+          "Look up when the oil was last changed."
+        ],
+        "why": "Oil pressure is the resistance of the oil to being pushed through the bearing clearances. Thinner oil flows through more easily, so the same pump gives less pressure. At idle the pump turns slowly and has nothing to spare, which is why idle is where it shows."
+      },
+      "stuck": {
+        "ifStop": "If the oil level is rising, do not rev the engine hard. An engine can start to run on its own diluted oil and race out of control. If the oil level is well above the maximum mark, or the engine has ever raced by itself, do not start it. A diesel can run away on its own oil, and the key will not stop it.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No paper roll",
+            "for": "blue-roll",
+            "steps": [
+              "Any clean paper or rag."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No oil filter to hand",
+            "for": "oil-filter",
+            "steps": [
+              "Change the oil and keep the old filter on. Fit a new filter at the next opportunity."
+            ],
+            "limits": "Fresh oil with an old filter is far better than diluted oil."
+          },
+          {
+            "kind": "bush",
+            "title": "No fresh oil for a change",
+            "steps": [
+              "Do not drain what you cannot replace.",
+              "Cure the source of the dilution if you can.",
+              "Drive gently, keep the revs moderate, avoid long hot idling, and change the oil at the next town."
+            ],
+            "limits": "Diluted oil wears the engine with every kilometre. Keep it short and gentle."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The oil is clean, fresh and the right grade",
+            "steps": [
+              "The oil is not the reason. Read on."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "engine-worn"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The level is rising and the oil is creamy, not thin",
+            "steps": [
+              "Coolant is getting into the oil. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "oil-coolant-mixing"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "idle-too-low",
+      "title": "Idle speed too low",
+      "commonness": "occasional",
+      "fits": {
+        "oil-light-flicker": "often",
+        "idle-wrong": "sometimes"
+      },
+      "keywords": [
+        "idle too low",
+        "tickover low",
+        "slow idle",
+        "engine shaking at idle"
+      ],
+      "why": "The oil pump is driven by the engine, so the slower the engine turns, the less it pumps. If the idle speed has dropped, a healthy engine with hot oil can sit right on the switching point of the light. The engine shakes more than usual at idle and may be close to stalling.",
+      "quickTest": {
+        "steps": [
+          "Warm the engine fully.",
+          "Listen to and feel the idle. An engine idling too slowly shakes on its mountings and sounds laboured.",
+          "Hold the revs up very slightly with your foot. If the light goes out and stays out with only a small increase, idle speed is at least part of the cause.",
+          "The correct speed is in the manual: [[idle-speed]]. Without a tachometer it has to be judged by ear."
+        ],
+        "pass": "The idle is steady and smooth and the light is unaffected by a small increase.",
+        "fail": "The idle is slow and lumpy, and the light goes out with a small increase in revs.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the pump turning fast enough until the idle can be set.",
+        "steps": [
+          "Hold the revs slightly above idle with your foot when stationary with a hot engine.",
+          "Do not leave the engine idling unattended when hot.",
+          "Have the idle set, and the pressure measured, at the next workshop."
+        ],
+        "lastsFor": "Indefinitely, with care.",
+        "risks": [
+          "This hides the warning light at idle. Keep checking the oil level."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 1
+      },
+      "workshop": {
+        "summary": "Set the idle speed to the manual figure.",
+        "steps": [
+          {
+            "text": "Follow the Fuel system section: Low and high idle speed adjustment. The low idle screw and its locknut are on the injection pump: [[idle-speed]].",
+            "checkManual": true
+          },
+          "Do not touch the sealed screws on the pump.",
+          "The real test is a pressure gauge screwed in place of the oil pressure switch, with the engine warm and idling: [[oil-pressure-idle]]. You do not carry a gauge. Most workshops have one, and it takes ten minutes."
+        ],
+        "tools": [
+          "spanner-set",
+          "screwdriver-set"
+        ],
+        "garage": "Oil light flickers at a low, lumpy idle. Please check the oil pressure with a gauge and set the idle speed.",
+        "difficulty": 2,
+        "minutes": 20
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "If the engine ticks over too slowly, the oil pump turns too slowly and the light can flicker. Raise the revs a touch with your foot. If the light goes out straight away, the tick-over is too slow.",
+          "Lift the revs a hair. Light goes out: the tick-over is set too low."
+        ],
+        "breakdown": [
+          "Warm the engine up.",
+          "Let it tick over.",
+          "Watch the oil light.",
+          "Press the pedal very slightly.",
+          "See whether the light goes out."
+        ],
+        "why": "Pump output rises in step with engine speed, while the leakage through the bearings depends on oil temperature and wear. At a low enough speed the two cross over. Raising the idle a little moves the engine back to the safe side."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spanner for the locknut",
+            "for": "spanner-set",
+            "needs": [
+              "wrench-set"
+            ],
+            "steps": [
+              "Use the nearest wrench."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits",
+            "for": "screwdriver-set",
+            "needs": [
+              "screwdriver-bits-handle"
+            ],
+            "steps": [
+              "Use a bit in the bit handle."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The idle is right and the light still flickers",
+            "steps": [
+              "Read Engine worn."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "engine-worn"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The idle is low because the engine is running badly",
+            "steps": [
+              "A lumpy, hunting idle with air in the fuel is a fuel fault. Open Hard starting and air in the fuel system."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "suction-air-leak"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "filter-fault",
+      "title": "Oil filter blocked, wrong type or badly fitted",
+      "commonness": "occasional",
+      "fits": {
+        "oil-light-flicker": "sometimes",
+        "oil-light-on": "sometimes"
+      },
+      "keywords": [
+        "oil filter blocked",
+        "wrong oil filter",
+        "light slow to go out",
+        "filter leaking",
+        "double gasket"
+      ],
+      "why": "The filter is the first thing the pump pushes oil through. A filter left on far too long clogs. A pattern filter of the wrong type may lack the valve that stops oil draining back when the engine is stopped, so that the light stays on for several seconds after every start. A filter fitted over the old sealing ring, or not tightened, leaks or blows oil out.",
+      "quickTest": {
+        "steps": [
+          "From cold, start the engine and count how long the light takes to go out. A second or two is normal.",
+          "Look at the filter. Check the service log for when it was fitted and what make it was.",
+          "Look round the filter seal for oil.",
+          "Compare the filter with the spare you carry: the same size, thread and seal diameter."
+        ],
+        "pass": "The light goes out within a second or two and the filter is the right one, recently fitted and dry.",
+        "fail": "The light takes several seconds to go out, or the filter is old, of unknown type or leaking.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Fits the spare filter.",
+        "steps": [
+          "Fit the spare filter you carry, with its seal oiled.",
+          "Top up the oil lost with the old filter.",
+          "Check for leaks with the engine running."
+        ],
+        "lastsFor": "A proper repair.",
+        "risks": [
+          "Check that the old seal is not left behind on the housing."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "parts": [
+          "oil-filter",
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the oil filter with the correct type, and the oil if it is due.",
+        "steps": [
+          "Follow the job Engine oil and filter, from the step Remove the filter: [[oil-filter-part-number]].",
+          "Check that the old sealing ring came off with the old filter. Two rings on the face will blow oil out.",
+          "Oil the new seal, spin the filter on by hand and tighten as the filter directs: [[oil-filter-tightening]].",
+          "Start the engine, check that the light goes out, check for leaks, then check the level."
+        ],
+        "parts": [
+          "oil-filter",
+          "engine-oil-topup"
+        ],
+        "tools": [
+          "blue-roll"
+        ],
+        "garage": "Oil light slow to go out after starting. Please renew the oil filter with the correct type.",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "job": "engine-oil",
+      "explain": {
+        "simpler": [
+          "The oil filter can be blocked, the wrong sort, or not on properly. If the light takes a long time to go out after starting, change the filter for the one you carry.",
+          "Light slow to go out after starting: fit your spare oil filter."
+        ],
+        "breakdown": [
+          "Start the engine from cold.",
+          "Count the seconds until the light goes out.",
+          "Look at the filter for leaks.",
+          "Check when it was last changed."
+        ],
+        "why": "A good filter holds its oil when the engine stops, so pressure builds at once on the next start. If it drains back, the pump first has to refill it, and the bearings wait. Those seconds of dry running on every start add up to real wear."
+      },
+      "stuck": {
+        "ifStop": "Never run the engine with the filter off or loose.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No paper roll",
+            "for": "blue-roll",
+            "steps": [
+              "Any clean rag."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The old filter will not unscrew by hand",
+            "steps": [
+              "Wrap sandpaper round it, grit side in, for grip.",
+              "As a last resort drive a large screwdriver right through the filter body near its closed end and use it as a lever. It is messy, and only for a filter that is being thrown away."
+            ],
+            "risk": "Have the new filter in your hand before you destroy the old one."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No spare filter",
+            "for": "oil-filter",
+            "steps": [
+              "Leave the old filter on. Check it is tight and not leaking.",
+              "Let the engine idle for ten seconds after each start before driving off."
+            ],
+            "limits": "A slow-to-clear light costs wear on every start. Fit the right filter at the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough oil to top up after the filter change",
+            "for": "engine-oil-topup",
+            "steps": [
+              "A filter holds a fair amount of oil. If you cannot replace it, leave the filter change until you can."
+            ],
+            "limits": "Do not run with the level below the lower mark."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "A new correct filter makes no difference",
+            "steps": [
+              "The restriction or leak is inside the engine."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "strainer-or-relief"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "strainer-or-relief",
+      "title": "Pick-up strainer choked or pressure relief valve stuck open",
+      "commonness": "occasional",
+      "fits": {
+        "oil-light-flicker": "sometimes",
+        "oil-light-on": "often"
+      },
+      "keywords": [
+        "strainer blocked",
+        "oil pick up",
+        "relief valve",
+        "sludge",
+        "sealant in sump",
+        "low oil pressure at all speeds"
+      ],
+      "why": "Two faults inside the sump give low pressure at all speeds, not only at idle. The strainer on the oil pump pick-up can choke with sludge or with pieces of old sealant. The pressure relief valve, a spring-loaded plunger in the base of the front cover, can be held open by a piece of grit and spill oil back to the sump all the time. The manual lists both among the causes of low pressure. Both need the sump off.",
+      "quickTest": {
+        "steps": [
+          "Warm the engine. Watch the light as the revs are raised gently from idle.",
+          "With a worn engine the light goes out as soon as the revs rise. If it stays on or flickers at a fast idle, pressure is low everywhere.",
+          "Has the engine recently been apart, or sealed with a lot of sealant? Loose sealant ends up in the strainer.",
+          "Has the oil been neglected, or is there black sludge under the filler cap?",
+          "The real test is a pressure gauge screwed in place of the oil pressure switch, with the engine warm and idling: [[oil-pressure-idle]]. You do not carry a gauge. Most workshops have one, and it takes ten minutes."
+        ],
+        "pass": "The light goes out cleanly as soon as the revs rise above idle.",
+        "fail": "The light stays on or flickers above idle, with a correct oil level.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no safe bush option. Low pressure at all engine speeds means the bearings are not being fed. The vehicle needs recovering, or the sump removing where it stands.",
+      "workshop": {
+        "summary": "Remove the sump, clean the pick-up strainer and check the pressure relief valve.",
+        "steps": [
+          "Taking the sump off means draining the oil, and you carry only enough to top up. Do not start unless you have a full fill of oil, a filter, sealant and a clean place to work.",
+          {
+            "text": "Follow the Engine section: Sump and oil pick-up strainer. Drain the oil. The manual gives 22 sump bolts. Break the seal carefully without bending the sump flange.",
+            "checkManual": true
+          },
+          {
+            "text": "Unbolt the pick-up pipe and strainer. Wash the gauze clean and fit it with a new sealing ring.",
+            "checkManual": true
+          },
+          {
+            "text": "Follow the Engine section: Oil pressure relief valve. The valve is behind a plug in the base of the front cover. Withdraw the spring and plunger, clean them and the bore, and check that the plunger slides freely. Do not stretch the spring.",
+            "checkManual": true
+          },
+          {
+            "text": "Clean the sump and block faces completely. The manual seals the sump with a bead of sealant, not a gasket: [[sump-bolt-torque]].",
+            "checkManual": true
+          },
+          "Refill with fresh oil and a new filter. Start the engine and check that the light goes out at once."
+        ],
+        "parts": [
+          "gasket-maker",
+          "oil-filter",
+          "gasket-set-bottom"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "blade-scraper",
+          "jack-stands",
+          "bottle-jack"
+        ],
+        "also": [
+          "A full fill of engine oil",
+          "A clean container for the old oil"
+        ],
+        "garage": "Low oil pressure at all engine speeds with a correct level and good oil. Please measure the pressure, then remove the sump, clean the pick-up strainer and inspect the relief valve.",
+        "difficulty": 4,
+        "minutes": 300
+      },
+      "checkManual": true,
+      "stop": "If the light stays on above idle with a correct oil level, stop the engine. Do not drive.",
+      "explain": {
+        "simpler": [
+          "Inside the bottom of the engine there is a gauze that the oil is sucked through, and a spring valve that limits the pressure. If the gauze is clogged or the valve is stuck open, the pressure is low all the time. The bottom cover of the engine has to come off to reach them. This is a workshop job.",
+          "Light on even when revving, with plenty of good oil: something is wrong inside the bottom of the engine. Do not drive. It needs a workshop."
+        ],
+        "breakdown": [
+          "Warm the engine up.",
+          "Raise the revs gently.",
+          "Watch whether the light goes out.",
+          "If it stays on, stop the engine."
+        ],
+        "why": "A worn engine loses pressure only where the pump is slow. A blocked intake or an open relief valve limits what the pump can deliver at any speed. That difference, idle only or everywhere, is the most useful single clue."
+      },
+      "stuck": {
+        "ifStop": "If the oil light comes on and stays on above idle, stop the engine at once. Do not drive on to a better place. An engine with no oil pressure is destroyed in under a minute.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No way to support the vehicle safely",
+            "for": "jack-stands",
+            "steps": [
+              "Do not go under it on a jack alone."
+            ],
+            "unsafe": "The sump is removed from underneath with the front of the vehicle raised. A vehicle that falls kills."
+          },
+          {
+            "kind": "stop",
+            "title": "No jack to hand",
+            "for": "bottle-jack",
+            "steps": [
+              "The job can be done with the wheels on the ground if there is room to work, or over a pit."
+            ],
+            "unsafe": "Do not improvise a lift with rocks or timber stacks you would not trust your life to."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the sump bolts evenly, working round in stages, until just firm."
+            ],
+            "risk": "Sump bolts are small. Overtightening distorts the flange and makes it leak."
+          },
+          {
+            "kind": "substitute",
+            "title": "No scraper",
+            "for": "blade-scraper",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Use a knife blade held nearly flat."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket to hand",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner. It is slower."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner of the right size",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No sealant, no filter or no oil for the refill",
+            "for": "gasket-maker",
+            "steps": [
+              "Do not take the sump off."
+            ],
+            "unsafe": "Without sealant and a full fill of oil the engine cannot be put back into service."
+          },
+          {
+            "kind": "bush",
+            "title": "No new oil filter",
+            "for": "oil-filter",
+            "steps": [
+              "Refit the old filter and change it at the next town."
+            ],
+            "limits": "Any debris the old filter holds stays in it, which is its job."
+          },
+          {
+            "kind": "bush",
+            "title": "The opened gasket set lacks the piece you need",
+            "for": "gasket-set-bottom",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "The sump joint itself is made with sealant. For the pick-up pipe ring, reuse the old one with a smear of sealant if it is undamaged."
+            ],
+            "limits": "An air leak at the pick-up pipe joint lowers the pressure. Fit a new ring when you can.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The strainer is clean and the valve is free",
+            "steps": [
+              "The pump or the bearings are worn."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "engine-worn"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "There is metal in the sump or in the strainer",
+            "steps": [
+              "Bright flakes or copper-coloured slivers are bearing material."
+            ],
+            "unsafe": "The engine is failing inside. Refit the sump and have it recovered. Running it will finish it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "engine-worn",
+      "title": "Engine worn: bearing clearances or oil pump",
+      "commonness": "common",
+      "fits": {
+        "oil-light-flicker": "hallmark"
+      },
+      "keywords": [
+        "worn engine",
+        "worn bearings",
+        "big ends",
+        "oil pump worn",
+        "light flickers hot idle",
+        "low oil pressure hot"
+      ],
+      "why": "This is the classic cause of the title symptom on a high-mileage 300Tdi. As crankshaft bearings and the oil pump gears wear, more oil escapes at the bearings and less is delivered. When the oil is hot and thin and the engine is at idle, the pressure sinks to the point where the switch trips. The light flickers at a hot idle, goes out the moment the revs rise, and never shows when cold. The engine can run for a long time like this if it is looked after, but the wear cannot be undone without a rebuild.",
+      "quickTest": {
+        "steps": [
+          "Check the level and the condition of the oil first, and the switch and its wire.",
+          "Drive until fully hot, ideally after a long climb. Stop and let it idle.",
+          "Watch the light. Raise the revs slightly: it should go out at once.",
+          "Start from cold the next morning. The light should go out within a second or two and stay out at idle.",
+          "The real test is a pressure gauge screwed in place of the oil pressure switch, with the engine warm and idling: [[oil-pressure-idle]]. You do not carry a gauge. Most workshops have one, and it takes ten minutes."
+        ],
+        "pass": "No flicker hot or cold with good oil at the right level.",
+        "fail": "The light flickers only at a hot idle, goes out with a touch of revs, and stays out when cold.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Manages a worn engine so that it keeps going.",
+        "steps": [
+          "Fresh oil of the thickest permitted grade, and a new filter.",
+          "Idle set to the top of its range.",
+          "No long hot idling. Keep the level at the upper mark.",
+          "Have the pressure measured at the next workshop so that you know where you stand."
+        ],
+        "lastsFor": "Often thousands of kilometres. It depends how far the wear has gone.",
+        "risks": [
+          "The margin is thin. Low oil, diluted oil or overheating will finish a worn engine quickly."
+        ],
+        "maxSpeed": "Normal, but avoid sustained high revs and heavy labouring.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the oil every morning.",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "workshop": {
+        "summary": "Measure the pressure. If it is low, the engine needs new bearings and an oil pump inspection.",
+        "steps": [
+          "The real test is a pressure gauge screwed in place of the oil pressure switch, with the engine warm and idling: [[oil-pressure-idle]]. You do not carry a gauge. Most workshops have one, and it takes ten minutes.",
+          "If the gauge shows a correct pressure, the switch is at fault: renew it.",
+          {
+            "text": "If the pressure is low: the oil pump is in the front cover, behind the timing gears. Bearings need the sump off at least, and usually the engine out. See the Engine section: Oil pump, and Crankshaft bearings.",
+            "checkManual": true
+          },
+          "This is a workshop or engine-rebuilder job. On your engine the timing gear set has to come off to reach the pump, and you have no instructions for it."
+        ],
+        "garage": "Oil light flickers at hot idle only, and goes out with revs. Level, oil and switch checked. Please measure the oil pressure hot at idle and at speed, and advise on bearings and oil pump.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 900
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The engine is worn inside. When the oil is hot and thin and the engine is only ticking over, the oil escapes too easily and the pressure drops, so the light flickers. It goes out as soon as you rev. The engine will go on working if you are kind to it, but it needs rebuilding to cure it.",
+          "Flicker only when hot and ticking over, gone with a touch of revs: a worn engine. Look after it and have the pressure measured."
+        ],
+        "breakdown": [
+          "Get the engine fully hot.",
+          "Let it tick over.",
+          "Watch the light.",
+          "Rev it slightly and see the light go out.",
+          "Try again from cold the next morning."
+        ],
+        "why": "Each bearing is a controlled leak: oil is pumped in and escapes at the edges. Wear widens the gap, and the escape rate rises steeply with the gap and with thinner oil. The pump has plenty in hand at speed, so the shortage shows only at the slowest speed and the highest temperature."
+      },
+      "stuck": {
+        "ifStop": "If the oil light comes on and stays on above idle, stop the engine at once. Do not drive on to a better place. An engine with no oil pressure is destroyed in under a minute.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No workshop within reach",
+            "steps": [
+              "Change the oil and filter if they are at all doubtful.",
+              "Use the thickest grade the manual allows for the temperatures you are in: [[engine-oil-grade]].",
+              "Have the idle set to the top of its permitted range: [[idle-speed]].",
+              "Do not idle for long when hot. After hard work, idle for a minute to cool the turbo, then switch off.",
+              "Keep the level at the upper mark. Check it every morning."
+            ],
+            "limits": "These measures buy time, often a lot of it. They do not repair anything. Any knock, or a light that stays on with revs, ends the journey until the engine is opened.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The light now stays on with the revs raised, or the engine knocks",
+            "steps": [
+              "Stop the engine."
+            ],
+            "unsafe": "The pressure is too low to protect the bearings at any speed."
+          },
+          {
+            "kind": "check",
+            "title": "The gauge test shows correct pressure",
+            "steps": [
+              "The switch is tripping early. Renew it."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "switch-or-wiring"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pressure-lost",
+      "title": "Real loss of oil pressure: oil lost or pump not delivering",
+      "commonness": "rare",
+      "fits": {
+        "oil-light-on": "hallmark",
+        "engine-knock": "often",
+        "tappet-tick": "sometimes"
+      },
+      "keywords": [
+        "oil light on",
+        "no oil pressure",
+        "oil pressure lost",
+        "oil cooler pipe burst",
+        "sump holed",
+        "lost all oil"
+      ],
+      "why": "A light that comes on and stays on at speed, especially with a new tapping, rattle or knock, must be taken as a true loss of pressure. The oil may have been lost through a burst oil cooler pipe, a blown filter seal, a lost drain plug or a holed sump. Or the pump may have stopped delivering. The top of the engine goes noisy first, then the bearings. There are seconds, not minutes, in which to stop.",
+      "quickTest": {
+        "steps": [
+          "Stop the engine as soon as the light stays on. Coast to a halt out of gear if you have to.",
+          "Look under the vehicle and back along your track for an oil trail.",
+          "Check the oil level on level ground, engine stopped for at least five minutes, dipstick wiped and dipped twice.",
+          "Look at the oil filter, the two oil cooler pipes that run to the radiator, the drain plug and the sump for the source.",
+          "Do not restart the engine to see whether the light comes on again."
+        ],
+        "pass": "Oil level correct, no leak, no noise: go on to the switch and wiring before restarting.",
+        "fail": "Oil has been lost, or the engine was noisy when the light came on.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no safe way to drive with no oil pressure. Find the cause where you are.",
+      "workshop": {
+        "summary": "Find and close the leak, refill, and have the engine checked for bearing damage before it is used.",
+        "steps": [
+          "If oil was lost: repair the leak, refill, and turn the engine over on the starter with the stop solenoid wire disconnected until the light goes out, before letting it fire.",
+          "If the engine then runs quietly with the light out, the stop was quick enough.",
+          "If the level was full and the light was real, the pump is not delivering. Do not run the engine. It needs a workshop."
+        ],
+        "parts": [
+          "engine-oil-topup",
+          "oil-filter"
+        ],
+        "also": [
+          "A full fill of engine oil",
+          "Whatever part failed"
+        ],
+        "garage": "Oil light came on at speed with engine noise. Engine stopped at once. Please find the cause and check for bearing damage before the engine is run.",
+        "garageOnly": false,
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "checkManual": true,
+      "stop": "Stop the engine now. Do not drive on, and do not restart until you know why the light came on.",
+      "explain": {
+        "simpler": [
+          "The engine has really lost its oil pressure. Either the oil has leaked out or the pump has stopped. Switch off straight away. Do not restart it until you have found out why.",
+          "Light on and staying on, maybe with a new noise: switch off now. Look for lost oil."
+        ],
+        "breakdown": [
+          "Switch the engine off.",
+          "Look under the vehicle for oil.",
+          "Check the dipstick.",
+          "Look at the filter and the oil pipes.",
+          "Do not restart."
+        ],
+        "why": "The crankshaft does not touch its bearings when running: it floats on a film of oil kept there by pressure. Without pressure the film collapses, metal touches metal, and the heat welds and tears the surfaces. It happens fastest at speed and under load."
+      },
+      "stuck": {
+        "ifStop": "Do not restart the engine until the cause is found and the oil level is correct.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The filter seal has blown or the filter is loose",
+            "for": "oil-filter",
+            "steps": [
+              "Remove the filter. Check for a second, old sealing ring stuck to the housing and remove it.",
+              "Fit the spare filter with its seal oiled. Refill with what oil you have."
+            ],
+            "limits": "A proper repair if the engine was stopped in time."
+          },
+          {
+            "kind": "bush",
+            "title": "A drain plug is lost or the sump is holed",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "A small hole or crack in the sump can be patched from outside: clean to bare dry metal, press in a self-tapping screw with a washer and sealant, or plug it with a hardwood peg, and cover with sealant. Let it cure.",
+              "A lost drain plug needs a plug of the same thread. Search your assorted bolts. A tapered wooden peg hammered in and wired in place is the last resort."
+            ],
+            "limits": "Emergency patches to reach help at low speed. Check for leaks every few kilometres and carry all the oil you can.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "An oil cooler pipe has burst",
+            "steps": [
+              "The two pipes run from the oil filter housing to the cooler in the side of the radiator.",
+              "There is no joint you can make at the roadside that is certain to hold engine oil pressure. A hydraulic hose shop can make a new pipe from the old one as a pattern.",
+              "Look in the manual, Cooling system section: Radiator, and Engine section: Oil filter head, for whether the cooler can be by-passed on your engine."
+            ],
+            "limits": "Not driveable until the pipe is replaced or properly by-passed. A failed joint empties the sump in a minute.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough oil to refill",
+            "for": "engine-oil-topup",
+            "steps": [
+              "Do not run the engine below the lower mark. Send for oil.",
+              "In an emergency any engine oil will do, mixed if need be."
+            ],
+            "limits": "Change it for the right oil at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Level full, no leak, engine quiet",
+            "steps": [
+              "It may be a false warning. Check the switch and wire before running the engine again."
+            ],
+            "see": {
+              "fault": "oil-pressure",
+              "cause": "switch-or-wiring"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The engine knocks after refilling",
+            "steps": [
+              "Switch off."
+            ],
+            "unsafe": "A bearing has been damaged. Running on will break the crankshaft or a connecting rod."
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "dipstick-low",
+      "text": "Is the oil level at or below the lower mark on the dipstick?",
+      "help": "Level ground, engine stopped five minutes, dipstick wiped and dipped again.",
+      "yes": {
+        "oil-level-low": "confirms",
+        "pressure-lost": "supports"
+      },
+      "no": {
+        "oil-level-low": "rulesOut"
+      }
+    },
+    {
+      "id": "new-noise-with-light",
+      "text": "Did a new knock, rattle or loud tapping start when the light came on?",
+      "help": "Compare with how the engine normally sounds.",
+      "yes": {
+        "pressure-lost": "confirms",
+        "switch-or-wiring": "rulesOut"
+      },
+      "no": {
+        "pressure-lost": "weakens",
+        "switch-or-wiring": "supports"
+      }
+    },
+    {
+      "id": "light-out-with-revs",
+      "text": "Does the light go out as soon as the revs are raised a little above idle?",
+      "help": "Engine fully hot. Lift the revs only slightly.",
+      "yes": {
+        "engine-worn": "supports",
+        "idle-too-low": "supports",
+        "oil-diluted": "supports",
+        "strainer-or-relief": "weakens",
+        "pressure-lost": "rulesOut"
+      },
+      "no": {
+        "strainer-or-relief": "supports",
+        "switch-or-wiring": "supports",
+        "pressure-lost": "supports",
+        "idle-too-low": "rulesOut"
+      }
+    },
+    {
+      "id": "light-only-when-hot",
+      "text": "Does the light flicker only when the engine is fully hot, and never when cold?",
+      "help": "Check on a cold start the next morning.",
+      "yes": {
+        "engine-worn": "supports",
+        "oil-diluted": "supports",
+        "switch-or-wiring": "weakens"
+      },
+      "no": {
+        "switch-or-wiring": "supports",
+        "engine-worn": "weakens"
+      }
+    },
+    {
+      "id": "oil-level-high",
+      "text": "Is the engine oil above the maximum mark, or does the dipstick smell of diesel?",
+      "help": "Check on level ground with the engine stopped for a few minutes. Wipe the dipstick, dip again and read it. Smell the oil on the stick: diesel has a sharp fuel smell and makes the oil feel thin.",
+      "yes": {
+        "oil-diluted": "confirms",
+        "oil-level-low": "rulesOut"
+      },
+      "no": {
+        "oil-diluted": "weakens"
+      }
+    },
+    {
+      "id": "switch-oily-or-wire",
+      "text": "Is the oil pressure switch wet with oil, or does the light follow when its wire is wiggled?",
+      "help": "The switch is a small unit with one wire near the oil filter. Engine idling, keep clear of the fan.",
+      "yes": {
+        "switch-or-wiring": "confirms"
+      },
+      "no": {
+        "switch-or-wiring": "weakens"
+      }
+    },
+    {
+      "id": "idle-slow-lumpy",
+      "text": "Is the idle slower and more lumpy than it used to be?",
+      "help": "The engine shakes on its mountings and sounds close to stalling.",
+      "yes": {
+        "idle-too-low": "supports"
+      },
+      "no": {
+        "idle-too-low": "weakens"
+      },
+      "skipIfSymptom": [
+        "idle-wrong"
+      ]
+    },
+    {
+      "id": "light-slow-after-start",
+      "text": "After a cold start, does the light take more than about three seconds to go out?",
+      "help": "Count from the moment the engine fires.",
+      "yes": {
+        "filter-fault": "supports",
+        "strainer-or-relief": "supports"
+      },
+      "no": {
+        "filter-fault": "weakens"
+      }
+    },
+    {
+      "id": "oil-overdue",
+      "text": "Is the oil change overdue, or is the grade of oil in the engine unknown?",
+      "help": "Check the service log.",
+      "yes": {
+        "oil-diluted": "supports",
+        "filter-fault": "supports"
+      },
+      "no": {
+        "oil-diluted": "weakens"
+      }
+    }
+  ]
+}

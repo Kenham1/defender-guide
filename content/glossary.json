@@ -2010,6 +2010,328 @@
         "breather",
         "rocker-cover"
       ]
+    },
+    {
+      "id": "aux-bracket",
+      "term": "Auxiliary mounting bracket",
+      "means": "The large aluminium bracket bolted to the front of the engine that carries the alternator, the steering pump and the belt tensioner. The P-gasket seals it to the engine.",
+      "see": [
+        "p-gasket",
+        "alternator",
+        "tensioner"
+      ]
+    },
+    {
+      "id": "weep-hole",
+      "term": "Weep hole",
+      "means": "A small hole in the body of the water pump, below its shaft. Coolant drips from it when the seal inside the pump starts to fail.",
+      "see": [
+        "water-pump"
+      ]
+    },
+    {
+      "id": "servo",
+      "term": "Brake servo",
+      "means": "The large round drum between the brake pedal and the brake master cylinder. It uses vacuum to add to the force of your foot. Without vacuum the brakes still work but need a very hard push.",
+      "also": [
+        "servo",
+        "brake booster"
+      ],
+      "see": [
+        "vacuum-pump",
+        "non-return-valve"
+      ]
+    },
+    {
+      "id": "non-return-valve",
+      "term": "Non-return valve",
+      "means": "A one-way valve. The one pushed into the front of the brake servo lets air be drawn out of the servo and stops it getting back in, so that some assistance remains after the engine stops.",
+      "also": [
+        "one-way valve",
+        "check valve"
+      ],
+      "see": [
+        "servo",
+        "vacuum-pump"
+      ]
+    },
+    {
+      "id": "vacuum-pump",
+      "term": "Vacuum pump",
+      "means": "A small pump on the side of the engine, driven by the camshaft. A diesel engine makes no vacuum of its own, so this pump makes it for the brake servo.",
+      "see": [
+        "servo",
+        "non-return-valve"
+      ]
+    },
+    {
+      "id": "alternator",
+      "term": "Alternator",
+      "means": "The belt-driven generator that charges the battery and runs the electrics while the engine is turning. The workshop manual calls it the generator.",
+      "also": [
+        "generator"
+      ],
+      "see": [
+        "charge-light",
+        "aux-belt",
+        "regulator"
+      ]
+    },
+    {
+      "id": "charge-light",
+      "term": "Charge warning light",
+      "means": "The red battery-shaped light on the dash. It is on with the ignition before starting and goes out when the alternator begins to charge. On while driving, the battery is not being charged.",
+      "also": [
+        "charge light",
+        "battery light",
+        "ignition light"
+      ],
+      "see": [
+        "alternator"
+      ]
+    },
+    {
+      "id": "regulator",
+      "term": "Regulator",
+      "means": "The part of the alternator that holds the charging voltage steady whatever the engine speed. It usually carries the brushes.",
+      "also": [
+        "voltage regulator"
+      ],
+      "see": [
+        "alternator",
+        "brushes"
+      ]
+    },
+    {
+      "id": "brushes",
+      "term": "Brushes",
+      "means": "Small carbon blocks, pressed by springs, that carry current to the spinning part of a starter motor or an alternator. They wear short, and the unit then works on and off before stopping.",
+      "see": [
+        "alternator",
+        "starter-motor"
+      ]
+    },
+    {
+      "id": "starter-motor",
+      "term": "Starter motor",
+      "means": "The heavy electric motor on the flywheel housing that turns the engine to start it. A solenoid on top of it pushes its small gear into the ring gear and switches the current on.",
+      "also": [
+        "starter"
+      ],
+      "see": [
+        "solenoid",
+        "ring-gear",
+        "brushes"
+      ]
+    },
+    {
+      "id": "voltage-drop",
+      "term": "Voltage drop",
+      "means": "Voltage lost across a poor connection while current is flowing. Measured with a multimeter across the joint while the starter or another heavy load is working. A good joint shows almost nothing.",
+      "also": [
+        "volt drop"
+      ],
+      "see": [
+        "multimeter",
+        "earth"
+      ]
+    },
+    {
+      "id": "battery-drain",
+      "term": "Battery drain",
+      "means": "Current taken from the battery while everything is switched off. A small drain is normal. A large one flattens the battery over a night or two.",
+      "also": [
+        "parasitic drain"
+      ],
+      "see": [
+        "multimeter"
+      ]
+    },
+    {
+      "id": "bump-start",
+      "term": "Bump start",
+      "means": "Starting the engine without the starter, by rolling the vehicle in gear with the clutch down and then letting the clutch up. It needs a slope or a tow, and working brakes.",
+      "also": [
+        "push start",
+        "tow start"
+      ],
+      "see": [
+        "starter-motor"
+      ]
+    },
+    {
+      "id": "jump-start",
+      "term": "Jump start",
+      "means": "Starting the engine from a second battery or a jump pack joined to the flat battery by heavy leads.",
+      "see": [
+        "bump-start"
+      ]
+    },
+    {
+      "id": "oil-pressure-switch",
+      "term": "Oil pressure switch",
+      "means": "A small switch screwed into the engine that turns the oil warning light on when the oil pressure is low. It is an on-off switch and does not measure the pressure.",
+      "also": [
+        "oil pressure sender"
+      ],
+      "see": [
+        "relief-valve",
+        "oil-pump"
+      ]
+    },
+    {
+      "id": "oil-pump",
+      "term": "Oil pump",
+      "means": "The pump inside the front of the engine, turned by the crankshaft, that draws oil from the sump and pushes it round the engine.",
+      "see": [
+        "oil-strainer",
+        "relief-valve",
+        "sump"
+      ]
+    },
+    {
+      "id": "relief-valve",
+      "term": "Oil pressure relief valve",
+      "means": "A spring-loaded plunger that opens to spill oil back when the pressure is too high, as on a cold start. Stuck open by dirt, it lets the pressure fall.",
+      "also": [
+        "relief valve"
+      ],
+      "see": [
+        "oil-pump",
+        "oil-pressure-switch"
+      ]
+    },
+    {
+      "id": "oil-strainer",
+      "term": "Oil pick-up strainer",
+      "means": "The gauze-covered pipe that reaches down into the sump. The oil pump draws oil through it. Blocked with sludge, it starves the pump.",
+      "also": [
+        "pick-up strainer",
+        "pick-up pipe",
+        "oil pick-up"
+      ],
+      "see": [
+        "oil-pump",
+        "sump"
+      ]
+    },
+    {
+      "id": "idle-speed",
+      "term": "Idle speed",
+      "means": "How fast the engine turns with your foot off the accelerator. Too slow, and the oil pressure and the charging both fall.",
+      "also": [
+        "tick-over",
+        "tickover"
+      ],
+      "see": [
+        "oil-pressure-switch"
+      ]
+    },
+    {
+      "id": "valve-stem-cap",
+      "term": "Valve stem cap",
+      "means": "A small hardened steel cap that sits on top of each valve, under the rocker. A worn or displaced cap makes a ticking noise at the top of the engine.",
+      "see": [
+        "valve-clearance",
+        "rocker-cover"
+      ]
+    },
+    {
+      "id": "manifold-gasket",
+      "term": "Manifold gasket",
+      "means": "The gasket between the cylinder head and the inlet and exhaust manifolds. On this engine one gasket serves both.",
+      "see": [
+        "inlet-manifold",
+        "exhaust-manifold"
+      ]
+    },
+    {
+      "id": "fan-cowl",
+      "term": "Fan cowl",
+      "means": "The plastic shroud fixed to the radiator, round the fan. It makes the fan draw air through the whole radiator instead of round its own blade tips.",
+      "also": [
+        "fan shroud"
+      ],
+      "see": [
+        "viscous-fan",
+        "radiator"
+      ]
+    },
+    {
+      "id": "belt-ribs",
+      "term": "Ribs (belt)",
+      "means": "The lengthways ridges on the inside of the auxiliary belt. They sit in matching grooves in the pulleys and carry all the drive.",
+      "also": [
+        "ribbed belt",
+        "multi-rib belt"
+      ],
+      "see": [
+        "aux-belt",
+        "tensioner"
+      ]
+    },
+    {
+      "id": "glazed",
+      "term": "Glazed",
+      "means": "A rubber or friction surface that has gone hard and shiny from slipping and heat. A glazed belt squeals and does not grip.",
+      "see": [
+        "aux-belt"
+      ]
+    },
+    {
+      "id": "wear-lines",
+      "term": "Tensioner wear lines",
+      "means": "A small cast line on the belt tensioner arm and another on its spring case. When the two lines come into line, the belt has stretched to its limit and must be renewed.",
+      "also": [
+        "wear lines",
+        "cast lines"
+      ],
+      "see": [
+        "tensioner",
+        "aux-belt"
+      ]
+    },
+    {
+      "id": "spring-case",
+      "term": "Spring case",
+      "means": "The round housing at the pivot of the belt tensioner. It holds the coiled spring that pushes the tensioner arm against the belt.",
+      "see": [
+        "tensioner",
+        "wear-lines"
+      ]
+    },
+    {
+      "id": "listening-stick",
+      "term": "Listening stick",
+      "means": "A long screwdriver or a length of wood used to find a noise. Put the tip on the part, well away from anything moving, and your ear against the handle."
+    },
+    {
+      "id": "heater-by-pass",
+      "term": "Heater by-pass",
+      "means": "Joining the two heater hoses together at the engine so that coolant no longer goes through a leaking heater. The heater stops working and the engine carries on.",
+      "see": [
+        "coolant"
+      ]
+    },
+    {
+      "id": "sender",
+      "term": "Sender",
+      "means": "A sensor screwed into the engine that works a gauge on the dash. The temperature sender tells the gauge how hot the coolant is.",
+      "also": [
+        "temperature sender",
+        "gauge sender"
+      ]
+    },
+    {
+      "id": "leisure-battery",
+      "term": "Leisure battery",
+      "means": "The second battery that runs the camper electrics. On this vehicle it is a lithium battery charged from the alternator and the solar panel.",
+      "also": [
+        "house battery"
+      ],
+      "see": [
+        "alternator"
+      ]
     }
   ]
 }

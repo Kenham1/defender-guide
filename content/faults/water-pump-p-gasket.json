@@ -1,0 +1,1420 @@
+{
+  "schema": "fault/1",
+  "id": "water-pump-p-gasket",
+  "number": 12,
+  "title": "Water pump and P-gasket coolant leaks",
+  "system": "cooling",
+  "summary": "Coolant at the front of a 300Tdi comes from one of a few places: a hose or clip, the water pump seal, the joint between the pump and its bracket, the P-gasket between that bracket and the block, or the plugs and housing higher up. Clean everything, then find the highest, furthest-forward point of the trail. Hoses and plugs are quick. The pump is half a day. The P-gasket is most of a day, and the vehicle cannot move until it is finished, so choose where you do it.",
+  "vehicleNote": "You carry a water pump and gasket, a P-gasket, a thermostat housing gasket, sealing rings for the radiator plug, hose clips, a spare belt, gasket maker, PTFE tape and top-up coolant. You do not carry hoses, a radiator, radiator plugs or a full coolant fill, so anything that drains the system means catching the coolant and putting it back. Your alternator is an uprated unit: its mounting and wiring on the pump bracket may differ from the manual.",
+  "keywords": [
+    "water pump",
+    "p gasket",
+    "coolant leak",
+    "coolant drip",
+    "front of engine",
+    "weep"
+  ],
+  "safety": [
+    "Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+    "Anti-freeze is poisonous and tastes sweet. Animals and children will drink it. Catch all of it, keep the container covered and wash spills away with plenty of water.",
+    "The fan can start to pull hard without warning and its blades are hard to see when turning. Keep hands, hair, sleeves, rags and tools well clear of the fan and the belt whenever the engine is running.",
+    "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+    "Coolant on the road is slippery and on the belt makes it slip. Wipe up spills.",
+    "If you have to go underneath, support the vehicle on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack."
+  ],
+  "causes": [
+    {
+      "id": "hose-or-clip",
+      "title": "Hose or clip leaking near the pump, not the pump itself",
+      "commonness": "very common",
+      "fits": {
+        "coolant-leak-front": "often",
+        "coolant-loss": "often"
+      },
+      "keywords": [
+        "hose leaking",
+        "hose clip loose",
+        "bottom hose leak",
+        "bypass hose",
+        "by-pass hose leaking",
+        "heater hose leak"
+      ],
+      "why": "Several hoses meet at the front of the engine: the bottom hose and the heater return at the water pump, the short by-pass hose between the pump and the thermostat housing, and the hoses on the heater rail. Clips slacken as the rubber settles, and old hoses split at the ends. Coolant from any of these runs down the front of the engine and looks just like a water pump leak. Clip leaks are often worst when the engine is cold and the rubber has shrunk.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Coolant dries to a pale pink, green or white crust, and it runs down and is blown backwards by the fan. The leak is at the top and front of the trail, not where it drips off.",
+          "Follow each hose at the front of the engine to both ends. Look under each clip for crust or wetness.",
+          "Squeeze each hose near its ends. Feel for soft, swollen or crackling rubber.",
+          "Do not forget the short by-pass hose between the pump and the thermostat housing. It is hard to see.",
+          "Check each clip with a screwdriver. It should be firm, not loose."
+        ],
+        "pass": "Every hose end is dry and every clip is firm.",
+        "fail": "There is crust or wetness at a hose end, a clip is loose, or a hose is soft or split.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops or slows a leak at a hose joint.",
+        "steps": [
+          "Engine cold. Tighten the clip a little. Do not crush the stub.",
+          "If it still leaks, slacken the clip, move it slightly along to fresh rubber and retighten, or add a second clip.",
+          "Patch a split hose with tape and zip ties as described under Stuck.",
+          "Top up cold and check at every stop."
+        ],
+        "lastsFor": "A tightened clip is a proper repair. A patched hose is temporary.",
+        "risks": [
+          "A patched hose can burst under pressure. Carry water and stop at once if the gauge rises."
+        ],
+        "maxSpeed": "No limit with a tightened clip. Gentle driving on a patch.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check a patch at every stop.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "parts": [
+          "hose-clips",
+          "electrical-tape",
+          "zip-ties",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the hose and its clips.",
+        "steps": [
+          "Engine cold. Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+          "Drain enough coolant to bring the level below the hose. You do not carry a full coolant fill. Drain into a clean container, keep it covered, strain it through a clean cloth, and put it back.",
+          "Slacken the clips and twist the hose to free it. Do not lever against the plastic radiator stubs.",
+          "Clean the stubs to bare metal or clean plastic.",
+          "Fit the new hose and clips, clips behind the raised bead.",
+          "Refill and bleed in the order given in the job Coolant change, hose check and glow plug test."
+        ],
+        "parts": [
+          "hose-clips",
+          "coolant-topup"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "stanley-knife"
+        ],
+        "also": [
+          "The correct new hose, which you do not carry",
+          "A clean container"
+        ],
+        "garage": "Coolant leak at a hose joint at the front of the engine. Please renew the hose and clips.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "Rubber pipes carry the water to and from the pump. Where a pipe pushes on, a metal band clamps it. If the band is loose or the pipe end is split, water leaks out and runs down the engine. Check every pipe end near the front of the engine.",
+          "Before blaming the pump, check every rubber pipe end and clamp near it. Tighten any loose clamp."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Find the rubber hoses at the front of the engine.",
+          "Look at each end for a pale crust.",
+          "Squeeze each hose near its ends.",
+          "Try each clip with a screwdriver."
+        ],
+        "why": "Rubber shrinks slightly when cold and takes a set under a clip over the years, so a joint that is tight when hot can weep overnight. That is why a puddle in the morning with a dry engine by lunchtime usually means a clip, not a pump."
+      },
+      "stuck": {
+        "ifStop": "If a hose is off, refit it and top up before the engine is run.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits the clip",
+            "for": "screwdriver-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Most worm-drive clips have a small hexagon head as well. Use a small socket."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No knife to trim a hose",
+            "for": "stanley-knife",
+            "needs": [
+              "hand-saw"
+            ],
+            "steps": [
+              "A fine saw blade cuts a hose square if it is held firmly. Clean the swarf out afterwards."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The hose is stuck on its stub",
+            "steps": [
+              "Twist it first to break the bond. Do not pull.",
+              "Slide a thin blunt blade between the hose and the stub and work round.",
+              "If the hose is being renewed anyway, slit it lengthways and peel it off."
+            ],
+            "risk": "The stubs on the radiator are plastic. Levering against them snaps them."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The hose is split and there is no spare",
+            "steps": [
+              "If the split is near an end and there is enough length, cut the end off square and refit the shortened hose.",
+              "Otherwise dry and clean the hose, bind the split tightly with several layers of tape well past each end, and back it up with zip ties or spare clips.",
+              "To slow a leak you cannot repair: with the engine cold, slacken the expansion tank cap half a turn so that the system cannot build pressure. The leak slows, but the coolant will boil at a lower temperature, so drive gently and watch the gauge."
+            ],
+            "limits": "A taped coolant hose is a short-distance repair. Check it at every stop, carry water, and fit a new hose at the next town.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "No spare clip left",
+            "for": "hose-clips",
+            "steps": [
+              "Bind the joint with two turns of wire twisted tight with pliers, or two zip ties side by side."
+            ],
+            "limits": "A stopgap. Check it at every stop."
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough coolant to top up",
+            "for": "coolant-topup",
+            "steps": [
+              "Put back what you drained and make up the rest with clean water. Note it in the job notes."
+            ],
+            "limits": "Correct the mixture at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Every hose and clip is dry",
+            "steps": [
+              "Look at the water pump itself, then the joint behind it."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "pump-seal"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The coolant is at the back of the engine or in the footwell",
+            "steps": [
+              "Check the heater hoses where they pass through the bulkhead, and the heater itself.",
+              "A leaking heater can be by-passed: join the two heater hoses together with a piece of tube, or loop one hose from the feed to the return."
+            ],
+            "risk": "By-passing the heater is field practice. You lose the heater and the demister.",
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-seal",
+      "title": "Water pump seal worn: drip from the hole under the pump shaft",
+      "commonness": "common",
+      "fits": {
+        "coolant-leak-front": "hallmark",
+        "coolant-loss": "often"
+      },
+      "keywords": [
+        "water pump leak",
+        "water pump seal",
+        "weep hole",
+        "drip under water pump",
+        "water pump dripping"
+      ],
+      "why": "The water pump shaft passes through a spring-loaded seal. When the seal wears, coolant gets past it and runs out of a small drain hole in the pump body, below the shaft and behind the pulley. It starts as a crusty trail and an occasional drip and gets steadily worse. The hole is there on purpose, so that leaking coolant drains away instead of washing the grease out of the bearing.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Find the water pump: at the front of the engine, behind the pulley that sits above and to one side of the crankshaft pulley, with the bottom hose joining it.",
+          "Look and feel underneath the pump body, behind the pulley, with a torch and a fingertip. A small mirror helps.",
+          "Coolant dries to a pale pink, green or white crust, and it runs down and is blown backwards by the fan. The leak is at the top and front of the trail, not where it drips off.",
+          "Look for a wet drip or a pale crust starting at the small hole under the shaft."
+        ],
+        "pass": "The underside of the pump is dry and clean.",
+        "fail": "There is a drip, a wet streak or crust starting at the hole below the pump shaft.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch",
+          "A small mirror"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps you moving on a weeping pump until it can be changed.",
+        "steps": [
+          "Top up cold every morning and note how much it takes.",
+          "Carry water in the cab.",
+          "To slow a leak you cannot repair: with the engine cold, slacken the expansion tank cap half a turn so that the system cannot build pressure. The leak slows, but the coolant will boil at a lower temperature, so drive gently and watch the gauge.",
+          "Plan the pump change for the next place with level ground, shade and water. You carry the pump and gasket."
+        ],
+        "lastsFor": "Days to weeks while it only weeps. Hours once it drips steadily.",
+        "risks": [
+          "The leak rate only increases.",
+          "Coolant thrown on the belt makes it slip and squeal."
+        ],
+        "maxSpeed": "Moderate.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level at every stop.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the water pump and its gasket.",
+        "steps": [
+          "Engine cold. Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          "Drain the cooling system. You do not carry a full coolant fill. Drain into a clean container, keep it covered, strain it through a clean cloth, and put it back.",
+          {
+            "text": "Follow the Cooling system section: Water pump. Remove the radiator top hose and the intercooler top hose.",
+            "checkManual": true
+          },
+          "Slacken the bolts of the water pump pulley and the power steering pump pulley while the belt is still on to hold them.",
+          "Remove the auxiliary belt as in the job Timing belt and auxiliary belt.",
+          {
+            "text": "Remove the belt tensioner, and disconnect the hose at the heater rail, as the manual directs.",
+            "checkManual": true
+          },
+          "Take off both pulleys.",
+          {
+            "text": "Undo the water pump bolts. The manual gives eight, three of which pass through into the cylinder block. Lay them out in the pattern they came from.",
+            "checkManual": true
+          },
+          "Withdraw the pump and gasket. Clean both faces to bare metal without scoring them.",
+          "Fit the new pump with a new gasket, dry, each bolt back in its own hole: [[water-pump-bolt-torque]].",
+          "Refit the pulleys: [[water-pump-pulley-bolt-torque]]. Refit the tensioner: [[belt-tensioner-nut-torque]]. Refit the belt and hoses.",
+          "Refill and bleed in the order given in the job Coolant change, hose check and glow plug test. Run the engine and check the new joint."
+        ],
+        "parts": [
+          "water-pump",
+          "water-pump-gasket",
+          "hose-clips",
+          "coolant-topup"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set",
+          "torque-wrench",
+          "blade-scraper"
+        ],
+        "also": [
+          "A clean container big enough for all the coolant"
+        ],
+        "garage": "Coolant dripping from the water pump drain hole. Please renew the water pump and gasket. I carry both.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "explain": {
+        "simpler": [
+          "The pump that pushes water round the engine has a seal on its spinning shaft. When the seal wears out, water drips from a little hole under the pump. Look under the pump, behind its pulley, for a drip or a pale crust.",
+          "Drip or crust from the small hole under the water pump: the pump seal is worn. You carry a new pump."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Find the water pump behind its pulley at the front of the engine.",
+          "Shine a torch underneath it.",
+          "Feel under it with a fingertip.",
+          "Look for a drip or a pale crusty trail."
+        ],
+        "why": "The seal is a carbon ring pressed against a polished face by a spring. Grit and old coolant wear the faces. Once it starts to pass coolant it does not heal, and the rate only goes one way. The drain hole turns a hidden fault into a visible one."
+      },
+      "stuck": {
+        "ifStop": "If the system is drained or the pump is off, do not start the engine.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the pump bolts evenly in a criss-cross pattern, a little at a time, until firm."
+            ],
+            "risk": "The pump and bracket are aluminium. Uneven or heavy tightening distorts the joint or strips a thread. Recheck with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No scraper for the old gasket",
+            "for": "blade-scraper",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Use a knife blade held nearly flat. Do not dig into the aluminium."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A pump bolt will not move",
+            "steps": [
+              "Soak it with penetrating spray and leave it.",
+              "Tap the bolt head squarely with a hammer to shock the thread, then try again with a close-fitting socket."
+            ],
+            "risk": "Steel bolts corrode into aluminium. A sheared bolt here means drilling out. Stop if it feels springy rather than tight."
+          },
+          {
+            "kind": "method",
+            "title": "The pump will not come away",
+            "steps": [
+              "Count the bolts out against the manual. One is easily missed.",
+              "Tap the pump body sideways with a soft mallet. Do not lever between the faces."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new gasket",
+            "for": "water-pump-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean both faces to bare dry metal.",
+              "Use a thin, even bead of gasket maker round the face and each bolt hole. Let it cure as the tube directs."
+            ],
+            "limits": "Sealant in place of the gasket usually holds on this joint. Check it for weeps for the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "No coolant for a full refill",
+            "for": "coolant-topup",
+            "steps": [
+              "You do not carry a full coolant fill. Drain into a clean container, keep it covered, strain it through a clean cloth, and put it back.",
+              "Make up any shortfall with clean water and note it in the job notes."
+            ],
+            "limits": "Correct the mixture at the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "A hose clip breaks on refitting",
+            "for": "hose-clips",
+            "steps": [
+              "You carry spare clips. With none left, bind the joint with twisted wire or two zip ties."
+            ],
+            "limits": "A stopgap. Check it at every stop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The hole is dry but the trail starts behind the pump",
+            "steps": [
+              "Look at the joint between the bracket that carries the pump and the cylinder block."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "p-gasket"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The pump pulley can be rocked",
+            "steps": [
+              "The bearing is failing as well. Do not delay the change."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "pump-bearing"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-bearing",
+      "title": "Water pump bearing failing: rumble and a pulley that rocks",
+      "commonness": "occasional",
+      "fits": {
+        "front-rumble": "often",
+        "coolant-leak-front": "sometimes",
+        "belt-squeal": "sometimes"
+      },
+      "keywords": [
+        "water pump bearing",
+        "water pump noisy",
+        "water pump wobble",
+        "pump pulley play",
+        "rumble from water pump"
+      ],
+      "why": "The water pump shaft runs in a sealed bearing. When it wears, usually after the seal has let coolant into it, the pulley can be rocked by hand and the pump rumbles or grinds. A badly worn bearing lets the pulley run out of line, which throws the belt. If it collapses, the fan pulley and belt drive go with it.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped, key out.",
+          "Grip the water pump pulley top and bottom and try to rock it. Then grip it side to side. There should be no movement at all.",
+          "For a surer test, take the belt off and spin the pulley by hand. It should turn smoothly and silently, with no rough spots.",
+          "Compare it with the other pulleys."
+        ],
+        "pass": "No play, and smooth and silent when spun.",
+        "fail": "The pulley rocks, or it feels rough or grinds when spun.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Nurses a noisy pump a short distance to a safe place to change it.",
+        "steps": [
+          "Drive gently at low revs.",
+          "Stop every few kilometres and check the pulley and the belt.",
+          "Stop at once if the charge light comes on, the steering goes heavy or the gauge rises: the belt has gone.",
+          "Change the pump at the first safe place. You carry one."
+        ],
+        "lastsFor": "Unknown. It may last a day or fail in the next kilometre.",
+        "risks": [
+          "A collapsed bearing throws the belt and can push the fan into the radiator."
+        ],
+        "maxSpeed": "Low revs. No hard driving.",
+        "maxDistance": "To the nearest safe place to work, not further.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Renew the water pump and gasket, and check the belt for damage.",
+        "steps": [
+          "Renew the pump as described under Water pump seal worn.",
+          "Check the belt for frayed edges and glazing and renew it if in doubt."
+        ],
+        "parts": [
+          "water-pump",
+          "water-pump-gasket",
+          "aux-belt",
+          "coolant-topup"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set",
+          "torque-wrench"
+        ],
+        "garage": "Rumble from the water pump and play in its pulley. Please renew the water pump and gasket and check the belt and tensioner. I carry the pump, gasket and a belt.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "stop": "Do not drive far on a water pump whose pulley rocks. If it collapses, the belt comes off and the engine overheats within minutes.",
+      "explain": {
+        "simpler": [
+          "The water pump spins on a bearing. When the bearing wears out the pump rumbles and its pulley wobbles. Grab the pulley with the engine off and try to rock it: it should be solid.",
+          "Engine off. Rock the water pump pulley. Any wobble means the pump is worn out."
+        ],
+        "breakdown": [
+          "Stop the engine and take the key out.",
+          "Find the water pump pulley.",
+          "Hold it top and bottom and rock it.",
+          "Hold it side to side and rock it.",
+          "Feel for any movement or grinding."
+        ],
+        "why": "The belt pulls sideways on the pulley all the time, so the bearing is always loaded. Once there is play, the shaft wobbles, the seal can no longer follow it, and both fail together. The noise is the warning to act before the belt comes off."
+      },
+      "stuck": {
+        "ifStop": "If the belt is off, refit it before the engine is run for more than a few seconds.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the pump bolts evenly in a criss-cross pattern until firm."
+            ],
+            "risk": "Recheck with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new gasket",
+            "for": "water-pump-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even bead of gasket maker on clean dry faces."
+            ],
+            "limits": "Check for weeps for the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "No coolant for a full refill",
+            "for": "coolant-topup",
+            "steps": [
+              "You do not carry a full coolant fill. Drain into a clean container, keep it covered, strain it through a clean cloth, and put it back."
+            ],
+            "limits": "Correct the mixture at the next town."
+          },
+          {
+            "kind": "substitute",
+            "title": "The spare belt is needed elsewhere or is the wrong length",
+            "for": "aux-belt",
+            "steps": [
+              "Refit the old belt if it is not frayed. Mark its direction of travel before taking it off and refit it the same way."
+            ],
+            "risk": "A belt damaged by a wobbling pulley can fail soon. Carry on only as far as the next place to buy one."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The water pump is solid but the rumble remains",
+            "steps": [
+              "Another bearing on the belt run is noisy. Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "driven-bearing"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "p-gasket",
+      "title": "P-gasket leaking: joint between the pump bracket and the cylinder block",
+      "commonness": "common",
+      "fits": {
+        "coolant-leak-front": "hallmark",
+        "coolant-loss": "often"
+      },
+      "keywords": [
+        "p gasket",
+        "p-gasket",
+        "auxiliary bracket gasket",
+        "coolant down side of block",
+        "leak behind water pump",
+        "weeps when cold"
+      ],
+      "why": "The water pump does not bolt to the block. It bolts to a large aluminium bracket, which also carries the alternator and the power steering pump. That bracket is sealed to the block by a gasket shaped like a letter P. The manual calls it the auxiliary mounting bracket gasket. It is a well-known weak point on this engine: it weeps coolant down the side of the block behind the pump, often only when cold, and slowly gets worse.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Clean the area behind and below the water pump with a rag.",
+          "Find the joint between the big aluminium bracket and the cast iron cylinder block. It is behind the pump, not at its front.",
+          "Coolant dries to a pale pink, green or white crust, and it runs down and is blown backwards by the fan. The leak is at the top and front of the trail, not where it drips off.",
+          "Look along that joint for wetness or crust, and for a trail running down the block below it.",
+          "Check the next morning, before starting. This gasket often weeps most overnight."
+        ],
+        "pass": "The joint between the bracket and the block is dry, cold and warm.",
+        "fail": "Coolant or crust starts at the joint between the bracket and the block.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "blue-roll"
+        ],
+        "also": [
+          "Torch",
+          "A small mirror"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Lives with a weeping P-gasket until there is time and a place to change it.",
+        "steps": [
+          "Top up cold every morning and note how much it takes.",
+          "To slow a leak you cannot repair: with the engine cold, slacken the expansion tank cap half a turn so that the system cannot build pressure. The leak slows, but the coolant will boil at a lower temperature, so drive gently and watch the gauge.",
+          "Wipe the area clean now and then so that you can see if the weep is growing.",
+          "Plan the change for a town: it takes most of a day and the vehicle cannot move until it is finished."
+        ],
+        "lastsFor": "Usually weeks or months. The weep grows slowly.",
+        "risks": [
+          "With the cap slackened the coolant boils sooner. Tighten it again for long climbs and heavy work, and accept the weep.",
+          "Coolant on the belt makes it slip."
+        ],
+        "maxSpeed": "Normal, with the cap tight. Gentle, with the cap slackened.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level every morning.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the P-gasket. The whole bracket comes off, with the alternator removed and the power steering pump lowered out of the way.",
+        "steps": [
+          "Engine cold. Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          "Drain the cooling system. You do not carry a full coolant fill. Drain into a clean container, keep it covered, strain it through a clean cloth, and put it back.",
+          {
+            "text": "Follow the Cooling system section: Auxiliary mounting bracket and gasket. Remove the top hoses, the viscous fan and the fan cowl.",
+            "checkManual": true
+          },
+          "Remove the auxiliary belt as in the job Timing belt and auxiliary belt.",
+          {
+            "text": "Take off the power steering pump pulley, unbolt the pump bracket and lower the pump with its pipes still connected. Do not open the steering fluid pipes.",
+            "checkManual": true
+          },
+          {
+            "text": "Remove the alternator. Yours is an uprated unit, so its mounting and wiring may differ from the manual. Label each wire.",
+            "checkManual": true
+          },
+          "Remove the belt tensioner and disconnect the hoses at the pump and the heater rail, and the by-pass hose.",
+          {
+            "text": "Undo the bracket fixings. The manual gives five bolts, one with a nut, and one separate nut. Withdraw the bracket with the water pump still on it.",
+            "checkManual": true
+          },
+          "Clean both faces to bare metal. Check the bracket face for corrosion pitting round the water passage.",
+          {
+            "text": "Fit the new gasket dry. The manual uses two guide studs to hold the gasket in line while the bracket goes on: [[aux-bracket-fixing-torque]].",
+            "checkManual": true
+          },
+          "Refit everything in reverse: [[belt-tensioner-nut-torque]], [[water-pump-pulley-bolt-torque]], [[viscous-coupling-torque]].",
+          "Refill and bleed in the order given in the job Coolant change, hose check and glow plug test. Check the joint cold the next morning."
+        ],
+        "parts": [
+          "p-gasket",
+          "hose-clips",
+          "coolant-topup"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set",
+          "torque-wrench",
+          "fan-spanner",
+          "blade-scraper"
+        ],
+        "also": [
+          "A clean container big enough for all the coolant",
+          "Labels or tape for the alternator wires"
+        ],
+        "garage": "Coolant weeping from the joint between the auxiliary mounting bracket and the block. Please renew the P-gasket. I carry one.",
+        "difficulty": 4,
+        "minutes": 300
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The water pump sits on a big aluminium bracket, and the bracket is sealed to the engine by a gasket shaped like a P. On this engine that gasket is known for leaking. Water weeps down the side of the engine from behind the pump, mostly when cold.",
+          "Water weeping from behind the pump, down the side of the engine: the P-shaped gasket. You carry one, but it is a big job."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Wipe the area behind and below the water pump.",
+          "Find where the aluminium bracket meets the iron block.",
+          "Look along that join for wet or crust.",
+          "Look again first thing the next morning."
+        ],
+        "why": "Aluminium and cast iron expand by different amounts as the engine heats and cools, so this joint is worked a little on every trip. The gasket also seals a coolant passage that is under pressure. Over the years it hardens and the cold joint opens a hair. Warm, the metal closes up and the weep stops, which hides it."
+      },
+      "stuck": {
+        "ifStop": "If the bracket is off or the system is drained, the vehicle cannot be driven. Do not start this job without the gasket, a place to work for a day, and somewhere to keep the coolant.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the bracket fixings evenly, a little at a time, working outwards from the middle, until firm."
+            ],
+            "risk": "A guessed setting on a joint that is already known to leak. Recheck with a torque wrench as soon as you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No scraper for the old gasket",
+            "for": "blade-scraper",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Use a knife blade held nearly flat, and finish with fine sandpaper on a flat block."
+            ],
+            "risk": "A scored face will leak. Take the time to get it clean and flat."
+          },
+          {
+            "kind": "method",
+            "title": "Nothing to hold the fan pulley while the fan is undone",
+            "for": "fan-spanner",
+            "steps": [
+              "Do it while the belt is still on and tight. The coupling has a left-hand thread: it undoes clockwise seen from the front.",
+              "Strike the end of the spanner sharply in that direction."
+            ],
+            "risk": "Protect the radiator core with board or thick card first.",
+            "checkManual": true
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A bracket bolt will not move, or shears",
+            "steps": [
+              "Stop. Soak it and leave it.",
+              "If it has sheared, refit everything else and live with the weep until a workshop can drill it out."
+            ],
+            "unsafe": "A sheared bolt in the block needs drilling and a thread repair. Forcing the others risks making it worse."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new P-gasket",
+            "for": "p-gasket",
+            "steps": [
+              "Do not take the bracket off without a new gasket.",
+              "Manage the leak instead: top up daily, and slacken the expansion cap half a turn to lower the pressure."
+            ],
+            "limits": "A weeping P-gasket can be lived with for a long time if the level is kept up. It does not fail suddenly."
+          },
+          {
+            "kind": "bush",
+            "title": "No coolant for a full refill",
+            "for": "coolant-topup",
+            "steps": [
+              "You do not carry a full coolant fill. Drain into a clean container, keep it covered, strain it through a clean cloth, and put it back."
+            ],
+            "limits": "Correct the mixture at the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "A hose clip breaks on refitting",
+            "for": "hose-clips",
+            "steps": [
+              "You carry spare clips. With none left, bind the joint with twisted wire or two zip ties."
+            ],
+            "limits": "A stopgap. Check it at every stop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The joint is dry and the trail starts at the pump",
+            "steps": [
+              "Look at the drain hole under the pump shaft and the joint between the pump and the bracket."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "pump-seal"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The bracket face is badly pitted where the gasket sits",
+            "steps": [
+              "Clean the pits out to bright metal.",
+              "Fill them with a thin skim of gasket maker, let it start to set, then fit the new gasket."
+            ],
+            "risk": "Sealant in pitting is field practice. A deeply corroded bracket needs replacing.",
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-joint",
+      "title": "Water pump to bracket joint weeping, or its bolts loose",
+      "commonness": "occasional",
+      "fits": {
+        "coolant-leak-front": "often",
+        "coolant-loss": "sometimes"
+      },
+      "keywords": [
+        "water pump gasket",
+        "water pump bolts loose",
+        "leak round water pump"
+      ],
+      "why": "The water pump is sealed to its bracket by a thin gasket and held by a ring of small bolts. If the bolts were unevenly tightened, or the gasket has hardened, coolant weeps from the edge of the pump body. It is the least serious of the leaks in this area and sometimes cures with careful retightening.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Wipe round the edge of the water pump body where it meets the bracket.",
+          "Look for wetness or crust that starts at that edge, not at the drain hole beneath the shaft and not behind the bracket.",
+          "Try each pump bolt you can reach with a spanner. None should be loose."
+        ],
+        "pass": "The edge of the pump body is dry and every bolt is firm.",
+        "fail": "Coolant or crust starts at the edge of the pump body, or a bolt is loose.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops a weep at the pump joint by even retightening.",
+        "steps": [
+          "Engine cold. Tighten each pump bolt a little, in a criss-cross pattern.",
+          "Wipe dry and check after the next run."
+        ],
+        "lastsFor": "Often a proper repair.",
+        "risks": [
+          "Overtightening strips the threads in the aluminium bracket."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Retighten the bolts evenly. If it still weeps, take the pump off and fit a new gasket.",
+        "steps": [
+          "Engine cold. Tighten the pump bolts evenly in a criss-cross pattern: [[water-pump-bolt-torque]].",
+          "If the weep continues, remove the pump as described under Water pump seal worn, clean both faces and fit a new gasket."
+        ],
+        "parts": [
+          "water-pump-gasket",
+          "coolant-topup"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "garage": "Coolant weeping from the joint between the water pump and its bracket. Please retighten and, if needed, fit a new pump gasket. I carry one.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The pump is held on by a ring of small bolts with a thin seal behind it. If a bolt is loose, water weeps out round the edge. Check each bolt is tight.",
+          "Water from the edge of the pump: check its bolts are tight."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Wipe round the edge of the pump.",
+          "Look for wet starting at the edge.",
+          "Try each bolt with a spanner."
+        ],
+        "why": "A gasket seals only while it is squeezed evenly. One slack bolt lets the joint open by less than the thickness of a hair, which is enough for coolant under pressure."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Nip each bolt up evenly with a short spanner until firm. Stop there."
+            ],
+            "risk": "Small bolts in aluminium strip easily."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new gasket",
+            "for": "water-pump-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even bead of gasket maker on clean dry faces."
+            ],
+            "limits": "Check for weeps for the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough coolant to top up",
+            "for": "coolant-topup",
+            "steps": [
+              "Top up with clean water and note it in the job notes."
+            ],
+            "limits": "Correct the mixture at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The bolts are tight and the edge is dry",
+            "steps": [
+              "Look behind the bracket at the P-gasket joint."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "p-gasket"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A pump bolt turns without tightening",
+            "steps": [
+              "Leave it. Do not keep turning.",
+              "Tighten the others evenly and manage the weep."
+            ],
+            "unsafe": "A stripped thread in the bracket needs a thread insert. Forcing it makes the hole worse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "housing-plugs",
+      "title": "Thermostat housing, its plug or the radiator plug leaking",
+      "commonness": "common",
+      "fits": {
+        "coolant-loss": "often",
+        "coolant-leak-front": "sometimes"
+      },
+      "keywords": [
+        "thermostat housing leak",
+        "radiator plug leaking",
+        "filler plug leak",
+        "radiator bleed plug",
+        "cracked radiator plug"
+      ],
+      "why": "Higher up at the front of the engine there are three more places that weep: the joint of the thermostat housing elbow, the filler plug on top of the housing, and the plastic plug on top of the radiator. Coolant from these runs down the front of the engine or the radiator and can be blamed on the pump. The radiator plug is plastic and is often cracked or cross-threaded by overtightening.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Look at the top of the thermostat housing, round its plug and along the joint of the outlet elbow, for crust.",
+          "Look round the plug on top of the radiator.",
+          "Check the temperature sender in the housing for a weep round its thread.",
+          "Coolant dries to a pale pink, green or white crust, and it runs down and is blown backwards by the fan. The leak is at the top and front of the trail, not where it drips off."
+        ],
+        "pass": "All three are dry and clean.",
+        "fail": "There is crust or wetness at the housing joint, a plug or the sender.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Seals a weeping plug or housing joint.",
+        "steps": [
+          "Engine cold. Fit a new sealing ring to the plug, or wrap its thread with PTFE tape.",
+          "Nip the plug up gently. The radiator plug is plastic.",
+          "Top up and check after the next run."
+        ],
+        "lastsFor": "A new sealing ring is a proper repair.",
+        "risks": [
+          "An overtightened plastic plug cracks."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "parts": [
+          "radiator-plug-o-ring",
+          "ptfe-tape",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the sealing ring on the leaking plug, or the thermostat housing gasket.",
+        "steps": [
+          "Engine cold. Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+          "For a plug: unscrew it, fit a new sealing ring, and refit it gently. Top up.",
+          {
+            "text": "For the housing joint: follow the Cooling system section: Thermostat. Fit a new gasket: [[thermostat-housing-bolt-torque]].",
+            "checkManual": true
+          },
+          "If the radiator plug is cracked or its thread is damaged, fit a new plug."
+        ],
+        "parts": [
+          "radiator-plug-o-ring",
+          "thermostat-housing-gasket",
+          "coolant-topup"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "A new radiator plug, which you do not carry"
+        ],
+        "garage": "Coolant weeping at the thermostat housing or a filler plug. Please renew the gasket and plug seals. I carry a housing gasket and radiator plug sealing rings.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "There are two filler plugs and a joint near the top front of the engine. Each has a small seal. If one leaks, water runs down and looks like a pump leak. Look for a pale crust round them.",
+          "Pale crust round a plug on top of the radiator or the engine: its little seal is leaking. You carry spares."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Find the plug on top of the radiator.",
+          "Find the plug on top of the housing at the front of the engine.",
+          "Look round each for a pale crust.",
+          "Look along the joint of the housing."
+        ],
+        "why": "These are the highest points of the system, so they sit in air or steam as much as coolant, and a weep here dries to crust straight away. They are also disturbed every time the system is filled, which is when the seals get damaged."
+      },
+      "stuck": {
+        "ifStop": "Refit both plugs before the engine is run.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the two elbow bolts evenly until firm."
+            ],
+            "risk": "The housing is aluminium and cracks or strips if overtightened."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No sealing ring left for a plug",
+            "for": "radiator-plug-o-ring",
+            "needs": [
+              "ptfe-tape"
+            ],
+            "steps": [
+              "Wrap the plug thread with three or four turns of PTFE tape, in the direction it screws in.",
+              "Refit gently."
+            ],
+            "limits": "Usually holds well. Fit a proper ring when you can."
+          },
+          {
+            "kind": "bush",
+            "title": "No housing gasket",
+            "for": "thermostat-housing-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even smear of gasket maker on clean dry faces."
+            ],
+            "limits": "Check for weeps for the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "The radiator plug is cracked and there is no spare",
+            "steps": [
+              "Clean and dry the plug. Wrap its thread with PTFE tape and seal the crack with gasket maker.",
+              "Refit it gently and leave the sealant to cure before running.",
+              "To slow a leak you cannot repair: with the engine cold, slacken the expansion tank cap half a turn so that the system cannot build pressure. The leak slows, but the coolant will boil at a lower temperature, so drive gently and watch the gauge."
+            ],
+            "limits": "A cracked plastic plug can blow out. Treat this as a short-term repair and fit a new plug, brass if you can get one, at the next town.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough coolant to top up",
+            "for": "coolant-topup",
+            "steps": [
+              "Top up with clean water and note it in the job notes."
+            ],
+            "limits": "Correct the mixture at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The top is dry and the trail starts lower down",
+            "steps": [
+              "Work down: hoses, then the pump, then the joint behind it."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "hose-or-clip"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "radiator-leak",
+      "title": "Radiator leaking at the core or a seam",
+      "commonness": "occasional",
+      "fits": {
+        "coolant-loss": "often",
+        "coolant-leak-front": "sometimes"
+      },
+      "keywords": [
+        "radiator leaking",
+        "hole in radiator",
+        "radiator seam",
+        "stone through radiator",
+        "radiator dripping"
+      ],
+      "why": "The radiator can leak where its plastic end tanks are crimped to the metal core, at a tube damaged by a stone or by rubbing on its frame, or from corrosion. The sign is a wet patch or pale crust on the core or along a seam, and drips under the very front of the vehicle rather than under the engine.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Look over both faces of the radiator with a torch, and along the seams where the end tanks join the core.",
+          "Look for a wet patch, a pale or green crust, or a damp streak of dust.",
+          "Check the bottom corners and the mounting points for rubbing.",
+          "Look at where the drips land: under the radiator, or further back under the engine."
+        ],
+        "pass": "The core and seams are dry and clean.",
+        "fail": "There is a wet patch or crust on the core or a seam.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Patches a radiator leak well enough to reach a town.",
+        "steps": [
+          "Clean and dry the area completely.",
+          "Seal a seam, or crimp and seal a holed tube, with gasket maker. Let it cure fully.",
+          "Refill, slacken the expansion cap half a turn, and drive gently.",
+          "Carry water and check at every stop."
+        ],
+        "lastsFor": "Unknown. It may hold for weeks or let go on the first hill.",
+        "risks": [
+          "With the cap slackened the coolant boils sooner.",
+          "A patch that fails loses coolant quickly. Stop as soon as the gauge moves."
+        ],
+        "maxSpeed": "Gentle. Low load.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level and the patch at every stop.",
+        "difficulty": 2,
+        "minutes": 90,
+        "tools": [
+          "brake-cleaner",
+          "sandpaper",
+          "pliers-small"
+        ],
+        "parts": [
+          "gasket-maker",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the radiator, or have it repaired by a radiator specialist.",
+        "steps": [
+          {
+            "text": "Follow the Cooling system section: Radiator. The radiator and intercooler lift out together, and the engine oil cooler pipes have to be disconnected and plugged because the oil cooler is part of the radiator.",
+            "checkManual": true
+          },
+          "Refill and bleed in the order given in the job Coolant change, hose check and glow plug test.",
+          "Top up the engine oil after the oil cooler pipes are refitted and the engine has run."
+        ],
+        "parts": [
+          "hose-clips",
+          "radiator-plug-o-ring"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set",
+          "fan-spanner"
+        ],
+        "also": [
+          "A new or repaired radiator",
+          "A full coolant fill",
+          "Engine oil to top up"
+        ],
+        "garage": "Coolant leak from the radiator core. Please renew or repair the radiator.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The radiator at the front can get a hole from a stone, or leak where its plastic ends join the metal middle. Look for a wet patch or a pale crust on it.",
+          "Wet patch or crust on the radiator itself: it is leaking. It needs a new one, but it can be nursed."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Shine a torch over the front of the radiator.",
+          "Then the back.",
+          "Look along the edges where the plastic ends join.",
+          "Look for wet or crust."
+        ],
+        "why": "The tubes of a radiator are very thin so that heat passes through them easily, which also makes them easy to damage. The crimped seam between plastic and metal relies on a rubber seal that hardens with age and heat."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "The radiator has to come out and there is no replacement",
+            "steps": [
+              "Do not remove it. Patch it in place and manage the leak."
+            ],
+            "unsafe": "With the radiator out the oil cooler pipes are open and the vehicle cannot move."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new radiator",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Let the engine go cold and drain the level to below the leak if you can.",
+              "Clean the area to bare dry metal or plastic with brake cleaner and fine sandpaper.",
+              "For a seam: work gasket maker well into and over it.",
+              "For a single holed tube: crimp the tube flat on each side of the hole with pliers, fold it over, and cover it with gasket maker.",
+              "Let it cure fully, as the tube directs, before refilling.",
+              "To slow a leak you cannot repair: with the engine cold, slacken the expansion tank cap half a turn so that the system cannot build pressure. The leak slows, but the coolant will boil at a lower temperature, so drive gently and watch the gauge."
+            ],
+            "limits": "Any patch on a radiator is field practice and may not hold pressure. Carry plenty of water, check at every stop, and fit a new radiator at the next town. Sealing additives poured into the coolant are not on your list and can block the radiator and heater.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The radiator is dry",
+            "steps": [
+              "Check the hose ends at the radiator, then work back towards the engine."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "hose-or-clip"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The wet patch is oily, not coolant",
+            "steps": [
+              "The engine oil cooler is in the radiator and its two pipes join at one side. Check those unions for an oil leak, and check the engine oil level."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "leak-at-hose-end",
+      "text": "Is the wetness or crust at the end of a hose or under a clip?",
+      "help": "Follow every hose at the front of the engine to both ends, including the short by-pass hose between the pump and the thermostat housing.",
+      "yes": {
+        "hose-or-clip": "confirms"
+      },
+      "no": {
+        "hose-or-clip": "weakens"
+      }
+    },
+    {
+      "id": "leak-from-pump-hole",
+      "text": "Does the drip or crust start at the small hole underneath the water pump, below its shaft?",
+      "help": "Look and feel under the pump body, behind its pulley. A small mirror and a torch help.",
+      "yes": {
+        "pump-seal": "confirms",
+        "p-gasket": "weakens"
+      },
+      "no": {
+        "pump-seal": "weakens"
+      }
+    },
+    {
+      "id": "pump-pulley-rocks",
+      "text": "With the engine stopped, can the water pump pulley be rocked, or does it feel rough when turned with the belt off?",
+      "help": "Grip it top and bottom, then side to side. It should be solid.",
+      "yes": {
+        "pump-bearing": "confirms",
+        "pump-seal": "supports"
+      },
+      "no": {
+        "pump-bearing": "rulesOut"
+      }
+    },
+    {
+      "id": "leak-behind-bracket",
+      "text": "Does the trail start at the joint between the large aluminium bracket that carries the pump and the cylinder block?",
+      "help": "This joint is behind the pump. Clean it, then look again the next morning before starting.",
+      "yes": {
+        "p-gasket": "confirms",
+        "pump-seal": "weakens"
+      },
+      "no": {
+        "p-gasket": "weakens"
+      }
+    },
+    {
+      "id": "leak-mostly-cold",
+      "text": "Does it drip mostly overnight or when cold, and slow or stop once the engine is warm?",
+      "help": "Put a clean piece of card under the front of the engine overnight and compare it with one left under it after a drive.",
+      "yes": {
+        "p-gasket": "supports",
+        "hose-or-clip": "supports"
+      },
+      "no": {
+        "pump-seal": "supports",
+        "radiator-leak": "supports"
+      }
+    },
+    {
+      "id": "leak-starts-high",
+      "text": "Does the crust start high up, at the thermostat housing, its plug or the radiator plug?",
+      "help": "Look at the highest point of the crust.",
+      "yes": {
+        "housing-plugs": "confirms"
+      },
+      "no": {
+        "housing-plugs": "weakens"
+      }
+    },
+    {
+      "id": "noise-gone-belt-off",
+      "text": "With the auxiliary belt taken off, and the engine run for a few seconds from cold, has the noise gone?",
+      "help": "Run for no more than about 30 seconds: with the belt off there is no water pump. Refit the belt afterwards.",
+      "yes": {
+        "pump-bearing": "supports"
+      },
+      "no": {
+        "pump-bearing": "rulesOut"
+      }
+    },
+    {
+      "id": "radiator-core-wet",
+      "text": "Is there a wet patch or crust on the radiator core or along its seams?",
+      "help": "Check both faces and the bottom corners with a torch.",
+      "yes": {
+        "radiator-leak": "confirms"
+      },
+      "no": {
+        "radiator-leak": "weakens"
+      }
+    }
+  ]
+}

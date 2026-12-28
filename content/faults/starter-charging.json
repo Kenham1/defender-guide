@@ -1,0 +1,1974 @@
+{
+  "schema": "fault/1",
+  "id": "starter-charging",
+  "number": 16,
+  "title": "Starter, solenoid and charging faults",
+  "system": "electrical",
+  "summary": "Work from the battery outwards. Most no-start faults are a loose or corroded connection, then a low battery, then the solenoid on the starter. What happens when the key is turned tells you which: lights that die point to a bad joint, a slow groan or rapid clicking to the battery, one clunk with bright lights to the solenoid, and silence to the signal wire. For charging, one measurement settles it: the battery voltage must be clearly higher with the engine running than stopped. This engine will run without an alternator, so a charging fault is not a reason to be stranded.",
+  "vehicleNote": "Optima YellowTop starter battery. Uprated 100 A Hella alternator, a 100 Ah lithium leisure battery and 200 W of solar with its own controller: this is not the standard charging system, so check the wiring you have against the manual. You carry a multimeter, a test light, a jump starter pack, a starter charger, battery lugs, ring terminals, relays, a fused cable and wire. You do not carry jump leads, fuses, a starter motor or an alternator. The vehicle was built from an export kit, so an alarm or immobiliser may or may not be fitted.",
+  "keywords": [
+    "starter",
+    "solenoid",
+    "battery",
+    "alternator",
+    "charging",
+    "wont crank",
+    "flat battery",
+    "charge light"
+  ],
+  "safety": [
+    "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+    "Never disconnect the battery, or the alternator, while the engine is running. The voltage surge can destroy the alternator and other electronics. The manual gives this warning.",
+    "Take off rings, watches and bracelets. Metal jewellery across a battery terminal heats red hot in an instant.",
+    "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+    "A battery on charge gives off gas that can explode. No sparks or flames near it. Make the last connection of any jump or charger lead away from the battery, on bare engine metal.",
+    "Do not try to crank the engine from the lithium leisure battery. Its protection circuit is not built for starter current and will shut down or be damaged. Use it, and the solar, to charge the starter battery through your charger instead.",
+    "The cable from the battery to the starter has no fuse. If it touches earth it will burn until the battery is disconnected.",
+    "If you have to go underneath, support the vehicle on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running."
+  ],
+  "causes": [
+    {
+      "id": "terminals-earth",
+      "title": "Battery terminals or earth straps loose or corroded",
+      "commonness": "very common",
+      "fits": {
+        "no-crank": "often",
+        "slow-crank": "often",
+        "battery-flat": "sometimes",
+        "charge-light": "sometimes"
+      },
+      "keywords": [
+        "battery terminal loose",
+        "corroded terminal",
+        "earth strap",
+        "bad earth",
+        "dash lights go out when starting",
+        "click and everything dies"
+      ],
+      "why": "The starter draws more current than everything else on the vehicle put together, and all of it passes through two battery clamps, the earth lead from the battery to the body or chassis, and the earth strap between the engine or gearbox and the chassis. A joint that is slightly loose or has a film of corrosion carries the lights without trouble, then collapses under starter load. The usual sign is that everything works until the key is turned to start: then there is a click, the dash lights go out, and nothing more. It is the most common starting fault of all and costs nothing to fix.",
+      "quickTest": {
+        "steps": [
+          "Take off rings, watches and bracelets. Metal jewellery across a battery terminal heats red hot in an instant.",
+          "Try to twist each battery clamp on its post by hand. Neither should move at all.",
+          "Look for white, green or blue crust on the clamps and posts.",
+          "Follow the thick negative lead to where it bolts to the body or chassis. Check that joint for rust and tightness.",
+          "Find the braided or thick earth strap between the engine or gearbox and the chassis. Check both ends.",
+          "Switch the headlights on and have a helper turn the key to start. Lights that go out completely point to a bad joint. Lights that only dim point to the battery or the starter.",
+          "Straight after a starting attempt, feel each clamp and joint carefully. A bad joint is warm."
+        ],
+        "pass": "Clamps and earth joints are clean, tight and cold, and the lights only dim a little.",
+        "fail": "A clamp moves, a joint is crusted or warm, or the lights go right out on turning the key.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores a good connection at the battery and earths.",
+        "steps": [
+          "Clean and tighten both battery clamps.",
+          "Clean and tighten both ends of the earth lead and the engine earth strap.",
+          "Try the starter."
+        ],
+        "lastsFor": "A proper repair.",
+        "risks": [
+          "Work on the negative side first so that a slipped spanner cannot short the battery."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "sandpaper"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean and tighten every joint in the starter circuit.",
+        "steps": [
+          "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          "Remove the negative clamp, then the positive.",
+          "Clean the posts and the inside of the clamps to bright metal with sandpaper or a wire brush.",
+          "Undo each earth joint, clean the lug and the metal it bolts to until bright, and refit tightly.",
+          "Refit the positive clamp, then the negative. Tighten until they cannot be twisted by hand.",
+          "Smear the outside of the finished joints with grease to keep air and water out.",
+          "A clamp that is cracked, stretched or will not tighten must be renewed. You carry battery lugs."
+        ],
+        "parts": [
+          "battery-lug-10",
+          "battery-lug-8",
+          "copper-grease"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "sandpaper",
+          "wire-brush-drill"
+        ],
+        "garage": "Intermittent no-start with dash lights dying when the key is turned. Please clean and tighten the battery terminals, the earth leads and the starter cable joints.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The thick cables on the battery must be clean and tight. If one is loose or crusty, the small things work but the starter gets nothing. Twist each clamp by hand. If it moves, or it is crusty, clean it and tighten it.",
+          "Lights work but go out when you turn the key: a loose or dirty battery cable. Clean and tighten both ends of both cables."
+        ],
+        "breakdown": [
+          "Take off rings and watches.",
+          "Try to twist each battery clamp by hand.",
+          "Look for crust on them.",
+          "Follow the thick black cable to where it bolts down.",
+          "Check that joint is clean and tight."
+        ],
+        "why": "A joint with a little resistance drops hardly any voltage at the few amps the lights take. At starter current, hundreds of amps, the same resistance drops most of the battery voltage across the joint itself, which also heats it. That is why the lights die and the joint gets warm."
+      },
+      "stuck": {
+        "ifStop": "Reconnect the battery, positive first and negative last, before leaving it.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits the clamp nut",
+            "for": "spanner-set",
+            "needs": [
+              "adjustable-spanner"
+            ],
+            "steps": [
+              "Use the adjustable spanner or pliers. Keep it away from the other terminal."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket to hand",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a spanner."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No sandpaper",
+            "for": "sandpaper",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Scrape the post and the inside of the clamp bright with a knife blade."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No wire brush",
+            "for": "wire-brush-drill",
+            "needs": [
+              "sandpaper"
+            ],
+            "steps": [
+              "Sandpaper does the same job."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A clamp will not come off the post",
+            "steps": [
+              "Undo the clamp bolt fully. Open the clamp by twisting a screwdriver in its slot.",
+              "Rock the clamp gently while lifting. Pour hot water over it to dissolve the crust."
+            ],
+            "risk": "Do not lever against the battery case or hammer the post. Posts break off inside the battery."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "A clamp is broken and no lug fits",
+            "for": "battery-lug-10",
+            "steps": [
+              "Clean the post and the cable end.",
+              "Pack the gap in a stretched clamp with a strip of clean copper or a folded piece of bare wire, then tighten.",
+              "Or bind the cable lug hard against the post with a hose clip."
+            ],
+            "limits": "A stopgap that can work loose. Check it every morning and fit a proper clamp at the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "No smaller lug",
+            "for": "battery-lug-8",
+            "steps": [
+              "Use the larger lug with a washer under the bolt head."
+            ],
+            "limits": "Sound if it clamps tightly."
+          },
+          {
+            "kind": "bush",
+            "title": "No grease for the terminals",
+            "for": "copper-grease",
+            "needs": [
+              "multipurpose-grease"
+            ],
+            "steps": [
+              "Any grease will keep the air out. Apply it after the joint is tight, not before."
+            ],
+            "limits": "As good as the proper grease for this job."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Every joint is clean and tight and it still will not crank",
+            "steps": [
+              "Measure the battery next."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "battery-low"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "An earth strap is broken or missing",
+            "steps": [
+              "Make a temporary earth: clamp the thickest cable you have between a clean bolt on the engine or gearbox and a clean bolt on the chassis.",
+              "A broken earth strap makes the starter current find its way home through the throttle cable, the clutch pipe or the speedometer cable, which burns them."
+            ],
+            "risk": "Thin wire will melt. Use the heaviest cable you have, as short as possible, and renew the strap properly."
+          }
+        ]
+      }
+    },
+    {
+      "id": "battery-low",
+      "title": "Starter battery flat or failing",
+      "commonness": "very common",
+      "fits": {
+        "slow-crank": "hallmark",
+        "battery-flat": "hallmark",
+        "no-crank": "often",
+        "hard-start-cold": "sometimes",
+        "cranks-no-start": "sometimes"
+      },
+      "keywords": [
+        "flat battery",
+        "battery dead",
+        "slow cranking",
+        "starter groaning",
+        "rapid clicking",
+        "battery wont hold charge",
+        "jump start"
+      ],
+      "why": "A battery that is low turns the engine slowly, with a groan that gets slower with each attempt, or produces only a rapid clicking. A diesel must be spun fast to fire, so a battery that would still start a petrol engine will not start this one. The battery may simply be discharged: something left on, short runs, a charging fault. Or it may be worn out and no longer able to hold its charge. The test tells you which.",
+      "quickTest": {
+        "steps": [
+          "Multimeter on DC volts, across the two battery posts themselves, not the clamps. After standing with everything off: [[battery-rest-voltage]].",
+          "Keep the meter connected and have a helper crank the engine. The voltage will fall. A healthy, charged battery holds up and the engine spins briskly. A weak one collapses and the engine groans.",
+          "If it is low, charge it fully: from the starter charger, the solar, or a long drive.",
+          "Let it stand overnight with the negative lead disconnected, then measure again. A battery that has lost much of its charge by morning with nothing connected is worn out."
+        ],
+        "pass": "The resting voltage is at the manual figure, it holds up while cranking, and it is unchanged after a night disconnected.",
+        "fail": "The resting voltage is low, it collapses while cranking, or it will not hold a charge overnight.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "multimeter"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the engine started on a low battery.",
+        "steps": [
+          "Connect the jump starter pack as its instructions say, and start the engine.",
+          "Or charge the starter battery from the starter charger or the solar first.",
+          "Keep the engine running for a long drive so that the alternator recharges it.",
+          "Find out why it went flat before the next cold morning."
+        ],
+        "lastsFor": "Until the cause is found.",
+        "risks": [
+          "A battery on charge gives off gas that can explode. No sparks or flames near it. Make the last connection of any jump or charger lead away from the battery, on bare engine metal.",
+          "Do not try to crank the engine from the lithium leisure battery. Its protection circuit is not built for starter current and will shut down or be damaged. Use it, and the solar, to charge the starter battery through your charger instead."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "jump-starter"
+        ]
+      },
+      "workshop": {
+        "summary": "Recharge and test the battery. Renew it if it will not hold a charge, and find out why it went flat.",
+        "steps": [
+          "Charge the battery fully with the starter charger, following its instructions.",
+          "Test as above. Renew a battery that fails.",
+          "Find the reason: check the charging voltage with the engine running, and check for a drain when parked.",
+          "Your battery is an Optima YellowTop, a sealed type. A replacement should be of the same type if your charging equipment is set up for it. Check the settings on your chargers if you fit a different type."
+        ],
+        "tools": [
+          "multimeter",
+          "starter-charger",
+          "spanner-set"
+        ],
+        "also": [
+          "A new battery, if the old one fails the test"
+        ],
+        "garage": "Slow cranking. Please test the starter battery under load and check the charging system and for a drain.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The battery has not got enough in it to spin the engine fast enough. It may just need charging, or it may be worn out. Measure it with the meter, charge it, and see if it keeps its charge overnight.",
+          "Slow groaning starter or fast clicking: the battery is low. Charge it or jump it, then find out why."
+        ],
+        "breakdown": [
+          "Set the meter to DC volts.",
+          "Touch the red probe to the positive post and the black to the negative.",
+          "Read the voltage.",
+          "Have someone crank and watch how far it falls.",
+          "Charge the battery and test again next morning."
+        ],
+        "why": "The voltage of a resting battery shows its state of charge, and how far it sags under starter load shows its condition. A worn battery can show a healthy voltage and still collapse the moment it is asked for current, which is why both readings matter."
+      },
+      "stuck": {
+        "ifStop": "A battery on charge gives off gas that can explode. No sparks or flames near it. Make the last connection of any jump or charger lead away from the battery, on bare engine metal.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No multimeter",
+            "for": "multimeter",
+            "steps": [
+              "Use the headlights as a meter. Switch them on for a minute: bright and steady is a charged battery, yellow and fading is a flat one.",
+              "Watch them while a helper cranks. Dimming a little is normal. Dimming to a glow means the battery cannot hold up."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No mains or generator for the starter charger",
+            "for": "starter-charger",
+            "needs": [
+              "jump-starter"
+            ],
+            "steps": [
+              "Use the jump starter pack to start the engine, following its instructions: red clamp to battery positive, black clamp to bare engine metal away from the battery.",
+              "Then let the alternator recharge the battery on a long run."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner for the terminals",
+            "for": "spanner-set",
+            "needs": [
+              "adjustable-spanner"
+            ],
+            "steps": [
+              "Use the adjustable spanner, kept clear of the other terminal."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The jump starter is flat as well",
+            "steps": [
+              "Do not try to crank the engine from the lithium leisure battery. Its protection circuit is not built for starter current and will shut down or be damaged. Use it, and the solar, to charge the starter battery through your charger instead.",
+              "Charge the starter battery from the solar or the leisure system for a few hours, then try again.",
+              "Another vehicle can jump you, but you carry no jump leads: they would have to supply them."
+            ],
+            "limits": "Slow, but it works wherever the sun shines."
+          },
+          {
+            "kind": "bush",
+            "title": "Bump start or tow start",
+            "steps": [
+              "This engine can be started by rolling, provided the battery has enough left to hold the stop solenoid open: the solenoid should click when the ignition is switched on.",
+              "Ignition on. High range, second or third gear, clutch down.",
+              "Roll down a slope or be towed to a brisk walking pace, then let the clutch up smartly. Press it again as soon as the engine fires.",
+              "On loose ground the wheels will slide rather than turn the engine. Use a higher gear and more speed, or engage the diff lock."
+            ],
+            "limits": "Field practice, and it loads the driveline. With a completely dead battery the stop solenoid stays shut and no amount of rolling will start it. Never tow start with people between the vehicles or on a slope you cannot stop on.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "The battery is finished and there is no replacement",
+            "steps": [
+              "Start from the jump pack each time.",
+              "Park facing downhill where you can.",
+              "This engine has a mechanical injection pump. Once running, the only electrical thing it needs is the stop solenoid, which draws very little. It will run all day with no alternator as long as the starter battery has some charge."
+            ],
+            "limits": "Workable for days. Keep the jump pack charged from the solar. Buy a battery at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The battery tests well but the starter is still slow",
+            "steps": [
+              "Look for resistance in the cables and joints, then at the starter itself."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "terminals-earth"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The battery goes flat every few days",
+            "steps": [
+              "Something is draining it when parked, or it is not being charged."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "drain"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The battery is hot, swollen, hissing or smells of rotten eggs",
+            "steps": [
+              "Stop charging. Switch everything off and keep clear."
+            ],
+            "unsafe": "The battery is being overcharged or has failed inside. It can burst. Let it cool, then disconnect it and check the charging voltage before fitting another."
+          }
+        ]
+      }
+    },
+    {
+      "id": "starter-solenoid",
+      "title": "Starter solenoid contacts burnt or sticking",
+      "commonness": "common",
+      "fits": {
+        "no-crank": "hallmark",
+        "starter-whirr": "sometimes"
+      },
+      "keywords": [
+        "starter click",
+        "single click no start",
+        "solenoid click",
+        "starter solenoid",
+        "clunk no crank",
+        "starter works sometimes"
+      ],
+      "why": "The solenoid is the cylinder on top of the starter motor. When the key is turned it does two jobs: it throws the starter gear into mesh with the flywheel, and it closes a heavy pair of contacts to feed the motor. The contacts burn with age. The sign is one solid clunk each time the key is turned, with the lights staying bright, and no cranking. Often it works on the third or tenth try, and gets steadily worse.",
+      "quickTest": {
+        "steps": [
+          "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+          "Headlights on. Turn the key to start and listen at the starter.",
+          "One firm clunk, lights still bright, no cranking: the solenoid has pulled in but its contacts have not passed current.",
+          "Try several times. An intermittent fault that sometimes works points strongly to the contacts.",
+          "While a helper holds the key in the start position, tap the solenoid body smartly with the handle of a hammer. If the starter then turns, the diagnosis is made."
+        ],
+        "pass": "The starter turns the engine every time.",
+        "fail": "One clunk and no cranking with bright lights, or it cranks only after a tap.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "hammer"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Gets a few more starts out of a worn solenoid.",
+        "steps": [
+          "Neutral, handbrake on.",
+          "A helper holds the key at start.",
+          "Tap the solenoid body with a hammer handle.",
+          "Park on slopes and plan for a bump start."
+        ],
+        "lastsFor": "Days to weeks.",
+        "risks": [
+          "It will fail completely without notice."
+        ],
+        "maxSpeed": "No limit once running.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Do not switch off where you cannot roll or be towed.",
+        "difficulty": 1,
+        "minutes": 5,
+        "tools": [
+          "hammer"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the starter motor and solenoid, or have the solenoid contacts renewed.",
+        "steps": [
+          "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          {
+            "text": "Follow the Electrical section: Starter motor. Disconnect the battery, then the leads from the solenoid. Label them.",
+            "checkManual": true
+          },
+          {
+            "text": "Undo the starter fixings to the flywheel housing. The manual gives three: [[starter-fixing-torque]]. Support the starter: it is heavy.",
+            "checkManual": true
+          },
+          "An auto-electrician can renew the solenoid contacts and brushes in an hour or two. Starter rebuilders are found in most African towns.",
+          "Refit, reconnect the leads to the terminals they came from, and reconnect the battery last."
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "jack-stands"
+        ],
+        "also": [
+          "A new or overhauled starter motor"
+        ],
+        "garage": "Starter gives a single clunk and does not crank, battery and cables good. Please renew or overhaul the starter and solenoid.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "On top of the starter motor is a switch that connects it to the battery. When its insides burn, you hear one clunk and nothing turns. Tapping it while someone holds the key often makes it work one more time.",
+          "One clunk, lights stay bright, no turning: the switch on the starter is worn. Tap it with a hammer handle while someone holds the key."
+        ],
+        "breakdown": [
+          "Put it in neutral with the handbrake on.",
+          "Turn the key and listen.",
+          "One clunk and nothing else?",
+          "Have a helper hold the key at start.",
+          "Tap the cylinder on top of the starter with a hammer handle."
+        ],
+        "why": "The contacts are a copper disc and two studs that carry the full starter current. Each start burns away a little copper. In time the disc lands on a crater instead of clean metal. A tap jolts it onto a fresh spot, which is why the trick works and why it stops working."
+      },
+      "stuck": {
+        "ifStop": "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No hammer",
+            "for": "hammer",
+            "needs": [
+              "rubber-mallet"
+            ],
+            "steps": [
+              "Use the mallet, a wheel brace or a stout piece of wood."
+            ]
+          },
+          {
+            "kind": "stop",
+            "title": "No way to support the vehicle safely for starter removal",
+            "for": "jack-stands",
+            "steps": [
+              "Reach the starter from above or with the wheels on the ground if you can."
+            ],
+            "unsafe": "Never lie under a vehicle held by a jack alone."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the starter fixings firmly with a normal-length spanner."
+            ],
+            "risk": "Recheck with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that reaches",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "A ring spanner reaches the fixings a socket cannot."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket and extension."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement starter",
+            "steps": [
+              "Tap the solenoid at each start for as long as that works.",
+              "Park facing downhill and bump start when it does not.",
+              "Avoid stopping the engine where a failed start would leave you in danger."
+            ],
+            "limits": "The tap works for days or weeks, then stops for good. Have the starter overhauled at the first town."
+          },
+          {
+            "kind": "bush",
+            "title": "Tapping no longer works: bridge the solenoid",
+            "steps": [
+              "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+              "Ignition on, so that the stop solenoid is open.",
+              "The solenoid has two large studs: one with the thick cable from the battery, one with a short link to the motor.",
+              "Bridge the two large studs for a moment with the shaft of an old screwdriver, holding only its insulated handle. Expect a heavy spark.",
+              "The motor will spin. If the gear is not thrown into mesh it will only whirr: in that case this method will not start the engine."
+            ],
+            "limits": "A dangerous last resort. The spark can burn you and will damage the screwdriver and the studs. The vehicle will move if it is in gear. Use it to get out of a bad place, not as a routine.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No click at all when the key is turned",
+            "steps": [
+              "The solenoid is not being told to pull in."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "start-circuit"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The lights go out when the key is turned",
+            "steps": [
+              "That is a bad joint, not the solenoid."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "terminals-earth"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The starter stops dead with a thud and the engine will not turn",
+            "steps": [
+              "Do not keep trying. Try to turn the engine by hand with a socket on the crankshaft pulley bolt."
+            ],
+            "unsafe": "A locked engine may have liquid in a cylinder or be seized. Forcing it with the starter bends a connecting rod. Open Cracked cylinder head after overheating."
+          }
+        ]
+      }
+    },
+    {
+      "id": "start-circuit",
+      "title": "No start signal reaching the solenoid: switch, wire or immobiliser",
+      "commonness": "occasional",
+      "fits": {
+        "no-crank": "often"
+      },
+      "keywords": [
+        "no click",
+        "nothing when key turned",
+        "ignition switch",
+        "starter wire",
+        "immobiliser",
+        "starter relay",
+        "hot wire"
+      ],
+      "why": "Turning the key sends a small current down a thin wire to the solenoid, telling it to pull in. If that signal does not arrive there is silence: no click, no clunk, and the dash lights stay bright. The fault can be in the ignition switch, a connector, the thin wire itself, or an alarm or immobiliser if one is fitted. Your vehicle was built from a kit for an export order, so its wiring may not match the manual diagram.",
+      "quickTest": {
+        "steps": [
+          "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+          "Turn the key to start and listen. Complete silence with bright lights points here.",
+          "Find the thin wire on the solenoid, separate from the thick battery cable. It usually has a push-on connector.",
+          "Check that the connector is pushed fully home and is clean.",
+          "Clip the test light between that terminal and bare engine metal. Have a helper turn the key to start. The light should come on.",
+          "Light on, but no click from the solenoid: the solenoid has failed. No light: the signal is not arriving."
+        ],
+        "pass": "The test light comes on at the solenoid terminal when the key is turned to start.",
+        "fail": "The test light stays off at the solenoid terminal.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "tools": [
+          "test-light"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Starts the engine with a temporary fused lead to the solenoid.",
+        "steps": [
+          "Neutral, handbrake on, ignition on.",
+          "Fused cable from the solenoid signal terminal, touched to battery positive until the engine fires.",
+          "Insulate the free end afterwards."
+        ],
+        "lastsFor": "As long as needed, if kept fused and insulated.",
+        "risks": [
+          "The vehicle will lurch if it is in gear.",
+          "An unfused or bare lead can start a fire."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "test-light"
+        ],
+        "parts": [
+          "fused-cable",
+          "electrical-tape"
+        ]
+      },
+      "workshop": {
+        "summary": "Trace the start signal from the ignition switch to the solenoid and repair the break.",
+        "steps": [
+          {
+            "text": "Use the wiring diagram in the Electrical section. Check for an immobiliser or a starter relay on your vehicle: export builds vary.",
+            "checkManual": true
+          },
+          "With the test light, work back from the solenoid: the connector, any relay, then the ignition switch output.",
+          "Repair a broken wire with a soldered or crimped joint, insulated and supported.",
+          "An ignition switch that only works when the key is wiggled needs renewing."
+        ],
+        "parts": [
+          "wire-thin",
+          "butt-splices",
+          "crimp-female",
+          "electrical-tape",
+          "relay-40a"
+        ],
+        "tools": [
+          "test-light",
+          "multimeter",
+          "wire-strippers",
+          "screwdriver-set"
+        ],
+        "garage": "No click from the starter. No feed at the solenoid trigger terminal with the key at start. Please trace the start circuit.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "When you turn the key, a small wire tells the starter to work. If that message does not arrive, nothing happens at all: no click. Check the small wire on the starter is pushed on, then test it with the test light.",
+          "Total silence when you turn the key, lights still bright: the small wire to the starter is not live. Check it is pushed on."
+        ],
+        "breakdown": [
+          "Put it in neutral with the handbrake on.",
+          "Find the thin wire on the starter.",
+          "Push its connector fully on.",
+          "Clip the test light from that terminal to bare metal.",
+          "Have a helper turn the key and watch the light."
+        ],
+        "why": "The key switch cannot carry starter current, so it only carries the small current that works the solenoid. That splits the starter circuit into two parts that can be tested separately: the thin signal wire and the thick power cable."
+      },
+      "stuck": {
+        "ifStop": "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Use the multimeter on DC volts: red probe on the terminal, black on bare engine metal. Battery voltage should appear when the key is at start."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No multimeter",
+            "for": "multimeter",
+            "needs": [
+              "test-light"
+            ],
+            "steps": [
+              "The test light is enough for this job."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No wire strippers",
+            "for": "wire-strippers",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Score the insulation lightly with a knife and pull it off."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits",
+            "for": "screwdriver-set",
+            "needs": [
+              "screwdriver-bits-handle"
+            ],
+            "steps": [
+              "Use a bit in the bit handle."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The signal cannot be found or repaired: fit a temporary start lead",
+            "needs": [
+              "fused-cable"
+            ],
+            "steps": [
+              "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+              "Ignition on, so that the stop solenoid is open and the engine can fire.",
+              "Pull the thin wire off the solenoid terminal and tuck it safely aside.",
+              "Connect one end of your fused cable to the solenoid terminal.",
+              "Touch the other end to the battery positive post. The starter will crank. Take it off as soon as the engine fires.",
+              "For regular use, tape the free end so that it cannot touch metal, and route it clear of the exhaust and the fan."
+            ],
+            "limits": "This by-passes the ignition switch and any immobiliser. It is a sound temporary repair if the lead is fused and kept insulated. The engine is still stopped with the key.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "No spare wire",
+            "for": "wire-thin",
+            "needs": [
+              "fused-cable"
+            ],
+            "steps": [
+              "Use the fused cable as the new signal wire."
+            ],
+            "limits": "Temporary."
+          },
+          {
+            "kind": "bush",
+            "title": "No butt splices",
+            "for": "butt-splices",
+            "steps": [
+              "Twist, fold and tape the joint tightly, or solder it."
+            ],
+            "limits": "Replace with a proper joint when you can."
+          },
+          {
+            "kind": "bush",
+            "title": "No push-on connector",
+            "for": "crimp-female",
+            "steps": [
+              "Clean the old connector and squeeze it gently with pliers so that it grips the terminal."
+            ],
+            "limits": "Temporary."
+          },
+          {
+            "kind": "bush",
+            "title": "No insulating tape",
+            "for": "electrical-tape",
+            "steps": [
+              "Use heat-shrink sleeve."
+            ],
+            "limits": "As good as tape."
+          },
+          {
+            "kind": "bush",
+            "title": "No spare relay",
+            "for": "relay-40a",
+            "needs": [
+              "relay-changeover"
+            ],
+            "steps": [
+              "The changeover relay can stand in for a plain relay: use its common and normally-open terminals."
+            ],
+            "limits": "Check the terminal numbers against the diagram printed on the relay.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The light comes on but the solenoid does not click",
+            "steps": [
+              "The solenoid itself has failed."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "starter-solenoid"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "An alarm or immobiliser is fitted and has locked the starter",
+            "steps": [
+              "Look for a flashing warning lamp, a key fob or a hidden switch.",
+              "Check the fob battery and try the spare fob.",
+              "Look in the vehicle papers and the manual for the override procedure."
+            ],
+            "risk": "By-passing an immobiliser without understanding it can leave other circuits dead. The temporary start lead above works on the starter only.",
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "starter-motor",
+      "title": "Starter motor worn: brushes, drive gear or bearings",
+      "commonness": "occasional",
+      "fits": {
+        "starter-whirr": "hallmark",
+        "slow-crank": "sometimes",
+        "no-crank": "sometimes"
+      },
+      "keywords": [
+        "starter spinning",
+        "starter whirr",
+        "starter not engaging",
+        "starter grinding",
+        "starter slow",
+        "bendix",
+        "starter brushes"
+      ],
+      "why": "The motor itself wears in three ways. Worn brushes make it turn slowly or not at all, although the solenoid clunks and the battery is good. A worn drive gear or its one-way clutch lets the motor whirr freely without turning the engine. And a damaged gear or flywheel ring gear makes a harsh grinding as it tries to engage. Dust and water from wading shorten its life.",
+      "quickTest": {
+        "steps": [
+          "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+          "Turn the key and listen.",
+          "A fast free whirr or whine with the engine not turning: the drive is not engaging or its clutch is slipping.",
+          "A harsh grinding or clashing: the gear teeth are not meshing properly.",
+          "A slow, laboured crank with a battery that tests well and cables that stay cold: worn brushes or bearings.",
+          "After a few attempts, feel the starter body carefully. A motor that gets very hot quickly is drawing heavy current and not turning it into work."
+        ],
+        "pass": "The starter engages cleanly and spins the engine briskly.",
+        "fail": "It whirrs without turning the engine, grinds, or cranks slowly with a good battery.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Works round a failing starter.",
+        "steps": [
+          "Try several times, tapping the starter body between tries.",
+          "If teeth are missing, turn the engine slightly by hand and try again.",
+          "Bump start when all else fails, and park on slopes."
+        ],
+        "lastsFor": "Unpredictable.",
+        "risks": [
+          "A grinding starter damages the flywheel ring gear a little more each time."
+        ],
+        "maxSpeed": "No limit once running.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Do not switch off where you cannot roll or be towed.",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "hammer"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew or overhaul the starter motor.",
+        "steps": [
+          "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          {
+            "text": "Follow the Electrical section: Starter motor. Disconnect the battery and the solenoid leads, then undo the fixings to the flywheel housing: [[starter-fixing-torque]].",
+            "checkManual": true
+          },
+          "With the starter out, look through the opening at the ring gear teeth on the flywheel. Turn the engine by hand to see all the way round.",
+          "Have the starter overhauled: brushes, bushes, drive and solenoid contacts."
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "jack-stands"
+        ],
+        "also": [
+          "A new or overhauled starter motor"
+        ],
+        "garage": "Starter whirrs without engaging, or cranks slowly with a good battery. Please renew or overhaul the starter motor and inspect the flywheel ring gear.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The starter motor is worn out. It may spin without turning the engine, make a grinding noise, or turn the engine too slowly even with a good battery. It needs taking off and rebuilding.",
+          "Starter whirrs but the engine does not turn, or it grinds: the starter is worn. It needs rebuilding. Bump start until then."
+        ],
+        "breakdown": [
+          "Put it in neutral with the handbrake on.",
+          "Turn the key.",
+          "Listen to the noise.",
+          "Whirr, grind or slow groan?",
+          "Check the battery is good before blaming the starter."
+        ],
+        "why": "The starter gear slides along its shaft into the flywheel teeth only while starting, and drives through a one-way clutch so that the running engine cannot spin the motor to destruction. If the slide sticks or the clutch slips, the motor turns but the engine does not."
+      },
+      "stuck": {
+        "ifStop": "Before any test that could turn the starter: gearbox and transfer box in neutral, handbrake on, wheels chocked, and nobody in front of or under the vehicle.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No way to support the vehicle safely",
+            "for": "jack-stands",
+            "steps": [
+              "Work from above or with the wheels on the ground if you can reach."
+            ],
+            "unsafe": "Never lie under a vehicle held by a jack alone."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the starter fixings firmly with a normal-length spanner."
+            ],
+            "risk": "Recheck with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket that reaches",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a ring spanner."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket and extension."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement starter: free a sticking drive",
+            "needs": [
+              "lube-spray"
+            ],
+            "steps": [
+              "If the motor whirrs without engaging, try again several times, tapping the starter body between tries. A sticky slide often frees.",
+              "If you remove the starter, clean the shaft that the gear slides on and work the gear back and forth by hand until it moves freely. Lubricate it very lightly: heavy grease collects clutch dust and jams it again.",
+              "Refit and test."
+            ],
+            "limits": "Cleaning cures a sticky slide. It does not cure a slipping one-way clutch or worn brushes.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "The starter will not work at all",
+            "steps": [
+              "Bump start or tow start: see Starter battery flat or failing.",
+              "Park facing downhill. Do not stall.",
+              "Have the starter rebuilt at the first town. It is a common trade."
+            ],
+            "limits": "A vehicle that can only be rolled into life must not be stopped in sand, mud or on the flat without help at hand."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "Grinding continues after the engine has started",
+            "steps": [
+              "Switch off at once."
+            ],
+            "unsafe": "The starter gear is staying in mesh with the running engine. It will destroy the starter and the ring gear within seconds. Disconnect the thin wire from the solenoid before restarting and investigate."
+          },
+          {
+            "kind": "check",
+            "title": "The starter is slow but the battery was never tested",
+            "steps": [
+              "Test the battery before condemning the starter."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "battery-low"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Several ring gear teeth are chewed",
+            "steps": [
+              "An engine tends to stop in the same few places, so the damage is local.",
+              "Turn the engine a little by hand, in gear with a push or with a socket on the crankshaft pulley, so that the starter meets good teeth. Then try again."
+            ],
+            "risk": "A workaround. A new ring gear means gearbox or engine out."
+          }
+        ]
+      }
+    },
+    {
+      "id": "alternator-fault",
+      "title": "Alternator not charging",
+      "commonness": "common",
+      "fits": {
+        "charge-light": "hallmark",
+        "battery-flat": "often",
+        "slow-crank": "sometimes"
+      },
+      "keywords": [
+        "alternator",
+        "not charging",
+        "charge light on",
+        "battery light",
+        "red light on dash",
+        "regulator",
+        "overcharging"
+      ],
+      "why": "If the red charge light stays on with the engine running, or glows as the revs rise, the alternator is not charging the battery. The causes inside the alternator are worn brushes, a failed regulator or failed diodes. The battery then runs everything until it is flat. On this vehicle that takes a long time, because the engine itself uses almost no electricity, but the next start may not happen.",
+      "quickTest": {
+        "steps": [
+          "First check the belt is in place and tight. No belt means no charge and no water pump.",
+          "Multimeter on DC volts, across the two battery posts themselves, not the clamps. After standing with everything off: [[battery-rest-voltage]]. Note the reading.",
+          "Start the engine and hold a fast idle. Measure across the battery posts again: [[charging-voltage]].",
+          "A charging system that works shows a clearly higher voltage with the engine running than with it stopped. The same reading as before, or a falling one, means no charge.",
+          "Switch on headlights and heater fan. The voltage should stay above the resting figure.",
+          "A reading far above the manual figure is overcharging, which is also a fault."
+        ],
+        "pass": "The voltage with the engine running is clearly higher than at rest and stays so under load.",
+        "fail": "The voltage does not rise with the engine running, or it is far too high.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "multimeter"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps you moving with a dead alternator.",
+        "steps": [
+          "Leave the belt on. Switch off every load you can.",
+          "Drive in daylight.",
+          "Charge the starter battery from the solar or charger at every stop.",
+          "Have the alternator overhauled at the next town."
+        ],
+        "lastsFor": "Days, if the battery is kept charged by other means.",
+        "risks": [
+          "If the battery runs right down, the stop solenoid closes and the engine stops."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Daylight only.",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "multimeter"
+        ]
+      },
+      "workshop": {
+        "summary": "Test the charging circuit, then renew or overhaul the alternator.",
+        "steps": [
+          "Never disconnect the battery, or the alternator, while the engine is running. The voltage surge can destroy the alternator and other electronics. The manual gives this warning.",
+          {
+            "text": "Follow the Electrical section: Generator testing in position. Check the battery, the belt and every connection first.",
+            "checkManual": true
+          },
+          {
+            "text": "Voltage-drop test: multimeter on a low DC volts range. Put one probe on the battery post and the other on the far end of the same cable. While a helper cranks, a good cable and joint show almost nothing. A reading you can clearly see means resistance in that cable or its joints. For the charging circuit the manual measures from the alternator main terminal to battery positive, and from the alternator body to battery negative, with the engine running under load: [[charging-circuit-drop]].",
+            "checkManual": true
+          },
+          "If the wiring is good, the alternator is at fault. Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          {
+            "text": "Follow the Electrical section: Generator. Yours is an uprated unit: label each wire and note how it is mounted and spaced before removal.",
+            "checkManual": true
+          },
+          "An auto-electrician can fit new brushes, a regulator or diodes. Take the alternator to them."
+        ],
+        "tools": [
+          "multimeter",
+          "socket-set",
+          "spanner-set"
+        ],
+        "also": [
+          "A new or overhauled alternator, or its brush and regulator pack"
+        ],
+        "garage": "Charge light on, no rise in battery voltage with the engine running. Please test the charging circuit and overhaul or renew the alternator. It is an uprated unit, not the standard fit.",
+        "difficulty": 2,
+        "minutes": 90
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The alternator is the generator that charges the battery while you drive. If the red battery light stays on, it is not charging. This engine will still run, because it hardly uses electricity, but the battery will not be topped up for the next start.",
+          "Red battery light on while driving: not charging. The engine will keep running. Charge the battery from the solar before you need to start again."
+        ],
+        "breakdown": [
+          "Check the belt is on.",
+          "Measure the battery with the engine stopped.",
+          "Start the engine.",
+          "Measure again at a fast idle.",
+          "Higher than before: charging. The same: not charging."
+        ],
+        "why": "A battery can only be charged by a voltage higher than its own. Comparing the reading with the engine stopped and running tests the whole system at once, without needing to know any figure by heart."
+      },
+      "stuck": {
+        "ifStop": "Never disconnect the battery, or the alternator, while the engine is running. The voltage surge can destroy the alternator and other electronics. The manual gives this warning.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No multimeter",
+            "for": "multimeter",
+            "steps": [
+              "With the engine idling at night, switch on the headlights and raise the revs. Lights that brighten clearly with revs mean the alternator is charging. Lights that stay the same mean it is not."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket to hand",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a spanner."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement alternator: drive without charging",
+            "steps": [
+              "This engine has a mechanical injection pump. Once running, the only electrical thing it needs is the stop solenoid, which draws very little. It will run all day with no alternator as long as the starter battery has some charge.",
+              "Leave the alternator in place and connected, with the belt on. The belt must stay on to drive the water pump.",
+              "Switch off everything you do not need: lights, heater fan, fridge feed from the starter battery, radio.",
+              "Drive in daylight. Headlights and wipers flatten the battery fastest.",
+              "At every stop, charge the starter battery from the solar or the starter charger. Keep the jump pack charged.",
+              "Do not try to crank the engine from the lithium leisure battery. Its protection circuit is not built for starter current and will shut down or be damaged. Use it, and the solar, to charge the starter battery through your charger instead."
+            ],
+            "limits": "With solar and a jump pack you can travel for days this way. Without sun, a healthy battery lasts many hours of daylight driving. Do not let it run so low that the stop solenoid drops out, or the engine will stop by itself."
+          },
+          {
+            "kind": "bush",
+            "title": "The alternator is overcharging",
+            "steps": [
+              "A battery that gets hot, gasses or smells means the regulator has failed.",
+              "Stop the engine. Then disconnect the plug or the thin wires from the alternator and insulate them. Leave the belt on.",
+              "Carry on without charging, as above."
+            ],
+            "limits": "Overcharging ruins the battery and can damage your leisure charging equipment. Disconnect only with the engine stopped.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The belt is off or slipping",
+            "steps": [
+              "Stop the engine. Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "belt-broken"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The voltage rises normally but the light stays on",
+            "steps": [
+              "The alternator is working. The fault is in the warning light circuit or a connection."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "charge-wiring"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The light came on after a deep river crossing or a wash",
+            "steps": [
+              "Water in the alternator can lift the brushes or short the regulator. Let it dry out. It often recovers within an hour of running."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "charge-wiring",
+      "title": "Charging or warning light wiring fault",
+      "commonness": "occasional",
+      "fits": {
+        "charge-light": "often",
+        "battery-flat": "sometimes"
+      },
+      "keywords": [
+        "charge light flickering",
+        "charge light dim glow",
+        "alternator plug",
+        "alternator wire loose",
+        "warning light bulb",
+        "charging cable"
+      ],
+      "why": "The alternator is joined to the battery by one heavy cable and to the dashboard by a thin warning light wire. A loose plug, a corroded main terminal or a poor earth through the alternator bracket stops the charge reaching the battery, or makes the light glow dimly or flicker. On many alternators the warning lamp also supplies the small current that starts the alternator charging, so a blown bulb can mean no charge until the engine is revved hard. Your charging system has been modified for the uprated alternator and the lithium system, so there are more joints than standard.",
+      "quickTest": {
+        "steps": [
+          "Ignition on, engine stopped: the charge light should be lit. If it is not, the bulb or its wire has failed.",
+          "Engine stopped. Check the plug or the thin wire at the alternator: pushed home, clean, not broken.",
+          "Check the nut on the heavy cable at the alternator and follow that cable to the battery or starter. Look for green corrosion, heat damage and loose joints.",
+          "Check any fuse, isolator or split-charge unit that has been added in the charging cable.",
+          "Voltage-drop test: multimeter on a low DC volts range. Put one probe on the battery post and the other on the far end of the same cable. While a helper cranks, a good cable and joint show almost nothing. A reading you can clearly see means resistance in that cable or its joints. Do the same along the charging cable with the engine running and the headlights on."
+        ],
+        "pass": "The light works, every joint is clean and tight, and there is no drop along the cable.",
+        "fail": "The light does not come on with the ignition, a joint is loose or corroded, or there is a clear voltage drop along the cable.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "multimeter"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores the connection between alternator and battery.",
+        "steps": [
+          "Engine stopped, battery earth off.",
+          "Clean and tighten the heavy cable and the plug at the alternator.",
+          "Reconnect and check that the voltage rises with the engine running."
+        ],
+        "lastsFor": "A proper repair if the joints were the fault.",
+        "risks": [
+          "The heavy alternator cable is live whenever the battery is connected. Disconnect the battery first."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "sandpaper",
+          "multimeter"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean and remake the charging circuit joints, and restore the warning light circuit.",
+        "steps": [
+          "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          "Clean and tighten the heavy cable joints at the alternator and at its other end.",
+          "Clean the alternator plug contacts and refit firmly.",
+          "Renew a failed warning lamp bulb.",
+          {
+            "text": "Check the earth path from the alternator body through its bracket to the engine. The manual tests this as a voltage drop: [[charging-circuit-drop]].",
+            "checkManual": true
+          },
+          "Reconnect the battery and repeat the voltage test with the engine running."
+        ],
+        "parts": [
+          "ring-terminals",
+          "wire-thin",
+          "electrical-tape",
+          "copper-grease"
+        ],
+        "tools": [
+          "multimeter",
+          "spanner-set",
+          "socket-set",
+          "wire-strippers",
+          "sandpaper"
+        ],
+        "also": [
+          "A warning lamp bulb of the right type"
+        ],
+        "garage": "Charge light flickers or glows. Please check the charging cable, the alternator plug, the earth path and the warning lamp circuit. The system has an uprated alternator and added leisure charging.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The alternator may be fine but the wires from it are loose or dirty, so the charge does not get through or the light flickers. Check the plug and the thick wire on the alternator are clean and tight.",
+          "Flickering or dim battery light: check the wires on the alternator are tight and clean."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Switch the ignition on and check the battery light is lit.",
+          "Find the plug and the thick wire on the alternator.",
+          "Check they are tight and clean.",
+          "Follow the thick wire and check each joint."
+        ],
+        "why": "The warning light sits between battery voltage and the alternator output. When the two are equal no current flows and the light is out. Any resistance in the circuit makes them unequal, and the light shows the difference as a glow."
+      },
+      "stuck": {
+        "ifStop": "Never disconnect the battery, or the alternator, while the engine is running. The voltage surge can destroy the alternator and other electronics. The manual gives this warning.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No multimeter",
+            "for": "multimeter",
+            "needs": [
+              "test-light"
+            ],
+            "steps": [
+              "The test light will show whether a wire is live, but not a small voltage drop. Check every joint by eye and by hand instead."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner that fits",
+            "for": "spanner-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a socket."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No socket to hand",
+            "for": "socket-set",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Use a spanner."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No wire strippers",
+            "for": "wire-strippers",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Score the insulation lightly with a knife and pull it off."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No sandpaper",
+            "for": "sandpaper",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Scrape the contact faces bright with a knife blade."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The warning bulb has blown and there is no spare",
+            "steps": [
+              "Start the engine and rev it briskly once. Many alternators then begin to charge by themselves.",
+              "Confirm with the multimeter that the voltage has risen.",
+              "You now have no charge warning: check the voltage with the meter each day."
+            ],
+            "limits": "Works on many alternators, not all. Fit a bulb at the next town.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "No ring terminal of the right size",
+            "for": "ring-terminals",
+            "needs": [
+              "battery-lug-8"
+            ],
+            "steps": [
+              "A small battery lug will do on the heavy cable. For the thin wire, form a loop of bared wire under a washer."
+            ],
+            "limits": "Temporary for the thin wire."
+          },
+          {
+            "kind": "bush",
+            "title": "No spare wire",
+            "for": "wire-thin",
+            "needs": [
+              "fused-cable"
+            ],
+            "steps": [
+              "Use the fused cable."
+            ],
+            "limits": "Temporary."
+          },
+          {
+            "kind": "bush",
+            "title": "No insulating tape",
+            "for": "electrical-tape",
+            "steps": [
+              "Use heat-shrink sleeve."
+            ],
+            "limits": "As good as tape."
+          },
+          {
+            "kind": "bush",
+            "title": "No grease for the joints",
+            "for": "copper-grease",
+            "needs": [
+              "multipurpose-grease"
+            ],
+            "steps": [
+              "Any grease, applied after tightening."
+            ],
+            "limits": "Fine."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Every joint is good but the voltage still does not rise",
+            "steps": [
+              "The alternator itself has failed."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "alternator-fault"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The fault is in the added leisure charging equipment",
+            "steps": [
+              "Disconnect the feed to the battery-to-battery charger at its fuse and test again.",
+              "If the starter battery then charges normally, the fault is in the added equipment. Read its maker instructions."
+            ],
+            "risk": "Do this with the engine stopped."
+          }
+        ]
+      }
+    },
+    {
+      "id": "drain",
+      "title": "Something draining the battery when parked",
+      "commonness": "occasional",
+      "fits": {
+        "battery-flat": "often",
+        "slow-crank": "sometimes"
+      },
+      "keywords": [
+        "battery drain",
+        "parasitic drain",
+        "battery flat overnight",
+        "flat after parking",
+        "something left on"
+      ],
+      "why": "If the battery tests well and the alternator charges, but the battery is flat after a few days parked, something is drawing current with the key out. The usual culprits are accessories wired straight to the starter battery: a fridge, a radio, a tracker, an interior light, a charger left connected, or a winch solenoid that is sticking. A glow plug relay that stays on will also flatten a battery overnight.",
+      "quickTest": {
+        "steps": [
+          "Switch everything off, take the key out and shut the doors.",
+          "Disconnect the battery negative clamp.",
+          "Connect the test light between the negative post and the clamp you have just removed.",
+          "A light that glows means current is flowing with everything off. No glow means any drain is too small to matter.",
+          "With the light glowing, pull one fuse at a time, and disconnect one added accessory at a time, until it goes out. That circuit holds the drain.",
+          "Do not turn the key or switch anything on while the light is in circuit."
+        ],
+        "pass": "The test light stays dark.",
+        "fail": "The test light glows with everything switched off.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "test-light",
+          "spanner-set"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops the drain by isolating the battery when parked.",
+        "steps": [
+          "Take the negative clamp off whenever parked for more than a day.",
+          "Refit and tighten before starting."
+        ],
+        "lastsFor": "Indefinitely.",
+        "risks": [
+          "A clamp taken on and off often wears loose. Check it is tight every time."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 5,
+        "tools": [
+          "spanner-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Find the circuit that is drawing current and correct it.",
+        "steps": [
+          "Find the circuit as described in the test.",
+          "Move accessories that should not run from the starter battery onto the leisure battery, or onto a switched feed.",
+          "If the glow plug circuit is the drain, open Glow plug faults and read Glow plugs staying powered.",
+          "A multimeter set to its amps range, connected in place of the test light, gives the actual figure. Start on the highest range."
+        ],
+        "parts": [
+          "wire-thin",
+          "electrical-tape"
+        ],
+        "tools": [
+          "test-light",
+          "multimeter",
+          "spanner-set",
+          "screwdriver-set"
+        ],
+        "garage": "Battery goes flat when parked. Battery and charging test correctly. Please measure the standing current and trace the drain.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "Something is using the battery while the vehicle is parked. Take the black cable off the battery and put the test light between the cable and the battery. If it lights up with everything switched off, something is still on. Pull fuses one by one until it goes out.",
+          "Battery flat after a few days parked: something is left on. Test light between the black cable and the battery, then pull fuses until it goes out."
+        ],
+        "breakdown": [
+          "Switch everything off and take the key out.",
+          "Take the black cable off the battery.",
+          "Put the test light between the cable and the battery post.",
+          "If it glows, pull fuses one at a time.",
+          "When it goes out, you have found the circuit."
+        ],
+        "why": "With the lead off, the only path for current is through the test light, so the bulb shows any drain directly. Pulling fuses divides the vehicle into circuits until only the guilty one is left."
+      },
+      "stuck": {
+        "ifStop": "Refit the battery clamp tightly when finished.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Use the multimeter on its highest amps range, in place of the test light. Move the red lead to the amps socket first, and move it back afterwards."
+            ],
+            "risk": "Never crank the engine or switch on heavy loads with the meter in circuit: it will blow the meter fuse."
+          },
+          {
+            "kind": "substitute",
+            "title": "No multimeter",
+            "for": "multimeter",
+            "needs": [
+              "test-light"
+            ],
+            "steps": [
+              "The test light alone finds the circuit."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No spanner for the clamp",
+            "for": "spanner-set",
+            "needs": [
+              "adjustable-spanner"
+            ],
+            "steps": [
+              "Use the adjustable spanner."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits",
+            "for": "screwdriver-set",
+            "needs": [
+              "screwdriver-bits-handle"
+            ],
+            "steps": [
+              "Use a bit in the bit handle."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The drain cannot be found",
+            "steps": [
+              "Disconnect the battery negative clamp whenever the vehicle is parked for more than a day.",
+              "Or feed the starter battery from the solar while parked."
+            ],
+            "limits": "A complete cure for the symptom. Any clock or radio memory is lost each time."
+          },
+          {
+            "kind": "bush",
+            "title": "No spare wire",
+            "for": "wire-thin",
+            "needs": [
+              "fused-cable"
+            ],
+            "steps": [
+              "Use the fused cable."
+            ],
+            "limits": "Temporary."
+          },
+          {
+            "kind": "bush",
+            "title": "No insulating tape",
+            "for": "electrical-tape",
+            "steps": [
+              "Use heat-shrink sleeve."
+            ],
+            "limits": "As good as tape."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No drain, yet the battery still goes flat",
+            "steps": [
+              "The battery itself is losing its charge. Test it after a night disconnected."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "battery-low"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The drain is in the glow plug circuit",
+            "steps": [
+              "Open Glow plug faults and cold-start white smoke."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "relay-stuck-on"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "belt-not-driving",
+      "title": "Auxiliary belt slipping or off: alternator not being driven",
+      "commonness": "occasional",
+      "fits": {
+        "charge-light": "sometimes",
+        "belt-off": "often",
+        "belt-squeal": "sometimes",
+        "steering-heavy": "sometimes"
+      },
+      "keywords": [
+        "belt off",
+        "fan belt",
+        "charge light and heavy steering"
+      ],
+      "why": "The alternator is driven by the same belt as the water pump and the power steering pump. If the charge light comes on together with heavy steering, the belt has come off, and the water pump has stopped with it.",
+      "quickTest": {
+        "steps": [
+          "Stop the engine. Key out.",
+          "Look at the front of the engine: the ribbed belt should be on every pulley and tight."
+        ],
+        "pass": "The belt is in place and tight.",
+        "fail": "The belt is off, loose or shredded.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "noSafeBush": "There is no safe way to drive with the belt off. Fit your spare belt. Open Auxiliary belt squeal and tensioner bearing noise.",
+      "workshop": {
+        "summary": "Fit a new belt after finding out why the old one failed.",
+        "parts": [
+          "aux-belt"
+        ],
+        "garage": "Charge light and heavy steering together: auxiliary belt failed. Please check all pulleys and fit a new belt. I carry a spare.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "job": "belts",
+      "seeFault": "aux-belt",
+      "stop": "If the belt is off, stop the engine. The water pump is not turning.",
+      "explain": {
+        "simpler": [
+          "One belt turns the alternator, the water pump and the steering pump. If the battery light comes on and the steering goes heavy at the same time, the belt has come off. Stop the engine.",
+          "Battery light and heavy steering together: the belt is off. Stop the engine now."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Open the bonnet.",
+          "Look for the ribbed belt at the front.",
+          "Is it on every pulley?"
+        ],
+        "why": "The three things share one belt, so they fail together. The charge light is simply the first of the three to tell you."
+      },
+      "stuck": {
+        "ifStop": "Do not run the engine with the belt off.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The belt is on and tight",
+            "steps": [
+              "Test the charging voltage."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "alternator-fault"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "lights-die-on-start",
+      "text": "With the headlights on, do they go out completely when the key is turned to start?",
+      "help": "Dimming a little is normal. Going right out, often with a single click, is not.",
+      "yes": {
+        "terminals-earth": "confirms",
+        "starter-solenoid": "weakens",
+        "start-circuit": "rulesOut"
+      },
+      "no": {
+        "terminals-earth": "weakens"
+      }
+    },
+    {
+      "id": "click-when-key-turned",
+      "text": "Is there a single firm clunk from the starter each time the key is turned, with the lights staying bright?",
+      "help": "Listen at the starter, or have a helper turn the key.",
+      "yes": {
+        "starter-solenoid": "confirms",
+        "start-circuit": "rulesOut",
+        "battery-low": "weakens"
+      },
+      "no": {
+        "starter-solenoid": "weakens"
+      }
+    },
+    {
+      "id": "silent-when-key-turned",
+      "text": "Is there complete silence when the key is turned to start, with the dash lights staying bright?",
+      "help": "No click, no clunk, nothing.",
+      "yes": {
+        "start-circuit": "confirms",
+        "battery-low": "weakens"
+      },
+      "no": {
+        "start-circuit": "weakens"
+      }
+    },
+    {
+      "id": "rapid-clicking",
+      "text": "Does the starter make a rapid chattering click, or groan more slowly with each try?",
+      "help": "A machine-gun clicking is the solenoid dropping in and out for lack of voltage.",
+      "yes": {
+        "battery-low": "confirms",
+        "terminals-earth": "supports",
+        "starter-solenoid": "rulesOut"
+      },
+      "no": {
+        "battery-low": "weakens"
+      }
+    },
+    {
+      "id": "jump-start-works",
+      "text": "Does it crank briskly and start with the jump starter pack connected?",
+      "help": "Connect the pack as its instructions say and try once.",
+      "yes": {
+        "battery-low": "confirms",
+        "starter-motor": "rulesOut",
+        "starter-solenoid": "weakens",
+        "start-circuit": "rulesOut"
+      },
+      "no": {
+        "battery-low": "weakens",
+        "starter-motor": "supports",
+        "terminals-earth": "supports"
+      }
+    },
+    {
+      "id": "voltage-rises-running",
+      "text": "Measured across the battery posts, is the voltage clearly higher with the engine at a fast idle than with it stopped?",
+      "help": "Multimeter on DC volts. Read it stopped, then running.",
+      "yes": {
+        "alternator-fault": "rulesOut",
+        "charge-wiring": "weakens",
+        "drain": "supports",
+        "battery-low": "supports"
+      },
+      "no": {
+        "alternator-fault": "confirms",
+        "charge-wiring": "supports"
+      }
+    },
+    {
+      "id": "charge-light-with-ignition",
+      "text": "With the ignition on and the engine stopped, does the red charge light come on?",
+      "help": "It should light with the ignition and go out once the engine is running.",
+      "yes": {
+        "charge-wiring": "weakens"
+      },
+      "no": {
+        "charge-wiring": "confirms"
+      }
+    },
+    {
+      "id": "flat-after-parking",
+      "text": "Does the battery go flat only after standing for a day or more, and behave normally in daily use?",
+      "help": "Think about when the slow starts happen.",
+      "yes": {
+        "drain": "supports",
+        "battery-low": "supports",
+        "alternator-fault": "weakens"
+      },
+      "no": {
+        "drain": "weakens"
+      }
+    },
+    {
+      "id": "test-light-glows-parked",
+      "text": "With everything off, does a test light between the battery negative post and its removed clamp glow?",
+      "help": "Key out, doors shut, everything switched off.",
+      "yes": {
+        "drain": "confirms"
+      },
+      "no": {
+        "drain": "rulesOut"
+      }
+    },
+    {
+      "id": "starter-locks",
+      "text": "Has the starter ever stopped dead, as if the engine were locked, and then turned normally later?",
+      "help": "This is different from a flat battery, where the starter turns slowly or clicks. A locked engine stops the starter with a thud. It means there is liquid in a cylinder. It does not say whether the gasket or the head let it in.",
+      "yes": {
+        "battery-low": "rulesOut",
+        "starter-motor": "weakens"
+      },
+      "no": {}
+    },
+    {
+      "id": "cranks-normal-speed",
+      "text": "Does the starter spin the engine at its normal, brisk speed?",
+      "help": "Compare with how it usually sounds. A slow, laboured groan is not normal.",
+      "yes": {
+        "battery-low": "rulesOut",
+        "terminals-earth": "weakens"
+      },
+      "no": {
+        "battery-low": "supports",
+        "terminals-earth": "supports",
+        "starter-motor": "supports"
+      }
+    }
+  ]
+}

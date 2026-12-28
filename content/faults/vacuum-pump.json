@@ -1,0 +1,1267 @@
+{
+  "schema": "fault/1",
+  "id": "vacuum-pump",
+  "number": 13,
+  "title": "Vacuum pump failure",
+  "system": "brakes",
+  "summary": "A diesel has no manifold vacuum, so a small pump on the side of the engine supplies the brake servo. If the supply fails, the brake pedal goes hard and the vehicle takes far more effort and distance to stop. Check in this order: the hose, the one-way valve in the servo, the suction at the pump, then the servo itself. The same pump can also leak oil down the block or knock. You carry a spare pump and a spare valve, and both are roadside jobs.",
+  "vehicleNote": "You carry a vacuum pump and a servo non-return valve. You do not carry a vacuum hose, a servo or a servo grommet. No ABS is fitted, so there is nothing else in the vacuum circuit. Check whether the spare pump came with a gasket: if not, gasket maker will do. Discs all round, vented at the front.",
+  "keywords": [
+    "vacuum pump",
+    "brake servo",
+    "hard brake pedal",
+    "heavy brakes",
+    "no servo assistance"
+  ],
+  "safety": [
+    "Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off.",
+    "A hard pedal is a reason to stop and investigate, not to press on.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "The exhaust manifold and turbo stay hot enough to burn for a long time after the engine stops. Let them cool before reaching in.",
+    "Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+    "Brake dust is harmful. Never blow it off. Wipe it away with a damp rag and wear a mask.",
+    "Brake fluid strips paint and harms eyes and skin. Wash splashes off with plenty of water."
+  ],
+  "causes": [
+    {
+      "id": "vacuum-hose",
+      "title": "Vacuum hose split, perished or loose between the pump and the servo",
+      "commonness": "very common",
+      "fits": {
+        "brake-pedal-hard": "often",
+        "brake-hiss": "often"
+      },
+      "keywords": [
+        "vacuum hose",
+        "servo hose",
+        "vacuum pipe split",
+        "hose off servo"
+      ],
+      "why": "A single hose carries vacuum from the pump on the engine to the brake servo on the bulkhead. It lives next to a hot engine, so it hardens, cracks at the ends and can collapse inwards. Any leak lets air in faster than the pump can remove it and the pedal goes hard. It is the cheapest and quickest thing to check.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped.",
+          "Find the brake servo: the large round drum on the bulkhead behind the brake pedal, with the brake fluid reservoir in front of it.",
+          "Follow the hose from the valve in the front of the servo to the vacuum pump on the side of the engine.",
+          "Bend and squeeze the hose along its whole length. Look for cracks, soft or oily patches and chafing.",
+          "Check that both ends are pushed fully home and clipped.",
+          "With the engine idling, listen along the hose for a hiss. Keep clear of the fan and belt."
+        ],
+        "pass": "The hose is sound, firm and tight at both ends, with no hiss.",
+        "fail": "The hose is cracked, soft, collapsed, loose or off, or it hisses.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores the servo by sealing or shortening the hose.",
+        "steps": [
+          "Cut back a split end and refit, or bind a split with tape and zip ties.",
+          "Check both ends are fully home and clipped.",
+          "Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds."
+        ],
+        "lastsFor": "A shortened hose is a proper repair. A taped hose is temporary.",
+        "risks": [
+          "If the patch fails the pedal goes hard again without warning. Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off."
+        ],
+        "maxSpeed": "Normal once the servo test passes.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Test the pedal before every drive.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "stanley-knife"
+        ],
+        "parts": [
+          "electrical-tape",
+          "zip-ties",
+          "hose-clips"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the vacuum hose and its clips.",
+        "steps": [
+          "Engine stopped. Release the clips and pull the hose off the pump and off the valve in the servo. Hold the valve so that it is not pulled out of its rubber grommet.",
+          "Fit the new hose, clear of the exhaust and anything that moves, and clip both ends.",
+          "Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds."
+        ],
+        "parts": [
+          "hose-clips"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "pliers-medium"
+        ],
+        "also": [
+          "The correct vacuum hose, which you do not carry as a spare"
+        ],
+        "garage": "Hard brake pedal. The vacuum hose between the pump and the servo is split. Please renew it.",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "explain": {
+        "simpler": [
+          "The brake pedal is made light by suction. A rubber pipe carries the suction from a pump on the engine to a big round drum behind the pedal. If the pipe is split or has come off, the suction is lost and the pedal goes hard. Follow the pipe and look for a split.",
+          "Hard pedal: first check the rubber pipe from the engine to the big drum behind the brake pedal. Split or off: that is the fault."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Find the big round drum behind the brake pedal, under the bonnet.",
+          "Find the rubber pipe plugged into its front.",
+          "Follow the pipe to the engine.",
+          "Bend it and look for cracks. Check both ends are on."
+        ],
+        "why": "A petrol engine gets vacuum for nothing from its inlet manifold. A diesel has no throttle and so no manifold vacuum, which is why this engine needs a separate pump, and why one hose is all that stands between you and a hard pedal."
+      },
+      "stuck": {
+        "ifStop": "Refit the hose at both ends before driving. Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No pliers for a spring clip",
+            "for": "pliers-medium",
+            "needs": [
+              "pliers-large"
+            ],
+            "steps": [
+              "Any pliers will squeeze the clip. Or cut it off and fit a worm-drive clip from your spares."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits the clip",
+            "for": "screwdriver-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Use a small socket on the hexagon head of the clip."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The hose is stuck on the valve in the servo",
+            "steps": [
+              "Do not pull. The valve sits in a rubber grommet and will come out, and the grommet can drop inside the servo.",
+              "Hold the valve with one hand and twist the hose with the other.",
+              "If the hose is scrap anyway, slit it lengthways and peel it off."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new vacuum hose",
+            "needs": [
+              "electrical-tape",
+              "zip-ties"
+            ],
+            "steps": [
+              "If the split is at an end and there is slack, cut the end off square and refit the shortened hose.",
+              "For a split in the middle, dry and clean the hose and bind it tightly with several layers of tape well past each end of the split. Add a zip tie each side.",
+              "Or cut the hose at the split and join the two halves over a short piece of rigid tube of the right size, with a clip each side.",
+              "Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds."
+            ],
+            "limits": "A taped vacuum hose usually works, because vacuum pulls the tape onto the split. Do not use fuel hose: it can collapse flat under vacuum. Test the pedal before every drive and fit a proper hose at the next town.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "No spare clip",
+            "for": "hose-clips",
+            "steps": [
+              "A zip tie pulled tight holds a vacuum hose well enough, because the vacuum pulls it on rather than blowing it off."
+            ],
+            "limits": "Fit a proper clip when you can."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The hose is sound and tight but the pedal is still hard",
+            "steps": [
+              "Test the suction at the pump next."
+            ],
+            "see": {
+              "fault": "vacuum-pump",
+              "cause": "pump-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "non-return-valve",
+      "title": "Servo non-return valve or its grommet leaking",
+      "commonness": "common",
+      "fits": {
+        "brake-hiss": "often",
+        "brake-pedal-hard": "sometimes"
+      },
+      "keywords": [
+        "non return valve",
+        "non-return valve",
+        "servo valve",
+        "one way valve",
+        "servo grommet",
+        "hard pedal first press"
+      ],
+      "why": "Where the hose enters the servo there is a small plastic one-way valve pushed into a rubber grommet. It lets air be drawn out of the servo but not back in, so that there is stored vacuum for a few brake applications after the engine stops. If the valve sticks open or cracks, or the grommet has hardened, the servo loses its vacuum: the pedal is hard on the first press after standing, or there is a hiss at the front of the servo.",
+      "quickTest": {
+        "steps": [
+          "Run the engine for a minute, then stop it and wait two minutes.",
+          "Press the brake pedal. The first one or two presses should feel as light as normal, then get harder as the stored vacuum is used.",
+          "If the very first press is already hard, the servo is not holding vacuum.",
+          "With the engine idling, listen at the valve and grommet on the front of the servo for a hiss.",
+          "Engine stopped: pull the hose off the valve and try to blow through the valve towards the servo by mouth. No air should pass that way."
+        ],
+        "pass": "There is stored assistance after stopping, no hiss at the valve, and air does not pass towards the servo.",
+        "fail": "No stored assistance, a hiss at the valve or grommet, or air passes both ways.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores or lives with a leaking non-return valve.",
+        "steps": [
+          "Fit your spare valve. It takes a few minutes.",
+          "If there is no spare, clean the old one and refit it.",
+          "With a leaking valve the brakes are assisted only while the engine runs. Do not coast with the engine stopped."
+        ],
+        "lastsFor": "A new valve is a proper repair.",
+        "risks": [
+          "No stored assistance if the engine stalls."
+        ],
+        "maxSpeed": "Normal while the engine runs.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "parts": [
+          "servo-non-return-valve"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the servo non-return valve and its grommet.",
+        "steps": [
+          {
+            "text": "Follow the Brakes section: Servo non-return valve. Pull the hose off the valve.",
+            "checkManual": true
+          },
+          "Prise the valve out of its rubber grommet carefully with a blunt blade, between the valve and the grommet.",
+          "Take great care that the grommet does not fall into the servo. Remove it and check it for cracks and hardening.",
+          "Check the new valve before fitting: air must pass one way only, away from the servo and not into it. Test it by mouth. Do not use compressed air.",
+          "Fit the grommet, then press the valve in. A smear of clean water or rubber-safe lubricant helps. Do not use oil.",
+          "Refit the hose. Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds."
+        ],
+        "parts": [
+          "servo-non-return-valve"
+        ],
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "A new grommet, if yours is hard or cracked"
+        ],
+        "garage": "Servo does not hold vacuum. Please renew the non-return valve and grommet. I carry a valve.",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Where the suction pipe plugs into the big drum behind the brake pedal there is a little one-way valve. It keeps the suction in when the engine stops. If it leaks, the suction escapes and the pedal goes hard. You carry a spare.",
+          "Engine off for two minutes, then press the brake: if the first press is already hard, the little valve on the drum is leaking. You carry one."
+        ],
+        "breakdown": [
+          "Run the engine for a minute.",
+          "Stop it and wait two minutes.",
+          "Press the brake pedal once.",
+          "Notice whether it feels light or hard.",
+          "Press again and notice it getting harder."
+        ],
+        "why": "The stored vacuum is a safety margin: it gives assisted braking if the engine stalls. The valve is what keeps that margin. It is also the only thing stopping air leaking back through a stopped pump."
+      },
+      "stuck": {
+        "ifStop": "Do not drive with the valve out of the servo. Refit the valve and hose first.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No screwdriver to prise the valve out",
+            "for": "screwdriver-set",
+            "needs": [
+              "pry-bar"
+            ],
+            "steps": [
+              "Anything thin and blunt will do. Protect the servo shell with a rag and lever gently."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new valve",
+            "for": "servo-non-return-valve",
+            "steps": [
+              "Wash the old valve in clean water and blow through it by mouth both ways. Dirt on the seat is a common cause and may clear.",
+              "If it still passes air both ways, refit it anyway. While the engine is running the pump keeps the servo supplied and the brakes are assisted.",
+              "Remember that there will be no stored assistance if the engine stops."
+            ],
+            "limits": "Safe to drive while the engine runs. If the engine stalls, the pedal goes hard at once. Fit a new valve at the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "The grommet is cracked and there is no spare",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean and dry the grommet and the valve.",
+              "Refit them and seal round the outside of the joint with a thin fillet of gasket maker. Let it cure."
+            ],
+            "limits": "A stopgap that makes the valve hard to remove later. Fit a new grommet when you can.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The grommet has dropped inside the servo",
+            "steps": [
+              "Do not start the engine with the hose connected.",
+              "Try to hook it out through the hole with a bent piece of wire, with the servo opening pointing where you can see into it.",
+              "If you cannot reach it, the servo has to come off to shake it out."
+            ],
+            "unsafe": "A loose grommet inside the servo can be drawn against the hose connection or foul the diaphragm. The manual warns specifically against this."
+          },
+          {
+            "kind": "check",
+            "title": "The valve is good but there is still no assistance",
+            "steps": [
+              "Test the suction at the pump."
+            ],
+            "see": {
+              "fault": "vacuum-pump",
+              "cause": "pump-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-worn",
+      "title": "Vacuum pump worn: not enough suction",
+      "commonness": "common",
+      "fits": {
+        "brake-pedal-hard": "hallmark"
+      },
+      "keywords": [
+        "vacuum pump worn",
+        "no vacuum",
+        "weak vacuum",
+        "vacuum pump failed",
+        "hard brake pedal"
+      ],
+      "why": "The vacuum pump is a small unit bolted to the side of the cylinder block. A lobe on the camshaft pushes a plunger in and out, which works a piston against one-way valves. When the valves or the piston seal wear, it pumps less and less. The pedal gets heavy, most noticeably after several quick brake applications or at idle, because the pump cannot refill the servo fast enough.",
+      "quickTest": {
+        "steps": [
+          "Engine idling, handbrake on, wheels chocked. Keep clear of the fan and belt.",
+          "Pull the vacuum hose off the pump.",
+          "Put a thumb over the pump outlet. It should pull hard on the skin within a second or two, and hold it.",
+          "Weak or pulsing suction that hardly grips the thumb means the pump is worn.",
+          "Refit the hose and clip."
+        ],
+        "pass": "Strong, steady suction that grips the thumb firmly.",
+        "fail": "Weak suction, or none.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "pliers-medium"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets you to a safe place to fit the spare pump.",
+        "steps": [
+          "Test the brakes at walking pace on open ground. Learn how hard the pedal now has to be pushed.",
+          "Drive slowly. Leave several times the normal gap. Use the gears and engine braking on every descent.",
+          "Avoid traffic, steep descents and towing.",
+          "Fix it at the first safe place."
+        ],
+        "lastsFor": "Only as far as a safe place to work.",
+        "risks": [
+          "Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off."
+        ],
+        "maxSpeed": "Slow: no more than 40 km/h (25 mph).",
+        "maxDistance": "To the nearest safe place to work.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Renew the vacuum pump and its gasket.",
+        "steps": [
+          "Engine stopped and cool. Disconnect the battery earth (negative) lead first and reconnect it last. A spanner that touches the body while on the positive terminal makes a heavy spark and can burn you or start a fire.",
+          {
+            "text": "Follow the Brakes section: Vacuum pump. The manual first sets the engine to top dead centre on number one cylinder, so that the cam is not pressing on the pump plunger.",
+            "checkManual": true
+          },
+          "Remove the air cleaner for access. Pull the servo hose off the pump.",
+          {
+            "text": "Undo the bolt that holds the support strut to the pump, then the pump bolts. The manual gives six. Slacken them evenly, a little at a time, so that the pump comes away square against its spring.",
+            "checkManual": true
+          },
+          "Lift the pump away and catch the oil that runs out. Clean both faces. Do not let dirt or gasket fall into the opening in the block.",
+          "Fit the new pump with a new gasket. Start every bolt by hand, then tighten them evenly a little at a time so that the plunger is pushed in squarely: [[vacuum-pump-bolt-torque]].",
+          "Refit the strut, hose and air cleaner. Reconnect the battery.",
+          "Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds. Check the pump joint for oil after the first run."
+        ],
+        "parts": [
+          "vacuum-pump",
+          "gasket-maker"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "blade-scraper",
+          "blue-roll"
+        ],
+        "also": [
+          "A new pump gasket. Check whether your spare pump came with one"
+        ],
+        "garage": "Hard brake pedal with weak suction at the vacuum pump outlet. Please renew the vacuum pump. I carry one.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "A small pump on the side of the engine makes the suction that helps the brakes. When it wears out it cannot make enough, and the pedal gets hard. Pull the pipe off it with the engine running and put your thumb over the hole: it should suck hard.",
+          "Engine running, pipe off the pump, thumb over the hole. Strong pull: pump is fine. Weak pull: pump is worn. You carry one."
+        ],
+        "breakdown": [
+          "Chock the wheels and start the engine.",
+          "Find the small pump on the side of the engine with the brake pipe on it.",
+          "Pull the pipe off.",
+          "Put your thumb over the hole.",
+          "Feel how hard it pulls."
+        ],
+        "why": "The pump moves only a small volume on each stroke and runs at half engine speed, so at idle it has little in reserve. A worn pump shows up first when the servo is emptied quickly: repeated braking in traffic or on a descent."
+      },
+      "stuck": {
+        "ifStop": "If the pump is off, do not turn the engine. The opening in the block leads straight to the camshaft. Cover it with a clean rag.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the bolts evenly, a turn at a time in a criss-cross pattern, until firm."
+            ],
+            "risk": "Uneven tightening can crack the pump flange or let it leak. Recheck with a torque wrench when you can."
+          },
+          {
+            "kind": "substitute",
+            "title": "No scraper for the old gasket",
+            "for": "blade-scraper",
+            "needs": [
+              "stanley-knife"
+            ],
+            "steps": [
+              "Use a knife blade held nearly flat. Hold a rag in the opening so that nothing drops in."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No pliers for the hose clip",
+            "for": "pliers-medium",
+            "needs": [
+              "pliers-large"
+            ],
+            "steps": [
+              "Any pliers will do, or cut the clip and fit a worm-drive clip."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No paper roll",
+            "for": "blue-roll",
+            "steps": [
+              "Any clean rag that does not shed fluff."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "You cannot set the engine to top dead centre",
+            "steps": [
+              "The pump can still be removed. The spring pressure is simply higher if the cam happens to be pressing on the plunger.",
+              "Slacken the bolts evenly, half a turn each in turn, until the pressure is gone.",
+              "On fitting, pull the pump down evenly the same way."
+            ],
+            "risk": "Field practice. Undoing one side first can crack the flange.",
+            "checkManual": true
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The pump is stuck to the block",
+            "steps": [
+              "Check that every bolt and the strut bolt are out.",
+              "Tap the pump body sideways with a soft mallet. Do not lever between the faces."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new vacuum pump",
+            "for": "vacuum-pump",
+            "steps": [
+              "Leave the old pump in place. It closes the opening in the block.",
+              "Drive on the unassisted brakes.",
+              "Test the brakes at walking pace on open ground. Learn how hard the pedal now has to be pushed.",
+              "Drive slowly. Leave several times the normal gap. Use the gears and engine braking on every descent.",
+              "Avoid traffic, steep descents and towing.",
+              "Fix it at the first safe place."
+            ],
+            "limits": "Unassisted brakes are legal nowhere and tiring everywhere, but they do stop the vehicle. Short distances at low speed only."
+          },
+          {
+            "kind": "bush",
+            "title": "No pump gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "If the old gasket came off whole and undamaged, refit it with a thin smear of gasket maker each side.",
+              "Otherwise use a thin, even bead of gasket maker alone on clean dry faces, round every bolt hole."
+            ],
+            "limits": "Usually oil-tight. Check for a weep over the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "No gasket maker left",
+            "for": "gasket-maker",
+            "steps": [
+              "If the old gasket came off whole, refit it with a smear of grease each side.",
+              "Otherwise cut a gasket from thin card, such as a cereal packet. Hold the card on the pump flange and tap round the edges and bolt holes lightly with a small hammer to mark and cut it.",
+              "Smear it with grease on both sides and fit it."
+            ],
+            "limits": "A card gasket is old field practice and holds oil at low pressure well enough. Replace it with the proper gasket when you can.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pump pulls hard but the pedal is still heavy",
+            "steps": [
+              "The fault is after the pump: the hose, the valve or the servo itself."
+            ],
+            "see": {
+              "fault": "vacuum-pump",
+              "cause": "servo-failed"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The plunger or the inside of the pump is broken or scored",
+            "steps": [
+              "Look into the opening in the block with a torch for broken pieces. Remove any you can see.",
+              "Fit the new pump. Change the engine oil and filter soon, and look in the old filter for metal."
+            ],
+            "risk": "Loose metal from a broken pump goes into the sump. If pieces are missing and cannot be found, have a workshop look before long."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-oil-leak",
+      "title": "Oil leaking from the vacuum pump joint or body",
+      "commonness": "common",
+      "fits": {
+        "oil-leak-top": "often",
+        "brake-pedal-hard": "sometimes"
+      },
+      "keywords": [
+        "vacuum pump oil leak",
+        "oil leak side of engine",
+        "oil down side of block",
+        "vacuum pump gasket"
+      ],
+      "why": "The vacuum pump is lubricated by engine oil and bolts over an opening in the side of the block. Oil leaks from its gasket, or from the seam of the pump body itself when the body starts to work loose. The oil runs down the side of the block and is often blamed on the rocker cover or the sump. A leak at the body seam is also an early sign that the pump is coming apart.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped.",
+          "Clean the side of the engine around and below the vacuum pump with brake cleaner and a rag.",
+          "Run the engine for ten minutes, then stop it.",
+          "Look for fresh oil. Note whether it starts at the joint between the pump and the block, or at the seam round the pump body.",
+          "Try the pump bolts with a spanner. None should be loose.",
+          "Grip the top of the pump body and try to move it against its base. There should be no movement."
+        ],
+        "pass": "The pump and the block around it stay dry.",
+        "fail": "Fresh oil starts at the pump joint or the pump body, or the body moves.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 25,
+        "tools": [
+          "brake-cleaner",
+          "blue-roll",
+          "spanner-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Slows an oil leak at the pump joint and keeps watch on it.",
+        "steps": [
+          "Engine cool. Nip the pump bolts up evenly.",
+          "Wipe the area clean so that a new leak shows.",
+          "Check the engine oil level every morning and at every fuel stop."
+        ],
+        "lastsFor": "Often a proper repair for a joint leak. Not a repair for a leaking body seam.",
+        "risks": [
+          "Engine oil on a hot exhaust manifold or turbo smokes and can catch fire. Wipe spilt oil away before running the engine.",
+          "A leaking body seam can be the start of the pump coming apart."
+        ],
+        "maxSpeed": "Normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the oil level and the pump body every morning.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set"
+        ],
+        "parts": [
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the pump gasket. If the leak is from the body seam, or the body is loose, renew the pump.",
+        "steps": [
+          "Leak at the joint with the block: try tightening the bolts evenly first: [[vacuum-pump-bolt-torque]].",
+          "If it still leaks, remove the pump as described under Vacuum pump worn and fit a new gasket.",
+          "Leak at the body seam, or a body that moves: fit the new pump."
+        ],
+        "parts": [
+          "vacuum-pump",
+          "gasket-maker"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "garage": "Oil leak from the vacuum pump. Please renew the gasket, or the pump if the body is leaking or loose. I carry a pump.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The brake suction pump is bolted to the side of the engine and has oil inside. It can leak oil from where it bolts on, or from its own seam. Clean it, run the engine, and see where fresh oil appears.",
+          "Oil down the side of the engine: clean round the small brake pump, run the engine and look for where the fresh oil starts."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Clean round the pump on the side of the engine.",
+          "Run the engine for ten minutes.",
+          "Stop it and look for fresh oil.",
+          "Check the pump bolts are tight."
+        ],
+        "why": "The pump body is made in two parts fastened together. The plunger hammers it thousands of times a minute, and in time the fastening can loosen. Oil at the seam is the first sign, a knock is the second, and a pump that comes apart is the third."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Nip each bolt up evenly with a short spanner until firm. Stop there."
+            ],
+            "risk": "Overtightening cracks the flange."
+          },
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Wipe as clean as you can with a rag and a little diesel, then wipe dry. Dust the area with dry soil or flour: fresh oil shows as a dark line."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No paper roll",
+            "for": "blue-roll",
+            "steps": [
+              "Any clean rag."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new pump and the body seam is leaking",
+            "for": "vacuum-pump",
+            "steps": [
+              "Check the body for movement every morning.",
+              "Keep the engine oil topped up.",
+              "If the body starts to move or knock, treat it as Vacuum pump knocking."
+            ],
+            "limits": "A weeping seam can last a long time. A moving body cannot."
+          },
+          {
+            "kind": "bush",
+            "title": "No pump gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even bead of gasket maker on clean dry faces."
+            ],
+            "limits": "Check for a weep over the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "No gasket maker left",
+            "for": "gasket-maker",
+            "steps": [
+              "If the old gasket came off whole, refit it with a smear of grease each side.",
+              "Otherwise cut a gasket from thin card, such as a cereal packet. Hold the card on the pump flange and tap round the edges and bolt holes lightly with a small hammer to mark and cut it.",
+              "Smear it with grease on both sides and fit it."
+            ],
+            "limits": "A card gasket is old field practice and holds oil at low pressure well enough. Replace it with the proper gasket when you can.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pump is dry and the oil starts higher up",
+            "steps": [
+              "Open Top-end oil leaks and work down from the rocker cover."
+            ],
+            "see": {
+              "fault": "top-end-oil-leaks",
+              "cause": "rocker-cover-gasket"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-knock",
+      "title": "Vacuum pump knocking: body working loose or plunger worn",
+      "commonness": "occasional",
+      "fits": {
+        "engine-knock": "sometimes",
+        "tappet-tick": "sometimes",
+        "oil-leak-top": "sometimes",
+        "brake-pedal-hard": "sometimes"
+      },
+      "keywords": [
+        "vacuum pump knock",
+        "vacuum pump noisy",
+        "vacuum pump rattle",
+        "knock from side of engine"
+      ],
+      "why": "A vacuum pump whose body has worked loose, or whose plunger and spring are worn, makes a regular knock or heavy tick from the side of the engine at half engine speed. It is easily mistaken for a tappet or even a bearing. Left alone, the pump can come apart: the brakes lose their assistance, oil pours out, and pieces can fall into the engine.",
+      "quickTest": {
+        "steps": [
+          "Engine idling. Keep clear of the fan and belt.",
+          "Hold the tip of a long screwdriver on the vacuum pump body and press your ear to the handle. Then listen the same way on the rocker cover and low down on the block, to compare.",
+          "A knock that is clearly loudest at the pump points to the pump.",
+          "Stop the engine. Grip the pump body and try to rock its top against its base."
+        ],
+        "pass": "The noise is no louder at the pump than elsewhere, and the body is solid.",
+        "fail": "The knock is loudest at the pump, or the pump body moves.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "screwdriver-set"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Fits the spare pump, which is the only sound answer.",
+        "steps": [
+          "Fit your spare pump as soon as there is a safe place to work. It takes about an hour.",
+          "Until then drive slowly, test the pedal often and check the oil level every stop."
+        ],
+        "lastsFor": "The spare pump is a proper repair.",
+        "risks": [
+          "A pump that comes apart loses brake assistance and engine oil together."
+        ],
+        "maxSpeed": "Slow until the pump is changed.",
+        "maxDistance": "To the nearest safe place to work.",
+        "difficulty": 2,
+        "minutes": 60,
+        "parts": [
+          "vacuum-pump"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the vacuum pump.",
+        "steps": [
+          "Renew the pump as described under Vacuum pump worn.",
+          "Look into the opening in the block and at the old pump for broken pieces before fitting the new one."
+        ],
+        "parts": [
+          "vacuum-pump",
+          "gasket-maker"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "garage": "Knock from the vacuum pump and movement in its body. Please renew the pump. I carry one.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "stop": "Do not carry on for long with a vacuum pump that knocks or whose body moves. If it comes apart the brake pedal goes hard at once and the engine loses oil.",
+      "explain": {
+        "simpler": [
+          "The little brake pump on the side of the engine can work loose and start to knock. It sounds like a much worse engine fault. Listen to it through a long screwdriver held to your ear. If the knock is loudest there, change the pump. You carry one.",
+          "A knock from the side of the engine may only be the little brake pump. Listen on it with a screwdriver to your ear."
+        ],
+        "breakdown": [
+          "Start the engine and let it idle.",
+          "Put the tip of a long screwdriver on the pump.",
+          "Put your ear to the handle.",
+          "Do the same on other parts of the engine.",
+          "Decide where the knock is loudest."
+        ],
+        "why": "Sound travels through solid metal far better than through air, so a screwdriver works as a simple stethoscope. Comparing several points is what locates the noise: the knock is loudest nearest its source."
+      },
+      "stuck": {
+        "ifStop": "If the pump body moves, do not drive further than you must before changing it.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No long screwdriver",
+            "for": "screwdriver-set",
+            "needs": [
+              "pry-bar"
+            ],
+            "steps": [
+              "Any solid metal bar or a length of wood works as a listening stick."
+            ]
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the bolts evenly, a turn at a time, until firm."
+            ],
+            "risk": "Recheck with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new pump and the body is loose",
+            "for": "vacuum-pump",
+            "needs": [
+              "zip-ties-steel"
+            ],
+            "steps": [
+              "Clean the pump body.",
+              "Bind the two halves of the body together as tightly as you can with steel ties or twisted wire, passing round the body and under its base flange, clear of the hose outlet.",
+              "Check it every morning. Keep the engine oil topped up."
+            ],
+            "limits": "A last resort to hold a failing pump together for a short distance. It can still come apart. Drive slowly, expect the pedal to go hard, and fit a new pump at the first chance.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "No pump gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even bead of gasket maker on clean dry faces."
+            ],
+            "limits": "Check for a weep over the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "No gasket maker left",
+            "for": "gasket-maker",
+            "steps": [
+              "If the old gasket came off whole, refit it with a smear of grease each side.",
+              "Otherwise cut a gasket from thin card, such as a cereal packet. Hold the card on the pump flange and tap round the edges and bolt holes lightly with a small hammer to mark and cut it.",
+              "Smear it with grease on both sides and fit it."
+            ],
+            "limits": "A card gasket is old field practice and holds oil at low pressure well enough. Replace it with the proper gasket when you can.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pump is quiet and the tick is at the rocker cover",
+            "steps": [
+              "Open Top-end oil leaks and read Valve stem caps worn."
+            ],
+            "see": {
+              "fault": "top-end-oil-leaks",
+              "cause": "valve-stem-caps"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The knock is deep, low in the block and louder under load",
+            "steps": [
+              "Stop the engine. Check the oil level and the oil pressure light."
+            ],
+            "unsafe": "A deep knock from low in the engine is a bearing. Running it destroys the crankshaft."
+          }
+        ]
+      }
+    },
+    {
+      "id": "servo-failed",
+      "title": "Brake servo leaking inside",
+      "commonness": "occasional",
+      "fits": {
+        "brake-pedal-hard": "often",
+        "brake-hiss": "hallmark"
+      },
+      "keywords": [
+        "servo failed",
+        "brake booster",
+        "servo diaphragm",
+        "hiss when braking",
+        "servo leaking"
+      ],
+      "why": "The servo is a large drum with a rubber diaphragm inside. Vacuum on one side and air on the other multiply the push from your foot. If the diaphragm splits or the internal valve leaks, air rushes straight through to the vacuum side: there is a steady hiss for as long as the pedal is held down, and little or no assistance. A servo cannot be repaired at the roadside.",
+      "quickTest": {
+        "steps": [
+          "Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds.",
+          "If the pedal does not sink, and the hose, the valve and the pump have all been checked, the servo is at fault.",
+          "With the engine idling, press and hold the pedal. A short breath of air as the pedal moves is normal. A hiss that carries on for as long as the pedal is held is not.",
+          "Listen inside the cab at the pedal, and under the bonnet at the servo."
+        ],
+        "pass": "The pedal sinks on starting and there is no continuous hiss.",
+        "fail": "The pedal does not sink, or there is a steady hiss while the pedal is held.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Drives on unassisted brakes to reach help.",
+        "steps": [
+          "Test the brakes at walking pace on open ground. Learn how hard the pedal now has to be pushed.",
+          "Drive slowly. Leave several times the normal gap. Use the gears and engine braking on every descent.",
+          "Avoid traffic, steep descents and towing.",
+          "Fix it at the first safe place."
+        ],
+        "lastsFor": "As long as you can stand it. The brakes themselves are not harmed.",
+        "risks": [
+          "Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off."
+        ],
+        "maxSpeed": "Slow: no more than 40 km/h (25 mph).",
+        "maxDistance": "To the nearest town with the part.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Renew the brake servo.",
+        "steps": [
+          {
+            "text": "Follow the Brakes section: Servo unit. The master cylinder is unbolted from the servo, and the servo is unbolted from the pedal box.",
+            "checkManual": true
+          },
+          "A workshop job unless you have the new servo and are confident with brake hydraulics. If the master cylinder can be eased forward on its pipes without opening them, the brakes do not need bleeding."
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set"
+        ],
+        "also": [
+          "A new brake servo"
+        ],
+        "garage": "Hard brake pedal with a continuous hiss when the pedal is held. Hose, non-return valve and vacuum pump checked. Please renew the brake servo.",
+        "garageOnly": false,
+        "difficulty": 3,
+        "minutes": 150
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The big drum behind the brake pedal has a rubber sheet inside that does the helping. If the rubber splits, air hisses through and the help is gone. It cannot be mended on the road, but the brakes still work if you push much harder.",
+          "Steady hiss while you hold the brake pedal down, and a hard pedal: the big drum has failed. The brakes still work with a very hard push."
+        ],
+        "breakdown": [
+          "Start the engine.",
+          "Press the brake pedal and hold it.",
+          "Listen at the pedal.",
+          "A short puff is normal.",
+          "A hiss that keeps going is the fault."
+        ],
+        "why": "The hydraulic part of the brakes is separate from the servo. The pedal still pushes the master cylinder directly through a rod, so losing the servo loses the assistance but not the brakes."
+      },
+      "stuck": {
+        "ifStop": "Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new servo",
+            "steps": [
+              "Test the brakes at walking pace on open ground. Learn how hard the pedal now has to be pushed.",
+              "Drive slowly. Leave several times the normal gap. Use the gears and engine braking on every descent.",
+              "Avoid traffic, steep descents and towing.",
+              "Fix it at the first safe place."
+            ],
+            "limits": "Unassisted brakes for as long as it takes to reach a town with the part. Slow, with long gaps, and no towing."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No hiss, and the pedal sinks on starting, but the brakes are still poor",
+            "steps": [
+              "The servo is working. Look at the brakes themselves."
+            ],
+            "see": {
+              "fault": "vacuum-pump",
+              "cause": "brakes-not-servo"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "Brake fluid is being lost with no leak to be seen",
+            "steps": [
+              "Pull the vacuum hose off the servo and look inside the hose and the valve for brake fluid."
+            ],
+            "unsafe": "Fluid in the servo means the master cylinder rear seal is leaking into it. The brakes can fail. Do not drive until it is repaired."
+          }
+        ]
+      }
+    },
+    {
+      "id": "brakes-not-servo",
+      "title": "Servo working: hard pedal comes from the brakes themselves",
+      "commonness": "occasional",
+      "fits": {
+        "brake-pedal-hard": "sometimes"
+      },
+      "keywords": [
+        "glazed pads",
+        "seized caliper",
+        "brakes poor",
+        "pads contaminated"
+      ],
+      "why": "A pedal that is hard and does little can also come from the brakes rather than the servo: pads glazed by overheating on a long descent, pads soaked with oil or grease from a leaking hub seal, or caliper pistons seized by rust and dust. The servo test tells the two apart. If the pedal sinks on starting the engine, the servo is working and the fault is at the wheels.",
+      "quickTest": {
+        "steps": [
+          "Servo test: engine stopped, press the brake pedal five or six times to use up the stored vacuum. Hold the pedal down firmly and start the engine. The pedal should sink a little under your foot within a few seconds.",
+          "If the pedal sinks, the servo is working.",
+          "After a short drive with little braking, feel each wheel centre carefully. One much hotter than the rest has a dragging brake.",
+          "Look at the pads through each caliper. Shiny, glassy faces are glazed. Dark, wet-looking pads are contaminated."
+        ],
+        "pass": "The pedal does not sink on starting: go back to the servo, hose and pump.",
+        "fail": "The pedal sinks on starting, yet the brakes are still poor.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 30,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores some bite to glazed pads.",
+        "steps": [
+          "Remove the pads and rub the glazed faces on coarse sandpaper laid on a flat surface until they are dull and even. Wear a mask: do not breathe the dust.",
+          "Clean the discs with brake cleaner.",
+          "Refit, then bed the pads in with several gentle stops.",
+          "Oil-soaked pads cannot be saved. Fit your spare pads and cure the leak."
+        ],
+        "lastsFor": "Deglazed pads are a fair repair if there is plenty of material left.",
+        "risks": [
+          "Brake dust is harmful. Do not blow it off: wipe it with a damp rag."
+        ],
+        "maxSpeed": "Normal after bedding in.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 90,
+        "tools": [
+          "sandpaper",
+          "brake-cleaner",
+          "face-mask"
+        ],
+        "parts": [
+          "brake-pads-front",
+          "brake-pads-rear"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew glazed or contaminated pads, free or renew seized calipers, and cure any oil leak onto the brakes.",
+        "steps": [
+          "Follow the job Brake pads and brake fluid bleed."
+        ],
+        "parts": [
+          "brake-pads-front",
+          "brake-pads-rear"
+        ],
+        "garage": "Poor braking with a hard pedal. Servo tests correctly. Please check the pads for glazing and contamination and the calipers for seized pistons.",
+        "difficulty": 2,
+        "minutes": 120
+      },
+      "job": "brakes",
+      "explain": {
+        "simpler": [
+          "If the brake helper is working but the brakes are still poor, the fault is at the wheels: the brake pads are glassy, oily or stuck. Look at the pads.",
+          "Helper works, brakes still poor: look at the brake pads at each wheel."
+        ],
+        "breakdown": [
+          "Do the servo test.",
+          "If the pedal sinks, the servo is fine.",
+          "Look at the pads at each wheel.",
+          "Feel for one wheel much hotter than the others."
+        ],
+        "why": "The servo only multiplies your push. If the pads cannot grip the disc, or a piston will not move, more push achieves nothing and the pedal simply feels hard."
+      },
+      "stuck": {
+        "ifStop": "Do not drive with oil-soaked pads or a brake that drags hot. Without the servo the brakes still work, but the pedal is hard and needs several times the normal push, and stopping distances are much longer. Test them at walking pace before you move off.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pedal does not sink on starting",
+            "steps": [
+              "The servo is not being supplied. Start with the hose."
+            ],
+            "see": {
+              "fault": "vacuum-pump",
+              "cause": "vacuum-hose"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "pedal-sinks-on-start",
+      "text": "With the stored vacuum used up and the pedal held down firmly, does the pedal sink a little when the engine is started?",
+      "help": "Engine off: press the pedal five or six times. Hold it down firmly and start the engine. Feel for the pedal giving under your foot.",
+      "yes": {
+        "brakes-not-servo": "supports",
+        "pump-worn": "weakens",
+        "vacuum-hose": "weakens",
+        "servo-failed": "weakens"
+      },
+      "no": {
+        "pump-worn": "supports",
+        "vacuum-hose": "supports",
+        "servo-failed": "supports",
+        "brakes-not-servo": "rulesOut"
+      }
+    },
+    {
+      "id": "vacuum-hose-damaged",
+      "text": "Is the hose from the vacuum pump to the servo split, soft, collapsed, loose or off?",
+      "help": "Follow it from the front of the servo to the pump on the side of the engine. Bend it and look at both ends.",
+      "yes": {
+        "vacuum-hose": "confirms"
+      },
+      "no": {
+        "vacuum-hose": "rulesOut"
+      }
+    },
+    {
+      "id": "suction-at-pump",
+      "text": "Engine idling, hose pulled off the pump: is there strong, steady suction on a thumb held over the pump outlet?",
+      "help": "It should grip the skin firmly within a second or two. Keep clear of the fan and belt.",
+      "yes": {
+        "pump-worn": "rulesOut",
+        "servo-failed": "supports",
+        "non-return-valve": "supports"
+      },
+      "no": {
+        "pump-worn": "confirms"
+      }
+    },
+    {
+      "id": "assist-after-stop",
+      "text": "Two minutes after stopping the engine, is the first press of the brake pedal still light?",
+      "help": "Run the engine for a minute first, then stop it, wait, and press once.",
+      "yes": {
+        "non-return-valve": "weakens"
+      },
+      "no": {
+        "non-return-valve": "supports",
+        "servo-failed": "supports"
+      }
+    },
+    {
+      "id": "hiss-while-held",
+      "text": "With the engine idling, is there a steady hiss for as long as the brake pedal is held down?",
+      "help": "A short breath of air as the pedal moves is normal. Listen for one that carries on.",
+      "yes": {
+        "servo-failed": "confirms"
+      },
+      "no": {
+        "servo-failed": "weakens"
+      }
+    },
+    {
+      "id": "oil-starts-at-vacuum-pump",
+      "text": "After cleaning, does fresh oil start at the vacuum pump joint or the seam of its body?",
+      "help": "Clean round the pump, run the engine for ten minutes, then look.",
+      "yes": {
+        "pump-oil-leak": "confirms",
+        "pump-knock": "supports"
+      },
+      "no": {
+        "pump-oil-leak": "rulesOut"
+      }
+    },
+    {
+      "id": "knock-loudest-at-pump",
+      "text": "Listening through a long screwdriver, is the knock or tick loudest at the vacuum pump, or does the pump body move by hand?",
+      "help": "Compare the pump with the rocker cover and low down on the block.",
+      "yes": {
+        "pump-knock": "confirms"
+      },
+      "no": {
+        "pump-knock": "rulesOut"
+      }
+    }
+  ]
+}

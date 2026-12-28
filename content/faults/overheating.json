@@ -1,0 +1,1802 @@
+{
+  "schema": "fault/1",
+  "id": "overheating",
+  "number": 11,
+  "title": "Overheating: fan coupling, radiator, thermostat, water pump and head gasket",
+  "system": "cooling",
+  "summary": "Start with the cheap causes, cold: coolant level and trapped air, blocked fins, the expansion tank cap. Then the pattern tells you where to look. Hot within minutes of a cold start points to the thermostat. Hot only when crawling or idling points to the fan coupling. Hot only on long climbs points to the radiator, inside or out, or simply to load. Hoses rock hard from cold point to the head gasket. Stop before the red every time: one bad overheat can crack the cylinder head.",
+  "vehicleNote": "You carry two thermostats, a housing gasket, two expansion tank caps, a water pump and gasket, a P-gasket, temperature senders, hose clips, sealing rings for the radiator plug, the fan spanner and top-up coolant. You do not carry a viscous coupling, a radiator, hoses or a full coolant fill. Standard radiator and intercooler, no air conditioning. The winch and anything else in front of the grille take away some airflow, and the pop top and camper fit-out add weight, so this vehicle works its cooling system harder than a standard one.",
+  "keywords": [
+    "overheating",
+    "running hot",
+    "temperature",
+    "viscous fan",
+    "thermostat",
+    "radiator",
+    "coolant"
+  ],
+  "safety": [
+    "Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+    "If the gauge is climbing: ease off, change down, and turn the heater to full hot with the fan on full. If it reaches the red: stop where it is safe. If there is no steam and no coolant on the ground, let the engine idle for a minute so that the coolant carries heat away from the head, then switch off. If there is steam or coolant has been lost, switch off at once.",
+    "Never pour cold water into a very hot engine. Let it cool until the top hose can be held, then add water slowly. Cold water on hot metal can crack the cylinder head.",
+    "The fan can start to pull hard without warning and its blades are hard to see when turning. Keep hands, hair, sleeves, rags and tools well clear of the fan and the belt whenever the engine is running.",
+    "Anti-freeze is poisonous and tastes sweet. Animals and children will drink it. Catch all of it, keep the container covered and wash spills away with plenty of water.",
+    "After any serious overheat, watch for hard hoses from cold, bubbles in the expansion tank and unexplained coolant loss over the following days. These are the signs of head gasket or head damage."
+  ],
+  "causes": [
+    {
+      "id": "coolant-low",
+      "title": "Coolant level low, or air trapped after a refill",
+      "commonness": "very common",
+      "fits": {
+        "overheating": "often",
+        "heater-cold": "hallmark",
+        "coolant-loss": "often",
+        "hot-at-idle": "sometimes",
+        "hot-under-load": "sometimes"
+      },
+      "keywords": [
+        "low coolant",
+        "air lock",
+        "airlock",
+        "no water in radiator",
+        "coolant level low",
+        "needs bleeding"
+      ],
+      "why": "The commonest cause of overheating is simply not enough coolant, either because it has leaked away or because air was trapped when the system was last filled. Air collects at the high points: the thermostat housing, the top of the radiator and the heater. The heater going cold while the gauge climbs is the classic sign. With very little coolant the gauge can even read low, because its sender is sitting in steam.",
+      "quickTest": {
+        "steps": [
+          "Engine fully cold. Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+          "Look at the level in the expansion tank against the level indicator: [[coolant-level]].",
+          "Open the radiator plug and the thermostat housing plug. Coolant should be right up to each.",
+          "Look for the reason: wet patches, drips or pale dried crust at the hoses, radiator, water pump and the back of the engine by the heater hoses.",
+          "Squeeze the top hose. It should feel full, not hollow."
+        ],
+        "pass": "The tank is at its mark and coolant is up to both plugs.",
+        "fail": "The tank is low or empty, or there is air under either plug.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the system full enough to drive.",
+        "steps": [
+          "Let the engine go cold. Never pour cold water into a very hot engine. Let it cool until the top hose can be held, then add water slowly. Cold water on hot metal can crack the cylinder head.",
+          "Top up through the expansion tank with coolant, or clean water if you have no coolant.",
+          "Open the radiator plug and the thermostat housing plug and fill until coolant reaches each, then refit them.",
+          "Run the engine with the heater on hot. Let it cool and top up again.",
+          "Find the leak. Carry water in the cab and check the level at every stop."
+        ],
+        "lastsFor": "As long as the level is kept up. The leak still has to be cured.",
+        "risks": [
+          "A system that has been run low may already have damaged the head gasket. Watch for hard hoses and bubbles in the tank.",
+          "Plain water must not be relied on where it freezes."
+        ],
+        "maxSpeed": "Normal speed while the gauge stays normal.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level at every stop until you know the rate of loss.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "parts": [
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Find and cure the leak, then refill and bleed the system in the correct order.",
+        "steps": [
+          "Find where the coolant went before topping up. A system does not lose coolant without a reason.",
+          {
+            "text": "Top up and bleed the air out in the order given in the job Coolant change, hose check and glow plug test. The manual order is: fill through the expansion tank until the radiator is full, fit the radiator plug, add the settling amount, fit the cap and the thermostat housing plug, idle, cool and recheck.",
+            "checkManual": true
+          },
+          "Recheck the level cold the next morning and again after the next long drive."
+        ],
+        "parts": [
+          "coolant-topup",
+          "radiator-plug-o-ring",
+          "hose-clips"
+        ],
+        "tools": [
+          "screwdriver-set"
+        ],
+        "garage": "Overheating with a low coolant level and a cold heater. Please pressure test the cooling system, repair the leak, and refill and bleed it.",
+        "difficulty": 1,
+        "minutes": 40
+      },
+      "job": "coolant-glow",
+      "explain": {
+        "simpler": [
+          "The engine is cooled by water going round and round. If there is not enough water, or there is a big air bubble in it, the engine gets hot and the heater blows cold. Wait until the engine is cold, then look at the level in the plastic tank.",
+          "Engine cold. Look in the plastic coolant tank. If it is low, that is why it is hot."
+        ],
+        "breakdown": [
+          "Wait until the engine is completely cold.",
+          "Find the plastic expansion tank.",
+          "Look at the level inside.",
+          "Look for wet or crusty marks where coolant has leaked.",
+          "Top up slowly if it is low."
+        ],
+        "why": "Coolant carries heat from the metal round the cylinders to the radiator. Air does not. A pocket of air at the thermostat stops it opening, and a pocket in the head leaves that metal uncooled even though the rest of the system looks full. The heater is one of the highest points, so it is the first to lose its flow."
+      },
+      "stuck": {
+        "ifStop": "If plugs or the cap are off, refit them before the engine is run.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "Not enough coolant to top up",
+            "for": "coolant-topup",
+            "steps": [
+              "Top up with the cleanest water you have. Drinking water is best.",
+              "Write in the job notes how much plain water went in, so that the mixture can be corrected later."
+            ],
+            "limits": "Plain water protects less against corrosion and boiling and gives no frost protection. It is far better than a low level. Correct the mixture at the next town."
+          },
+          {
+            "kind": "substitute",
+            "title": "A radiator plug sealing ring is damaged",
+            "for": "radiator-plug-o-ring",
+            "steps": [
+              "You carry two spare sealing rings. Fit one.",
+              "With none left, wrap the plug thread with PTFE tape."
+            ],
+            "risk": "A plastic radiator plug cracks if overtightened. Nip it up gently."
+          },
+          {
+            "kind": "bush",
+            "title": "A hose clip has failed",
+            "for": "hose-clips",
+            "steps": [
+              "You carry spare clips. With none left, bind the joint tightly with twisted wire or two zip ties."
+            ],
+            "limits": "Wire or zip ties are a stopgap. Check the joint at every stop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The level keeps dropping with no leak to be found",
+            "steps": [
+              "Coolant that vanishes with no outside leak is going into the engine or being pushed out as gas. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The leak is at the front of the engine behind the pulleys",
+            "steps": [
+              "Open Water pump and P-gasket coolant leaks."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "pump-seal"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The gauge climbs again soon after topping up",
+            "steps": [
+              "There is still air in the system. Let it cool fully.",
+              "Open the radiator plug and the thermostat housing plug and top up slowly until coolant with no bubbles reaches each.",
+              "Park nose-up on a slope if you can, so that the air rises to the plugs."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "radiator-fins",
+      "title": "Radiator or intercooler fins blocked with mud, seeds or insects",
+      "commonness": "very common",
+      "fits": {
+        "hot-under-load": "hallmark",
+        "overheating": "often",
+        "hot-at-idle": "sometimes"
+      },
+      "keywords": [
+        "radiator blocked",
+        "mud in radiator",
+        "grass seeds radiator",
+        "fins blocked",
+        "seed net",
+        "intercooler blocked"
+      ],
+      "why": "Air has to pass through the fins of the intercooler and the radiator to carry the heat away. Mud from water crossings, grass seeds, chaff and insects pack into the fins, often in the gap between the two cores where it cannot be seen from the front. The engine then copes on the flat but the gauge climbs on long hills, in sand and in low range, and falls again when you ease off.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped.",
+          "Shine a torch through the radiator from the engine side while you look from the front through the grille. You should see light through most of the core.",
+          "Do the same for the intercooler beside it.",
+          "Look down between the cores and behind the grille for packed mud, seeds and leaves.",
+          "Check that nothing fitted in front is blanking the grille: a seed net that is full, a cover, or luggage on the bumper."
+        ],
+        "pass": "Light shows through nearly all of both cores and the gaps are clear.",
+        "fail": "Large areas show no light, or mud and seeds are packed into the fins or between the cores.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Clears the airflow through the radiator and intercooler.",
+        "steps": [
+          "Soak dried mud with water and let it soften.",
+          "Wash or blow through from the engine side towards the front.",
+          "Clear the gap between the two cores as far as you can reach.",
+          "Empty or remove a full seed net."
+        ],
+        "lastsFor": "A proper repair if the fins are fully cleared.",
+        "risks": [
+          "High-pressure water or a stiff brush flattens the fins and makes it worse."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "air-compressor"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean both cores thoroughly, removing the radiator and intercooler assembly if the gap between them is packed.",
+        "steps": [
+          "Wash from the engine side outwards, the opposite way to the normal airflow, with low-pressure water.",
+          "Soak dried mud first and let it soften. Do not pick at it.",
+          "Blow through from the engine side with the compressor.",
+          {
+            "text": "If the gap between the cores is packed, lift out the radiator and intercooler assembly as in the Cooling system section: Radiator.",
+            "checkManual": true
+          }
+        ],
+        "tools": [
+          "air-compressor"
+        ],
+        "also": [
+          "Plenty of water and a soft brush"
+        ],
+        "garage": "Runs hot on hills. The radiator and intercooler fins are blocked. Please remove the assembly if needed and clean both cores without damaging the fins.",
+        "difficulty": 1,
+        "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "Air blows through the radiator to cool the water. If the tiny gaps are full of mud or grass seeds, the air cannot get through and the engine runs hot on hills. Shine a torch through it and see if you can see light.",
+          "Torch behind the radiator, look from the front. No light: it is blocked. Wash it out from behind."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Hold a torch behind the radiator.",
+          "Look from the front through the grille.",
+          "See how much light comes through.",
+          "Look down between the two radiators for mud and seeds."
+        ],
+        "why": "The radiator can only get rid of heat as fast as air passes through it. On the flat the engine makes little heat and a half-blocked core copes. Under load it makes several times as much, and the gauge shows the shortfall. That is why this fault shows on hills first."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No compressor to blow the fins through",
+            "for": "air-compressor",
+            "steps": [
+              "Use water alone: soak, then pour or spray gently from the engine side.",
+              "A soft paintbrush or a twig will tease seeds out of the face of the core. Work along the fins, never across them."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The fins are clean but it still runs hot on hills",
+            "steps": [
+              "The radiator may be blocked inside, or the load may simply be too high for the conditions."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "radiator-inside"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "Water is short",
+            "steps": [
+              "Use the compressor alone, from the engine side, and brush loose dry material away.",
+              "Save washing for when you reach water."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "Some fins are bent flat",
+            "steps": [
+              "Straighten them gently with a thin blade or a small screwdriver so that air can pass.",
+              "A few bent fins do not matter. A large flattened area does."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "viscous-fan",
+      "title": "Viscous fan coupling failed: fan not pulling when hot",
+      "commonness": "common",
+      "fits": {
+        "hot-at-idle": "hallmark",
+        "overheating": "often",
+        "hot-under-load": "sometimes"
+      },
+      "keywords": [
+        "viscous fan",
+        "fan coupling",
+        "fan not working",
+        "fan clutch",
+        "fan free wheeling",
+        "hot in traffic",
+        "hot in sand"
+      ],
+      "why": "The fan is driven through a coupling filled with thick silicone fluid. A heat-sensitive coil on its front makes it grip harder when the air coming through the radiator is hot. At speed the engine is cooled mostly by the air rushing in, and the fan idles. When the coupling loses its fluid or its coil fails, the fan never grips. The engine is fine on the open road but heats up in slow, hard work: sand, low range, crawling and idling. A coupling can also seize solid, which only makes noise and wastes a little fuel.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped, key out, engine cold.",
+          "Flick the fan by hand. It should turn with a smooth drag and stop within about a turn. Spinning freely for several turns means it has lost its grip.",
+          "Rock a blade forwards and backwards. There should be no wobble.",
+          "Look at the centre of the coupling for oily streaks thrown outwards: that is the fluid escaping.",
+          "After a hot run, stop the engine and turn the fan again. It should now be clearly stiffer than when cold.",
+          "When the gauge is above normal at idle, listen for the fan. A working fan roars."
+        ],
+        "pass": "Smooth drag when cold, stiffer when hot, no wobble, no streaks.",
+        "fail": "Spins freely, is no stiffer hot than cold, wobbles, or has thrown oily streaks.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps the engine cool enough to travel with a fan that does not grip.",
+        "steps": [
+          "Keep moving at a steady speed where the ground allows. Moving air does the cooling.",
+          "Use the heater on full hot with its fan on full when the gauge rises.",
+          "In slow going, stop early, face the wind, open the bonnet and wait.",
+          "Travel in the cool of the morning.",
+          "Keep the fins clean and the coolant full."
+        ],
+        "lastsFor": "As long as the gauge is watched and obeyed.",
+        "risks": [
+          "Slow, heavy work in heat will overheat the engine with no working fan.",
+          "Locking a coupling solid with bolts or screws is sometimes done in the field. A fan that breaks loose goes through the radiator. Do not try it unless you know the method for this coupling."
+        ],
+        "maxSpeed": "Normal on open roads. Short spells only in sand or low range.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Watch the gauge constantly.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Renew the viscous coupling.",
+        "steps": [
+          {
+            "text": "Follow the Cooling system section: Viscous coupling and fan. The coupling has a left-hand thread: it undoes clockwise seen from the front. The manual uses a tool to hold the pulley and a thin spanner on the coupling nut.",
+            "checkManual": true
+          },
+          "Unbolt the fan blades from the old coupling and fit them to the new one the same way round.",
+          "Screw the coupling on by hand, anti-clockwise seen from the front, and tighten: [[viscous-coupling-torque]].",
+          "Store and carry a viscous coupling upright, never flat on its face."
+        ],
+        "tools": [
+          "fan-spanner",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "A new viscous coupling, which is not on your spares list",
+          "A way to hold the pulley still: the proper tool, or the belt gripped tight"
+        ],
+        "garage": "Runs hot at low speed and idle. The fan coupling spins freely when hot. Please renew the viscous coupling.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The fan is not bolted straight to the engine. It is joined through a clutch that grips when the radiator gets hot. If the clutch is worn out, the fan just free-wheels and the engine gets hot when you are going slowly. With the engine off and cold, flick the fan: it should feel a bit stiff, not spin freely.",
+          "Engine off. Flick the fan. If it spins round and round easily, its clutch has failed."
+        ],
+        "breakdown": [
+          "Stop the engine and take the key out.",
+          "Reach in and flick a fan blade.",
+          "Count how far it turns before stopping.",
+          "Look at the middle of the fan for oily streaks.",
+          "After a hot drive, stop the engine and feel it again."
+        ],
+        "why": "Turning a fan at full speed all the time would waste power and fuel and make a great deal of noise, when for most driving the forward speed pushes enough air through. The coupling lets the fan loaf until the air behind the radiator gets hot. At low road speed there is no rush of air, so the fan is the only thing moving it."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "Nothing to hold the pulley while the coupling is undone",
+            "steps": [
+              "Leave the auxiliary belt on and tight. It holds the pulley against a sharp blow.",
+              "Fit the fan spanner on the coupling nut and strike the end of the spanner sharply in the undoing direction: clockwise seen from the front.",
+              "One sharp shock works better than steady pressure."
+            ],
+            "risk": "A slipped spanner will hit the radiator. Put a piece of board or thick card in front of the core first.",
+            "checkManual": true
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "fan-spanner"
+            ],
+            "steps": [
+              "Tighten the coupling firmly with the fan spanner. Engine rotation tends to tighten it further."
+            ],
+            "risk": "A guessed setting. Check it is still tight after the first drive."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The coupling will not unscrew",
+            "steps": [
+              "Check the direction again: it is a left-hand thread.",
+              "Soak the thread with penetrating spray and leave it.",
+              "Use the shock method described under a missing tool."
+            ],
+            "risk": "Heat must not be used here. The coupling is full of fluid and sits next to the radiator."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new coupling",
+            "steps": [
+              "Drive so that the fan matters less: keep road speed up where you can, and avoid long idling.",
+              "In slow, hard going, stop before the gauge reaches the red. Park nose to the wind, open the bonnet, and let it cool.",
+              "Turn the heater to full hot with the fan on full. It is a second small radiator.",
+              "Keep the radiator and intercooler fins spotless."
+            ],
+            "limits": "This manages the fault. It does not repair it. Slow work in heat will still overheat the engine. Fit a new coupling at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The fan grips well but the engine still heats at low speed",
+            "steps": [
+              "Check the fins, the coolant level and the thermostat."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "radiator-fins"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The fan roars all the time and the engine is slow to warm up",
+            "steps": [
+              "The coupling has seized solid. It does no harm in the short term.",
+              "Expect more noise and a little more fuel used. Renew it when convenient."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermostat-closed",
+      "title": "Thermostat stuck closed",
+      "commonness": "common",
+      "fits": {
+        "overheating": "hallmark",
+        "heater-cold": "sometimes",
+        "hoses-hard": "sometimes"
+      },
+      "keywords": [
+        "thermostat stuck",
+        "thermostat stuck closed",
+        "thermostat failed",
+        "overheats quickly",
+        "radiator cold engine hot"
+      ],
+      "why": "The thermostat is a wax-operated valve in a housing at the front of the cylinder head. It stays shut while the engine warms up, then opens to let coolant flow to the radiator. If it sticks shut, the coolant never reaches the radiator. The gauge climbs steadily to hot within ten to fifteen minutes of a cold start, however gently you drive, while the radiator stays cool.",
+      "quickTest": {
+        "steps": [
+          "Start from fully cold and let the engine idle. Keep clear of the fan and belt.",
+          "Hold the top radiator hose near the radiator end. It should stay cool for the first few minutes.",
+          "Watch the gauge. As it reaches its normal place, the top hose should turn hot quite suddenly as the thermostat opens.",
+          "If the gauge goes past normal and the hose at the radiator end is still only warm, stop the engine.",
+          "Feel the radiator core with the back of the hand. Hot at the top means flow. Cool all over, with the engine hot, means no flow."
+        ],
+        "pass": "The top hose turns hot as the gauge reaches normal, and the radiator warms from the top down.",
+        "fail": "The gauge passes normal while the top hose at the radiator and the radiator itself stay cool.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores coolant flow to the radiator.",
+        "steps": [
+          "Fit one of your spare thermostats, vent hole at the top, with a new gasket.",
+          "If you have none, remove the failed thermostat and run without it as described under Stuck.",
+          "Refill and bleed the system."
+        ],
+        "lastsFor": "A new thermostat is a proper repair. Running without one is temporary.",
+        "risks": [
+          "Do not run the engine again until the thermostat is changed or removed. It will overheat every time."
+        ],
+        "maxSpeed": "No limit with a new thermostat. Gentle driving without one.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 60,
+        "tools": [
+          "socket-set",
+          "screwdriver-set"
+        ],
+        "parts": [
+          "thermostat",
+          "thermostat-housing-gasket",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the thermostat and its gasket, then refill and bleed the system.",
+        "steps": [
+          "Engine fully cold. Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+          {
+            "text": "Follow the Cooling system section: Thermostat. Drain part of the coolant into a clean container, until the level is below the thermostat housing.",
+            "checkManual": true
+          },
+          "Disconnect the top hose from the outlet elbow and unplug the temperature sender wiring.",
+          "Undo the two bolts, lift the elbow and take the thermostat out. Note which way up it sits.",
+          "Clean both faces. Fit the new thermostat with its small vent hole or jiggle pin at the top.",
+          "Fit the gasket and the elbow: [[thermostat-housing-bolt-torque]]. Reconnect the wiring and the hose.",
+          "Top up and bleed the air out in the order given in the job Coolant change, hose check and glow plug test.",
+          "To test the old one: hang it in a pan of water and heat it. It should begin to open at [[thermostat-opening-temp]]."
+        ],
+        "parts": [
+          "thermostat",
+          "thermostat-housing-gasket",
+          "coolant-topup",
+          "hose-clips"
+        ],
+        "tools": [
+          "socket-set",
+          "screwdriver-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "A clean container for the coolant"
+        ],
+        "garage": "Overheats within minutes of a cold start with the radiator staying cool. Please renew the thermostat. I carry a spare thermostat and housing gasket.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "A valve called the thermostat keeps the water inside the engine until it is warm, then opens to let it go to the radiator. If the valve sticks shut, the water never gets cooled. The engine gets hot in ten minutes but the radiator stays cool.",
+          "Engine hot, radiator still cool: the thermostat is stuck shut. You carry a spare."
+        ],
+        "breakdown": [
+          "Start the engine from cold.",
+          "Hold the big top hose near the radiator.",
+          "Watch the gauge rise to normal.",
+          "Feel whether the hose suddenly gets hot.",
+          "If the gauge goes high and the hose stays cool, stop."
+        ],
+        "why": "An engine wears fastest and burns fuel badly when cold, so the thermostat holds the heat in until working temperature is reached. It is a simple wax capsule, and when the wax leaks out it fails shut. The vent hole at the top lets air escape past the closed valve when the system is filled."
+      },
+      "stuck": {
+        "ifStop": "If the housing is open, do not run the engine. Refit the thermostat or, if you must, the elbow without it, and refill before starting.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the two elbow bolts evenly, a little at a time, until firm."
+            ],
+            "risk": "The housing is aluminium. Uneven or heavy tightening cracks the elbow or strips the thread."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The elbow will not lift off",
+            "steps": [
+              "Check both bolts are fully out.",
+              "Tap the elbow sideways with a soft mallet to break the gasket joint. Do not lever between the faces."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No spare thermostat",
+            "for": "thermostat",
+            "steps": [
+              "Take the failed thermostat out and refit the elbow with its gasket, or with a thin smear of gasket maker.",
+              "Refill and bleed.",
+              "Expect the engine to take a long time to warm up and the heater to be poor."
+            ],
+            "limits": "Running with no thermostat is field practice to get you to a town. On this engine the by-pass route stays open without it, so cooling under heavy load may be worse than normal. Watch the gauge and fit a thermostat as soon as you can.",
+            "checkManual": true
+          },
+          {
+            "kind": "bush",
+            "title": "No new housing gasket",
+            "for": "thermostat-housing-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean both faces to bare metal.",
+              "Use a thin, even smear of gasket maker in place of the gasket and let it cure as the tube directs."
+            ],
+            "limits": "Sealant alone usually holds on this joint. Check it for weeps for the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough coolant to refill",
+            "for": "coolant-topup",
+            "steps": [
+              "Catch what you drain in a clean container and put it back.",
+              "Make up any shortfall with clean water and note it in the job notes."
+            ],
+            "limits": "Correct the mixture at the next town."
+          },
+          {
+            "kind": "bush",
+            "title": "A hose clip breaks on refitting",
+            "for": "hose-clips",
+            "steps": [
+              "You carry spare clips. With none left, bind the joint with twisted wire or two zip ties."
+            ],
+            "limits": "A stopgap. Check it at every stop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The top hose is hot and the radiator is hot, but the gauge is still high",
+            "steps": [
+              "The thermostat is open. Look at the fins, the fan and the radiator instead."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "radiator-fins"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The top hose goes rock hard within minutes of a cold start",
+            "steps": [
+              "Gas is being pumped into the coolant. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "thermostat-open",
+      "title": "Thermostat stuck open or missing: slow to warm up",
+      "commonness": "occasional",
+      "fits": {
+        "runs-cold": "hallmark",
+        "heater-cold": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "thermostat stuck open",
+        "engine never warms up",
+        "runs cold",
+        "gauge stays low",
+        "no thermostat fitted"
+      ],
+      "why": "If the thermostat sticks open, or a previous owner or garage took it out, coolant goes to the radiator from the moment the engine starts. The engine takes a very long time to warm up, the gauge sits low, the heater is weak, and fuel use rises. It does no sudden harm, but an engine that always runs cold wears faster.",
+      "quickTest": {
+        "steps": [
+          "Start from fully cold and let the engine idle. Keep clear of the fan and belt.",
+          "Hold the top radiator hose near the radiator end.",
+          "If it starts to warm up within the first minute or two, along with the engine, coolant is flowing when it should not be.",
+          "On the road, note where the gauge sits after twenty minutes of normal driving."
+        ],
+        "pass": "The top hose stays cool until the gauge is near normal, then turns hot.",
+        "fail": "The top hose warms gradually from the start, and the gauge stays low on the road.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Lets you carry on with an engine that runs cold.",
+        "steps": [
+          "Drive normally. Avoid long idling, which never warms it.",
+          "Fit your spare thermostat when you next have the coolant level down for any reason."
+        ],
+        "lastsFor": "Indefinitely, at the cost of fuel and wear.",
+        "risks": [
+          "An engine that runs cold for months wears faster and dilutes its oil. Change the oil on time."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Fit a new thermostat and gasket.",
+        "steps": [
+          {
+            "text": "Follow the Cooling system section: Thermostat, as described under Thermostat stuck closed.",
+            "checkManual": true
+          },
+          "Fit the new thermostat with its vent hole at the top: [[thermostat-housing-bolt-torque]].",
+          "Top up and bleed the air out in the order given in the job Coolant change, hose check and glow plug test."
+        ],
+        "parts": [
+          "thermostat",
+          "thermostat-housing-gasket",
+          "coolant-topup"
+        ],
+        "tools": [
+          "socket-set",
+          "screwdriver-set",
+          "torque-wrench"
+        ],
+        "garage": "Engine slow to warm up and gauge reads low. Please check that a thermostat is fitted and renew it. I carry a spare thermostat and gasket.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The valve that keeps the engine warm is stuck open, or is not there. The engine takes ages to warm up and the heater is poor. It is not urgent.",
+          "Engine never gets properly warm: the thermostat is stuck open or missing. Not urgent."
+        ],
+        "breakdown": [
+          "Start the engine cold.",
+          "Hold the top hose near the radiator.",
+          "Feel whether it warms up straight away.",
+          "Drive for twenty minutes.",
+          "See whether the gauge reaches its normal place."
+        ],
+        "why": "A diesel burns its fuel cleanly only when the cylinders are hot. Run cold, it uses more fuel, makes more soot and lets fuel wash oil off the cylinder walls. That is slow damage rather than sudden, which is why this can wait for a convenient stop."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the two elbow bolts evenly until firm."
+            ],
+            "risk": "The housing is aluminium and cracks or strips if overtightened."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No spare thermostat",
+            "for": "thermostat",
+            "steps": [
+              "Leave it as it is. A cold-running engine can be driven.",
+              "In cold weather, a piece of card covering part of the radiator, behind the grille, helps the engine warm up. Never cover more than half, and take it off for hills, heat or heavy loads."
+            ],
+            "limits": "A radiator blind is an old remedy for cold climates only. Forgetting it in the heat will overheat the engine."
+          },
+          {
+            "kind": "bush",
+            "title": "No new housing gasket",
+            "for": "thermostat-housing-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Use a thin, even smear of gasket maker in place of the gasket."
+            ],
+            "limits": "Check the joint for weeps for the first few days."
+          },
+          {
+            "kind": "bush",
+            "title": "Not enough coolant to refill",
+            "for": "coolant-topup",
+            "steps": [
+              "Catch what you drain in a clean container and put it back."
+            ],
+            "limits": "Correct the mixture at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The engine feels properly hot but the gauge reads low",
+            "steps": [
+              "The gauge or its sender may be at fault."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "gauge-sender"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The fan roars all the time",
+            "steps": [
+              "A seized fan coupling also makes the engine slow to warm up. Flick the fan with the engine stopped and cold: if it will hardly turn, the coupling has seized."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "expansion-cap",
+      "title": "Expansion tank cap not holding pressure",
+      "commonness": "common",
+      "fits": {
+        "coolant-loss": "often",
+        "overheating": "sometimes",
+        "hot-under-load": "sometimes"
+      },
+      "keywords": [
+        "expansion tank cap",
+        "pressure cap",
+        "radiator cap",
+        "coolant overflowing",
+        "cap not sealing"
+      ],
+      "why": "The cap on the expansion tank holds the cooling system at a set pressure, which raises the boiling point of the coolant. When its rubber seal hardens or its spring weakens, the cap lets coolant and steam out early. The level drops a little on every hard run with no leak to be found, and under load the coolant boils at a lower temperature than it should.",
+      "quickTest": {
+        "steps": [
+          "Engine fully cold. Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+          "Take the cap off. Look at the rubber seal: it should be soft, whole and seated all the way round.",
+          "Look for a pale dried trail down the outside of the tank from the cap or the overflow.",
+          "Fit one of your spare caps and drive. If the loss stops, the old cap was the fault."
+        ],
+        "pass": "The seal is soft and whole and there is no trail from the cap.",
+        "fail": "The seal is hard, cracked, swollen or missing, or there is a dried trail from the cap.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores system pressure with a spare cap.",
+        "steps": [
+          "Engine cold. Fit one of your spare caps.",
+          "Top up the level.",
+          "Check the level each morning for the next few days."
+        ],
+        "lastsFor": "A proper repair.",
+        "risks": [
+          "If the loss carries on with a new cap, look for another cause straight away."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 5,
+        "parts": [
+          "coolant-cap",
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit a new cap of the correct pressure rating.",
+        "steps": [
+          "Check the rating marked on the new cap against the manual: [[expansion-cap-pressure]].",
+          "Fit the cap to a cold system and top the level up."
+        ],
+        "parts": [
+          "coolant-cap",
+          "coolant-topup"
+        ],
+        "garage": "Slow coolant loss from the expansion tank cap. Please fit a new cap of the correct rating and pressure test the system.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "explain": {
+        "simpler": [
+          "The cap on the plastic coolant tank is a pressure valve, not just a lid. If its rubber ring is old, it lets water and steam escape. You carry two spare caps: try one.",
+          "Losing a little coolant with no leak: try a new tank cap. You have two."
+        ],
+        "breakdown": [
+          "Wait until the engine is cold.",
+          "Unscrew the cap on the plastic tank.",
+          "Look at the rubber ring inside it.",
+          "Fit a spare cap.",
+          "Watch the level over the next few days."
+        ],
+        "why": "Water under pressure boils at a higher temperature. The cap is what sets that pressure. A weak cap takes away the safety margin exactly when it is needed, on a long hot climb, and the coolant it vents is lost for good."
+      },
+      "stuck": {
+        "ifStop": "Refit a cap before the engine is run.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No spare cap left",
+            "for": "coolant-cap",
+            "steps": [
+              "Clean the seal and the tank neck, and refit the old cap firmly.",
+              "Drive gently so that the system is not worked hard, and carry water."
+            ],
+            "limits": "A weak cap can be lived with at light load. Check the level at every stop."
+          },
+          {
+            "kind": "bush",
+            "title": "No coolant to top up",
+            "for": "coolant-topup",
+            "steps": [
+              "Top up with clean water and note it in the job notes."
+            ],
+            "limits": "Correct the mixture at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "A new cap does not stop the loss",
+            "steps": [
+              "If coolant is still pushed out past a good cap, something is over-pressurising the system. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The expansion tank itself is cracked",
+            "steps": [
+              "Look for a hairline crack at the seams and the hose stubs, often with a pale crust.",
+              "A crack above the coolant level can be sealed with gasket maker on a clean dry surface as a stopgap. One below the level needs a new tank."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "radiator-inside",
+      "title": "Radiator blocked inside with scale or silt",
+      "commonness": "occasional",
+      "fits": {
+        "hot-under-load": "often",
+        "overheating": "often"
+      },
+      "keywords": [
+        "radiator blocked inside",
+        "radiator silted",
+        "scale in radiator",
+        "radiator needs recore",
+        "cold spots on radiator"
+      ],
+      "why": "Years of hard water, old coolant and sealing additives leave scale and sludge in the narrow tubes of the radiator, mostly in the lower rows. Fewer tubes are left to carry coolant, so the radiator cannot shed enough heat under load. From outside it looks perfect. The gauge climbs on hills and in heat and recovers when you ease off, just as with blocked fins.",
+      "quickTest": {
+        "steps": [
+          "Rule out the easy causes first: coolant level, clean fins, fan.",
+          "Engine cold. Open the radiator plug and look inside with a torch for brown sludge or white scale on the tube ends.",
+          "Look at the colour of the coolant. Rusty brown or full of flakes is a bad sign.",
+          "After a hot run, stop the engine. Pass the back of a hand slowly over the face of the radiator core, top to bottom, without touching it.",
+          "A sound radiator is hot at the top and evenly cooler towards the bottom. Cold patches or cold bands mean blocked tubes."
+        ],
+        "pass": "Clean coolant, clean tube ends, and an even change of temperature down the core.",
+        "fail": "Sludge or scale inside, or distinct cold patches on a hot radiator.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Buys some cooling margin by flushing loose silt from the radiator.",
+        "steps": [
+          "Engine cold. Drain into a clean container and keep the coolant if it is clean.",
+          "Back-flush the radiator with clean water, bottom to top, until it runs clear.",
+          "Refit the hoses, refill and bleed.",
+          "Drive at lower load and watch the gauge."
+        ],
+        "lastsFor": "Weeks to months, depending on how badly it is scaled.",
+        "risks": [
+          "Flushing can disturb sludge that was sealing a weak seam, and start a leak.",
+          "It needs a lot of clean water."
+        ],
+        "maxSpeed": "Normal on the flat. Take hills in a low gear on a light throttle.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Watch the gauge on every climb.",
+        "difficulty": 2,
+        "minutes": 90,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "parts": [
+          "hose-clips",
+          "coolant-topup"
+        ],
+        "also": [
+          "Plenty of clean water",
+          "A clean container"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the radiator, or have it professionally cleaned or re-cored, and flush the engine.",
+        "steps": [
+          {
+            "text": "Follow the Cooling system section: Radiator. The radiator and intercooler lift out together. The engine oil cooler is part of the radiator, so its two pipes have to be disconnected and plugged.",
+            "checkManual": true
+          },
+          "Flush the engine block with clean water until it runs clear before fitting the new radiator.",
+          "Top up and bleed the air out in the order given in the job Coolant change, hose check and glow plug test."
+        ],
+        "parts": [
+          "hose-clips",
+          "radiator-plug-o-ring"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set",
+          "fan-spanner"
+        ],
+        "also": [
+          "A new or re-cored radiator",
+          "Full coolant fill",
+          "Engine oil to top up after the oil cooler pipes are refitted"
+        ],
+        "garage": "Runs hot under load with clean fins, a working fan and a good thermostat. The radiator has cold patches. Please flush the system and renew or re-core the radiator.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The radiator is made of lots of thin tubes. Over the years they fur up inside like a kettle. Then not enough water gets through and the engine runs hot on hills. Feel the radiator when it is hot: cold patches mean blocked tubes.",
+          "Fins clean, fan working, still hot on hills: the radiator may be furred up inside. Cold patches on a hot radiator show it."
+        ],
+        "breakdown": [
+          "Check the level, the fins and the fan first.",
+          "When cold, look inside the radiator plug hole.",
+          "After a hot drive, stop the engine.",
+          "Hold the back of your hand near the radiator face.",
+          "Move it from top to bottom and feel for cold areas."
+        ],
+        "why": "Every blocked tube is a part of the radiator doing no work. Lose a third of the tubes and the radiator still copes with light running but not with a long climb. Flushing shifts loose silt. It rarely shifts hard scale, which is why the lasting cure is a new core."
+      },
+      "stuck": {
+        "ifStop": "If a hose or plug is off, refit it and refill before running the engine.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "The radiator has to come out and the tools or parts are not to hand",
+            "steps": [
+              "Do not start removing the radiator without a replacement and a full coolant fill.",
+              "Flush it in place instead and manage the load."
+            ],
+            "unsafe": "The oil cooler pipes come off with the radiator. A vehicle with its radiator out cannot be moved."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new radiator",
+            "steps": [
+              "Drain the system into a clean container.",
+              "Take off the top and bottom hoses at the radiator and run clean water backwards through it, in at the bottom and out at the top, until it runs clear.",
+              "Refit, refill and bleed.",
+              "Reduce the load: lower gear, lighter throttle, cooler hours."
+            ],
+            "limits": "A back-flush with plain water is field practice. It removes loose silt and often buys some cooling margin. It does not remove scale. Plan a new radiator.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The core is evenly hot and the coolant is clean",
+            "steps": [
+              "The radiator is working. Look at the load, the fins and the fan again."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "driving-load"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "There is oil in the coolant",
+            "steps": [
+              "Oil in the coolant can come from the head gasket or from the oil cooler inside the radiator. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "oil-coolant-mixing"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "driving-load",
+      "title": "Nothing broken: load, heat and slow going beyond what the cooling can shed",
+      "commonness": "common",
+      "fits": {
+        "hot-under-load": "often",
+        "hot-at-idle": "sometimes"
+      },
+      "keywords": [
+        "hot in sand",
+        "hot on long climbs",
+        "overloaded",
+        "hot when towing",
+        "hot in low range"
+      ],
+      "why": "A heavily loaded vehicle working hard at low road speed in hot weather can run above its normal temperature with nothing actually wrong. Soft sand, long climbs in a high gear, a following wind and a full load all add heat or take away airflow. The sign is a gauge that rises in step with how hard the engine is working and falls again within a minute or two of easing off.",
+      "quickTest": {
+        "steps": [
+          "Note exactly when the gauge rises: the gear, the speed, the slope, the surface and the air temperature.",
+          "Ease off or change down, and note how quickly the gauge falls.",
+          "Check the easy things cold: coolant level, clean fins, fan drag, belt.",
+          "Think about what has changed: more weight, more roof load, something new in front of the grille."
+        ],
+        "pass": "The gauge rises only in clearly hard conditions, falls quickly when eased, and every check is good.",
+        "fail": "The gauge rises in ordinary driving, stays up after easing off, or a check finds a fault.",
+        "ifPass": "nothing",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the temperature down by the way the vehicle is driven.",
+        "steps": [
+          "Change down early. Hold a lower gear at moderate revs instead of labouring in a high gear.",
+          "Turn the heater to full hot, fan on full, windows open.",
+          "In sand, lower the tyre pressures so that the engine works less.",
+          "Stop before the red, nose to the wind, bonnet open. Let it idle for a minute before switching off, unless coolant has been lost.",
+          "Do the hard stretches in the cool of the day."
+        ],
+        "lastsFor": "As long as conditions stay hard.",
+        "risks": [
+          "Ignoring a climbing gauge because \"it always does that\" is how heads get cracked. Stop before the red, every time."
+        ],
+        "maxSpeed": "As the gauge allows.",
+        "maxDistance": "No limit. Watch the gauge.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "No repair. Have the cooling system checked over if in doubt, and consider what is blocking airflow at the front.",
+        "steps": [
+          "Check level, cap, thermostat, fan coupling and radiator as listed in this fault.",
+          "Look at what stands in front of the radiator and intercooler and move what you can."
+        ],
+        "garage": "Runs warm in sand and on long climbs when heavily loaded but recovers quickly. Please check the cooling system over: level, cap, thermostat, fan coupling, radiator inside and out.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "Sometimes nothing is broken. The car is heavy, the day is hot, the going is slow, and the engine is making more heat than the radiator can get rid of. Change to a lower gear, go easier, and it cools down.",
+          "Hot only when working very hard, cool again when you ease off: nothing is broken. Use a lower gear and go easier."
+        ],
+        "breakdown": [
+          "Notice when the gauge goes up.",
+          "Change down a gear and ease off.",
+          "Watch how fast the gauge comes back.",
+          "Check the level, fins and fan when cold.",
+          "Think about extra weight or things in front of the grille."
+        ],
+        "why": "In a high gear at low revs the engine is working hard on each stroke while the water pump and fan are turning slowly. Changing down raises the revs: the pump moves more coolant and the fan more air for the same work. That is why a lower gear cools an engine that is labouring."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The gauge stays high after easing off",
+            "steps": [
+              "Something is wrong. Stop, let it cool, and work through the checks, starting with the coolant level."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "coolant-low"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "It has started doing this on a route it used to manage",
+            "steps": [
+              "A change means a fault. Check the fins, the fan and the radiator."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "radiator-fins"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "gauge-sender",
+      "title": "Temperature gauge or sender reading wrongly",
+      "commonness": "occasional",
+      "fits": {
+        "overheating": "sometimes",
+        "runs-cold": "sometimes"
+      },
+      "keywords": [
+        "temperature gauge faulty",
+        "gauge reading wrong",
+        "temperature sender",
+        "gauge jumps",
+        "sender wire"
+      ],
+      "why": "The gauge is fed by a sender screwed into the thermostat housing. A failing sender, a chafed wire touching metal, or a poor connection can make the gauge read high, low, or jump about, while the engine is at its normal temperature. Treat a high reading as real until the engine itself has been checked: an engine that is truly hot shows other signs.",
+      "quickTest": {
+        "steps": [
+          "Stop and check the engine itself. Signs of real heat: a smell of hot coolant, steam, coolant pushed out of the tank, a top hose too hot to hold and rock hard, ticking from hot metal.",
+          "If there are none, look at how the gauge behaves. A needle that jumps suddenly, or moves when a wire is wiggled, is electrical.",
+          "With the engine cold and the key on, the gauge should read cold.",
+          "Find the sender wire at the thermostat housing. Check it is firmly on and not chafed through.",
+          {
+            "text": "Pull the wire off the sender with the key on and note what the gauge does, then touch the wire to clean engine metal and note again. On most gauges of this type the needle falls to cold with the wire off and goes to full hot with the wire earthed. A gauge that does both is working, and the sender is suspect.",
+            "checkManual": true
+          }
+        ],
+        "pass": "The gauge reads cold when cold, climbs smoothly to its normal place, and the engine shows real heat whenever the gauge is high.",
+        "fail": "The gauge jumps, reads hot on a cold engine, or reads high with no other sign of heat.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "test-light"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Lets you travel with a gauge you cannot trust.",
+        "steps": [
+          "Check the coolant level every morning, cold.",
+          "At each stop, carefully feel the top hose. Hot is normal. Rock hard, or too hot to touch for a moment, is not.",
+          "Watch for steam, a sweet smell of hot coolant, or loss of power.",
+          "Refit or secure a loose sender wire and keep it away from hot or moving parts."
+        ],
+        "lastsFor": "Until the sender or wiring is repaired.",
+        "risks": [
+          "Without a working gauge a real overheat gives little warning."
+        ],
+        "maxSpeed": "Normal, with regular stops to check.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Stop and check at least every hour.",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "workshop": {
+        "summary": "Renew the temperature sender, or repair its wiring.",
+        "steps": [
+          "Engine cold. Have the new sender ready so that little coolant is lost.",
+          "Unplug the wire, unscrew the old sender, and screw the new one in promptly.",
+          "Reconnect, top up the coolant, and check for leaks.",
+          {
+            "text": "Match the sender to the gauge. You carry two types, one green and one black. Check which fits the gauge circuit before fitting. See the Instruments section of the manual.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "temp-sensor-green",
+          "temp-sensor-black",
+          "coolant-topup"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ],
+        "garage": "Temperature gauge reads high or erratic with no other sign of overheating. Please test the gauge, sender and wiring. I carry spare temperature senders.",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The gauge on the dash gets its reading from a small sensor on the engine. If the sensor or its wire is faulty, the gauge can say hot when the engine is not. But always check the engine first: a really hot engine smells hot, steams, and its hoses are rock hard.",
+          "Gauge says hot but the engine does not smell, steam or feel hot: it may be the sensor or its wire."
+        ],
+        "breakdown": [
+          "Stop and open the bonnet.",
+          "Look and smell for steam and hot coolant.",
+          "Carefully feel whether the top hose is very hot and hard.",
+          "Find the wire on the sensor at the front of the engine.",
+          "Check the wire is on tight and not rubbed through."
+        ],
+        "why": "The gauge only measures the resistance of the sender. Anything that changes that resistance, such as a wire rubbing through to earth, moves the needle exactly as heat would. So the gauge is believed first and tested second, never the other way round."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light to hand",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "The wire-off and wire-earthed test needs no meter: watch the gauge itself.",
+              "A multimeter on its resistance range can compare the sender cold and hot. The reading should change smoothly as the engine warms."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No coolant to top up after changing the sender",
+            "for": "coolant-topup",
+            "steps": [
+              "Very little is lost if the new sender goes straight in. Top up with clean water."
+            ],
+            "limits": "Note it in the job notes."
+          },
+          {
+            "kind": "bush",
+            "title": "Neither spare sender suits the gauge",
+            "steps": [
+              "Leave the old sender in. Drive by the other signs: check the top hose by hand at stops, watch for steam, and keep the coolant level full."
+            ],
+            "limits": "Driving without a temperature gauge you can trust means stopping to check often. Have it put right at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "There are real signs of heat after all",
+            "steps": [
+              "Believe the gauge. Let it cool and start with the coolant level."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "coolant-low"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The gauge and the fuel gauge both misbehave together",
+            "steps": [
+              "Both gauges share a supply. Check the fuse and the earth connections behind the instrument panel."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "water-pump-fault",
+      "title": "Water pump leaking or its bearing failing",
+      "commonness": "common",
+      "fits": {
+        "coolant-leak-front": "hallmark",
+        "overheating": "sometimes",
+        "front-rumble": "sometimes",
+        "coolant-loss": "sometimes"
+      },
+      "keywords": [
+        "water pump",
+        "water pump leaking"
+      ],
+      "why": "The water pump drives the coolant round the engine. Its seal and bearing wear. The usual signs are coolant dripping at the front of the engine behind the pulleys, a pale crust below the pump, or a rumble and a pulley that can be rocked. A pump that is leaking empties the system, and the engine then overheats.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cold.",
+          "Look below the water pump, at the front of the engine behind its pulley, for drips or a pale dried trail.",
+          "Grip the water pump pulley and try to rock it. There should be no play."
+        ],
+        "pass": "Dry below the pump and no play in the pulley.",
+        "fail": "Coolant or crust below the pump, or the pulley rocks.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps the system topped up until the pump is changed.",
+        "steps": [
+          "Top up cold, every morning and at every stop.",
+          "Open Water pump and P-gasket coolant leaks for the full repair."
+        ],
+        "lastsFor": "Until the leak becomes a stream.",
+        "risks": [
+          "A pump with a rocking pulley can fail suddenly and throw the belt."
+        ],
+        "maxSpeed": "Moderate.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the level at every stop.",
+        "difficulty": 1,
+        "minutes": 10,
+        "parts": [
+          "coolant-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the water pump and its gasket.",
+        "parts": [
+          "water-pump",
+          "water-pump-gasket"
+        ],
+        "garage": "Coolant leak at the water pump. Please renew the pump and gasket. I carry both.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "seeFault": "water-pump-p-gasket",
+      "explain": {
+        "simpler": [
+          "The pump that pushes the water round the engine is leaking or worn. Look for drips at the front of the engine behind the pulleys.",
+          "Drips at the front of the engine behind the pulleys: the water pump."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Look at the front of the engine behind the pulleys.",
+          "Look for drips or a pale crust.",
+          "Try to rock the pump pulley."
+        ],
+        "why": "The pump shaft passes through a seal. A small hole below the shaft lets any coolant that gets past the seal drip out instead of reaching the bearing, so a drip from there is the pump telling you its seal is worn."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pump is dry and solid",
+            "steps": [
+              "Look for the coolant loss elsewhere."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "coolant-low"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "belt-not-driving",
+      "title": "Auxiliary belt slipping, loose or off: water pump not turning",
+      "commonness": "occasional",
+      "fits": {
+        "belt-off": "hallmark",
+        "overheating": "sometimes",
+        "belt-squeal": "often",
+        "charge-light": "sometimes",
+        "steering-heavy": "often"
+      },
+      "keywords": [
+        "fan belt",
+        "belt slipping",
+        "belt off",
+        "water pump not turning"
+      ],
+      "why": "One belt drives the water pump, the fan, the alternator and the power steering pump. If it slips, the water pump turns too slowly. If it comes off, the pump stops altogether: the charge light comes on, the steering goes heavy, and the engine overheats within minutes.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped, key out.",
+          "Look at the belt. It should be in place on every pulley, tight, and free of cracks and oil.",
+          "Press on the longest run. It should deflect only a little and spring back."
+        ],
+        "pass": "The belt is in place, tight and in good condition.",
+        "fail": "The belt is off, loose, shiny, cracked or oily.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "noSafeBush": "There is no safe way to drive with the belt off. Fit your spare belt. Open Auxiliary belt squeal and tensioner bearing noise.",
+      "workshop": {
+        "summary": "Renew the auxiliary belt and check the tensioner and pulleys.",
+        "parts": [
+          "aux-belt"
+        ],
+        "garage": "Belt slipping or thrown. Please renew the auxiliary belt and check the tensioner and every pulley bearing. I carry a spare belt.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "job": "belts",
+      "seeFault": "aux-belt",
+      "stop": "Do not run the engine with the belt off. The water pump is not turning.",
+      "explain": {
+        "simpler": [
+          "One rubber belt turns the water pump, the fan and the alternator. If it is loose or has come off, the water stops going round and the engine gets hot fast. Look to see that the belt is there and tight.",
+          "Look at the belt on the front of the engine. Missing or loose: that is the fault."
+        ],
+        "breakdown": [
+          "Stop the engine and take the key out.",
+          "Look at the front of the engine.",
+          "Check the ribbed belt is on every pulley.",
+          "Press it to check it is tight."
+        ],
+        "why": "With the pump stopped the coolant in the head boils where it stands, while the gauge sender may be left in a pocket of steam and read low. This is why a thrown belt is a reason to stop at once whatever the gauge says."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The belt is good and tight",
+            "steps": [
+              "Look at the coolant level, the thermostat and the fan."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "coolant-low"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "combustion-gas",
+      "title": "Head gasket or cracked head pushing gas into the coolant",
+      "commonness": "common",
+      "fits": {
+        "hoses-hard": "often",
+        "coolant-bubbles": "often",
+        "overheating": "often",
+        "coolant-loss": "often"
+      },
+      "keywords": [
+        "head gasket",
+        "hoses hard",
+        "coolant pushed out"
+      ],
+      "why": "If combustion gas leaks into the coolant, it pushes coolant out of the expansion tank and leaves gas pockets where the coolant should be. The engine overheats again and again although nothing in the cooling system is wrong. The signs are a top hose that goes rock hard within minutes of a cold start, bubbles in the tank, and coolant loss with no leak.",
+      "quickTest": {
+        "steps": [
+          "From fully cold, squeeze the top hose: it should be soft.",
+          "Start the engine and squeeze the hose again after two minutes, keeping clear of the fan and belt.",
+          "Rock hard while still cool to the touch means gas is being pumped in."
+        ],
+        "pass": "The hose firms up only gradually, as the engine warms.",
+        "fail": "The hose is rock hard within minutes, while still cool.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10
+      },
+      "fieldFix": "no",
+      "noSafeBush": "Open Head gasket failure for what can and cannot be done in the field.",
+      "workshop": {
+        "summary": "Head gasket renewal, with the head checked for flatness and cracks.",
+        "garage": "Repeated overheating with hard hoses from cold and coolant pushed out of the tank. Please test for combustion gas in the coolant and check the head gasket and head.",
+        "garageOnly": false,
+        "difficulty": 4,
+        "minutes": 600
+      },
+      "seeFault": "head-gasket",
+      "explain": {
+        "simpler": [
+          "If the seal between the top and bottom halves of the engine has failed, the engine blows gas into the cooling water and pushes the water out. Squeeze the top hose a couple of minutes after a cold start: if it is rock hard already, this is the fault.",
+          "Top hose rock hard two minutes after a cold start: gas is getting into the water. Head gasket."
+        ],
+        "breakdown": [
+          "Let the engine go fully cold.",
+          "Squeeze the top hose: soft.",
+          "Start the engine.",
+          "Wait two minutes and squeeze again."
+        ],
+        "why": "Coolant pressure should build slowly as the coolant expands with heat. Pressure that arrives before the heat can only have come from the cylinders, where it is many times higher than anything in the cooling system."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The hose stays soft from cold",
+            "steps": [
+              "The cause is in the cooling system itself. Start with the coolant level."
+            ],
+            "see": {
+              "fault": "overheating",
+              "cause": "coolant-low"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "coolant-low-cold",
+      "text": "With the engine cold, is the coolant below its level mark in the expansion tank, or is there air under the radiator plug?",
+      "help": "Only ever check cold. Open the radiator plug as well as looking at the tank: the tank can look right while the radiator is part empty.",
+      "yes": {
+        "coolant-low": "confirms",
+        "gauge-sender": "weakens",
+        "driving-load": "weakens"
+      },
+      "no": {
+        "coolant-low": "weakens"
+      }
+    },
+    {
+      "id": "heater-cold-when-hot",
+      "text": "When the gauge reads high, does the heater blow cold or only lukewarm?",
+      "help": "Set the heater to full hot. A cold heater with a hot engine means coolant is not reaching it: low level or trapped air.",
+      "yes": {
+        "coolant-low": "supports",
+        "thermostat-closed": "supports",
+        "gauge-sender": "weakens"
+      },
+      "no": {
+        "coolant-low": "weakens"
+      },
+      "skipIfSymptom": [
+        "heater-cold"
+      ]
+    },
+    {
+      "id": "hot-fast-from-cold",
+      "text": "Does the gauge climb past normal within about fifteen minutes of a cold start, even when driven gently?",
+      "help": "A sound engine driven gently reaches its normal reading and stays there.",
+      "yes": {
+        "thermostat-closed": "supports",
+        "coolant-low": "supports",
+        "belt-not-driving": "supports",
+        "radiator-fins": "weakens",
+        "driving-load": "rulesOut",
+        "radiator-inside": "weakens"
+      },
+      "no": {
+        "thermostat-closed": "weakens"
+      }
+    },
+    {
+      "id": "radiator-cool-engine-hot",
+      "text": "With the gauge high, are the radiator and the top hose at the radiator end still cool?",
+      "help": "Feel carefully, engine stopped. A hot engine with a cool radiator means coolant is not flowing to it.",
+      "yes": {
+        "thermostat-closed": "confirms",
+        "radiator-fins": "rulesOut",
+        "viscous-fan": "weakens"
+      },
+      "no": {
+        "thermostat-closed": "rulesOut"
+      }
+    },
+    {
+      "id": "hot-only-when-slow",
+      "text": "Does it run hot only at low speed or when idling, and cool down once you are moving at speed?",
+      "help": "Think about where the gauge rises: crawling in sand or traffic, or cruising on an open road.",
+      "yes": {
+        "viscous-fan": "supports",
+        "radiator-inside": "weakens"
+      },
+      "no": {
+        "viscous-fan": "weakens"
+      },
+      "skipIfSymptom": [
+        "hot-at-idle"
+      ]
+    },
+    {
+      "id": "fan-spins-freely",
+      "text": "Engine stopped and cold: does the fan spin freely for more than a turn when flicked, or has its centre thrown oily streaks?",
+      "help": "A good coupling gives a smooth drag and stops the fan within about a turn.",
+      "yes": {
+        "viscous-fan": "confirms"
+      },
+      "no": {
+        "viscous-fan": "weakens"
+      }
+    },
+    {
+      "id": "fins-seen-blocked",
+      "text": "With a torch behind the radiator, are large areas of the radiator or intercooler blocked to the light?",
+      "help": "Look from the front through the grille while the torch is moved about behind. Check the gap between the two cores as well.",
+      "yes": {
+        "radiator-fins": "confirms"
+      },
+      "no": {
+        "radiator-fins": "rulesOut"
+      }
+    },
+    {
+      "id": "gauge-falls-when-eased",
+      "text": "When you ease off or change down, does the gauge fall back to normal within a minute or two?",
+      "help": "A quick recovery means the cooling system is working but near its limit. A gauge that stays up means it is not coping at all.",
+      "yes": {
+        "driving-load": "supports",
+        "radiator-fins": "supports",
+        "radiator-inside": "supports",
+        "thermostat-closed": "rulesOut"
+      },
+      "no": {
+        "driving-load": "rulesOut",
+        "coolant-low": "supports",
+        "thermostat-closed": "supports"
+      }
+    },
+    {
+      "id": "real-signs-of-heat",
+      "text": "Apart from the gauge, are there real signs of heat: steam, a smell of hot coolant, coolant pushed out, or a top hose too hot and hard to hold?",
+      "help": "Stop and look. An engine that is truly overheating shows it in more ways than the needle.",
+      "yes": {
+        "gauge-sender": "rulesOut"
+      },
+      "no": {
+        "gauge-sender": "supports"
+      }
+    },
+    {
+      "id": "hose-hard-cold",
+      "text": "From a cold start, does the top radiator hose go rock hard within a couple of minutes, before the engine is warm?",
+      "help": "Squeeze the top hose before starting: it should be soft. Start the engine and squeeze it again after a minute or two, keeping clear of the fan and belt. Hard while still cool to the touch means gas is being pumped into the coolant.",
+      "yes": {
+        "combustion-gas": "confirms",
+        "driving-load": "rulesOut"
+      },
+      "no": {
+        "combustion-gas": "weakens"
+      }
+    },
+    {
+      "id": "coolant-drops-no-leak",
+      "text": "Is coolant being lost with no leak that you can find outside the engine?",
+      "help": "Check the level in the expansion tank cold, each morning. Look for drips or dried coolant trails at the radiator, hoses, water pump and the front of the engine. Dried coolant leaves a pale crust.",
+      "yes": {
+        "combustion-gas": "supports",
+        "expansion-cap": "supports"
+      },
+      "no": {
+        "combustion-gas": "weakens",
+        "expansion-cap": "weakens"
+      }
+    }
+  ]
+}

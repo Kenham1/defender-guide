@@ -1,0 +1,1225 @@
+{
+  "schema": "job/1",
+  "id": "belts",
+  "number": 11,
+  "title": "Timing belt and auxiliary belt inspection and replacement",
+  "system": "engine",
+  "summary": "Inspect the ribbed auxiliary belt and read the wear lines on its tensioner. If the belt needs changing: record the route, make room at the fan, wind the sprung tensioner back with a ring spanner, lift the belt off, check every pulley by hand, fit the new belt and watch it run. Your engine has timing gears, so there is no timing belt to change: the job ends with a look over the gear case instead.",
+  "vehicleNote": "Zeus timing gears are fitted, sharing the engine oil, and you have no instructions for them. There is no timing belt on this engine. With no air conditioning there is one auxiliary belt. The alternator is an uprated Hella unit, so the belt that fits may not be the standard one: trust the belt that has been running on the engine over any list. You carry a spare belt. You do not carry a tensioner pulley bearing or a complete tensioner.",
+  "manual": "The auxiliary drive belt procedure is in the Electrical section, under 'Auxiliary drive belt'. The fan cowl is in the Cooling system section. Timing belt renewal, for an engine that still has one, is in the Engine section and needs special tools.",
+  "minutes": 45,
+  "difficulty": 2,
+  "safety": [
+    "Never turn the engine on the starter with a hand or a tool near the belt. Disconnect the battery before touching the belt.",
+    "The tensioner spring is strong. Keep fingers out from between the belt and any pulley, and keep a firm grip on the spanner: if it slips, the arm snaps back.",
+    "The fan can start to pull hard without warning and its blades are hard to see when turning. Keep hands, hair, sleeves, rags and tools well clear of the fan and the belt whenever the engine is running.",
+    "Let the engine cool before leaning over it. The exhaust manifold and the radiator stay hot for a long time.",
+    "Do not open the timing gear cover. It holds engine oil.",
+    "You should not need to lift the vehicle. If you do, support it on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack."
+  ],
+  "tools": [
+    "spanner-set",
+    "socket-set",
+    "screwdriver-set",
+    "safety-glasses"
+  ],
+  "parts": [
+    "aux-belt",
+    "tensioner-bearing"
+  ],
+  "consumables": [
+    "brake-cleaner",
+    "blue-roll",
+    "gloves-soft"
+  ],
+  "also": [
+    "Torch",
+    "Phone camera, and paper and pencil for the route sketch",
+    "Chalk or a paint pen, to mark the belt direction",
+    "A small mirror",
+    "Wheel chocks, rocks or timber",
+    "A tin for the cowl fixings"
+  ],
+  "before": [
+    "Do this on a cool engine with the battery disconnected.",
+    "The inspection steps need nothing taken off. Do them at every service.",
+    "Photograph the belt route before touching it. This guide has no drawing of the true route.",
+    "Compare the spare belt with the fitted one before you rely on it. Your alternator is not standard."
+  ],
+  "steps": [
+    {
+      "id": "make-safe",
+      "title": "Park, chock and disconnect the battery",
+      "do": [
+        "Park on firm, level ground. Handbrake on, engine off, key out.",
+        "Chock a wheel front and back.",
+        "Let the engine cool until the radiator and the exhaust manifold can be touched.",
+        "Disconnect the starter battery earth (negative) lead and tuck it away from the terminal.",
+        "If the leisure battery or the solar charger can feed the starter battery, switch that link off as well.",
+        "Put on gloves and eye protection. Take off rings, a watch and anything hanging from your neck."
+      ],
+      "warning": "Never turn the engine on the starter with a hand or a tool near the belt. Disconnect the battery before touching the belt.",
+      "expect": "The engine cannot be started by anyone, and it is cool enough to lean over.",
+      "mistake": "Leaving the battery connected because the job \"only takes a minute\". A helper who turns the key with your hand at the belt can take fingers off.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground and block a wheel. Let the engine cool. Take the black lead off the starter battery so that the engine cannot be started.",
+          "Flat ground. Wheel blocked. Engine cool. Battery lead off."
+        ],
+        "breakdown": [
+          "Park on flat, firm ground.",
+          "Pull the handbrake on and take the key out.",
+          "Put a chock or rock against a wheel, front and back.",
+          "Wait until the engine is cool enough to touch.",
+          "Undo the clamp on the battery negative terminal and lift the lead off.",
+          "Push the lead to one side so that it cannot spring back."
+        ],
+        "why": "Your hands will be between the belt and the pulleys. If the engine turns, even for one turn on the starter, the belt pulls whatever is touching it into the nearest pulley. The workshop manual starts this job by disconnecting the battery for that reason."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Reconnect the battery and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot find or reach the battery earth lead",
+            "steps": [
+              "Trace the thick black lead from the battery negative post. It is the one bolted to the body or the gearbox.",
+              "If the terminal clamp will not come off, do not lever it. Loosen the clamp bolt fully and twist the clamp gently.",
+              "If it still cannot be removed, take the key out, keep it in your pocket, and tell everyone that nobody touches the ignition."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "which-drive",
+      "title": "Know which belts this engine has",
+      "do": [
+        "A standard 300Tdi has two belts at the front: a toothed timing belt hidden inside the front cover, and a ribbed auxiliary belt that you can see.",
+        "Your engine has Zeus timing gears in place of the timing belt. There is no timing belt to inspect or change.",
+        "So on this vehicle the job is the auxiliary belt only. It drives the alternator, the water pump with the fan, and the power steering pump.",
+        "With no air conditioning there is one auxiliary belt, not two.",
+        "If you ever work on a 300Tdi that still has a timing belt: its change interval is [[timing-belt-interval]]. Changing it needs locking pins and other special tools and sets the injection timing. That is a workshop job and is not covered step by step in this guide."
+      ],
+      "expect": "You know that the only belt on this engine is the ribbed auxiliary belt at the front.",
+      "mistake": "Following timing belt instructions from a manual or a video on an engine that has timing gears. The front cover on a gear conversion holds engine oil.",
+      "explain": {
+        "simpler": [
+          "Most of these engines have two belts. Yours has gears instead of the hidden one. So there is only one belt to look after: the ribbed one you can see at the front.",
+          "One belt only on your engine: the ribbed one at the front."
+        ],
+        "breakdown": [
+          "Open the bonnet and look at the front of the engine, behind the fan.",
+          "Find the flat ribbed belt running round several pulleys. That is the auxiliary belt.",
+          "The timing gears are out of sight behind the front cover. Leave that cover closed."
+        ],
+        "why": "The timing drive keeps the camshaft and the injection pump in step with the crankshaft. Land Rover used a toothed rubber belt, which has to be renewed at a set interval. A gear conversion replaces the belt with metal gears lubricated by the engine oil, so there is no belt to renew. The auxiliary belt is a separate drive on the outside of the engine and is the same on both."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure the gears are fitted",
+            "steps": [
+              "Look in your own build records or invoices for the Zeus kit.",
+              "Do not open the front cover to look. With gears fitted it is full of oil mist and sealed with gaskets you may not carry.",
+              "A workshop can confirm it from the shape of the front cover."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "check",
+            "title": "There is noise or an oil leak at the front cover",
+            "steps": [
+              "Open Timing belt wear, misalignment or failure. It covers the gear drive on this engine."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "timing-case-oil-leak"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspect-belt",
+      "title": "Inspect the belt in place",
+      "do": [
+        "Use a torch. Look at the smooth back of the belt all the way round for cuts, shiny hard patches and frayed edges.",
+        "On the longest straight run, twist the belt a quarter turn so that you can see the ribs.",
+        "Look for cracks across the ribs, pieces of rib missing, ribs worn to a point, and rubber dust packed in the grooves.",
+        "Feel for oil, diesel or coolant on the belt. A wet or swollen belt slips and does not last.",
+        "Part of the belt is hidden behind the pulleys. If the belt is staying on, look again after the next drive, when it will have stopped in a different place. If it is coming off, inspect the rest in your hands.",
+        "Renew the belt if any rib is missing or split along its length, an edge is fraying, or the belt is soaked. The manual gives no crack limit that I have read: if in doubt, renew it and keep the old belt as a get-home spare."
+      ],
+      "diagram": {
+        "id": "belt-drive-principle",
+        "caption": "Twist the belt on a straight run (9) to see the ribs (7). The smooth back (8) tells you little.",
+        "labels": [
+          "Driving pulley. On the engine this is the crankshaft pulley, at the bottom",
+          "Driven pulley, grooved to match the belt. The alternator, water pump and steering pump each have one",
+          "Tensioner pulley, pressed against the belt by a spring",
+          "Tensioner spring case and pivot, bolted to the engine",
+          "Tensioner pulley retaining bolt. The ring spanner goes here",
+          "Arrow you draw on the belt before taking it off, showing which way it runs",
+          "Ribs on the inside of the belt. They sit in the pulley grooves",
+          "Smooth back of the belt",
+          "A straight run of belt between two pulleys. Twist it here to see the ribs"
+        ]
+      },
+      "expect": "You know whether the belt is sound, worn or contaminated, and you have seen every part of it that you can reach.",
+      "mistake": "Looking only at the smooth back. The wear is on the ribbed side.",
+      "bushNote": "In the bush, a belt with small cracks across the ribs but no missing pieces can stay on. Check it every morning and keep the spare where you can reach it.",
+      "explain": {
+        "simpler": [
+          "Look closely at the belt with a torch. Twist it to see the ribbed side. Cracks, missing bits, frayed edges or oil on it mean a new belt.",
+          "Twist the belt and look at the ribs. Damaged or oily: change it."
+        ],
+        "breakdown": [
+          "Shine a torch on the belt.",
+          "Look along the smooth outside face.",
+          "Find the longest stretch between two pulleys.",
+          "Twist the belt there with finger and thumb to turn the ribs towards you.",
+          "Look for cracks, missing pieces and frayed edges.",
+          "Wipe a finger along it and look for oil or coolant."
+        ],
+        "why": "The ribs carry all the drive. As the rubber ages it hardens and cracks across the ribs, then pieces break away and the belt loses grip, squeals and finally comes apart. Oil and coolant soften the rubber and make it slip. A belt that fails stops the water pump, the alternator and the steering assistance at the same moment."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Reconnect the battery and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The belt is wet with oil or coolant",
+            "steps": [
+              "Find where the liquid is coming from before fitting a new belt, or the new belt will be spoiled too.",
+              "Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "belt-contaminated"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "I cannot twist the belt enough to see the ribs",
+            "steps": [
+              "Use the phone camera or a small mirror held under the belt.",
+              "Or take the belt off, following the next steps, and inspect it in your hands."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-marks",
+      "title": "Read the tensioner wear lines",
+      "do": [
+        "Find the belt tensioner: a sprung arm with a pulley on the end, pressing on the belt.",
+        "With a torch, look for a small cast line on the arm and another on the spring case that the arm pivots on.",
+        "Lines apart: the belt has not stretched to its limit.",
+        "Lines in line with each other: the workshop manual says a new belt must be fitted.",
+        "Your vehicle has an uprated alternator. If its pulley or mounting differs from standard, the belt may not be the standard length and the lines may not read true. Treat them as one clue, together with the belt condition.",
+        "Take a photograph of the lines now, for the service log."
+      ],
+      "checkManual": true,
+      "diagram": {
+        "id": "belt-tensioner-marks",
+        "caption": "The line on the arm (5) and the line on the spring case (6). Apart (7) is good. In line (8, 9) means a new belt. The real lines are small: this drawing shows the idea, not their true position.",
+        "labels": [
+          "Tensioner spring case, bolted to the engine. It does not move",
+          "Tensioner arm. It swings further round as the belt stretches",
+          "Tensioner pulley",
+          "Pulley retaining bolt. The ring spanner goes here",
+          "Cast line on the arm",
+          "Cast line on the spring case",
+          "Lines apart: the belt has life left",
+          "Lines in line: fit a new belt",
+          "The two lines meeting to make one"
+        ]
+      },
+      "expect": "You have found both lines and know whether they are apart or in line.",
+      "mistake": "Mistaking a casting seam or a dirt line for the wear line. Clean the area with a rag first.",
+      "explain": {
+        "simpler": [
+          "The spring arm that keeps the belt tight has a small line on it, and the part it swings on has another. When the two lines meet, the belt is stretched and must be changed.",
+          "Two small lines on the tensioner. Lines meet: new belt."
+        ],
+        "breakdown": [
+          "Follow the belt until you find the pulley that is on a swinging arm.",
+          "Wipe the arm and the round case at its pivot with a rag.",
+          "Shine a torch across the surface from the side.",
+          "Find the raised line on the arm.",
+          "Find the raised line on the case.",
+          "See whether they are apart or meet."
+        ],
+        "why": "A belt gets longer as it wears. The spring arm swings further round to take up the slack, and the two lines move towards each other. When they meet, the arm is near the end of its travel and can no longer keep the belt tight."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Reconnect the battery and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I cannot find any lines",
+            "steps": [
+              "Clean the tensioner with brake cleaner on a rag, not sprayed at the pulley bearing.",
+              "Look from several angles with the torch held low.",
+              "If there are none, the tensioner may not be the original pattern. Judge by the belt condition and by how much travel the arm has left when you move it with the spanner."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The lines are in line but the belt looks new",
+            "steps": [
+              "The belt may be the wrong length for your alternator, or the tensioner spring may be weak.",
+              "Compare the number printed on the belt with the spare and with [[aux-belt-part-number]].",
+              "Open Auxiliary belt squeal and tensioner bearing noise and look at the weak tensioner cause."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "record-route",
+      "title": "Photograph and sketch the belt route",
+      "do": [
+        "Before touching the belt, photograph it from the front, from above and from each side.",
+        "Draw the route on paper as well: one circle for each pulley and a line for the belt.",
+        "On the sketch, mark which pulleys the ribbed side touches and which the smooth back touches.",
+        "Mark where the tensioner pulley sits and which way its arm moves.",
+        "Add a photograph to this job in the app, so that it is there next time.",
+        "This guide has no drawing of the true belt route for your engine. The drawing here shows only how a belt drive works."
+      ],
+      "checkManual": true,
+      "diagram": {
+        "id": "belt-drive-principle",
+        "caption": "How a belt drive works: the driving pulley (1), a driven pulley (2) and the sprung tensioner (3, 4). This is not the route on your engine. Photograph yours.",
+        "labels": [
+          "Driving pulley. On the engine this is the crankshaft pulley, at the bottom",
+          "Driven pulley, grooved to match the belt. The alternator, water pump and steering pump each have one",
+          "Tensioner pulley, pressed against the belt by a spring",
+          "Tensioner spring case and pivot, bolted to the engine",
+          "Tensioner pulley retaining bolt. The ring spanner goes here",
+          "Arrow you draw on the belt before taking it off, showing which way it runs",
+          "Ribs on the inside of the belt. They sit in the pulley grooves",
+          "Smooth back of the belt",
+          "A straight run of belt between two pulleys. Twist it here to see the ribs"
+        ]
+      },
+      "expect": "You have photographs and a sketch that would let you refit the belt without having seen it before.",
+      "mistake": "Trusting memory. A ribbed belt can be threaded several ways that look right and are wrong.",
+      "explain": {
+        "simpler": [
+          "Take pictures of the belt from all sides and draw where it goes. You will need them to put the belt back the same way.",
+          "Photograph the belt route. Draw it too."
+        ],
+        "breakdown": [
+          "Take a photograph from the front.",
+          "Take one from above and one from each side.",
+          "Draw a circle for every pulley.",
+          "Draw the belt going round them.",
+          "Write R where the ribs touch a pulley and S where the smooth back touches."
+        ],
+        "why": "The belt runs with its ribs in the grooved pulleys and its smooth back against any plain pulley. Thread it the wrong side of one pulley and that pulley turns backwards or not at all. A water pump turning backwards moves almost no coolant, and the engine overheats with nothing looking wrong."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. Reconnect the battery and the vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The belt has already come off and I have no record of the route",
+            "steps": [
+              "Look for a route diagram in the workshop manual, in the section that covers the auxiliary drive belt.",
+              "Look at the pulleys: grooved pulleys take the ribbed side, smooth pulleys take the back.",
+              "Shiny tracks on the pulleys and dust lines on the engine show where the belt ran.",
+              "The belt must wrap well round the crankshaft pulley, the alternator and the water pump, and the tensioner must be pressing on it, not hanging free.",
+              "If a route leaves the belt slack or too short to fit, it is the wrong route."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fan-cowl",
+      "title": "Make room at the fan",
+      "do": [
+        "The belt has to pass over the fan blades to come out. The workshop manual removes the fan cowl first.",
+        "The cowl is the plastic shroud round the fan, fixed to the radiator. Find its fixings along the top and undo them.",
+        "Lift the cowl, or its upper part, clear of the fan and rest it where it cannot fall onto the radiator fins.",
+        "I have not read the manual page for the fan cowl. Follow the manual for its fixings.",
+        "Do not undo the fan itself unless the manual says so. The viscous coupling has a left-hand thread and needs special spanners."
+      ],
+      "checkManual": true,
+      "expect": "There is a clear gap between the fan blades and the cowl, wide enough to pass the belt through.",
+      "mistake": "Forcing the belt between the fan and a fixed cowl. A fan blade pushed into the radiator punctures it.",
+      "skipIf": "the belt passed the inspection and you are not taking it off today.",
+      "explain": {
+        "simpler": [
+          "A plastic ring sits round the fan. It has to be lifted out of the way so that the belt can pass over the fan blades.",
+          "Lift the plastic fan surround out of the way."
+        ],
+        "breakdown": [
+          "Find the plastic surround fixed to the radiator, round the fan.",
+          "Find the nuts or screws that hold it, usually along the top.",
+          "Undo them and keep them in a tin.",
+          "Lift the surround up and away from the fan.",
+          "Check that nothing is touching the radiator fins."
+        ],
+        "why": "The belt is a closed loop, so the only way out is over the front of the fan. The cowl fits closely round the fan to make it draw air through the whole radiator, and that leaves no gap for a belt."
+      },
+      "stuck": {
+        "ifStop": "Refit the cowl and its fixings before driving. Without it the fan cools poorly at low speed.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "A cowl fixing is rusted or spins",
+            "steps": [
+              "Soak it with penetrating spray and hold the back of it with pliers.",
+              "If it shears, replace it with a nut and bolt from the assorted box, with a wide washer against the plastic."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The cowl will not lift clear",
+            "steps": [
+              "Look for fixings at the sides and the bottom as well, and for hoses or wiring clipped to it.",
+              "Some cowls are in two halves. Only the upper half has to come away.",
+              "Read the Cooling system section of the workshop manual: Fan cowl."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "There is already room to pass the belt",
+            "steps": [
+              "If the belt passes between the blade tips and the cowl without force, one blade at a time, leave the cowl where it is.",
+              "Never lever against a fan blade or the radiator."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "release-tensioner",
+      "title": "Release the tensioner and slip the belt off",
+      "do": [
+        "If the belt may be used again, draw an arrow on its smooth back first, showing the direction it runs.",
+        "Fit a ring spanner fully onto the tensioner pulley retaining bolt. Use a ring, not an open end.",
+        "Turn the spanner so that the pulley swings away from the belt, against the spring. The manual does not give the direction: it is the way that slackens the belt.",
+        "Pull steadily. If the arm does not move and the bolt starts to turn in the pulley, stop. You are undoing the bolt. Try the other direction.",
+        "Hold the arm back and, with the other hand, slip the belt off the easiest pulley to reach.",
+        "Let the arm return slowly under control. Do not let it snap back.",
+        "Lift the belt off the other pulleys and pass it out over the fan."
+      ],
+      "warning": "The tensioner spring is strong. Keep fingers out from between the belt and any pulley, and keep a firm grip on the spanner: if it slips, the arm snaps back.",
+      "checkManual": true,
+      "diagram": {
+        "id": "belt-drive-principle",
+        "caption": "The ring spanner goes on the pulley retaining bolt (5). Draw the direction arrow (6) on the belt before it comes off.",
+        "labels": [
+          "Driving pulley. On the engine this is the crankshaft pulley, at the bottom",
+          "Driven pulley, grooved to match the belt. The alternator, water pump and steering pump each have one",
+          "Tensioner pulley, pressed against the belt by a spring",
+          "Tensioner spring case and pivot, bolted to the engine",
+          "Tensioner pulley retaining bolt. The ring spanner goes here",
+          "Arrow you draw on the belt before taking it off, showing which way it runs",
+          "Ribs on the inside of the belt. They sit in the pulley grooves",
+          "Smooth back of the belt",
+          "A straight run of belt between two pulleys. Twist it here to see the ribs"
+        ]
+      },
+      "expect": "The belt is out in one piece and the tensioner arm is resting at the end of its travel.",
+      "mistake": "Using an open-ended spanner or a loose socket. It slips off under the spring load and your hand goes into the fan or the radiator.",
+      "skipIf": "the belt passed the inspection and you are not taking it off today.",
+      "explain": {
+        "simpler": [
+          "A spring arm keeps the belt tight. Push the arm back with a spanner on the bolt in the middle of its pulley. The belt goes slack and can be lifted off.",
+          "Spanner on the pulley bolt. Swing the arm back. Lift the belt off."
+        ],
+        "breakdown": [
+          "Draw an arrow on the belt showing which way it runs.",
+          "Put the ring end of a spanner over the bolt in the centre of the tensioner pulley.",
+          "Pull the spanner the way that makes the belt go slack.",
+          "Hold it there.",
+          "Slide the belt off one pulley with your other hand.",
+          "Ease the spanner back until the arm stops.",
+          "Take the belt off the rest of the pulleys and out over the fan."
+        ],
+        "why": "There is no adjuster on this drive. A coiled spring inside the tensioner case pushes the arm and its pulley against the belt all the time. To take the belt off you wind the arm back against that spring, using the pulley bolt as a handle. A used belt beds to the pulleys in one direction, which is why the manual says to mark its direction if it is going back on."
+      },
+      "stuck": {
+        "ifStop": "The belt is off or part fitted. Do not start the engine. Without the belt the water pump does not turn and the engine overheats within minutes. Fit a belt, old or new, before the engine is run.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The arm does not move either way",
+            "steps": [
+              "Check that the spanner is on the pulley bolt, not on the bolt that holds the tensioner to the engine.",
+              "Pull harder, steadily, with the spanner at the best angle you can find. The spring is strong.",
+              "If the bolt turns but the arm does not, the pivot may be seized. Open Auxiliary belt squeal and tensioner bearing noise and look at the weak tensioner cause."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "There is no room to swing the spanner",
+            "steps": [
+              "Start with the spanner at a different angle on the bolt, or use a shorter spanner.",
+              "A socket on a ratchet works if it is fully seated and the ratchet is set to hold in the direction you are pulling."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "The spanner slipped and something was hit",
+            "steps": [
+              "Look at the radiator fins and tubes for a puncture or a wet patch.",
+              "Look at each fan blade for a crack at its root. A cracked blade must not be run.",
+              "If coolant is leaking, open Water pump and P-gasket coolant leaks and look at the radiator leak cause."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "compare-belts",
+      "title": "Compare the old belt with the new one",
+      "do": [
+        "Lay the old belt and the new belt side by side.",
+        "Count the ribs. They must be the same.",
+        "Read the numbers printed on the back of each. The length is normally part of that number.",
+        "Hold both belts together at one end and pull them straight. A new belt may be very slightly shorter than a stretched old one. It must not be clearly longer or shorter.",
+        "Check against your own record: [[aux-belt-part-number]].",
+        "Your alternator is not standard. If its pulley or mounting differs, the belt that fits may not be the standard one. The belt that has been running on the engine is the best evidence of the right size.",
+        "Inspect the whole of the old belt now that it is in your hands. If it is sound, keep it as an emergency spare."
+      ],
+      "needs": [
+        "aux-belt"
+      ],
+      "expect": "The new belt has the same number of ribs and the same length as the old one, or you know that it does not.",
+      "mistake": "Fitting a belt because the packet says 300Tdi. Belts differ with air conditioning and with alternator fitments.",
+      "skipIf": "the belt passed the inspection and you are not taking it off today.",
+      "explain": {
+        "simpler": [
+          "Put the old belt and the new belt next to each other. They must be the same width and the same length. If they are not, the new one is the wrong belt.",
+          "Old and new belts must match."
+        ],
+        "breakdown": [
+          "Lay both belts flat, side by side.",
+          "Count the ribs on each.",
+          "Read the printed numbers on each.",
+          "Hold them together and pull them straight to compare length.",
+          "Write the number of the belt that fits into Verified values."
+        ],
+        "why": "The tensioner can take up only a small difference in length. A belt that is too long leaves the arm at the end of its travel with nothing in reserve, so the belt slips. A belt that is too short will not go on, or holds the arm so far back that the spring is overloaded."
+      },
+      "stuck": {
+        "ifStop": "The belt is off or part fitted. Do not start the engine. Without the belt the water pump does not turn and the engine overheats within minutes. Fit a belt, old or new, before the engine is run.",
+        "unexpected": [
+          {
+            "kind": "bush",
+            "title": "The new belt does not match the old one",
+            "steps": [
+              "Do not fit a belt that is clearly the wrong length or has a different number of ribs.",
+              "If the old belt is whole, refit it in the same direction as before.",
+              "Buy a belt to match the number printed on the old one at the next town."
+            ],
+            "limits": "A worn belt refitted is temporary. Check it every morning and at every fuel stop, and keep the engine speed moderate."
+          },
+          {
+            "kind": "method",
+            "title": "The numbers have worn off the old belt",
+            "steps": [
+              "Compare by rib count and by length held side by side.",
+              "When a belt that fits is on the engine, write its number into Verified values straight away."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spin-pulleys",
+      "title": "Spin and rock every pulley with the belt off",
+      "do": [
+        "Spin the tensioner pulley with a finger. It should turn smoothly and quietly and stop within a turn or two. Gritty, noisy, or spinning on freely like a dry bearing: it needs renewing.",
+        "Spin the alternator pulley. Smooth, with a light even drag. Rock it up and down: no play.",
+        "Turn the water pump pulley by the fan. Smooth, no grinding. Rock the fan fore and aft and up and down: no play. Look under the pump for a coolant stain.",
+        "Turn the power steering pump pulley. Smooth, no rough spots, no play.",
+        "Look at the crankshaft pulley. The grooves should be clean and even, with no cracks, and the pulley should not rock on the crankshaft.",
+        "Sight across the pulleys from the side. They should all sit in one plane, none tilted or stepped forward."
+      ],
+      "expect": "Every pulley turns smoothly, none has play, and all are in line.",
+      "mistake": "Skipping this because the new belt is ready to go on. This is the only time the bearings can be felt one at a time.",
+      "skipIf": "the belt passed the inspection and you are not taking it off today.",
+      "explain": {
+        "simpler": [
+          "With the belt off, turn each wheel that the belt ran on, by hand. Each should turn smoothly and quietly and should not wobble.",
+          "Spin each pulley. Smooth and no wobble is good."
+        ],
+        "breakdown": [
+          "Spin the small pulley on the spring arm.",
+          "Spin the alternator pulley and try to rock it.",
+          "Turn the fan and try to rock it.",
+          "Turn the steering pump pulley and try to rock it.",
+          "Look at the big bottom pulley for damage.",
+          "Look from the side to see that all the pulleys line up."
+        ],
+        "why": "With the belt on, every bearing in the drive turns together and a rough one cannot be told from the rest. With the belt off, each can be turned alone. A bearing that feels gritty or has play is close to failing, and when it seizes or breaks up it destroys the belt."
+      },
+      "stuck": {
+        "ifStop": "The belt is off or part fitted. Do not start the engine. Without the belt the water pump does not turn and the engine overheats within minutes. Fit a belt, old or new, before the engine is run.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The tensioner pulley is rough or noisy",
+            "steps": [
+              "Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "tensioner-bearing"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The water pump has play or a coolant stain",
+            "steps": [
+              "Open Water pump and P-gasket coolant leaks."
+            ],
+            "see": {
+              "fault": "water-pump-p-gasket",
+              "cause": "pump-bearing"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The alternator or steering pump is rough or has play",
+            "steps": [
+              "Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "driven-bearing"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The crankshaft pulley rocks or is cracked",
+            "steps": [
+              "Do not run the engine. Open Timing belt wear, misalignment or failure."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "crank-pulley-loose"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "A pulley is out of line",
+            "steps": [
+              "Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "pulley-misaligned"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-tensioner",
+      "title": "Check the tensioner arm and clean the pulleys",
+      "do": [
+        "With the ring spanner, move the tensioner arm through its full travel and let it return.",
+        "It should move smoothly, push back firmly all the way, and not stick part way.",
+        "Try to rock the arm sideways, towards and away from the engine. It should not tilt.",
+        "Wipe every pulley groove clean with brake cleaner on a rag. Do not spray brake cleaner at a bearing: it washes the grease out.",
+        "Pick packed rubber or grit out of the grooves with a piece of wood or plastic, not a screwdriver.",
+        "If the pulleys were oily, find and stop the leak before the new belt goes on."
+      ],
+      "warning": "The tensioner spring is strong. Keep fingers out from between the belt and any pulley, and keep a firm grip on the spanner: if it slips, the arm snaps back.",
+      "needs": [
+        "brake-cleaner"
+      ],
+      "expect": "The arm moves freely and returns firmly, and every pulley groove is clean and dry.",
+      "mistake": "Fitting a new belt onto oily pulleys. It will squeal and be spoiled within days.",
+      "skipIf": "the belt passed the inspection and you are not taking it off today.",
+      "explain": {
+        "simpler": [
+          "Push the spring arm back and let it return. It should move smoothly and push back hard. Then wipe all the pulleys clean and dry.",
+          "Arm moves freely and springs back. Pulleys wiped clean."
+        ],
+        "breakdown": [
+          "Put the spanner on the tensioner pulley bolt.",
+          "Swing the arm fully back and ease it forward again.",
+          "Feel for sticking or grinding.",
+          "Try to tilt the arm sideways.",
+          "Wet a rag with brake cleaner.",
+          "Wipe round every pulley groove."
+        ],
+        "why": "A tensioner with a weak spring or a sticking pivot cannot keep the belt tight, and a tilted arm steers the belt off the pulleys. A new belt will not cure either. Oil on a pulley gets onto the new belt at the first turn."
+      },
+      "stuck": {
+        "ifStop": "The belt is off or part fitted. Do not start the engine. Without the belt the water pump does not turn and the engine overheats within minutes. Fit a belt, old or new, before the engine is run.",
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Wipe the pulleys with a dry rag, then with a rag damp with soapy water, and dry them.",
+              "Do not use diesel, petrol or penetrating spray. They leave a film that makes the belt slip."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The arm sticks, is weak, or tilts",
+            "steps": [
+              "Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "tensioner-weak"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "fit-belt",
+      "title": "Fit the belt",
+      "do": [
+        "Open your photographs and your sketch.",
+        "A used belt goes back with its arrow pointing the way it ran before.",
+        "Pass the belt in over the fan and loop it round the crankshaft pulley first.",
+        "Thread it round the other pulleys by the photographed route, ribs into grooves, smooth back against the tensioner pulley if that is how it was. Leave the easiest pulley to reach until last.",
+        "Fit the ring spanner to the tensioner pulley bolt and swing the arm fully back.",
+        "Slide the belt onto the last pulley with the flat of your fingers on its back, never with fingers underneath it.",
+        "Ease the arm back onto the belt slowly. The manual says the belt then tensions itself."
+      ],
+      "warning": "The tensioner spring is strong. Keep fingers out from between the belt and any pulley, and keep a firm grip on the spanner: if it slips, the arm snaps back.",
+      "needs": [
+        "aux-belt"
+      ],
+      "diagram": {
+        "id": "belt-drive-principle",
+        "caption": "Ribs (7) into the grooved pulleys (1, 2). Hold the tensioner back with the spanner on its bolt (5) while the belt goes onto the last pulley.",
+        "labels": [
+          "Driving pulley. On the engine this is the crankshaft pulley, at the bottom",
+          "Driven pulley, grooved to match the belt. The alternator, water pump and steering pump each have one",
+          "Tensioner pulley, pressed against the belt by a spring",
+          "Tensioner spring case and pivot, bolted to the engine",
+          "Tensioner pulley retaining bolt. The ring spanner goes here",
+          "Arrow you draw on the belt before taking it off, showing which way it runs",
+          "Ribs on the inside of the belt. They sit in the pulley grooves",
+          "Smooth back of the belt",
+          "A straight run of belt between two pulleys. Twist it here to see the ribs"
+        ]
+      },
+      "expect": "The belt is on every pulley and the tensioner is pressing on it.",
+      "mistake": "Levering the belt on with a screwdriver. It cuts the ribs and the belt fails early.",
+      "skipIf": "the belt passed the inspection and you are not taking it off today.",
+      "explain": {
+        "simpler": [
+          "Thread the belt round the pulleys the way your photographs show. Push the spring arm back with the spanner, slip the belt over the last pulley, and let the arm come back gently.",
+          "Belt round all pulleys as photographed. Arm back, belt on, arm released gently."
+        ],
+        "breakdown": [
+          "Look at your photographs.",
+          "Feed the belt in over the fan.",
+          "Hook it under the big bottom pulley.",
+          "Lay it round each of the others, except the easiest one.",
+          "Push the spring arm back with the spanner and hold it.",
+          "Slide the belt onto the last pulley.",
+          "Let the arm return slowly."
+        ],
+        "why": "The belt can go on only while the tensioner is held back, because it is a little shorter than the route with the arm relaxed. That small difference is what keeps it tight. There is nothing to adjust afterwards: the spring sets the tension."
+      },
+      "stuck": {
+        "ifStop": "The belt is off or part fitted. Do not start the engine. Without the belt the water pump does not turn and the engine overheats within minutes. Fit a belt, old or new, before the engine is run.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new belt, or the new belt is wrong",
+            "for": "aux-belt",
+            "steps": [
+              "Refit the old belt in its original direction if it is in one piece.",
+              "If the old belt has broken, there is no safe way to run the engine. Do not improvise a belt from rope or cord: it will not drive the water pump."
+            ],
+            "limits": "A worn belt is a get-you-to-town repair. Check it every morning and at every fuel stop, and stop at once if the charge light comes on or the steering goes heavy."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The belt will not reach the last pulley",
+            "steps": [
+              "Check the route against the photographs. A belt on the wrong side of one pulley is always too short or too long.",
+              "Check that the belt is sitting down in the grooves of every other pulley, not riding on a rim.",
+              "Check that the arm is at the very end of its travel.",
+              "If the route is right and it still will not go, the belt is the wrong one. Refit the old belt."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The belt goes on but is slack",
+            "steps": [
+              "The route is wrong, the belt is too long, or the tensioner is not pressing on it.",
+              "Do not run the engine. Go back to the photographs."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-seating",
+      "title": "Check the seating, and refit the cowl",
+      "do": [
+        "Go round every pulley with the torch. On each grooved pulley, every rib must be in a groove, with the belt central and not hanging over an edge by one rib.",
+        "Check the back of each pulley as well as the front, with a mirror or the phone camera if needed.",
+        "Compare the finished route with your photographs once more.",
+        "Read the tensioner lines again and photograph them. With a new belt they should be well apart. If they are in line with a new belt, the belt is too long or the tensioner is weak.",
+        "Refit the fan cowl and all its fixings.",
+        "Count your tools and rags. Nothing may be left near the belt or the fan."
+      ],
+      "warning": "The tensioner spring is strong. Keep fingers out from between the belt and any pulley, and keep a firm grip on the spanner: if it slips, the arm snaps back.",
+      "diagram": {
+        "id": "belt-tensioner-marks",
+        "caption": "With a new belt fitted the two lines (5, 6) should be apart (7).",
+        "labels": [
+          "Tensioner spring case, bolted to the engine. It does not move",
+          "Tensioner arm. It swings further round as the belt stretches",
+          "Tensioner pulley",
+          "Pulley retaining bolt. The ring spanner goes here",
+          "Cast line on the arm",
+          "Cast line on the spring case",
+          "Lines apart: the belt has life left",
+          "Lines in line: fit a new belt",
+          "The two lines meeting to make one"
+        ]
+      },
+      "expect": "The belt is central on every pulley, the cowl is back, and the engine bay is clear of tools.",
+      "mistake": "A belt sitting one rib out on a pulley that is hard to see. It runs for a while, then frays and comes off.",
+      "explain": {
+        "simpler": [
+          "Look at the belt on every pulley. It must sit in the middle, with every rib in a groove. Put the plastic fan surround back. Take all tools out.",
+          "Belt central on every pulley. Cowl back on. Tools out."
+        ],
+        "breakdown": [
+          "Shine the torch on each pulley in turn.",
+          "Check that the belt is not hanging over either edge.",
+          "Look at your photographs again.",
+          "Look at the tensioner lines.",
+          "Put the fan surround back and tighten its fixings.",
+          "Pick up every tool and rag."
+        ],
+        "why": "A ribbed belt one groove out still looks nearly right, but it runs with one rib unsupported. That rib tears away, wraps round the fan or the crankshaft pulley, and takes the rest of the belt with it."
+      },
+      "stuck": {
+        "ifStop": "If a belt is fitted, seated in every pulley and the tensioner is holding it tight, the vehicle can be driven. Reconnect the battery and refit the fan cowl first.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The belt is one rib out on a pulley",
+            "steps": [
+              "Hold the tensioner back with the spanner.",
+              "Slide the belt across on that pulley with the flat of your fingers.",
+              "Ease the tensioner back and check every pulley again."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The tensioner lines are in line with a new belt",
+            "steps": [
+              "Check the belt number against the old belt.",
+              "Open Auxiliary belt squeal and tensioner bearing noise and look at the weak tensioner cause."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "run-check",
+      "title": "Reconnect the battery, run and watch",
+      "do": [
+        "Reconnect the battery earth lead last and tighten it. Switch the leisure battery link back on.",
+        "Check that everyone is clear of the engine bay. Tie back long hair and loose sleeves.",
+        "Start the engine and let it idle.",
+        "Stand to one side of the engine, not in line with the belt, and watch it for a minute.",
+        "The belt should run steadily with no flapping, no squeal and no rubber dust. The tensioner arm should sit still or tremble only slightly.",
+        "The charge warning light should go out. Turn the steering: it should feel light.",
+        "Stop the engine, take the key out, and look at the seating on every pulley once more."
+      ],
+      "warning": "The fan can start to pull hard without warning and its blades are hard to see when turning. Keep hands, hair, sleeves, rags and tools well clear of the fan and the belt whenever the engine is running.",
+      "expect": "The belt runs quietly and true, the charge light is out, the steering is light, and the temperature gauge behaves as normal on the first drive.",
+      "mistake": "Reaching in to feel the belt or the tensioner with the engine running.",
+      "explain": {
+        "simpler": [
+          "Put the battery lead back. Start the engine and watch the belt from the side. It should run smoothly and quietly. The red battery light should go out and the steering should feel light.",
+          "Engine running: belt smooth and quiet, battery light out, steering light."
+        ],
+        "breakdown": [
+          "Refit the battery lead and tighten the clamp.",
+          "Make sure nobody is near the fan.",
+          "Start the engine.",
+          "Watch the belt from the side.",
+          "Look at the battery warning light.",
+          "Turn the steering wheel a little each way.",
+          "Stop the engine and look at the belt again."
+        ],
+        "why": "Running the engine is the only real test. A belt that is one rib out, a tensioner that is weak, or a pulley out of line shows up as flapping, squealing or dust within the first minute. The charge light and the steering tell you that the alternator and the steering pump are being driven. The temperature gauge on the first drive tells you the water pump is."
+      },
+      "stuck": {
+        "ifStop": "If a belt is fitted, seated in every pulley and the tensioner is holding it tight, the vehicle can be driven. Reconnect the battery and refit the fan cowl first.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The belt squeals or flaps",
+            "steps": [
+              "Stop the engine. Open Auxiliary belt squeal and tensioner bearing noise."
+            ],
+            "see": {
+              "fault": "aux-belt",
+              "cause": "belt-worn"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The charge light stays on",
+            "steps": [
+              "Check first that the belt is turning the alternator. Then open Starter, solenoid and charging faults."
+            ],
+            "see": {
+              "fault": "starter-charging",
+              "cause": "alternator-fault"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The temperature climbs on the first drive",
+            "steps": [
+              "Stop the engine and let it cool.",
+              "Check the belt route against your photographs: a wrongly routed belt can turn the water pump backwards."
+            ],
+            "unsafe": "An engine that is driven while overheating can crack its cylinder head within minutes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "timing-gears",
+      "title": "Look over the timing gear case",
+      "do": [
+        "With the engine stopped and the key out, look round the front cover, where the timing gears are, for fresh oil.",
+        "Look along the joint between the cover and the engine, round the crankshaft pulley, and underneath at the lowest point.",
+        "A light mist of old, dry oil is normal on an engine of this age. A wet line, drips, or oil thrown onto the auxiliary belt is not.",
+        "Think back over the last few weeks: has a new whine, rattle or knock appeared at the front of the engine?",
+        "Write what you see in the service log, with a photograph, so that a change shows up next time.",
+        "You have no fitting instructions for the Zeus gears and this guide has none. There is no adjustment to make. The gears share the engine oil, so regular oil changes are their only routine care."
+      ],
+      "checkManual": true,
+      "expect": "The front cover is dry, or no wetter than last time, and there is no new noise.",
+      "mistake": "Opening the front cover to have a look. It holds oil and is sealed with gaskets you may not carry.",
+      "explain": {
+        "simpler": [
+          "Your engine has gears at the front in place of a belt. They need no service. Just look for oil leaking from the cover over them and listen for any new noise.",
+          "Front cover dry? No new noise? Good."
+        ],
+        "breakdown": [
+          "Look at the big cover at the front of the engine, behind the belt.",
+          "Look all round its edge for wet oil.",
+          "Look underneath it for drips.",
+          "Remember whether the engine has started making a new noise at the front.",
+          "Take a photograph and write a note in the service log."
+        ],
+        "why": "On a belt engine this is the point at which the timing belt would be changed. With gears there is nothing to change, but the front cover now holds engine oil, so its seals matter more. Gears give warning by noise before they fail, where a belt gives none. A regular look and listen is the whole of the routine."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart at the front cover.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Oil is leaking from the front cover",
+            "steps": [
+              "Open Timing belt wear, misalignment or failure."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "timing-case-oil-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "There is a new noise from the front cover",
+            "steps": [
+              "Open Timing belt wear, misalignment or failure before driving on."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "gear-drive-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "title": "Record the job and stow the old belt",
+      "do": [
+        "Write the date, the distance reading and the number printed on the fitted belt in the service log.",
+        "Enter the belt number in Verified values if it is not there already.",
+        "If the old belt is in one piece, mark it OLD with its direction arrow, bag it and keep it as an emergency spare.",
+        "Add a new belt to the shopping list, so that there is always an unused spare on board.",
+        "Look at the belt again after the first day of driving, and at each service after that."
+      ],
+      "expect": "The job is logged, there is a spare belt on board, and a recheck is planned.",
+      "mistake": "Throwing the old belt away. A worn belt that fits is worth more in the bush than no belt.",
+      "explain": {
+        "simpler": [
+          "Write down what you did and the number on the belt. Keep the old belt as a spare if it is still whole. Buy another new one when you can.",
+          "Log it. Keep the old belt. Buy a new spare."
+        ],
+        "breakdown": [
+          "Open the service log in the app.",
+          "Add the date, the distance and the belt number.",
+          "Mark the old belt and put it with the spares.",
+          "Add a belt to your shopping list.",
+          "Look at the belt again tomorrow evening."
+        ],
+        "why": "A belt gives little warning before it fails, and the engine cannot be driven without one. A record of the number that fits, and a spare on board, turn a breakdown into a short roadside job."
+      },
+      "stuck": {
+        "ifStop": "If a belt is fitted, seated in every pulley and the tensioner is holding it tight, the vehicle can be driven. Reconnect the battery and refit the fan cowl first.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The belt looks different after the first drive",
+            "steps": [
+              "A little rubber dust in the first day is normal as a new belt beds in.",
+              "A frayed edge, a rib out of its groove or a squeal is not. Go back to the seating check."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "The belt runs quietly and steadily at idle, with no squeal when the engine is revved.",
+      "Every rib sits in a groove on every pulley.",
+      "The charge warning light goes out and the steering is light.",
+      "The temperature gauge sits at its normal place on the first drive.",
+      "The tensioner lines are apart with the new belt fitted.",
+      "The front cover over the timing gears is dry and there is no new noise."
+    ],
+    "ifNot": "Squeal, flapping or rubber dust: stop and open Auxiliary belt squeal and tensioner bearing noise. Temperature rising with the belt turning: stop, check the belt route against your photographs, then open Overheating. Charge light on with the belt turning the alternator: open Starter, solenoid and charging faults."
+  },
+  "bush": {
+    "achieves": "Keeps the water pump, alternator and steering pump driven until a correct new belt can be fitted.",
+    "steps": [
+      "If the fitted belt is worn but whole, leave it on and inspect it every morning.",
+      "If the new belt turns out to be wrong, refit the old belt in its original direction.",
+      "Clean oil off the belt and pulleys with brake cleaner on a rag, and stop the leak if you can.",
+      "Carry the spare belt and the ring spanner where you can reach them without unpacking.",
+      "If the belt has broken and there is no spare, do not run the engine. There is no safe improvised belt for this drive."
+    ],
+    "lastsFor": "Until a correct new belt is fitted at the next town.",
+    "risks": [
+      "A worn belt can fail without warning.",
+      "When it fails the water pump stops: the engine must be switched off at once.",
+      "The steering becomes heavy and the battery stops charging at the same moment."
+    ],
+    "maxSpeed": "Moderate engine speed. No high revs.",
+    "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the belt every morning and at every fuel stop.",
+    "difficulty": 1,
+    "minutes": 15,
+    "tools": [
+      "spanner-set"
+    ],
+    "also": [
+      "Torch"
+    ]
+  },
+  "garage": "A workshop is needed for a timing belt change on an engine that still has one, for any work inside the timing gear cover, and for a tensioner, alternator or steering pump that has to be renewed and that you do not carry.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No ring spanner that fits the tensioner bolt",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "Use a socket on a ratchet or a bar, pushed fully home.",
+          "Do not use an open-ended or adjustable spanner. It slips off under the spring load."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No socket that fits",
+        "for": "socket-set",
+        "needs": [
+          "spanner-set"
+        ],
+        "steps": [
+          "Use the ring end of a combination spanner."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No screwdriver for the cowl fixings",
+        "for": "screwdriver-set",
+        "needs": [
+          "screwdriver-bits-handle"
+        ],
+        "steps": [
+          "Use the bit handle with a bit that fills the screw head, or a small socket if the fixing has a hexagon."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing.",
+          "Keep your face out of line with the spanner."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Work bare-handed, slowly. Keep the flat of your fingers on the back of the belt and never under it."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "method",
+        "title": "The tensioner arm will not move",
+        "steps": [
+          "Check that the spanner is on the pulley bolt and that you are turning the way that slackens the belt.",
+          "Soak the pivot with penetrating spray, wait, and try again with a steady pull.",
+          "If it is seized solid, the tensioner needs renewing. Open Auxiliary belt squeal and tensioner bearing noise."
+        ],
+        "checkManual": true
+      },
+      {
+        "kind": "stop",
+        "title": "The tensioner pulley bolt is turning but the arm is not",
+        "steps": [
+          "Stop turning. Tighten the bolt back to where it was.",
+          "Try the other direction. If the bolt turns that way too, the tensioner is faulty."
+        ],
+        "unsafe": "A tensioner pulley that comes loose throws the belt off with the engine running."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "No new belt",
+        "for": "aux-belt",
+        "steps": [
+          "If the fitted belt is whole, leave it on and check it daily.",
+          "If it has come off whole, refit it in its original direction.",
+          "If it has broken, the engine cannot be run. Arrange a belt or a tow."
+        ],
+        "limits": "A worn belt is temporary. Stop at once if the charge light comes on, the steering goes heavy or the temperature rises."
+      },
+      {
+        "kind": "bush",
+        "title": "The tensioner pulley bearing is rough and there is no new one",
+        "for": "tensioner-bearing",
+        "steps": [
+          "Open Auxiliary belt squeal and tensioner bearing noise and follow the tensioner bearing cause.",
+          "Do not set off on a long stage with a bearing that grinds or has play."
+        ],
+        "limits": "A rough bearing can seize without warning and destroy the belt. Short distances at moderate speed only, with a spare belt to hand."
+      },
+      {
+        "kind": "substitute",
+        "title": "No brake cleaner",
+        "for": "brake-cleaner",
+        "steps": [
+          "Wipe the pulleys with a rag damp with soapy water, then dry them.",
+          "Do not use diesel or penetrating spray on the pulleys or the belt."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No blue roll",
+        "for": "blue-roll",
+        "steps": [
+          "Use any clean, lint-free cloth."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was built from a kit, has a non-standard alternator and has timing gears. The belt, the tensioner or the pulleys may differ from the manual.",
+          "Photograph everything before moving anything.",
+          "The principle does not change: find the sprung arm, wind it back, and the belt comes off.",
+          "Compare with the workshop manual: the auxiliary drive belt procedure is in the Electrical section."
+        ],
+        "checkManual": true
+      },
+      {
+        "kind": "method",
+        "title": "There are two belts, or a belt with an adjuster",
+        "steps": [
+          "A second belt normally means air conditioning or an added accessory. Your build has neither on record.",
+          "An adjuster bolt in a slotted bracket is a different design from the sprung tensioner in this job. Do not follow these steps for it. Photograph it and read the manual."
+        ],
+        "checkManual": true
+      },
+      {
+        "kind": "check",
+        "title": "The belt has broken and the engine has been run",
+        "steps": [
+          "Open Auxiliary belt squeal and tensioner bearing noise before fitting a new belt, to find out why it broke."
+        ],
+        "see": {
+          "fault": "aux-belt",
+          "cause": "belt-broken"
+        }
+      }
+    ],
+    "damage": [
+      {
+        "kind": "method",
+        "title": "A hand or finger was trapped",
+        "steps": [
+          "Wind the tensioner back with the spanner to free it. Do not pull.",
+          "Clean and cover any cut. A crushed finger that is numb, misshapen or will not bend needs medical attention."
+        ]
+      },
+      {
+        "kind": "check",
+        "title": "A fan blade or the radiator was hit",
+        "steps": [
+          "Look for a cracked blade and for coolant on the radiator. Do not run a fan with a cracked blade."
+        ],
+        "see": {
+          "fault": "water-pump-p-gasket",
+          "cause": "radiator-leak"
+        }
+      }
+    ]
+  }
+}

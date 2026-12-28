@@ -12,7 +12,7 @@ const STAGES = [
   'Guided walkthrough engine',
   '"I\'m stuck" and explain-simpler layers',
   'Content, first batch: faults 1 to 5 and jobs 1 to 3',
-  'Remaining faults and jobs (in progress: faults 6 to 9 and 17, jobs 8 to 10 and 12 are loaded)',
+  'Remaining faults and jobs (in progress: faults 6 to 17 and jobs 8 to 12 are loaded)',
   'Job notes, service log, verified values, backup, job summary'
 ];
 const STAGES_DONE = 5;

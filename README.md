@@ -10,7 +10,8 @@ Current stage: 6 of 7, in progress. Built so far: the offline shell, the content
 diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
 the three explanation layers on every step and quick test, the glossary, the first
 batch of content (faults 1 to 5 and jobs 1 to 3), the clutch batch (fault 17 and
-jobs 8, 9 and 10) and the fuel, glow plug and turbo batch (faults 6 to 9 and job 12).
+jobs 8, 9 and 10), the fuel, glow plug and turbo batch (faults 6 to 9 and job 12) and
+the cooling, belt, oil pressure and electrical batch (faults 10 to 16 and job 11).
 Every fault and job is a draft that
 needs your review: see `docs/REVIEW.md`. The remaining faults and jobs, notes, log,
 verified values and backup arrive in later stages and show as "Not built yet" in the app.
@@ -188,6 +189,45 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.
 15. More, Content check: no errors, and counts shown for stuck help, explanation layers
     and glossary.
 
+## Cooling, belt, oil pressure and electrical batch checklist (stage 6, third batch)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.8.0.
+Have the paper workshop manual (Cooling system, Electrical, Brakes and Engine sections)
+and `docs/REVIEW.md` to hand.
+
+1. Home shows version 0.8.0. Stage 6 is not ticked yet.
+2. More, Content check: no errors, 17 faults and 8 jobs, all listed as needing your review.
+   One note is expected: a link to the brake job, which is in the last batch.
+3. Diagnose: tap "Temperature gauge high or in the red". A red stop warning shows. Low
+   coolant and blocked radiator fins are listed first, with the head gasket below them.
+4. Diagnose: start again and tap "Fan belt broken or come off". A red stop warning shows,
+   and the broken belt cause has no bush fix.
+5. Diagnose: start again and tap "Starter does nothing or only clicks". Battery terminals
+   and earth straps are listed first. When asked whether the headlights go out completely
+   when the key is turned, answer "yes": that cause is marked confirmed.
+6. Diagnose: start again and tap "Oil light flickers at hot idle". The oil level is listed
+   first. Tap "Oil light on while driving" as well: a red stop warning shows.
+7. Diagnose: start again and tap "Brake pedal hard, needing much more force". A red stop
+   warning shows. The vacuum pump and its hose are listed.
+8. Diagnose: start again and tap "Coolant dripping at the front of the engine". The pump
+   seal, the P-gasket and a hose or clip are all listed as likely.
+9. Jobs: open "Timing belt and auxiliary belt inspection and replacement" (15 steps).
+   Step 2 says there is no timing belt on your engine. Check the two drawings: how a belt
+   drive works, and the tensioner wear lines. Neither shows the true belt route.
+10. In that job, the steps from "Make room at the fan" to "Fit the belt" can each be
+    skipped when the belt passes the inspection.
+11. Read against the manual: Electrical, "Auxiliary drive belt"; Cooling system, "Fan cowl",
+    "Viscous coupling and fan", "Thermostat", "Water pump" and "Auxiliary mounting bracket
+    and gasket"; Brakes, "Vacuum pump" and "Servo non-return valve"; Engine, "Engine oil
+    pressure test". Note anything that does not match your vehicle, above all the belt
+    route, the direction the tensioner turns, and the alternator wiring.
+12. Field practice to judge for yourself, all marked CHECK AGAINST MANUAL: slackening the
+    expansion tank cap to slow a leak, taped hoses, the heater by-pass, the thumb test at
+    the vacuum pump, regreasing a sealed tensioner bearing, thicker oil for a worn engine,
+    tapping or bridging the starter solenoid, bump starting, and driving without an
+    alternator.
+13. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 3 and 9.
+
 ## Fuel, glow plug and turbo batch checklist (stage 6, second batch)
 
 Do this on the iPhone, from the Home Screen icon, after updating to version 0.7.0.
@@ -279,7 +319,7 @@ Have the paper workshop manual and `docs/REVIEW.md` to hand.
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.7.0` to `0.7.1`. Without this, phones will not notice the change.
+   `0.8.0` to `0.8.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`

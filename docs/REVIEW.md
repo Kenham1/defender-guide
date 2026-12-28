@@ -4,10 +4,10 @@ Everything in the guide that still needs checking against the paper workshop man
 or on the vehicle. Made by `node tools/review.mjs`. Do not edit by hand: it is rewritten
 each time the script runs.
 
-- Faults and jobs loaded: 17
-- Still marked "general knowledge - needs my review": 17
-- Steps and options marked CHECK AGAINST MANUAL: 132
-- Figures used and still unverified: 72 (of 76 listed in content/values.json)
+- Faults and jobs loaded: 25
+- Still marked "general knowledge - needs my review": 25
+- Steps and options marked CHECK AGAINST MANUAL: 254
+- Figures used and still unverified: 91 (of 95 listed in content/values.json)
 
 How to clear an item:
 
@@ -321,6 +321,308 @@ How to clear an item:
 - Turbocharger to exhaust manifold nut torque. Likely the Manifold and exhaust system section
 - Rocker cover breather valve bolt torque. Likely the Fuel system section: 'Heater plugs' (the breather valve comes off to reach no. 3)
 - Inlet and exhaust manifold nut torque. Likely the Manifold and exhaust system section: 'Manifolds and gasket'
+
+## Fault 10: Top-end oil leaks: rocker cover, valve stem caps and manifold gasket
+
+- File: `content/faults/top-end-oil-leaks.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The breather valve cleaning follows the workshop manual, and the warning about loose rockers comes from the manual valve clearance procedure. How the rocker cover and rocker shaft come off was not read from the manual and needs checking. Resealing an old gasket and resetting a worn cap are field practice.
+
+### Causes
+
+1. Rocker cover gasket hardened or out of place (bush fix given; 2 to check against the manual; 1 unverified figure)
+2. Rocker cover fixing seals or oil filler cap seal leaking (bush fix given; 1 unverified figure)
+3. Breather valve seal or hoses leaking on the rocker cover (bush fix given; 1 to check against the manual; 1 unverified figure)
+4. Manifold gasket leaking: oily soot on the side of the head (bush fix given; 1 to check against the manual; 1 unverified figure)
+5. Valve stem caps worn or cracked: ticking from under the rocker cover (bush fix given; 4 to check against the manual; 3 unverified figures)
+6. Valve stem oil seals worn: puff of blue smoke at start-up (bush fix given; 1 to check against the manual)
+7. Pressure inside the engine forcing oil out of several joints (bush fix given; 2 to check against the manual; 1 unverified figure)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: Take off whatever lies across the cover: the breather hoses, and the insulation pad if one is fitted. See the Engine section: Cylinder head gasket, w...
+- Cause 1: No new gasket
+- Cause 3: Follow the Maintenance section: Clean engine breather filter. Disconnect the top hose, remove the single bolt, ease the valve out of the cover and di...
+- Cause 4: Follow the Manifold and exhaust system section: Induction and exhaust manifold gasket. The turbo comes away with the exhaust manifold.
+- Cause 5: Valve stem caps worn or cracked: ticking from under the rocker cover
+- Cause 5: Reach the caps as the manual directs. In the Engine section the rocker shaft is removed as part of the cylinder head gasket procedure: slacken its fi...
+- Cause 5: Set every valve clearance in the order the manual gives: the manual figure (Valve (tappet) clearance, inlet and exhaust), locknuts to the manual figu...
+- Cause 5: No new caps
+- Cause 6: This is done with the cylinder head off, or with a tool that holds the valves up while the springs are removed. See the engine overhaul manual.
+- Cause 7: Clean the breather valve as in the Maintenance section: Clean engine breather filter. Fit a new sealing ring.
+- Cause 7: If fumes remain heavy, test the compression: the manual figure (Cylinder compression pressure and allowed difference between cylinders). See the Engi...
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Rocker cover fixing torque. Likely the Engine section: 'Cylinder head gasket' or 'Valve clearances', or Engine torque values
+- Rocker cover breather valve bolt torque. Likely the Fuel system section: 'Heater plugs' (the breather valve comes off to reach no. 3)
+- Inlet and exhaust manifold nut torque. Likely the Manifold and exhaust system section: 'Manifolds and gasket'
+- Valve (tappet) clearance, inlet and exhaust. Likely the Engine section: 'Valve clearances - check and adjust', or Engine tuning data
+- Rocker shaft fixings: torque and angle. Likely the Engine section (cylinder head gasket), or the torque values at the end of that section
+- Tappet (valve adjuster) locknut torque. Likely the Engine section: 'Valve clearances - check and adjust'
+- Cylinder compression pressure and allowed difference between cylinders. Likely the Engine section: 'Cylinder compression test'
+
+## Fault 11: Overheating: fan coupling, radiator, thermostat, water pump and head gasket
+
+- File: `content/faults/overheating.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Thermostat, viscous coupling and radiator removal follow the workshop manual. The fan drag test, feeling a radiator for cold patches, the gauge wire test, running without a thermostat, back-flushing and the driving advice are field practice, not from the manual.
+
+### Causes
+
+1. Coolant level low, or air trapped after a refill (bush fix given; 1 to check against the manual; 1 unverified figure)
+2. Radiator or intercooler fins blocked with mud, seeds or insects (bush fix given; 1 to check against the manual)
+3. Viscous fan coupling failed: fan not pulling when hot (bush fix given; 3 to check against the manual; 1 unverified figure)
+4. Thermostat stuck closed (bush fix given; 2 to check against the manual; 2 unverified figures)
+5. Thermostat stuck open or missing: slow to warm up (bush fix given; 1 to check against the manual; 1 unverified figure)
+6. Expansion tank cap not holding pressure (bush fix given; 1 unverified figure)
+7. Radiator blocked inside with scale or silt (bush fix given; 3 to check against the manual)
+8. Nothing broken: load, heat and slow going beyond what the cooling can shed (bush fix given)
+9. Temperature gauge or sender reading wrongly (bush fix given; 4 to check against the manual)
+10. Water pump leaking or its bearing failing (bush fix given)
+11. Auxiliary belt slipping, loose or off: water pump not turning (no safe bush option)
+12. Head gasket or cracked head pushing gas into the coolant (no safe bush option)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: Top up and bleed the air out in the order given in the job Coolant change, hose check and glow plug test. The manual order is: fill through the expan...
+- Cause 2: If the gap between the cores is packed, lift out the radiator and intercooler assembly as in the Cooling system section: Radiator.
+- Cause 3: Viscous fan coupling failed: fan not pulling when hot
+- Cause 3: Follow the Cooling system section: Viscous coupling and fan. The coupling has a left-hand thread: it undoes clockwise seen from the front. The manual...
+- Cause 3: Nothing to hold the pulley while the coupling is undone
+- Cause 4: Follow the Cooling system section: Thermostat. Drain part of the coolant into a clean container, until the level is below the thermostat housing.
+- Cause 4: No spare thermostat
+- Cause 5: Follow the Cooling system section: Thermostat, as described under Thermostat stuck closed.
+- Cause 7: Radiator blocked inside with scale or silt
+- Cause 7: Follow the Cooling system section: Radiator. The radiator and intercooler lift out together. The engine oil cooler is part of the radiator, so its tw...
+- Cause 7: No new radiator
+- Cause 9: Temperature gauge or sender reading wrongly
+- Cause 9: Pull the wire off the sender with the key on and note what the gauge does, then touch the wire to clean engine metal and note again. On most gauges o...
+- Cause 9: Match the sender to the gauge. You carry two types, one green and one black. Check which fits the gauge circuit before fitting. See the Instruments s...
+- Cause 9: The gauge and the fuel gauge both misbehave together
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Coolant level in the expansion tank, cold. Likely the Cooling system section: 'Drain and refill cooling system', and the Maintenance section
+- Viscous fan coupling tightening torque (left-hand thread). Likely the Cooling system section: 'Viscous coupling and fan'
+- Thermostat outlet elbow bolt torque. Likely the Cooling system section: 'Thermostat'
+- Temperature at which the thermostat starts to open. Likely the Cooling system section: 'Thermostat'
+- Expansion tank cap pressure rating. Likely the Cooling system section, or General specification data. Often stamped on the cap
+
+## Fault 12: Water pump and P-gasket coolant leaks
+
+- File: `content/faults/water-pump-p-gasket.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Water pump and auxiliary mounting bracket removal follow the workshop manual. Which side each part sits on was not stated, so that it can be checked on the vehicle. Slackening the cap to lower pressure, taped hoses, sealant patches and by-passing the heater are field practice, not from the manual.
+
+### Causes
+
+1. Hose or clip leaking near the pump, not the pump itself (bush fix given; 2 to check against the manual)
+2. Water pump seal worn: drip from the hole under the pump shaft (bush fix given; 3 to check against the manual; 3 unverified figures)
+3. Water pump bearing failing: rumble and a pulley that rocks (bush fix given)
+4. P-gasket leaking: joint between the pump bracket and the cylinder block (bush fix given; 8 to check against the manual; 4 unverified figures)
+5. Water pump to bracket joint weeping, or its bolts loose (bush fix given; 1 unverified figure)
+6. Thermostat housing, its plug or the radiator plug leaking (bush fix given; 2 to check against the manual; 1 unverified figure)
+7. Radiator leaking at the core or a seam (bush fix given; 3 to check against the manual)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: The hose is split and there is no spare
+- Cause 1: The coolant is at the back of the engine or in the footwell
+- Cause 2: Follow the Cooling system section: Water pump. Remove the radiator top hose and the intercooler top hose.
+- Cause 2: Remove the belt tensioner, and disconnect the hose at the heater rail, as the manual directs.
+- Cause 2: Undo the water pump bolts. The manual gives eight, three of which pass through into the cylinder block. Lay them out in the pattern they came from.
+- Cause 4: P-gasket leaking: joint between the pump bracket and the cylinder block
+- Cause 4: Follow the Cooling system section: Auxiliary mounting bracket and gasket. Remove the top hoses, the viscous fan and the fan cowl.
+- Cause 4: Take off the power steering pump pulley, unbolt the pump bracket and lower the pump with its pipes still connected. Do not open the steering fluid pi...
+- Cause 4: Remove the alternator. Yours is an uprated unit, so its mounting and wiring may differ from the manual. Label each wire.
+- Cause 4: Undo the bracket fixings. The manual gives five bolts, one with a nut, and one separate nut. Withdraw the bracket with the water pump still on it.
+- Cause 4: Fit the new gasket dry. The manual uses two guide studs to hold the gasket in line while the bracket goes on: the manual figure (Auxiliary mounting b...
+- Cause 4: Nothing to hold the fan pulley while the fan is undone
+- Cause 4: The bracket face is badly pitted where the gasket sits
+- Cause 6: For the housing joint: follow the Cooling system section: Thermostat. Fit a new gasket: the manual figure (Thermostat outlet elbow bolt torque).
+- Cause 6: The radiator plug is cracked and there is no spare
+- Cause 7: Radiator leaking at the core or a seam
+- Cause 7: Follow the Cooling system section: Radiator. The radiator and intercooler lift out together, and the engine oil cooler pipes have to be disconnected...
+- Cause 7: No new radiator
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Water pump fixing bolt torque. Likely the Cooling system section: 'Water pump'
+- Water pump and power steering pump pulley bolt torque. Likely the Cooling system section: 'Water pump'
+- Auxiliary belt tensioner fixing nut torque. Likely the Cooling system section: 'Water pump' and 'Auxiliary mounting bracket and gasket'
+- Auxiliary mounting bracket (P-gasket) bolt and nut torque. Likely the Cooling system section: 'Auxiliary mounting bracket and gasket'
+- Viscous fan coupling tightening torque (left-hand thread). Likely the Cooling system section: 'Viscous coupling and fan'
+- Thermostat outlet elbow bolt torque. Likely the Cooling system section: 'Thermostat'
+
+## Fault 13: Vacuum pump failure
+
+- File: `content/faults/vacuum-pump.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Vacuum pump and servo non-return valve removal follow the workshop manual. Which side of the engine the pump sits on was not stated. The thumb suction test, the servo tests, the listening stick, taped hoses and binding a loose pump body are field practice, not from the manual. The servo removal page was not read.
+
+### Causes
+
+1. Vacuum hose split, perished or loose between the pump and the servo (bush fix given; 1 to check against the manual)
+2. Servo non-return valve or its grommet leaking (bush fix given; 3 to check against the manual)
+3. Vacuum pump worn: not enough suction (bush fix given; 5 to check against the manual; 1 unverified figure)
+4. Oil leaking from the vacuum pump joint or body (bush fix given; 1 to check against the manual; 1 unverified figure)
+5. Vacuum pump knocking: body working loose or plunger worn (bush fix given; 2 to check against the manual)
+6. Brake servo leaking inside (bush fix given; 2 to check against the manual)
+7. Servo working: hard pedal comes from the brakes themselves (bush fix given)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: No new vacuum hose
+- Cause 2: Servo non-return valve or its grommet leaking
+- Cause 2: Follow the Brakes section: Servo non-return valve. Pull the hose off the valve.
+- Cause 2: The grommet is cracked and there is no spare
+- Cause 3: Vacuum pump worn: not enough suction
+- Cause 3: Follow the Brakes section: Vacuum pump. The manual first sets the engine to top dead centre on number one cylinder, so that the cam is not pressing o...
+- Cause 3: Undo the bolt that holds the support strut to the pump, then the pump bolts. The manual gives six. Slacken them evenly, a little at a time, so that t...
+- Cause 3: You cannot set the engine to top dead centre
+- Cause 3: No gasket maker left
+- Cause 4: No gasket maker left
+- Cause 5: No new pump and the body is loose
+- Cause 5: No gasket maker left
+- Cause 6: Brake servo leaking inside
+- Cause 6: Follow the Brakes section: Servo unit. The master cylinder is unbolted from the servo, and the servo is unbolted from the pedal box.
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Brake vacuum pump fixing bolt torque. Likely the Brakes section: 'Vacuum pump'
+
+## Fault 14: Auxiliary belt squeal and tensioner bearing noise
+
+- File: `content/faults/aux-belt.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The tensioner wear marks, releasing the tensioner with a ring spanner and the tensioner fixing follow the workshop manual. Regreasing a sealed bearing, freeing the tensioner pivot, washing a belt and spacing a pulley are field practice, not from the manual. The belt route is not described: photograph yours.
+
+### Causes
+
+1. Auxiliary belt worn, glazed or stretched (bush fix given)
+2. Oil, coolant or diesel on the belt and pulleys (bush fix given; 1 to check against the manual)
+3. Tensioner pulley bearing dry or worn (bush fix given; 3 to check against the manual; 1 unverified figure)
+4. Tensioner arm sticking or its spring weak (bush fix given; 3 to check against the manual; 1 unverified figure)
+5. Bearing noisy in the alternator, water pump, steering pump or fan pulley (bush fix given; 5 to check against the manual)
+6. Belt broken or thrown off (no safe bush option)
+7. Pulley out of line, loose bracket or wrong belt (bush fix given; 1 to check against the manual)
+8. Noise is from the crankshaft pulley or the timing gear case, not the belt drive (no safe bush option)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 2: The fluid is from the power steering
+- Cause 3: Tensioner pulley bearing dry or worn
+- Cause 3: Follow the Cooling system section: Water pump for removing the tensioner. It is held by a single flange nut: the manual figure (Auxiliary belt tensio...
+- Cause 3: No new bearing: regrease the old one
+- Cause 4: Tensioner arm sticking or its spring weak
+- Cause 4: Follow the Cooling system section: Water pump for removing the tensioner. It is held by a single flange nut: the manual figure (Auxiliary belt tensio...
+- Cause 4: No new tensioner: free the pivot
+- Cause 5: Bearing noisy in the alternator, water pump, steering pump or fan pulley
+- Cause 5: Alternator: follow the Electrical section: Generator. An alternator specialist can fit new bearings. Yours is an uprated unit, so take the old one wi...
+- Cause 5: Fan pulley: follow the Cooling system section: Fan pulley.
+- Cause 5: Nothing to hold the fan pulley while the fan is undone
+- Cause 5: The alternator has seized or is breaking up
+- Cause 7: Alternator: follow the Electrical section: Generator. Check for missing spacers or washers on the mounting, and that the pulley nut is tight.
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Auxiliary belt tensioner fixing nut torque. Likely the Cooling system section: 'Water pump' and 'Auxiliary mounting bracket and gasket'
+
+## Fault 15: Oil pressure light flicker at hot idle
+
+- File: `content/faults/oil-pressure.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The list of causes, the gauge test, and the sump, strainer and relief valve steps follow the workshop manual. The idle adjustment page and the oil filter head page were not read. Emergency oils, sump patches, thick oil and raised idle for a worn engine are field practice, not from the manual. How the Zeus gear case is fed with oil is not known.
+
+### Causes
+
+1. Engine oil level low (bush fix given; 1 to check against the manual; 1 unverified figure)
+2. Oil pressure switch failing, or its wire chafed (bush fix given; 2 unverified figures)
+3. Oil thinned by diesel, heat or age (bush fix given; 2 unverified figures)
+4. Idle speed too low (bush fix given; 2 to check against the manual; 2 unverified figures)
+5. Oil filter blocked, wrong type or badly fitted (bush fix given; 2 unverified figures)
+6. Pick-up strainer choked or pressure relief valve stuck open (no safe bush option; 6 to check against the manual; 2 unverified figures)
+7. Engine worn: bearing clearances or oil pump (bush fix given; 3 to check against the manual; 3 unverified figures)
+8. Real loss of oil pressure: oil lost or pump not delivering (no safe bush option; 3 to check against the manual)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: Not enough of the right oil to top up
+- Cause 4: Idle speed too low
+- Cause 4: Follow the Fuel system section: Low and high idle speed adjustment. The low idle screw and its locknut are on the injection pump: the manual figure (...
+- Cause 6: Pick-up strainer choked or pressure relief valve stuck open
+- Cause 6: Follow the Engine section: Sump and oil pick-up strainer. Drain the oil. The manual gives 22 sump bolts. Break the seal carefully without bending the...
+- Cause 6: Unbolt the pick-up pipe and strainer. Wash the gauze clean and fit it with a new sealing ring.
+- Cause 6: Follow the Engine section: Oil pressure relief valve. The valve is behind a plug in the base of the front cover. Withdraw the spring and plunger, cle...
+- Cause 6: Clean the sump and block faces completely. The manual seals the sump with a bead of sealant, not a gasket: the manual figure (Engine oil sump bolt to...
+- Cause 6: The opened gasket set lacks the piece you need
+- Cause 7: Engine worn: bearing clearances or oil pump
+- Cause 7: If the pressure is low: the oil pump is in the front cover, behind the timing gears. Bearings need the sump off at least, and usually the engine out....
+- Cause 7: No workshop within reach
+- Cause 8: Real loss of oil pressure: oil lost or pump not delivering
+- Cause 8: A drain plug is lost or the sump is holed
+- Cause 8: An oil cooler pipe has burst
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Engine oil grade and specification. Likely the Lubricants, fluids and capacities section: recommended lubricants
+- Engine oil pressure at idle, engine at normal running temperature. Likely the Engine section: 'Engine oil pressure test'
+- Oil pressure switch tightening torque. Likely the Engine section, or Engine torque values
+- Engine oil capacity with filter. Likely section 09, Lubricants, fluids and capacities
+- Engine idle speed, warm. Likely Engine tuning data, and the Fuel system section: 'Low and high idle speed adjustment'
+- Oil filter part number. Parts catalogue, engine lubrication section. Not in the workshop manual
+- Oil filter: how far to tighten by hand after the seal touches. Likely the Maintenance section: 'Renew engine oil and filter'. Often printed on the filter as well
+- Engine oil sump bolt torque. Likely the Engine section: 'Engine oil sump'
+
+## Fault 16: Starter, solenoid and charging faults
+
+- File: `content/faults/starter-charging.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Starter removal, the charging checks, the voltage-drop tests and the warning about disconnecting with the engine running follow the workshop manual. Tapping and bridging the solenoid, the temporary start lead, bump starting, the test-light drain test and driving without an alternator are field practice, not from the manual. Whether an immobiliser or starter relay is fitted is not known.
+
+### Causes
+
+1. Battery terminals or earth straps loose or corroded (bush fix given)
+2. Starter battery flat or failing (bush fix given; 1 to check against the manual; 1 unverified figure)
+3. Starter solenoid contacts burnt or sticking (bush fix given; 4 to check against the manual; 1 unverified figure)
+4. No start signal reaching the solenoid: switch, wire or immobiliser (bush fix given; 5 to check against the manual)
+5. Starter motor worn: brushes, drive gear or bearings (bush fix given; 3 to check against the manual; 1 unverified figure)
+6. Alternator not charging (bush fix given; 5 to check against the manual; 3 unverified figures)
+7. Charging or warning light wiring fault (bush fix given; 3 to check against the manual; 1 unverified figure)
+8. Something draining the battery when parked (bush fix given)
+9. Auxiliary belt slipping or off: alternator not being driven (no safe bush option)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 2: Bump start or tow start
+- Cause 3: Starter solenoid contacts burnt or sticking
+- Cause 3: Follow the Electrical section: Starter motor. Disconnect the battery, then the leads from the solenoid. Label them.
+- Cause 3: Undo the starter fixings to the flywheel housing. The manual gives three: the manual figure (Starter motor fixing torque). Support the starter: it is...
+- Cause 3: Tapping no longer works: bridge the solenoid
+- Cause 4: No start signal reaching the solenoid: switch, wire or immobiliser
+- Cause 4: Use the wiring diagram in the Electrical section. Check for an immobiliser or a starter relay on your vehicle: export builds vary.
+- Cause 4: The signal cannot be found or repaired: fit a temporary start lead
+- Cause 4: No spare relay
+- Cause 4: An alarm or immobiliser is fitted and has locked the starter
+- Cause 5: Starter motor worn: brushes, drive gear or bearings
+- Cause 5: Follow the Electrical section: Starter motor. Disconnect the battery and the solenoid leads, then undo the fixings to the flywheel housing: the manua...
+- Cause 5: No replacement starter: free a sticking drive
+- Cause 6: Alternator not charging
+- Cause 6: Follow the Electrical section: Generator testing in position. Check the battery, the belt and every connection first.
+- Cause 6: Voltage-drop test: multimeter on a low DC volts range. Put one probe on the battery post and the other on the far end of the same cable. While a help...
+- Cause 6: Follow the Electrical section: Generator. Yours is an uprated unit: label each wire and note how it is mounted and spaced before removal.
+- Cause 6: The alternator is overcharging
+- Cause 7: Charging or warning light wiring fault
+- Cause 7: Check the earth path from the alternator body through its bracket to the engine. The manual tests this as a voltage drop: the manual figure (Greatest...
+- Cause 7: The warning bulb has blown and there is no spare
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Battery voltage at rest, fully charged. Likely the Electrical section: 'Charging system check'. Also the battery maker data for your Optima battery
+- Starter motor fixing torque. Likely the Electrical section: 'Starter motor', or Engine torque values
+- Charging voltage at the battery with the engine running. Likely the Electrical section: 'Generator' and 'Charging system check'. Also the maker data for your uprated alternator
+- Greatest allowed voltage drop in the charging circuit, positive side and earth side. Likely the Electrical section: 'Testing in position: charging circuit resistance test'
 
 ## Fault 17: Clutch hydraulics and clutch fork or pivot failure
 
@@ -660,6 +962,54 @@ How to clear an item:
 - Clutch pedal height: lower edge of the pedal to the floor, without a mat. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
 - Free play between the master cylinder push rod and piston. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
 - Minimum free play at the clutch pedal before pressure is felt. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+
+## Job 11: Timing belt and auxiliary belt inspection and replacement
+
+- File: `content/jobs/belts.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. Belt removal and refit follow the workshop manual auxiliary drive belt procedure, including the tensioner wear lines. The manual fan cowl page was not read. The direction the tensioner turns, the belt inspection limits, the pulley checks, cleaning the pulleys and the belt route advice are field practice, not from the manual. There is no drawing of the true belt route. The timing gear check is general: no Zeus instructions were available.
+- Manual section: The auxiliary drive belt procedure is in the Electrical section, under 'Auxiliary drive belt'. The fan cowl is in the Cooling system section. Timing belt renewal, for an engine that still has one, is in the Engine section and needs special tools.
+
+### Steps
+
+1. Park, chock and disconnect the battery
+2. Know which belts this engine has (1 to check against the manual; 1 unverified figure)
+3. Inspect the belt in place
+4. Read the tensioner wear lines (2 to check against the manual; 1 unverified figure)
+5. Photograph and sketch the belt route (2 to check against the manual)
+6. Make room at the fan (3 to check against the manual)
+7. Release the tensioner and slip the belt off (2 to check against the manual)
+8. Compare the old belt with the new one (1 unverified figure)
+9. Spin and rock every pulley with the belt off
+10. Check the tensioner arm and clean the pulleys
+11. Fit the belt
+12. Check the seating, and refit the cowl (1 to check against the manual)
+13. Reconnect the battery, run and watch
+14. Look over the timing gear case (1 to check against the manual)
+15. Record the job and stow the old belt
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: I am not sure the gears are fitted
+- Step 4: Read the tensioner wear lines
+- Step 4: I cannot find any lines
+- Step 5: Photograph and sketch the belt route
+- Step 5: The belt has already come off and I have no record of the route
+- Step 6: Make room at the fan
+- Step 6: The cowl will not lift clear
+- Step 6: There is already room to pass the belt
+- Step 7: Release the tensioner and slip the belt off
+- Step 7: The arm does not move either way
+- Step 12: The tensioner lines are in line with a new belt
+- Step 14: Look over the timing gear case
+- Whole entry: The tensioner arm will not move
+- Whole entry: What I find does not match these steps
+- Whole entry: There are two belts, or a belt with an adjuster
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Timing belt change interval (standard engine only). Likely the Maintenance section: service schedule
+- Auxiliary drive belt part number or length. Parts catalogue. Not in the workshop manual
 
 ## Job 12: Coolant change, hose check and glow plug test
 

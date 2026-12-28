@@ -1,0 +1,1194 @@
+{
+  "schema": "fault/1",
+  "id": "top-end-oil-leaks",
+  "number": 10,
+  "title": "Top-end oil leaks: rocker cover, valve stem caps and manifold gasket",
+  "system": "engine",
+  "summary": "Most oil on the top and sides of a 300Tdi comes from the rocker cover gasket, the seals under its fixings, or the breather valve. All are cheap and can be dealt with at the roadside. Clean the engine first, then find the highest point of fresh oil. If oil is weeping from several joints at once, check the breather before changing any gasket. Valve stem caps do not leak, but they are checked with the rocker cover off.",
+  "vehicleNote": "You carry a rocker cover gasket, a set of valve stem caps, a sealing ring for the breather valve, gasket maker and hose clips. You do not carry a manifold gasket, a top-end gasket set or sealing washers for the cover fixings. Feeler gauges are not on your tools list: check, because valve clearances cannot be set without them. With the EGR removed there is no EGR pipe on the manifold to leak.",
+  "keywords": [
+    "oil leak",
+    "rocker cover",
+    "top end",
+    "valve stem caps",
+    "manifold gasket",
+    "oily engine",
+    "tappets"
+  ],
+  "safety": [
+    "The exhaust manifold and turbo stay hot enough to burn for a long time after the engine stops. Let them cool before reaching in.",
+    "Engine oil on a hot exhaust manifold or turbo smokes and can catch fire. Wipe spilt oil away before running the engine.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "If the crankshaft is turned while a rocker is loose, a push rod can drop out of its seat in the cam follower and break the follower. Take up the slack on any loose rocker before the engine is turned at all.",
+    "Keep dirt out of the engine. Clean the top of the engine before lifting the rocker cover, and cover the open head with a clean cloth."
+  ],
+  "causes": [
+    {
+      "id": "rocker-cover-gasket",
+      "title": "Rocker cover gasket hardened or out of place",
+      "commonness": "very common",
+      "fits": {
+        "oil-leak-top": "hallmark",
+        "head-joint-weep": "sometimes"
+      },
+      "keywords": [
+        "rocker cover gasket",
+        "rocker cover leak",
+        "tappet cover leaking",
+        "oil from top cover",
+        "oil down back of engine"
+      ],
+      "why": "The rocker cover is the lid on top of the engine. A rubber gasket seals it to the cylinder head. With age and heat the rubber goes hard and flat and oil seeps past, most often along the back edge and the exhaust side. The oil runs down the head and the block and is easily mistaken for a head gasket leak or, at the back, for a leak from the rear of the engine.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cool.",
+          "Wipe the joint between the rocker cover and the head clean and dry all the way round, including the back edge by the bulkhead.",
+          "Wipe the head and the top of the block below it.",
+          "Run the engine for ten minutes, or drive a short way.",
+          "Oil always runs downwards and backwards, and the fan blows it about. The leak is at the highest and furthest-forward point of fresh, wet oil.",
+          "Look and feel along the joint with a torch and a clean fingertip, the back edge included."
+        ],
+        "pass": "The joint stays dry. Any oil starts lower down or somewhere else.",
+        "fail": "A line of fresh oil appears at the rocker cover joint, with dry metal above it.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Slows a rocker cover leak without a new gasket.",
+        "steps": [
+          "Engine cold. Check each fixing on top of the cover is evenly snug: [[rocker-cover-fixing-torque]]. Do not overtighten.",
+          "If it still leaks and you have no gasket, reseal the old gasket with a thin smear of gasket maker as described under Stuck.",
+          "Wipe the engine clean so that a new leak shows.",
+          "Check the engine oil level every morning and at every fuel stop."
+        ],
+        "lastsFor": "Often months. A weep costs very little oil.",
+        "risks": [
+          "Oil on the exhaust side can smoke and, in quantity, burn. Keep the manifold side wiped.",
+          "Overtightening the fixings makes it worse."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the oil level daily.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set",
+          "torque-wrench",
+          "blue-roll"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the rocker cover gasket and the sealing washers under its fixings.",
+        "steps": [
+          "Engine cold. Clean the top of the engine so that grit cannot fall in.",
+          {
+            "text": "Take off whatever lies across the cover: the breather hoses, and the insulation pad if one is fitted. See the Engine section: Cylinder head gasket, which begins with the rocker cover.",
+            "checkManual": true
+          },
+          "Undo the fixings on top of the cover evenly and lift the cover off. Do not lever under the edge.",
+          "Peel the old gasket out of its groove. Clean the groove and the face on the head. Keep dirt out of the valve gear.",
+          "Press the new gasket fully into the groove, all the way round, with no twists.",
+          "Check the sealing washers under the fixings and renew any that are hard or split.",
+          "Lower the cover straight down. Tighten the fixings evenly, a little at a time: [[rocker-cover-fixing-torque]].",
+          "Refit the hoses. Run the engine and check the joint."
+        ],
+        "parts": [
+          "rocker-cover-gasket"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "garage": "Oil leak from the rocker cover joint. Please renew the rocker cover gasket and the fixing seals. I carry a spare gasket.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The lid on top of the engine has a rubber seal under its edge. When the rubber gets old and hard, oil creeps out and runs down the engine. Clean the edge, run the engine, and see if new oil shows at the edge.",
+          "Clean round the edge of the engine lid. Run the engine. New oil at the edge means the seal is leaking."
+        ],
+        "breakdown": [
+          "Let the engine cool.",
+          "Wipe all round the edge of the top cover with a rag.",
+          "Wipe the engine below it.",
+          "Run the engine for ten minutes.",
+          "Look for a fresh wet line at the edge of the cover."
+        ],
+        "why": "Oil is thrown about under the cover by the rockers, so the gasket is always wet on the inside. It only has to seal against splash, not pressure, which is why a hard gasket weeps rather than pours. If the engine is breathing heavily, the pressure under the cover pushes far more oil past the same gasket."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the fixings evenly by hand until the cover is seated and each fixing is just firm.",
+              "Do not pull them down hard. The cover bends, and a bent cover leaks worse than a loose one."
+            ],
+            "risk": "A guessed setting may leak or distort the cover. Check for weeps after the first drive and correct with a torque wrench when you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new gasket",
+            "for": "rocker-cover-gasket",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Lift the cover and take the old gasket out carefully in one piece.",
+              "Clean the gasket, the groove and the head face with brake cleaner and let them dry.",
+              "Put a thin smear of gasket maker in the groove, press the old gasket back in, and put a thin smear on its sealing face.",
+              "Refit the cover, tighten gently and evenly, and leave it for as long as the tube directs before running the engine."
+            ],
+            "limits": "Reusing a hard gasket with sealant is field practice. It usually slows a leak but may not stop it. Keep sealant thin so that none squeezes inside. Fit a new gasket at the next opportunity.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The cover joint is dry but the head joint below is wet",
+            "steps": [
+              "The leak is lower down, at the joint between the head and the block. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "joint-weep"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Oil comes back within minutes, with strong fumes at the filler",
+            "steps": [
+              "Pressure under the cover is pushing the oil out. Check for heavy puffing at the oil filler before changing any gasket."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "blown-to-pushrod-tube"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The oil is only at the back of the engine",
+            "steps": [
+              "Feel along the back edge of the rocker cover with a fingertip. This edge cannot be seen from the front.",
+              "Oil from here runs down the back of the block and drips from the flywheel housing. Rule it out before suspecting anything at the back of the engine."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A fixing has stripped or will not tighten",
+            "steps": [
+              "Do not force it. Fit the cover with the remaining fixings evenly tightened.",
+              "Note it in the job notes for a thread repair."
+            ],
+            "unsafe": "A stripped thread in the head needs a thread insert, which is a workshop job. A cover held evenly by the other fixings will get you to one."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cover-fixing-seals",
+      "title": "Rocker cover fixing seals or oil filler cap seal leaking",
+      "commonness": "common",
+      "fits": {
+        "oil-leak-top": "often"
+      },
+      "keywords": [
+        "rocker cover bolt seal",
+        "oil filler cap leaking",
+        "oil round filler cap",
+        "oil on top of rocker cover"
+      ],
+      "why": "Each fixing that holds the rocker cover down passes through the cover and has its own rubber sealing washer. The oil filler cap has a rubber seal too. When these harden, oil mist escapes and collects in a pool round the fixing or the cap, on top of the cover, and then runs off the edge.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cool. Wipe the top of the rocker cover clean and dry.",
+          "Run the engine for ten minutes.",
+          "Look for a fresh ring of oil round each fixing and round the filler cap.",
+          "Take the filler cap off and look at its rubber seal: it should be soft and whole."
+        ],
+        "pass": "The top of the cover stays dry.",
+        "fail": "Fresh oil rings a fixing or the filler cap, or the cap seal is hard, flat or split.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "blue-roll"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Slows a leak at a cover fixing or the filler cap.",
+        "steps": [
+          "Check each fixing is evenly snug, not tight.",
+          "Reseal a leaking washer with a thin ring of gasket maker.",
+          "Wrap the filler cap seal with a turn of PTFE tape if the cap is loose in the neck."
+        ],
+        "lastsFor": "Usually until the seals can be renewed.",
+        "risks": [
+          "A filler cap that is not seated can come off and throw oil over the engine. Check it clicks or turns fully home."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "socket-set"
+        ],
+        "parts": [
+          "gasket-maker",
+          "ptfe-tape"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the sealing washers under the cover fixings and the filler cap seal or cap.",
+        "steps": [
+          "Undo one fixing at a time, renew its sealing washer, and refit: [[rocker-cover-fixing-torque]].",
+          "Fit a new filler cap seal, or a new cap."
+        ],
+        "tools": [
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "New sealing washers and a filler cap seal, which are not on your spares list"
+        ],
+        "garage": "Oil collecting round the rocker cover fixings and filler cap. Please renew the fixing seals and the cap seal.",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "explain": {
+        "simpler": [
+          "The bolts that hold the engine lid down each have a small rubber washer. So does the oil cap. When they go hard, oil creeps out round them and makes a little pool on top.",
+          "Oil in a ring round a bolt or the oil cap on top of the engine: its rubber washer is leaking."
+        ],
+        "breakdown": [
+          "Wipe the top of the engine lid dry.",
+          "Run the engine for ten minutes.",
+          "Look for a wet ring round each bolt and round the oil cap.",
+          "Take the cap off and look at its rubber ring."
+        ],
+        "why": "The fixings pass through holes in the cover, so each hole is a way out for oil mist unless its washer seals. A leak here always starts on top of the cover, which tells it apart from the main gasket, where the oil starts at the bottom edge."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new sealing washers",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Undo one fixing at a time. Clean the washer and its seat.",
+              "Put a thin ring of gasket maker under the washer and refit the fixing gently.",
+              "For the filler cap, clean the seal and the neck. A turn of PTFE tape round the cap seal can take up the slack."
+            ],
+            "limits": "A stopgap. It keeps the top of the engine dry enough to spot other leaks. Fit new seals when you can."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The oil is round the breather valve, not the fixings",
+            "steps": [
+              "Check the breather valve and its hoses."
+            ],
+            "see": {
+              "fault": "top-end-oil-leaks",
+              "cause": "breather-seal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "breather-seal",
+      "title": "Breather valve seal or hoses leaking on the rocker cover",
+      "commonness": "common",
+      "fits": {
+        "oil-leak-top": "often",
+        "breather-fumes": "sometimes"
+      },
+      "keywords": [
+        "breather leaking",
+        "cyclone breather oil",
+        "oil separator leak",
+        "breather hose split",
+        "breather o ring"
+      ],
+      "why": "Fumes from inside the engine leave through a breather valve bolted into the rocker cover, which separates out the oil and returns it to the engine through a lower hose. The valve seals to the cover with a rubber ring. When the ring hardens, or a hose splits or its clip loosens, oil weeps down the cover from the valve. If the valve is choked, pressure builds and pushes oil out of other joints as well.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cool. Find the breather valve: a round unit on the rocker cover with a hose on top and a hose underneath.",
+          "Wipe the valve, both hoses and the cover round it clean.",
+          "Check both hoses for splits, soft oily patches and loose clips.",
+          "Run the engine for ten minutes and look for fresh oil where the valve enters the cover and at each hose end."
+        ],
+        "pass": "The valve and its hoses stay dry.",
+        "fail": "Fresh oil shows where the valve meets the cover or at a hose end.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "blue-roll",
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops a weep at the breather valve.",
+        "steps": [
+          "Check the valve bolt is snug and both hose clips are tight.",
+          "Wash the valve through if it is choked, and refit it with a new ring or a smear of gasket maker.",
+          "Patch a split hose with tape and zip ties. Never block it."
+        ],
+        "lastsFor": "A cleaned valve with a new ring is a proper repair.",
+        "risks": [
+          "A blocked or plugged breather forces oil out of other joints and can push oil into the intake."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "socket-set",
+          "screwdriver-set",
+          "brake-cleaner"
+        ],
+        "parts": [
+          "oil-separator-o-ring",
+          "gasket-maker",
+          "electrical-tape",
+          "zip-ties"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean the breather valve and refit it with a new sealing ring. Renew split hoses.",
+        "steps": [
+          {
+            "text": "Follow the Maintenance section: Clean engine breather filter. Disconnect the top hose, remove the single bolt, ease the valve out of the cover and disconnect the bottom hose.",
+            "checkManual": true
+          },
+          "Wash the valve through with brake cleaner until it runs clear, and let it dry.",
+          "Fit the new sealing ring.",
+          "Refit the bottom hose, press the valve into the cover and tighten its bolt: [[breather-valve-bolt-torque]].",
+          "Refit the top hose."
+        ],
+        "parts": [
+          "oil-separator-o-ring",
+          "hose-clips"
+        ],
+        "tools": [
+          "socket-set",
+          "screwdriver-set",
+          "brake-cleaner",
+          "torque-wrench"
+        ],
+        "garage": "Oil weeping from the breather valve on the rocker cover. Please clean the valve, fit a new sealing ring and check the hoses. I carry the sealing ring.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The engine breathes out oily fumes through a small round valve on the top cover. It has a rubber ring where it plugs in, and two hoses. If the ring is hard or a hose is split, oil leaks there.",
+          "Oil round the small round valve on top of the engine, or its hoses: the rubber ring or a hose is leaking."
+        ],
+        "breakdown": [
+          "Find the round valve on the engine lid with a hose above and below.",
+          "Wipe it and the hoses clean.",
+          "Squeeze the hoses and look for splits.",
+          "Run the engine for ten minutes.",
+          "Look for fresh oil round the valve."
+        ],
+        "why": "Every engine lets a little combustion gas past its piston rings. The breather gives that gas a controlled way out and strips the oil from it on the way. A choked breather raises the pressure in the whole engine, and that pressure finds the weakest gasket."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "The breather bolt is small. Nip it up firmly with a short spanner or the socket held in the hand, not on a long handle."
+            ],
+            "risk": "A small bolt in an aluminium cover strips easily. Stop as soon as it is firm."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new sealing ring",
+            "for": "oil-separator-o-ring",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean the old ring and its seat.",
+              "Refit the valve with a thin smear of gasket maker on the ring."
+            ],
+            "limits": "A stopgap. Fit a new ring when you can."
+          },
+          {
+            "kind": "bush",
+            "title": "A breather hose is split and there is no spare",
+            "steps": [
+              "Shorten the hose past the split if there is enough length, or bind the split with tape and zip ties.",
+              "Never block or plug a breather hose."
+            ],
+            "limits": "A taped hose is temporary. A blocked breather builds pressure and forces oil out everywhere."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Liquid oil is collecting in the intake hoses as well",
+            "steps": [
+              "The breather is passing oil into the intake. Open Turbo failure and boost leaks."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "breather-oil"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "manifold-gasket",
+      "title": "Manifold gasket leaking: oily soot on the side of the head",
+      "commonness": "occasional",
+      "fits": {
+        "oil-leak-top": "often",
+        "whistle": "sometimes",
+        "chuffing": "sometimes"
+      },
+      "keywords": [
+        "manifold gasket",
+        "inlet manifold leak",
+        "oily soot on head",
+        "black streaks manifold",
+        "exhaust manifold blowing"
+      ],
+      "why": "The inlet and exhaust manifolds bolt to the side of the cylinder head on one shared gasket. The air in the inlet manifold carries oil mist from the breather and the turbo. If the gasket leaks on the inlet side, boost air blows that mist out and leaves a black, oily, sooty stain down the side of the head. On the exhaust side a leak leaves dry soot and makes a tick or chuff, loudest from cold.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and fully cool. The manifolds stay hot for a long time.",
+          "Look along the joint where the manifolds meet the side of the head, with a torch.",
+          "Look for black streaks fanning out from the joint. Oily and wet means the inlet side. Dry and sooty means the exhaust side.",
+          "Check each manifold nut is present.",
+          "Start from cold and listen along the joint for a tick or chuff that fades as the engine warms."
+        ],
+        "pass": "The joint is clean, with no streaks and no tick from cold.",
+        "fail": "There are black streaks from the joint, a nut is missing, or a tick from cold fades when warm.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Reduces a manifold leak by nipping up loose nuts.",
+        "steps": [
+          "Engine cold. Check the manifold nuts evenly: [[manifold-nut-torque]].",
+          "Do not force a tight nut.",
+          "Wipe the oil from the side of the head so that it cannot drip on the exhaust."
+        ],
+        "lastsFor": "Tightening may cure it or only reduce it.",
+        "risks": [
+          "Exhaust fumes in the cab cause drowsiness.",
+          "Old studs shear easily."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the manifold gasket, checking both manifold faces for flatness and the studs for damage.",
+        "steps": [
+          {
+            "text": "Follow the Manifold and exhaust system section: Induction and exhaust manifold gasket. The turbo comes away with the exhaust manifold.",
+            "checkManual": true
+          },
+          "Soak every nut with penetrating spray the day before. Old studs shear easily.",
+          "Fit the new gasket dry and tighten the nuts evenly from the centre outwards: [[manifold-nut-torque]]."
+        ],
+        "parts": [
+          "manifold-gasket"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench",
+          "wd40"
+        ],
+        "garage": "Oily soot and a tick from the manifold joint on the side of the head. Please renew the inlet and exhaust manifold gasket and check the studs.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "explain": {
+        "simpler": [
+          "Two big cast pipes bolt to the side of the engine with one flat seal between them and the engine. If the seal leaks, it blows out a black oily or sooty stain. Look for black streaks along that join.",
+          "Black streaks on the side of the engine where the big cast pipes bolt on: the seal there is leaking."
+        ],
+        "breakdown": [
+          "Let the engine go cold.",
+          "Find where the cast manifolds bolt to the side of the head.",
+          "Shine a torch along the join.",
+          "Look for black streaks.",
+          "Start the engine cold and listen there."
+        ],
+        "why": "A blowing joint marks itself. Exhaust gas leaves dry soot. Boost air leaves oil, because the intake air on a turbo diesel always carries some oil mist. Either leak also wastes pressure, so it costs a little power."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Nip each nut up evenly with a short spanner, working from the centre outwards.",
+              "Stop at firm. Old studs shear without much warning."
+            ],
+            "risk": "A guessed setting on old studs. Recheck with a torque wrench when you can."
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A manifold nut will not move",
+            "steps": [
+              "Stop before the stud shears. Soak it with penetrating spray and leave it.",
+              "Try again with the engine warm but not hot."
+            ],
+            "unsafe": "A sheared stud in the head needs drilling out, which is a workshop job. A small leak is better than a broken stud."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No manifold gasket",
+            "for": "manifold-gasket",
+            "steps": [
+              "Engine cold. Check each manifold nut evenly, without forcing: [[manifold-nut-torque]].",
+              "Fit a nut of the right thread to any bare stud.",
+              "Accept a small leak and drive on."
+            ],
+            "limits": "A small manifold leak costs a little power and makes a mess. It can be lived with for a long distance. Drive with a window open if you smell exhaust."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The soot is round an injector, not the manifold joint",
+            "steps": [
+              "Open Dribbling injectors and black smoke."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "injector-seat-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The leak is where the turbo meets the manifold",
+            "steps": [
+              "Open Turbo failure and boost leaks."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "exhaust-leak"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "valve-stem-caps",
+      "title": "Valve stem caps worn or cracked: ticking from under the rocker cover",
+      "commonness": "occasional",
+      "fits": {
+        "tappet-tick": "hallmark",
+        "engine-knock": "sometimes",
+        "misfire": "sometimes"
+      },
+      "keywords": [
+        "valve stem cap",
+        "valve caps",
+        "tappet noise",
+        "ticking rocker",
+        "noisy tappets",
+        "valve clearance"
+      ],
+      "why": "On this engine a small hardened steel cap sits on the tip of each valve, and the rocker presses on the cap. The caps wear hollow, pit, and sometimes crack. A worn cap opens up the valve clearance, so that rocker ticks. A cracked cap can break up, and the pieces can jam a valve or drop into the engine. They do not leak oil themselves, but they are checked and changed with the rocker cover off, so they belong with the top-end jobs.",
+      "quickTest": {
+        "steps": [
+          "Listen first. A worn cap gives a light, regular tick from under the rocker cover, at half engine speed, that does not go away when warm.",
+          "Engine stopped and cold. Remove the rocker cover as for its gasket.",
+          "Look at the cap on the tip of each of the eight valves. Compare them with each other.",
+          "Look for a cap that is cracked, chipped, worn into a hollow, or missing.",
+          "Rock each rocker by hand. One with far more free movement than the rest marks the worn cap.",
+          "If the crankshaft is turned while a rocker is loose, a push rod can drop out of its seat in the cam follower and break the follower. Take up the slack on any loose rocker before the engine is turned at all."
+        ],
+        "pass": "All eight caps are present, whole and evenly worn, and no rocker is loose.",
+        "fail": "A cap is cracked, hollow, chipped or missing, or one rocker is very loose.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 60,
+        "tools": [
+          "socket-set",
+          "spanner-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Quietens a worn cap by resetting that valve clearance.",
+        "steps": [
+          "Engine cold. Remove the rocker cover.",
+          "If the crankshaft is turned while a rocker is loose, a push rod can drop out of its seat in the cam follower and break the follower. Take up the slack on any loose rocker before the engine is turned at all.",
+          "If the cap is worn but whole, reset that valve clearance: [[valve-clearance]].",
+          "If the cap is cracked, fit a new one from your spares before running the engine.",
+          "Refit the cover."
+        ],
+        "lastsFor": "Until the caps are renewed as a set.",
+        "risks": [
+          "A cracked cap must not be run.",
+          "A clearance set too tight burns the valve. If in doubt, leave it slightly loose and noisy."
+        ],
+        "maxSpeed": "No limit on a worn cap. Do not drive on a cracked one.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 3,
+        "minutes": 90,
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set"
+        ],
+        "parts": [
+          "valve-stem-caps"
+        ],
+        "also": [
+          "Feeler gauges"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew all eight valve stem caps as a set and reset the valve clearances.",
+        "steps": [
+          "Engine cold. Remove the rocker cover.",
+          "If the crankshaft is turned while a rocker is loose, a push rod can drop out of its seat in the cam follower and break the follower. Take up the slack on any loose rocker before the engine is turned at all.",
+          {
+            "text": "Reach the caps as the manual directs. In the Engine section the rocker shaft is removed as part of the cylinder head gasket procedure: slacken its fixings evenly, lift the shaft, and keep the push rods in their order: [[rocker-shaft-tightening]].",
+            "checkManual": true
+          },
+          "Lift off each old cap and fit a new one, flat side to the rocker. Check each sits square on its valve.",
+          "Refit the rocker shaft with every push rod seated in its cup.",
+          {
+            "text": "Set every valve clearance in the order the manual gives: [[valve-clearance]], locknuts to [[tappet-locknut-torque]]. See the Engine section: Valve clearances - check and adjust.",
+            "checkManual": true
+          },
+          "Refit the rocker cover with its gasket.",
+          "Run the engine and listen."
+        ],
+        "parts": [
+          "valve-stem-caps",
+          "rocker-cover-gasket"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "screwdriver-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "Feeler gauges"
+        ],
+        "garage": "Ticking from the top of the engine. A valve stem cap is worn or cracked. Please renew all eight caps and set the valve clearances. I carry a set of caps.",
+        "difficulty": 3,
+        "minutes": 150
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "Each valve has a tiny steel cap on its tip, like a thimble. The rocker arm taps on the cap thousands of times a minute. When a cap wears thin or cracks, that rocker gets loose and ticks. Take the lid off the engine and look at the eight caps.",
+          "A steady tick from the top of the engine. Lid off: look for a worn or cracked little cap on a valve tip."
+        ],
+        "breakdown": [
+          "Listen for a light regular tick from the top of the engine.",
+          "Let the engine go cold.",
+          "Take off the top cover.",
+          "Find the eight valve tips under the rocker arms.",
+          "Look at the small cap on each one.",
+          "Wiggle each rocker arm and find the loose one."
+        ],
+        "why": "The cap spreads the load of the rocker over the valve tip and takes the wear instead of the valve. It is a cheap wearing part. Left alone, a worn cap lets the clearance grow until the rocker hammers, and a cracked one can shed pieces into the valve gear."
+      },
+      "stuck": {
+        "ifStop": "If the rocker cover is off, lay it back on with its gasket and two fixings before anything else, to keep dirt out. Do not turn the engine with a loose rocker or a missing cap.",
+        "missing-tool": [
+          {
+            "kind": "stop",
+            "title": "No feeler gauges to set the clearances",
+            "steps": [
+              "Do not take the rocker shaft off without a way to set the clearances afterwards.",
+              "Inspect the caps only, refit the cover, and have the caps changed where feeler gauges are to hand."
+            ],
+            "unsafe": "Valve clearances set by guesswork can burn a valve or let a push rod jump out. This job needs feeler gauges."
+          },
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "needs": [
+              "spanner-set"
+            ],
+            "steps": [
+              "Tighten the rocker shaft fixings evenly, a little at a time from the centre outwards, until firm.",
+              "Nip the tappet locknuts firmly while holding the adjuster still with a screwdriver."
+            ],
+            "risk": "A guessed setting on the rocker shaft. Recheck with a torque wrench as soon as you can."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new caps",
+            "for": "valve-stem-caps",
+            "steps": [
+              "If a cap is only worn, not cracked, leave it and reset that valve clearance to take up the wear: [[valve-clearance]].",
+              "If a cap is cracked or broken, do not run the engine on it."
+            ],
+            "limits": "Resetting the clearance on a worn cap quietens it for a while. A cracked cap has no bush fix: it must be renewed before the engine is run.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "All the caps are good but the tick remains",
+            "steps": [
+              "Check the valve clearances. If they are right, the noise may be an injector or the vacuum pump.",
+              "Open Dribbling injectors and black smoke, or Vacuum pump failure."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "injector-dribbling"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "A cap is missing or in pieces",
+            "steps": [
+              "Look for every piece on top of the head and in the push rod holes. Use a torch and a magnet if you have one.",
+              "Do not start the engine until the pieces are found or the head has been checked."
+            ],
+            "unsafe": "A loose piece of hardened steel can jam a valve open against a piston. If pieces cannot be found, the engine needs a garage."
+          }
+        ],
+        "damage": [
+          {
+            "kind": "stop",
+            "title": "A push rod is bent or has come out of its cup",
+            "steps": [
+              "Do not turn the engine.",
+              "Lift the rocker shaft, check every push rod is straight by rolling it on a flat surface, and reseat each one."
+            ],
+            "unsafe": "A bent push rod or a broken cam follower needs parts you do not carry. This is the damage the warning about loose rockers is there to prevent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "valve-stem-seals",
+      "title": "Valve stem oil seals worn: puff of blue smoke at start-up",
+      "commonness": "occasional",
+      "fits": {
+        "blue-smoke": "often"
+      },
+      "keywords": [
+        "valve stem seals",
+        "valve seals",
+        "blue smoke on start up",
+        "puff of blue smoke",
+        "oil down valve guides"
+      ],
+      "why": "A small rubber seal round each valve stem stops oil from the rocker gear running down into the cylinder. When the seals harden, oil drains past them while the engine stands and burns off as a puff of blue smoke at the next start. Oil use creeps up, but there is nothing to see on the outside of the engine.",
+      "quickTest": {
+        "steps": [
+          "Leave the engine standing overnight.",
+          "Have a helper watch the exhaust as you start it.",
+          "Watch for blue smoke in the first few seconds, and note how quickly it clears.",
+          "After a long downhill run on a closed throttle, press the accelerator and watch the mirror for a blue puff.",
+          "Check the log for how much oil has been added lately."
+        ],
+        "pass": "No blue puff at start-up or after a long descent, and oil use is steady.",
+        "fail": "A blue puff at start-up that clears within a minute, or a blue puff after a long descent.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Keeps the engine in use while the seals wait for a garage.",
+        "steps": [
+          "Check the engine oil level every morning and at every fuel stop.",
+          "Top up to between the marks. Do not overfill.",
+          "Write each top-up in the service log so that you can see if oil use is rising."
+        ],
+        "lastsFor": "Often a very long time. Worn stem seals get worse slowly.",
+        "risks": [
+          "If oil use climbs quickly or the smoke becomes constant, something else is wrong: check the turbo."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit while oil use is steady. Check the level daily.",
+        "difficulty": 1,
+        "minutes": 5,
+        "parts": [
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the valve stem oil seals. The valve springs have to come off, so the head is normally removed.",
+        "steps": [
+          {
+            "text": "This is done with the cylinder head off, or with a tool that holds the valves up while the springs are removed. See the engine overhaul manual.",
+            "checkManual": true
+          },
+          "With the head off, have the valve guides checked for wear at the same time."
+        ],
+        "also": [
+          "A valve stem seal set and a head gasket set",
+          "A valve spring compressor"
+        ],
+        "garage": "Blue smoke at start-up that clears, and rising oil use. Please check the valve stem oil seals and valve guides.",
+        "garageOnly": true
+      },
+      "explain": {
+        "simpler": [
+          "Each valve has a small rubber ring round its stem to keep oil out of the cylinder. When the rings get old, a little oil drips past overnight and burns as blue smoke when you start up. It needs a garage to change them.",
+          "Blue puff when you first start, then clear: the little rubber rings on the valves are worn. Garage job, but not urgent."
+        ],
+        "breakdown": [
+          "Leave the engine overnight.",
+          "Ask someone to watch the exhaust.",
+          "Start the engine.",
+          "Look for blue smoke in the first few seconds.",
+          "See if it clears within a minute."
+        ],
+        "why": "With the engine stopped, oil sits in the top of the head above the valves. Only the stem seals stop it running down the guides. The longer it stands, the more gets past, which is why the smoke is worst after a night and absent after a short stop."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The blue smoke does not clear, or is there all the time",
+            "steps": [
+              "Constant blue smoke points to the turbo or to worn pistons and bores, not the stem seals. Open Turbo failure and boost leaks."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "turbo-worn"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The oil level is rising, not falling",
+            "steps": [
+              "Fuel is getting into the oil. Open Injection pump leaks and wear."
+            ],
+            "see": {
+              "fault": "injection-pump",
+              "cause": "pump-shaft-seal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "crankcase-pressure",
+      "title": "Pressure inside the engine forcing oil out of several joints",
+      "commonness": "occasional",
+      "fits": {
+        "oil-leak-top": "sometimes",
+        "breather-fumes": "often",
+        "oil-leak-timing": "sometimes"
+      },
+      "keywords": [
+        "crankcase pressure",
+        "oil leaking everywhere",
+        "blocked breather",
+        "oil from dipstick tube",
+        "blow by"
+      ],
+      "why": "If oil is weeping from several places at once, such as the rocker cover, the filler cap and the dipstick tube, the gaskets may not be the real fault. Pressure inside the engine is pushing the oil out. The cause is a choked breather valve, a kinked breather hose, or too much combustion gas getting past worn pistons or a failed head gasket.",
+      "quickTest": {
+        "steps": [
+          "Engine warm and idling. Keep clear of the fan and belt.",
+          "Take the oil filler cap off and hold a flat hand just above the hole.",
+          "Feel for the strength of the fumes. A light steady breath is normal.",
+          "Pull the dipstick up a little. Oil mist blowing out of the tube means pressure.",
+          "Stop the engine. Check the breather hoses are not kinked, crushed or blocked."
+        ],
+        "pass": "Only a light breath at the filler, nothing blowing from the dipstick tube, and the breather hoses are clear.",
+        "fail": "Strong fumes or puffs at the filler, mist from the dipstick tube, or a blocked breather.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lowers the pressure by clearing the breather.",
+        "steps": [
+          "Remove and wash out the breather valve.",
+          "Clear both hoses.",
+          "Refit, then recheck the fumes at the filler.",
+          "Check the engine oil level every morning and at every fuel stop."
+        ],
+        "lastsFor": "A cleared breather is a proper repair if the breather was the cause.",
+        "risks": [
+          "If the fumes stay heavy the cause is inside the engine and will get worse."
+        ],
+        "maxSpeed": "No limit if the fumes are now light. Gentle driving if they are still heavy.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the oil level at every stop if fumes remain heavy.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "socket-set",
+          "screwdriver-set",
+          "brake-cleaner"
+        ],
+        "parts": [
+          "oil-separator-o-ring"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean the breather valve and hoses first. If the fumes stay heavy, have the compression tested to find where the gas is coming from.",
+        "steps": [
+          {
+            "text": "Clean the breather valve as in the Maintenance section: Clean engine breather filter. Fit a new sealing ring.",
+            "checkManual": true
+          },
+          "Check both breather hoses are clear end to end.",
+          {
+            "text": "If fumes remain heavy, test the compression: [[compression-pressure]]. See the Engine section: Cylinder compression test.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "oil-separator-o-ring"
+        ],
+        "tools": [
+          "socket-set",
+          "screwdriver-set",
+          "brake-cleaner"
+        ],
+        "also": [
+          "A compression tester, which you do not carry"
+        ],
+        "garage": "Oil weeping from several joints with heavy fumes at the filler. Please clean the breather system and, if the fumes remain, carry out a compression test.",
+        "difficulty": 2,
+        "minutes": 45
+      },
+      "explain": {
+        "simpler": [
+          "If the engine cannot breathe out, pressure builds inside and pushes oil out wherever it can. Take the oil cap off with the engine running and feel how hard it is blowing. Then check the breather valve and hoses are not blocked.",
+          "Oil leaking from lots of places at once: the engine may be blowing it out. Check the breather is not blocked."
+        ],
+        "breakdown": [
+          "Warm the engine and let it idle.",
+          "Take off the oil filler cap.",
+          "Hold your hand above the hole.",
+          "Feel whether it blows gently or hard.",
+          "Stop the engine and check the breather hoses."
+        ],
+        "why": "A gasket that seals against splash will not seal against pressure. Renewing gaskets on an engine with a blocked breather just moves the leak to the next weakest joint, so the breather is checked before the gaskets."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new sealing ring for the breather valve",
+            "for": "oil-separator-o-ring",
+            "needs": [
+              "gasket-maker"
+            ],
+            "steps": [
+              "Clean the old ring and refit the valve with a thin smear of gasket maker."
+            ],
+            "limits": "A stopgap. Fit a new ring when you can."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The fumes come in strong separate puffs",
+            "steps": [
+              "Rhythmic puffs point to the head gasket. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "blown-to-pushrod-tube"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The fumes are heavy and steady with blue exhaust smoke",
+            "steps": [
+              "This points to worn or damaged pistons and bores. Open Cracked cylinder head after overheating."
+            ],
+            "see": {
+              "fault": "cracked-head",
+              "cause": "seizure-damage"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "oil-starts-at-cover",
+      "text": "After cleaning, does fresh oil first appear along the bottom edge of the rocker cover, with dry metal above it?",
+      "help": "Wipe the joint and the head below it dry, run the engine for ten minutes, and look with a torch. Check the back edge by feel.",
+      "yes": {
+        "rocker-cover-gasket": "confirms",
+        "cover-fixing-seals": "weakens",
+        "manifold-gasket": "weakens"
+      },
+      "no": {
+        "rocker-cover-gasket": "weakens"
+      }
+    },
+    {
+      "id": "oil-on-top-of-cover",
+      "text": "Does fresh oil collect on top of the rocker cover, in a ring round a fixing or the oil filler cap?",
+      "help": "Oil that starts on top of the cover cannot have come from the gasket under its edge.",
+      "yes": {
+        "cover-fixing-seals": "confirms",
+        "rocker-cover-gasket": "weakens"
+      },
+      "no": {
+        "cover-fixing-seals": "weakens"
+      }
+    },
+    {
+      "id": "oil-at-breather",
+      "text": "Is the fresh oil round the breather valve on the rocker cover, or at the ends of its hoses?",
+      "help": "The breather valve is the round unit on the cover with a hose above and a hose below.",
+      "yes": {
+        "breather-seal": "confirms"
+      },
+      "no": {
+        "breather-seal": "weakens"
+      }
+    },
+    {
+      "id": "black-streaks-at-manifold",
+      "text": "Are there black streaks, oily or sooty, where the manifolds bolt to the side of the head?",
+      "help": "Look along the joint with a torch, engine cold.",
+      "yes": {
+        "manifold-gasket": "confirms"
+      },
+      "no": {
+        "manifold-gasket": "weakens"
+      }
+    },
+    {
+      "id": "filler-puffs",
+      "text": "With the engine idling and the oil filler cap off, do fumes come out in strong, regular puffs?",
+      "help": "Hold a flat hand just above the filler hole. Steady light fumes are normal. Strong separate puffs in a rhythm are not.",
+      "yes": {
+        "crankcase-pressure": "supports"
+      },
+      "no": {
+        "crankcase-pressure": "weakens"
+      }
+    },
+    {
+      "id": "blue-puff-at-start",
+      "text": "Is there a puff of blue smoke at the first start of the day that clears within a minute?",
+      "help": "Ask a helper to watch the exhaust as the engine starts after standing overnight.",
+      "yes": {
+        "valve-stem-seals": "supports"
+      },
+      "no": {
+        "valve-stem-seals": "weakens"
+      }
+    },
+    {
+      "id": "tick-stays-warm",
+      "text": "Is there a light, regular tick from under the rocker cover that stays when the engine is warm?",
+      "help": "It speeds up with the engine and sounds like a sewing machine. Listen with the bonnet up.",
+      "yes": {
+        "valve-stem-caps": "supports"
+      },
+      "no": {
+        "valve-stem-caps": "weakens"
+      },
+      "skipIfSymptom": [
+        "tappet-tick"
+      ]
+    }
+  ]
+}

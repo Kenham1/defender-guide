@@ -602,6 +602,165 @@
       "kind": "specification",
       "value": null,
       "manual": "Likely the Cooling system section: 'Drain and refill cooling system', and the Maintenance section"
+    },
+    {
+      "id": "viscous-coupling-torque",
+      "label": "Viscous fan coupling tightening torque (left-hand thread)",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Viscous coupling and fan'",
+      "note": "The coupling has a left-hand thread: it undoes clockwise seen from the front."
+    },
+    {
+      "id": "thermostat-opening-temp",
+      "label": "Temperature at which the thermostat starts to open",
+      "kind": "specification",
+      "unit": "deg C",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Thermostat'",
+      "note": "The rating is also stamped on the thermostat."
+    },
+    {
+      "id": "thermostat-housing-bolt-torque",
+      "label": "Thermostat outlet elbow bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Thermostat'"
+    },
+    {
+      "id": "water-pump-bolt-torque",
+      "label": "Water pump fixing bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Water pump'",
+      "note": "Three of the bolts go through into the cylinder block. Note where each came from."
+    },
+    {
+      "id": "water-pump-pulley-bolt-torque",
+      "label": "Water pump and power steering pump pulley bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Water pump'"
+    },
+    {
+      "id": "belt-tensioner-nut-torque",
+      "label": "Auxiliary belt tensioner fixing nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Water pump' and 'Auxiliary mounting bracket and gasket'"
+    },
+    {
+      "id": "aux-bracket-fixing-torque",
+      "label": "Auxiliary mounting bracket (P-gasket) bolt and nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Auxiliary mounting bracket and gasket'"
+    },
+    {
+      "id": "fan-pulley-bolt-torque",
+      "label": "Fan pulley bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Fan pulley'"
+    },
+    {
+      "id": "aux-belt-part-number",
+      "label": "Auxiliary drive belt part number or length",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue. Not in the workshop manual",
+      "note": "With the uprated alternator the belt may not be the standard length. Read the number printed on the belt now fitted and compare it with your spare."
+    },
+    {
+      "id": "vacuum-pump-bolt-torque",
+      "label": "Brake vacuum pump fixing bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Brakes section: 'Vacuum pump'"
+    },
+    {
+      "id": "oil-pressure-idle",
+      "label": "Engine oil pressure at idle, engine at normal running temperature",
+      "kind": "pressure",
+      "unit": "bar",
+      "value": null,
+      "manual": "Likely the Engine section: 'Engine oil pressure test'",
+      "note": "Measured with a gauge screwed in where the oil pressure switch fits."
+    },
+    {
+      "id": "oil-pressure-switch-torque",
+      "label": "Oil pressure switch tightening torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Engine section, or Engine torque values"
+    },
+    {
+      "id": "sump-bolt-torque",
+      "label": "Engine oil sump bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Engine section: 'Engine oil sump'"
+    },
+    {
+      "id": "rocker-cover-fixing-torque",
+      "label": "Rocker cover fixing torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Engine section: 'Cylinder head gasket' or 'Valve clearances', or Engine torque values",
+      "note": "Overtightening distorts the cover and makes the leak worse."
+    },
+    {
+      "id": "tappet-locknut-torque",
+      "label": "Tappet (valve adjuster) locknut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Engine section: 'Valve clearances - check and adjust'"
+    },
+    {
+      "id": "starter-fixing-torque",
+      "label": "Starter motor fixing torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Electrical section: 'Starter motor', or Engine torque values"
+    },
+    {
+      "id": "battery-rest-voltage",
+      "label": "Battery voltage at rest, fully charged",
+      "kind": "specification",
+      "unit": "V",
+      "value": null,
+      "manual": "Likely the Electrical section: 'Charging system check'. Also the battery maker data for your Optima battery",
+      "note": "Measured across the battery posts after standing for some hours with everything off."
+    },
+    {
+      "id": "charging-voltage",
+      "label": "Charging voltage at the battery with the engine running",
+      "kind": "specification",
+      "unit": "V",
+      "value": null,
+      "manual": "Likely the Electrical section: 'Generator' and 'Charging system check'. Also the maker data for your uprated alternator",
+      "note": "Your alternator is not the standard one, so its figure may differ from the manual."
+    },
+    {
+      "id": "charging-circuit-drop",
+      "label": "Greatest allowed voltage drop in the charging circuit, positive side and earth side",
+      "kind": "specification",
+      "unit": "V",
+      "value": null,
+      "manual": "Likely the Electrical section: 'Testing in position: charging circuit resistance test'"
     }
   ]
 }

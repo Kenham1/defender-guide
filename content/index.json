@@ -18,6 +18,13 @@
     "content/faults/glow-plugs.json",
     "content/faults/injectors.json",
     "content/faults/turbo-boost.json",
+    "content/faults/top-end-oil-leaks.json",
+    "content/faults/overheating.json",
+    "content/faults/water-pump-p-gasket.json",
+    "content/faults/vacuum-pump.json",
+    "content/faults/aux-belt.json",
+    "content/faults/oil-pressure.json",
+    "content/faults/starter-charging.json",
     "content/jobs/fuel-filter-bleed.json",
     "content/jobs/engine-oil.json",
     "content/jobs/front-wheel-bearing.json",
@@ -25,6 +32,7 @@
     "content/jobs/clutch-slave.json",
     "content/jobs/clutch-master.json",
     "content/jobs/coolant-glow.json",
+    "content/jobs/belts.json",
     "content/diagrams/fuel-filter.svg",
     "content/diagrams/lift-pump.svg",
     "content/diagrams/oil-change.svg",
@@ -32,6 +40,8 @@
     "content/diagrams/clutch-hydraulics.svg",
     "content/diagrams/clutch-pedal-box.svg",
     "content/diagrams/cooling-fill-drain.svg",
-    "content/diagrams/glow-plugs.svg"
+    "content/diagrams/glow-plugs.svg",
+    "content/diagrams/belt-drive-principle.svg",
+    "content/diagrams/belt-tensioner-marks.svg"
   ]
 }

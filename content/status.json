@@ -86,6 +86,46 @@
       "id": "fault/glow-plugs",
       "status": "general knowledge - needs my review",
       "note": "Stage 6 draft from general knowledge. Plug removal follows the workshop manual heater plugs procedure. Testing plugs with a test light, powering the plugs by hand and starting without them are field practice, not from the manual."
+    },
+    {
+      "id": "fault/top-end-oil-leaks",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The breather valve cleaning follows the workshop manual, and the warning about loose rockers comes from the manual valve clearance procedure. How the rocker cover and rocker shaft come off was not read from the manual and needs checking. Resealing an old gasket and resetting a worn cap are field practice."
+    },
+    {
+      "id": "fault/overheating",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Thermostat, viscous coupling and radiator removal follow the workshop manual. The fan drag test, feeling a radiator for cold patches, the gauge wire test, running without a thermostat, back-flushing and the driving advice are field practice, not from the manual."
+    },
+    {
+      "id": "fault/vacuum-pump",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Vacuum pump and servo non-return valve removal follow the workshop manual. Which side of the engine the pump sits on was not stated. The thumb suction test, the servo tests, the listening stick, taped hoses and binding a loose pump body are field practice, not from the manual. The servo removal page was not read."
+    },
+    {
+      "id": "fault/aux-belt",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The tensioner wear marks, releasing the tensioner with a ring spanner and the tensioner fixing follow the workshop manual. Regreasing a sealed bearing, freeing the tensioner pivot, washing a belt and spacing a pulley are field practice, not from the manual. The belt route is not described: photograph yours."
+    },
+    {
+      "id": "fault/water-pump-p-gasket",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Water pump and auxiliary mounting bracket removal follow the workshop manual. Which side each part sits on was not stated, so that it can be checked on the vehicle. Slackening the cap to lower pressure, taped hoses, sealant patches and by-passing the heater are field practice, not from the manual."
+    },
+    {
+      "id": "fault/oil-pressure",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The list of causes, the gauge test, and the sump, strainer and relief valve steps follow the workshop manual. The idle adjustment page and the oil filter head page were not read. Emergency oils, sump patches, thick oil and raised idle for a worn engine are field practice, not from the manual. How the Zeus gear case is fed with oil is not known."
+    },
+    {
+      "id": "job/belts",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. Belt removal and refit follow the workshop manual auxiliary drive belt procedure, including the tensioner wear lines. The manual fan cowl page was not read. The direction the tensioner turns, the belt inspection limits, the pulley checks, cleaning the pulleys and the belt route advice are field practice, not from the manual. There is no drawing of the true belt route. The timing gear check is general: no Zeus instructions were available."
+    },
+    {
+      "id": "fault/starter-charging",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Starter removal, the charging checks, the voltage-drop tests and the warning about disconnecting with the engine running follow the workshop manual. Tapping and bridging the solenoid, the temporary start lead, bump starting, the test-light drain test and driving without an alternator are field practice, not from the manual. Whether an immobiliser or starter relay is fitted is not known."
     }
   ]
 }

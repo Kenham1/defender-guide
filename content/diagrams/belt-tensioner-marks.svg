@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280">
+  <!-- Belt tensioner wear marks, shown twice: marks apart (belt has life left) and marks in line (fit a new belt). Original drawing for this guide. Schematic, not to scale: the shape and position of the cast lines on the real tensioner differ. -->
+  <circle class="d-body" cx="104" cy="78" r="34"/>
+  <path class="d-body" d="M106.3 90.8 L188.3 72.3 L185.2 54.6 L101.7 65.2 Z"/>
+  <circle class="d-body" cx="104" cy="78" r="19"/>
+  <circle class="d-line" cx="104" cy="78" r="4"/>
+  <circle class="d-body" cx="186.7" cy="63.4" r="22"/>
+  <circle class="d-thin" cx="186.7" cy="63.4" r="15"/>
+  <path class="d-line" d="M181.7 60.4 l5 -3 l5 3 v6 l-5 3 l-5 -3 Z"/>
+  <path class="d-hi" d="M100.0 100.7 L98.3 110.5"/>
+  <path class="d-hi" d="M107.0 84.3 L111.2 93.4"/>
+  <circle class="d-body" cx="104" cy="204" r="34"/>
+  <path class="d-body" d="M98.5 215.8 L176.3 247.7 L183.9 231.3 L109.5 192.2 Z"/>
+  <circle class="d-body" cx="104" cy="204" r="19"/>
+  <circle class="d-line" cx="104" cy="204" r="4"/>
+  <circle class="d-body" cx="180.1" cy="239.5" r="22"/>
+  <circle class="d-thin" cx="180.1" cy="239.5" r="15"/>
+  <path class="d-line" d="M175.1 236.5 l5 -3 l5 3 v6 l-5 3 l-5 -3 Z"/>
+  <path class="d-hi" d="M100.0 226.7 L98.3 236.5"/>
+  <path class="d-hi" d="M102.8 210.9 L101.0 220.7"/>
+  <path class="d-thin" d="M14 148 H326"/>
+  <path class="d-lead" d="M44 34 L80 54"/>
+  <path class="d-lead" d="M140 28 L146 62"/>
+  <path class="d-lead" d="M238 26 L201 47"/>
+  <path class="d-lead" d="M262 92 L194 66"/>
+  <path class="d-lead" d="M158 126 L112 94"/>
+  <path class="d-lead" d="M62 128 L97 111"/>
+  <path class="d-lead" d="M292 60 L270 60"/>
+  <path class="d-lead" d="M292 190 L270 190"/>
+  <path class="d-lead" d="M44 256 L96 238"/>
+  <g class="d-pin" data-pin="1"><circle cx="38" cy="26" r="11"/><text x="38" y="26">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="138" cy="22" r="11"/><text x="138" y="22">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="246" cy="20" r="11"/><text x="246" y="20">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="272" cy="96" r="11"/><text x="272" y="96">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="166" cy="130" r="11"/><text x="166" y="130">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="54" cy="130" r="11"/><text x="54" y="130">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="304" cy="60" r="11"/><text x="304" y="60">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="304" cy="190" r="11"/><text x="304" y="190">8</text></g>
+  <g class="d-pin" data-pin="9"><circle cx="36" cy="262" r="11"/><text x="36" y="262">9</text></g>
+</svg>
