@@ -111,7 +111,7 @@ function renderStart(kb, session, content) {
         ${symptoms.map((s) => `<button type="button" class="chip" data-symptom="${esc(s.id)}" aria-pressed="${session.symptoms.includes(s.id)}">${esc(s.label)}</button>`).join('')}
       </div>`).join('')}
 
-    <p class="hint">Only symptoms covered by the faults loaded so far are shown: ${kb.faults.size} of ${TOTAL_FAULTS_PLANNED} faults. ${content.errors.length ? 'Some content files have problems.' : ''}</p>
+    <p class="hint">${kb.faults.size >= TOTAL_FAULTS_PLANNED ? `All ${kb.faults.size} faults are loaded.` : `Only symptoms covered by the faults loaded so far are shown: ${kb.faults.size} of ${TOTAL_FAULTS_PLANNED} faults.`} ${content.errors.length ? 'Some content files have problems.' : ''}</p>
     <a class="row-link" href="#/diagnose/faults"><span>Browse the faults loaded</span>${icon('chevron-right', 20)}</a>
     ${!inProgress && sessionInUse(session) ? '<button type="button" class="btn btn-quiet" id="dx-reset">Clear and start again</button>' : ''}
 
@@ -290,7 +290,7 @@ function renderResults(kb, user, session, ctx) {
         <p>${result.ruledOut.length
           ? 'Every cause that fitted has been ruled out by your answers and tests. Check the answers below, or change the symptoms.'
           : 'Nothing loaded so far fits what you described.'}
-          Only ${kb.faults.size} of ${TOTAL_FAULTS_PLANNED} faults are loaded. If you cannot find the cause, stop and get a mechanic.</p>
+          ${kb.faults.size >= TOTAL_FAULTS_PLANNED ? `The guide covers ${kb.faults.size} common faults, not every fault.` : `Only ${kb.faults.size} of ${TOTAL_FAULTS_PLANNED} faults are loaded.`} If you cannot find the cause, stop and get a mechanic.</p>
       </section>`}
 
     ${result.answered.length ? `
@@ -645,7 +645,7 @@ function renderFaults(kb) {
   return `
     <a class="back-link" href="#/diagnose">${icon('chevron-left', 20)} Diagnose</a>
     <h1>Faults loaded</h1>
-    <p class="lede">${faults.length} of ${TOTAL_FAULTS_PLANNED}. The rest arrive in the content batches.</p>
+    <p class="lede">${faults.length} of ${TOTAL_FAULTS_PLANNED}.${faults.length >= TOTAL_FAULTS_PLANNED ? '' : ' The rest arrive in the content batches.'}</p>
     <ul class="link-list">
       ${faults.map((f) => `
         <li><a class="row-link" href="#/diagnose/fault/${esc(f.id)}">

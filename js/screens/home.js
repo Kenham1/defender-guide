@@ -12,10 +12,10 @@ const STAGES = [
   'Guided walkthrough engine',
   '"I\'m stuck" and explain-simpler layers',
   'Content, first batch: faults 1 to 5 and jobs 1 to 3',
-  'Remaining faults and jobs (in progress: faults 6 to 17 and jobs 8 to 12 are loaded)',
+  'Remaining faults and jobs: all 20 faults and 12 jobs are loaded',
   'Job notes, service log, verified values, backup, job summary'
 ];
-const STAGES_DONE = 5;
+const STAGES_DONE = 6;
 
 function statusCard(result) {
   if (result.offlineReady) {

@@ -6,15 +6,12 @@ Land Rover Defender 110 300Tdi (R380, LT230, Salisbury rear axle, Zeus timing ge
 It is a Progressive Web App written in plain HTML, CSS and JavaScript. There is no
 build step, no framework, no account, no API and no network use once it is installed.
 
-Current stage: 6 of 7, in progress. Built so far: the offline shell, the content checker, the
+Current stage: 6 of 7 complete. Built so far: the offline shell, the content checker, the
 diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
-the three explanation layers on every step and quick test, the glossary, the first
-batch of content (faults 1 to 5 and jobs 1 to 3), the clutch batch (fault 17 and
-jobs 8, 9 and 10), the fuel, glow plug and turbo batch (faults 6 to 9 and job 12) and
-the cooling, belt, oil pressure and electrical batch (faults 10 to 16 and job 11).
-Every fault and job is a draft that
-needs your review: see `docs/REVIEW.md`. The remaining faults and jobs, notes, log,
-verified values and backup arrive in later stages and show as "Not built yet" in the app.
+the three explanation layers on every step and quick test, the glossary, and all the
+content: 20 faults and 12 jobs, written in five batches. Every fault and job is a draft
+that needs your review: see `docs/REVIEW.md`. Job notes, the service log, verified values,
+backup and the job summary arrive in stage 7 and show as "Not built yet" in the app.
 
 ## Folder structure
 
@@ -189,15 +186,58 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.
 15. More, Content check: no errors, and counts shown for stuck help, explanation layers
     and glossary.
 
+## Drive line, hubs and brakes batch checklist (stage 6, last batch)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.9.0.
+Have the paper workshop manual (Rear axle and final drive, Propeller shafts, Transfer
+gearbox, Brakes and Maintenance sections) and `docs/REVIEW.md` to hand.
+
+1. Home shows version 0.9.0, and stage 6 is ticked.
+2. More, Content check: no errors and no notes, 20 faults and 12 jobs, all listed as
+   needing your review.
+3. Diagnose: tap "Clunk when taking up drive". The loose propeller shaft bolts and the
+   universal joints are listed first, because they are the easiest to check. When asked
+   whether there is movement in a universal joint, answer "yes": that cause is marked
+   confirmed and offers the propshaft job.
+4. Diagnose: start again and tap "Oil dripping under the middle of the vehicle". The
+   bottom cover and intermediate shaft, a low oil level or blocked breather, and the
+   output seal are all listed as likely.
+5. Diagnose: start again and tap "Play at a wheel when rocked". Answer "no" to the front
+   wheel question: the rear wheel bearing moves to the top, and the swivel pins disappear.
+6. Diagnose: start again and tap "A wheel hub running hot". A red stop warning shows. A
+   binding brake is listed with the two wheel bearings.
+7. Diagnose: start again and tap "Brake pedal soft, spongy or sinking". A red stop warning
+   shows, and the cause is air in the fluid or a fluid leak, not the vacuum pump.
+8. Jobs: open "Rear wheel bearing replacement and hub adjustment" (23 steps) and compare
+   its drawing with the front hub drawing.
+9. Jobs: open "Propshaft UJ replacement (front and rear)" (13 steps). Step 3 marks the
+   flanges, the sliding joint and the yokes before anything comes apart.
+10. Jobs: open "Gearbox, transfer box and axle oil changes" (12 steps). Each drain and
+    fill step can be skipped. Each drain step takes the filler plug out first.
+11. Jobs: open "Brake pads and brake fluid bleed" (11 steps). The pad steps can be
+    skipped for a bleed, and the bleed steps when nothing was opened.
+12. Read against the manual: Rear axle, "Rear hub assembly" and "Hub components";
+    Propeller shafts; Transfer gearbox, "Oil leaks" and "Oil seal locations"; Brakes,
+    "Front brake pads", "Rear brake pads", "Brake system bleed" and "General brake service
+    practice"; Maintenance, the gearbox, transfer box, axle and swivel oil pages. Note
+    anything that does not match your vehicle, above all the rear caliper pins, whether
+    your rear hubs have a stub axle oil seal, which universal joint size fits, and where
+    the filler and drain plugs are on the ARB differential cover.
+13. Field practice to judge for yourself, all marked CHECK AGAINST MANUAL: the whole
+    method for pressing universal joint cups in and out (the manual pages read have no
+    joint overhaul), pressing caliper pistons back with a lever, copper grease on pad
+    edges, bleeding without a helper, bleeding the rear brakes only if a pipe was opened
+    during the rear hub job (the manual lists a bleed), and every bush option.
+14. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 3 and 11.
+
 ## Cooling, belt, oil pressure and electrical batch checklist (stage 6, third batch)
 
-Do this on the iPhone, from the Home Screen icon, after updating to version 0.8.0.
+Do this on the iPhone, from the Home Screen icon, after updating.
 Have the paper workshop manual (Cooling system, Electrical, Brakes and Engine sections)
 and `docs/REVIEW.md` to hand.
 
-1. Home shows version 0.8.0. Stage 6 is not ticked yet.
-2. More, Content check: no errors, 17 faults and 8 jobs, all listed as needing your review.
-   One note is expected: a link to the brake job, which is in the last batch.
+1. Home shows the current version.
+2. More, Content check: no errors, and every fault and job listed as needing your review.
 3. Diagnose: tap "Temperature gauge high or in the red". A red stop warning shows. Low
    coolant and blocked radiator fins are listed first, with the head gasket below them.
 4. Diagnose: start again and tap "Fan belt broken or come off". A red stop warning shows,
@@ -230,12 +270,12 @@ and `docs/REVIEW.md` to hand.
 
 ## Fuel, glow plug and turbo batch checklist (stage 6, second batch)
 
-Do this on the iPhone, from the Home Screen icon, after updating to version 0.7.0.
+Do this on the iPhone, from the Home Screen icon, after updating.
 Have the paper workshop manual (Fuel system and Cooling system sections) and
 `docs/REVIEW.md` to hand.
 
-1. Home shows version 0.7.0. Stage 6 is not ticked yet.
-2. More, Content check: no errors, 10 faults and 7 jobs, all listed as needing your review.
+1. Home shows the current version.
+2. More, Content check: no errors, and every fault and job listed as needing your review.
 3. Diagnose: tap "Black smoke". A blocked air filter is listed first and a boost hose
    second. Injectors come lower down.
 4. Diagnose: start again and tap "Low power everywhere". The boost hose is first.
@@ -265,11 +305,11 @@ Have the paper workshop manual (Fuel system and Cooling system sections) and
 
 ## Clutch batch checklist (stage 6, first batch)
 
-Do this on the iPhone, from the Home Screen icon, after updating to version 0.6.0.
+Do this on the iPhone, from the Home Screen icon, after updating.
 Have the paper workshop manual (Clutch section) and `docs/REVIEW.md` to hand.
 
-1. Home shows version 0.6.0. Stage 6 is not ticked yet: only the clutch batch is loaded.
-2. More, Content check: no errors, 6 faults and 6 jobs, all listed as needing your review.
+1. Home shows the current version.
+2. More, Content check: no errors, and every fault and job listed as needing your review.
 3. Diagnose: tap "Fluid on the clutch pedal or in the footwell". The master cylinder
    leaking at the pedal end is listed first, with a link to job 10. The guide does not
    ask again whether there is fluid on the pedal.
@@ -293,11 +333,11 @@ Have the paper workshop manual (Clutch section) and `docs/REVIEW.md` to hand.
 
 ## Content review checklist (stage 5)
 
-Do this on the iPhone, from the Home Screen icon, after updating to version 0.5.0.
+Do this on the iPhone, from the Home Screen icon, after updating.
 Have the paper workshop manual and `docs/REVIEW.md` to hand.
 
-1. Home shows version 0.5.0 and stage 5 ticked.
-2. More, Content check: no errors, 5 faults and 3 jobs, all listed as needing your review.
+1. Home shows the current version and stage 5 ticked.
+2. More, Content check: no errors, and every fault and job listed as needing your review.
 3. Diagnose: tap "Chuffing or puffing from the engine". A gasket blown into a pushrod
    tube is listed first. Answer the follow-up questions and watch the list re-order.
 4. Diagnose: start again and tap "Coolant hoses rock hard". Gas in the coolant from the
@@ -319,7 +359,7 @@ Have the paper workshop manual and `docs/REVIEW.md` to hand.
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.8.0` to `0.8.1`. Without this, phones will not notice the change.
+   `0.9.0` to `0.9.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`

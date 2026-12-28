@@ -105,7 +105,7 @@ function renderMenu(kb, progressMap, errorCount) {
              <a class="btn btn-small btn-secondary" href="#/content">Content check</a>
            </section>`
         : '<section class="card"><p>No jobs are in the content folder yet.</p></section>'}
-    <p class="hint">${jobs.length} of ${TOTAL_JOBS_PLANNED} jobs loaded. The rest arrive in the content batches.</p>`;
+    <p class="hint">${jobs.length} of ${TOTAL_JOBS_PLANNED} jobs loaded.${jobs.length >= TOTAL_JOBS_PLANNED ? '' : ' The rest arrive in the content batches.'}</p>`;
 }
 
 /* ---------- view 2: before you start ---------- */

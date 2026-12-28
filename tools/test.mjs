@@ -15,7 +15,7 @@ import { SCHEMAS } from '../js/schema.js';
 import { buildKnowledgeBase, checkDiagram, diagramId } from '../js/kb.js';
 import * as run from '../js/jobrun.js';
 import * as stuck from '../js/stuck.js';
-import { rank, emptySession, detectSymptoms, tokens, wordsMatch, phraseScore } from '../js/diagnose.js';
+import { rank, emptySession, detectSymptoms, usableSymptoms, tokens, wordsMatch, phraseScore } from '../js/diagnose.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const results = [];
@@ -1306,6 +1306,202 @@ test('the words added for the third batch are found in their own steps', () => {
   for (const id of ['servo', 'non-return-valve', 'alternator', 'brushes', 'wear-lines', 'oil-pressure-switch']) ok(got.includes(id), id);
   const plain = ids(['Brush the dust off the seat and drain the washing-up bowl.']);
   ok(!plain.includes('brushes') && !plain.includes('battery-drain'), 'brush and drain are everyday words here');
+});
+
+/* ---------- last batch: faults 18 to 20 and jobs 4 to 7 ---------- */
+
+test('the last batch is loaded: all 20 faults and all 12 jobs, numbered without gaps', () => {
+  const want = { 'takeup-clunk': 18, lt230: 19, 'wheel-bearing-swivel-uj': 20 };
+  for (const [id, number] of Object.entries(want)) equal(kb.faults.get(id) && kb.faults.get(id).number, number, id);
+  const jobs = { 'rear-wheel-bearing': 4, 'propshaft-uj': 5, 'driveline-oils': 6, brakes: 7 };
+  for (const [id, number] of Object.entries(jobs)) equal(kb.jobs.get(id) && kb.jobs.get(id).number, number, id);
+  equal([...kb.faults.values()].map((f) => f.number).sort((a, b) => a - b), Array.from({ length: 20 }, (_, i) => i + 1));
+  equal([...kb.jobs.values()].map((j) => j.number).sort((a, b) => a - b), Array.from({ length: 12 }, (_, i) => i + 1));
+  const pins = { 'rear-hub': 12, 'propshaft-uj': 9, 'oil-level-plugs': 7, 'brake-bleed': 8 };
+  for (const [id, count] of Object.entries(pins)) equal(kb.diagrams.get(id).pins.length, count, 'drawing ' + id);
+});
+
+test('every symptom chip now leads to at least one cause, and every link between entries resolves', () => {
+  const used = usableSymptoms(kb);
+  for (const id of kb.symptoms.keys()) ok(used.has(id), 'symptom ' + id + ' has a cause');
+  for (const fault of kb.faults.values()) {
+    for (const cause of fault.causes) {
+      if (cause.job) ok(kb.jobs.has(cause.job), fault.id + '/' + cause.id + ' job ' + cause.job);
+      if (cause.seeFault) ok(kb.faults.has(cause.seeFault), fault.id + '/' + cause.id + ' fault ' + cause.seeFault);
+    }
+  }
+  ok(!kb.symptoms.has('jumps-out') && !kb.symptoms.has('difflock-fault'), 'early placeholder chips are gone');
+});
+
+test('a clunk on take-up starts with the joints you can check by hand, and each hand check confirms its own cause', () => {
+  const r = likely({ symptoms: ['clunk-takeup'] });
+  const keysLikely = r.causes.filter((c) => c.band === 'likely').map((c) => c.key);
+  for (const key of ['takeup-clunk/a-frame-ball-joint', 'takeup-clunk/gearbox-transfer-splines', 'wheel-bearing-swivel-uj/propshaft-uj', 'takeup-clunk/propshaft-bolts-loose']) ok(keysLikely.includes(key), key);
+  const uj = likely({ symptoms: ['clunk-takeup'], answers: { 'uj-play': 'yes' } });
+  equal(uj.causes[0].key, 'wheel-bearing-swivel-uj/propshaft-uj');
+  equal(uj.causes[0].band, 'confirmed');
+  const aFrame = likely({ symptoms: ['clunk-takeup'], answers: { 'propshaft-nuts-turn': 'no', 'uj-play': 'no', 'a-frame-pin-moves': 'yes' } });
+  equal(aFrame.causes[0].key, 'takeup-clunk/a-frame-ball-joint');
+  ok(!keys(aFrame.causes).includes('takeup-clunk/propshaft-bolts-loose'), 'tight nuts rule the bolts out');
+  equal(top({ symptoms: ['clunk-takeup', 'drive-slack'], answers: { 'knock-in-transfer-neutral': 'yes' } }), 'takeup-clunk/gearbox-transfer-splines');
+  const easy = rank(kb, session({ symptoms: ['clunk-takeup'] }));
+  ok(['takeup-clunk/propshaft-bolts-loose', 'wheel-bearing-swivel-uj/propshaft-uj'].includes(easy.causes[0].key), 'the cheapest check comes first: ' + easy.causes[0].key);
+});
+
+test('gearbox and transfer box internals are honest about needing a workshop', () => {
+  for (const [fault, cause] of [['takeup-clunk', 'gearbox-transfer-splines'], ['takeup-clunk', 'axle-diff-backlash'], ['lt230', 'input-seal-leak'], ['lt230', 'input-gear-bearings'], ['lt230', 'centre-diff-wear']]) {
+    const c = causeOf(fault, cause);
+    ok(c.noSafeBush && !c.bush, fault + '/' + cause + ' has no bush fix');
+    ok(c.workshop.garage, fault + '/' + cause + ' has words for the garage');
+  }
+  for (const [fault, cause] of [['takeup-clunk', 'propshaft-bolts-loose'], ['takeup-clunk', 'a-frame-ball-joint'], ['lt230', 'handbrake-contaminated'], ['lt230', 'range-jumps-out'], ['wheel-bearing-swivel-uj', 'front-wheel-bearing'], ['wheel-bearing-swivel-uj', 'propshaft-uj'], ['wheel-bearing-swivel-uj', 'brake-dragging'], ['vacuum-pump', 'air-or-fluid-loss']]) {
+    ok(causeOf(fault, cause).stop, fault + '/' + cause + ' carries a stop warning');
+  }
+});
+
+test('transfer box leaks are told apart by where the oil is', () => {
+  const r = likely({ symptoms: ['oil-under-middle'] });
+  const keysLikely = r.causes.filter((c) => c.band === 'likely').map((c) => c.key);
+  for (const key of ['lt230/cover-intermediate-leak', 'lt230/oil-low-breather', 'lt230/output-seal-leak']) ok(keysLikely.includes(key), key);
+  const cover = likely({ symptoms: ['oil-under-middle'], answers: { 'drip-from-bottom-cover': 'yes' } });
+  equal(cover.causes[0].key, 'lt230/cover-intermediate-leak');
+  equal(cover.causes[0].band, 'confirmed');
+  const drum = likely({ symptoms: ['handbrake-oily'], answers: { 'handbrake-drum-wet': 'yes' } });
+  equal(drum.causes[0].key, 'lt230/output-seal-leak');
+  equal(top({ symptoms: ['transfer-jumps-out'] }), 'lt230/range-jumps-out');
+  equal(top({ symptoms: ['diff-lock-stuck'] }), 'lt230/diff-lock-fault');
+  equal(causeOf('lt230', 'oil-low-breather').job, 'driveline-oils');
+});
+
+test('wheel faults: front or rear, bearing or swivel, bearing or brake', () => {
+  equal(top({ symptoms: ['wheel-play'], answers: { 'affected-wheel-front': 'no' } }), 'wheel-bearing-swivel-uj/rear-wheel-bearing');
+  const rear = likely({ symptoms: ['wheel-play'], answers: { 'affected-wheel-front': 'no' } });
+  for (const gone of ['front-wheel-bearing', 'swivel-pin-wear']) ok(!keys(rear.causes).includes('wheel-bearing-swivel-uj/' + gone), gone + ' is ruled out at a rear wheel');
+  equal(top({ symptoms: ['wheel-play'], answers: { 'affected-wheel-front': 'yes', 'wheel-play-brake': 'no' } }), 'wheel-bearing-swivel-uj/swivel-pin-wear');
+  equal(top({ symptoms: ['wheel-play'], answers: { 'affected-wheel-front': 'yes', 'wheel-play-brake': 'yes' } }), 'wheel-bearing-swivel-uj/front-wheel-bearing');
+  const hot = likely({ symptoms: ['hub-hot'], answers: { 'hot-wheel-turns-freely': 'no' } });
+  equal(hot.causes[0].key, 'wheel-bearing-swivel-uj/brake-dragging');
+  equal(hot.causes[0].band, 'confirmed');
+  equal(top({ symptoms: ['speed-squeak'] }), 'wheel-bearing-swivel-uj/propshaft-uj');
+  equal(top({ symptoms: ['swivel-leak'] }), 'wheel-bearing-swivel-uj/swivel-seal-leak');
+  equal(top({ symptoms: ['click-on-lock'] }), 'wheel-bearing-swivel-uj/cv-joint');
+  equal(top({ symptoms: ['vibration-speed'], answers: { 'uj-play': 'no' } }), 'wheel-bearing-swivel-uj/propshaft-slip-joint');
+  equal(causeOf('wheel-bearing-swivel-uj', 'front-wheel-bearing').job, 'front-wheel-bearing');
+  equal(causeOf('wheel-bearing-swivel-uj', 'rear-wheel-bearing').job, 'rear-wheel-bearing');
+  equal(causeOf('wheel-bearing-swivel-uj', 'propshaft-uj').job, 'propshaft-uj');
+  equal(causeOf('wheel-bearing-swivel-uj', 'brake-dragging').job, 'brakes');
+});
+
+test('a soft brake pedal and a hard brake pedal lead to different causes', () => {
+  ok(kb.symptoms.get('brake-pedal-soft').stop, 'soft pedal is a stop warning');
+  equal(top({ symptoms: ['brake-pedal-soft'] }), 'vacuum-pump/air-or-fluid-loss');
+  ok(!keys(likely({ symptoms: ['brake-pedal-hard'] }).causes).includes('vacuum-pump/air-or-fluid-loss'), 'not offered for a hard pedal');
+  equal(causeOf('vacuum-pump', 'air-or-fluid-loss').job, 'brakes');
+  equal(top({ symptoms: ['brake-grind'] }), 'wheel-bearing-swivel-uj/brake-pads-worn');
+  equal(causeOf('wheel-bearing-swivel-uj', 'brake-pads-worn').job, 'brakes');
+  ok(causeOf('wheel-bearing-swivel-uj', 'brake-pads-worn').stop, 'worn pads carry a stop warning');
+});
+
+test('typed descriptions of the last batch find their chips', () => {
+  const found = (text) => detectSymptoms(kb, text).map((d) => d.id);
+  ok(found('clunk when I let the clutch up').includes('clunk-takeup'), 'clunk-takeup');
+  ok(found('vibration at 80 km/h').includes('vibration-speed'), 'vibration-speed');
+  ok(!found('vibration at idle').includes('vibration-speed'), 'idle vibration is not a road speed vibration');
+  ok(found('oil dripping from the transfer box').includes('oil-under-middle'), 'oil-under-middle');
+  ok(found('handbrake does not hold').includes('handbrake-oily'), 'handbrake-oily');
+  ok(found('diff lock light stays on').includes('diff-lock-stuck'), 'diff-lock-stuck');
+  ok(found('jumps out of low range').includes('transfer-jumps-out'), 'transfer-jumps-out');
+  ok(found('one wheel is running hot').includes('hub-hot'), 'hub-hot');
+  ok(found('brake pedal sinks to the floor').includes('brake-pedal-soft'), 'brake-pedal-soft');
+  ok(found('grinding when braking').includes('brake-grind'), 'brake-grind');
+  ok(found('wheel bearing noise').includes('wheel-rumble'), 'wheel-rumble');
+});
+
+test('the rear hub job follows the front one, with its own caliper, shaft and axle oil steps', () => {
+  const j = kb.jobs.get('rear-wheel-bearing');
+  equal(j.steps.length, 23);
+  const ids = j.steps.map((s) => s.id);
+  ok(ids.includes('axle-oil-check') && !ids.includes('swivel-check'), 'axle oil check replaces the swivel check');
+  const order = ['make-safe', 'raise', 'rock-test', 'wheel-off', 'caliper-off', 'drive-member-off', 'hub-nuts-off', 'hub-off', 'bearings-out', 'pack-bearings', 'seal-in', 'hub-on', 'adjust', 'lock', 'drive-member-on', 'caliper-on', 'wheel-on', 'road-test'];
+  for (let i = 1; i < order.length; i += 1) ok(ids.indexOf(order[i - 1]) >= 0 && ids.indexOf(order[i - 1]) < ids.indexOf(order[i]), order[i - 1] + ' before ' + order[i]);
+  const step = (id) => j.steps.find((s) => s.id === id);
+  for (const id of ['caliper-off', 'hub-nuts-off', 'adjust', 'lock', 'seal-in', 'caliper-on']) ok(step(id).checkManual, id + ' is marked CHECK AGAINST MANUAL');
+  ok(/\[\[/.test(step('adjust').do.map(stepText).join(' ')), 'the adjustment figure is a placeholder');
+  equal(step('hub-off').diagram.id, 'rear-hub');
+});
+
+test('the propshaft job marks everything before it comes apart and never hammers a cup home blind', () => {
+  const j = kb.jobs.get('propshaft-uj');
+  const ids = j.steps.map((s) => s.id);
+  equal(ids, ['make-safe', 'measure', 'mark', 'shaft-off', 'circlips-out', 'cups-out', 'clean-yokes', 'prepare-new', 'fit-cross', 'fit-second', 'grease', 'shaft-on', 'finish']);
+  const step = (id) => j.steps.find((s) => s.id === id);
+  ok(/sliding joint/.test(step('mark').do.map(stepText).join(' ')), 'the sliding joint is marked');
+  ok(step('measure').checkManual && step('fit-cross').checkManual && step('shaft-on').checkManual, 'unsure steps are marked');
+  ok(j.safety.some((s) => /handbrake works on the transmission/.test(s)), 'the handbrake warning is in the safety list');
+  equal(kb.inventory.get('uj-75').carried || kb.inventory.get('uj-82').carried, true);
+  ok(/\[\[propshaft-bolt-torque\]\]|\[\[propshaft-nut-torque\]\]|\[\[/.test(step('shaft-on').do.map(stepText).join(' ')), 'the torque is a placeholder');
+});
+
+test('the oil job loosens the filler before the drain, and each box and axle can be skipped', () => {
+  const j = kb.jobs.get('driveline-oils');
+  equal(j.steps.length, 12);
+  const step = (id) => j.steps.find((s) => s.id === id);
+  for (const id of ['gearbox-drain', 'gearbox-fill', 'transfer-drain', 'transfer-fill', 'front-axle-drain', 'front-axle-fill', 'rear-axle-drain', 'rear-axle-fill']) ok(step(id).skipIf, id + ' can be skipped');
+  for (const id of ['prepare', 'find-plugs', 'swivels-breathers', 'finish']) ok(!step(id).skipIf, id + ' always applies');
+  for (const id of ['gearbox-drain', 'transfer-drain', 'front-axle-drain', 'rear-axle-drain']) {
+    const lines = step(id).do.map(stepText);
+    const filler = lines.findIndex((t) => /filler/i.test(t));
+    const drain = lines.findIndex((t) => /drain plug/i.test(t) && /remove|undo|take/i.test(t));
+    ok(filler >= 0 && drain >= 0 && filler <= drain, id + ': filler plug before drain plug');
+  }
+  equal(kb.inventory.get('gearbox-oil').carried, false);
+  equal(kb.inventory.get('transfer-diff-oil').carried, false);
+  const branches = Object.values(j.stuck).filter(Array.isArray).flat();
+  for (const id of ['gearbox-oil', 'transfer-diff-oil']) {
+    const b = branches.find((x) => x.for === id);
+    ok(b && b.steps.some((t) => /Do not drain what you cannot refill/.test(stepText(t))), 'no ' + id + ': leave the old oil in');
+  }
+  const all = j.steps.map((s) => s.do.map(stepText).join(' ')).join(' ');
+  for (const v of ['gearbox-oil-grade', 'transfer-oil-grade', 'axle-oil-grade']) ok(all.includes('[[' + v + ']]') || JSON.stringify(j).includes('[[' + v + ']]'), v + ' is a placeholder');
+});
+
+test('the brake job keeps to the manual bleed order and never reuses fluid', () => {
+  const j = kb.jobs.get('brakes');
+  const ids = j.steps.map((s) => s.id);
+  equal(ids, ['inspect', 'wheel-off', 'pins-out', 'pistons-back', 'pads-in', 'pump-wheel-on', 'bleed-prepare', 'master-bleed', 'bleed-first', 'bleed-rest', 'finish']);
+  const step = (id) => j.steps.find((s) => s.id === id);
+  const text = (id) => step(id).do.map(stepText).join(' ');
+  for (const id of ['wheel-off', 'pins-out', 'pistons-back', 'pads-in', 'pump-wheel-on']) ok(/only bleeding/.test(step(id).skipIf), id + ' can be skipped for a bleed');
+  for (const id of ['bleed-prepare', 'master-bleed', 'bleed-first', 'bleed-rest']) ok(/no pipe, hose or bleed screw/.test(step(id).skipIf), id + ' can be skipped when nothing was opened');
+  ok(!step('inspect').skipIf && !step('finish').skipIf, 'first and last steps always apply');
+  ok(/driver's side/.test(text('bleed-first')) && /front caliper/.test(text('bleed-first')), 'front, driver\'s side first');
+  ok(/pedal held fully down, tighten the bleed screw/.test(text('bleed-first')), 'screw closed with the pedal down');
+  ok(/other front caliper/.test(text('bleed-rest')) && /rear caliper/.test(text('bleed-rest')), 'other front, then rears');
+  ok(/never fall below MIN/.test(text('bleed-prepare')), 'reservoir kept above MIN');
+  ok(/new brake fluid/.test(text('pistons-back')), 'pistons cleaned with new brake fluid');
+  ok(/new split pins/.test(text('pads-in')), 'new split pins');
+  ok(j.safety.some((s) => /Never reuse fluid/.test(s)), 'no reuse of bled fluid');
+  ok(j.safety.some((s) => /Nobody presses the brake pedal while pads are out/.test(s)), 'pedal left alone with pads out');
+  for (const v of ['brake-bleed-screw-torque', 'brake-fluid-grade', 'brake-pad-min-thickness', 'wheel-nut-torque', 'brake-fluid-bleed-quantity']) ok(JSON.stringify(j).includes('[[' + v + ']]'), v + ' is a placeholder');
+  equal(step('bleed-first').diagram.id, 'brake-bleed');
+});
+
+test('the brake job is honest about what is not carried', () => {
+  const j = kb.jobs.get('brakes');
+  for (const id of ['brake-pad-pins', 'split-pins', 'bleed-hose']) equal(kb.inventory.get(id).carried, false, id);
+  for (const id of ['brake-pads-front', 'brake-pads-rear', 'dot4', 'brake-hose']) equal(kb.inventory.get(id).carried, true, id);
+  const branches = Object.values(j.stuck).filter(Array.isArray).flat();
+  for (const id of ['brake-pad-pins', 'split-pins', 'bleed-hose', 'dot4']) ok(branches.some((b) => b.for === id), 'a way forward without ' + id);
+  ok(/Measure the used spare pads/.test(j.vehicleNote), 'used spares are to be measured');
+  ok(/no ABS/.test(j.vehicleNote), 'no ABS');
+  ok(branches.some((b) => b.kind === 'stop' && /No heat/.test(b.title)), 'no heat on brake parts');
+});
+
+test('the words added for the last batch are found in their own steps', () => {
+  const ids = (lines) => stuck.termsIn(kb.glossary, lines).map((t) => t.id);
+  const got = ids(['Check the A-frame ball joint and the lower link bushes.', 'Mark the sliding joint and each yoke.', 'A needle roller has fallen across the bearing cup.', 'Engage the diff lock.', 'Remove the filler and level plug.', 'Pull out the split pin and the anti-rattle spring.', 'Check the axle breather.']);
+  for (const id of ['a-frame-ball-joint', 'lower-link', 'sliding-joint', 'yoke', 'needle-rollers', 'bearing-cup', 'diff-lock', 'level-plug', 'split-pin', 'anti-rattle-spring', 'breather']) ok(got.includes(id), id);
+  ok(kb.glossary.size >= 247, 'glossary has ' + kb.glossary.size + ' words');
 });
 
 /* ---------- report ---------- */
