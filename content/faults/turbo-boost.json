@@ -1,0 +1,1267 @@
+{
+  "schema": "fault/1",
+  "id": "turbo-boost",
+  "number": 9,
+  "title": "Turbo failure and boost or intercooler hose leaks",
+  "system": "engine",
+  "summary": "Sudden loss of power on a 300Tdi is far more often a boost hose that has blown off than a failed turbo, so check the hoses first. A thin film of oil in the boost hoses is normal. Liquid oil pooling there, blue smoke and a siren whine point to the turbo itself. A turbo that fails badly can feed the engine oil and make it race out of control, so learn how to stop a runaway before you need to.",
+  "vehicleNote": "Standard turbo, intercooler and radiator. You carry a turbo gasket, hose clips, a spare air filter, gasket maker and a sealing ring for the breather separator. You do not carry boost hoses, a manifold gasket or duct tape. With the EGR removed there is no EGR pipe to leak. The Zeus gear conversion does not change anything here.",
+  "keywords": [
+    "turbo",
+    "boost",
+    "intercooler",
+    "no power",
+    "whistle",
+    "oil in pipes",
+    "blue smoke",
+    "boost leak"
+  ],
+  "safety": [
+    "The exhaust manifold and turbo stay hot enough to burn for a long time after the engine stops. Let them cool before reaching in.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "If the oil level is well above the maximum mark, or the engine has ever raced by itself, do not start it. A diesel can run away on its own oil, and the key will not stop it.",
+    "To stop an engine that is racing by itself: foot hard on the brake, highest gear, and let the clutch up sharply to stall it. If that is not possible, block the air intake with a flat board or a thick folded cloth held by the edges, never with a bare hand. Switching off the key does nothing.",
+    "Cover any open hose or the turbo intake with a clean cloth while it is apart. Anything that falls in goes through the turbo or the engine.",
+    "Never run the engine with the turbo intake hose off and your hands, a rag or loose clothing near it. The turbo will draw them in."
+  ],
+  "causes": [
+    {
+      "id": "boost-hose",
+      "title": "Boost hose blown off, loose or split",
+      "commonness": "very common",
+      "fits": {
+        "power-loss-general": "hallmark",
+        "black-smoke": "often",
+        "whistle": "often",
+        "power-loss-top": "sometimes",
+        "oil-in-intake": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "boost hose",
+        "intercooler hose",
+        "turbo hose off",
+        "hose blown off",
+        "split hose",
+        "no boost",
+        "hissing under bonnet"
+      ],
+      "why": "The turbo pushes air to the engine through rubber hoses joined to the intercooler and the inlet manifold. The hoses get oily inside, soften with age, and slide off their stubs or split under pressure. The engine then gets little or no boost. Power drops suddenly, often with a hiss or whoosh on acceleration and black smoke under load. It is the commonest cause of sudden power loss on this engine and the easiest to fix.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cool enough to touch.",
+          "Follow the air path: air filter, intake hose, turbo, hose down to the intercooler beside the radiator, hose from the intercooler up to the inlet manifold. There is also a thin pipe carrying boost pressure to the top of the injection pump, and a thin hose to the wastegate actuator on the turbo.",
+          "Pull and twist each end of each large hose. A hose that turns easily or slides is not sealing.",
+          "Squeeze along each hose and look underneath for splits, soft swollen patches and oily wet streaks.",
+          "Check every clip is present and tight.",
+          "Check both thin pipes at each end for splits and loose ends."
+        ],
+        "pass": "Every hose is firm, dry outside and tight on its stub.",
+        "fail": "A hose is off, loose, split, or soft and wet with oil at a joint.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores boost with the hose refitted or patched.",
+        "steps": [
+          "Clean the oil off the hose end and the stub with brake cleaner and a rag.",
+          "Push the hose fully home, past the raised bead.",
+          "Tighten the clip behind the bead. Fit a second clip if you have one.",
+          "For a split: shorten the hose if length allows, or bind it with tape and zip ties as described under Stuck."
+        ],
+        "lastsFor": "A hose refitted clean and tight is a proper repair. A taped split is temporary.",
+        "risks": [
+          "A patched hose can let go under full boost. You lose power again but nothing is damaged.",
+          "A hose left off draws unfiltered air if it is on the intake side of the turbo. Do not drive with the intake side open."
+        ],
+        "maxSpeed": "No limit with the hose refitted. Light throttle on a patch.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check a patch at every stop.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set",
+          "brake-cleaner",
+          "blue-roll",
+          "stanley-knife"
+        ],
+        "parts": [
+          "hose-clips",
+          "electrical-tape",
+          "zip-ties"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the hose and clips. Clean the oil off the stubs so that the new hose grips.",
+        "steps": [
+          "Slacken the clips and remove the hose.",
+          "Clean the oil from both stubs with brake cleaner.",
+          "Fit the new hose fully home over the raised bead on each stub.",
+          "Fit the clips behind the bead and tighten.",
+          "Road test and recheck the clips once warm."
+        ],
+        "parts": [
+          "hose-clips"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "also": [
+          "A new boost hose of the right shape, which you do not carry"
+        ],
+        "garage": "Sudden loss of power with a hiss under acceleration. A boost hose was found off or split. Please renew the hose and clips and check the remaining hoses and the intercooler.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The turbo blows air to the engine through big rubber hoses. If one pops off or splits, the air escapes and the engine goes weak. Pull on each big hose to see if it is loose.",
+          "Sudden weak engine: check the big rubber air hoses are all on tight and not split."
+        ],
+        "breakdown": [
+          "Stop the engine and open the bonnet.",
+          "Find the turbo: the snail-shaped part on the exhaust side.",
+          "Follow its outlet hose down to the intercooler at the front.",
+          "Follow the other intercooler hose back up to the engine.",
+          "Pull and twist each hose end.",
+          "Look along each hose for splits."
+        ],
+        "why": "Boost gives this engine a large share of its power. The injection pump also adds extra fuel in step with boost pressure. With a hose off, both the air and the extra fuel are lost, so the engine feels like a much smaller one."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No screwdriver that fits the clips",
+            "for": "screwdriver-set",
+            "needs": [
+              "socket-set"
+            ],
+            "steps": [
+              "Most worm-drive clips also have a small hexagon head. Use a small socket or spanner on it."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The hose is split and there is no spare hose",
+            "steps": [
+              "If the split is near one end and the hose is long enough, cut the damaged end off square and refit the shortened hose.",
+              "Otherwise clean the hose with brake cleaner, let it dry, and bind the split tightly with several layers of tape, overlapping well past each end of the split.",
+              "Back the tape up with zip ties or spare hose clips on each side of the split and over it.",
+              "Drive on a light throttle so that boost stays low."
+            ],
+            "limits": "A taped hose is a get-you-there repair. It can let go again under full boost. Check it at every stop and fit a new hose at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Every hose is sound and tight",
+            "steps": [
+              "Look at the intercooler itself, then the wastegate, then the air filter."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "intercooler-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The hose keeps blowing off",
+            "steps": [
+              "An oily stub lets the hose slide. Clean both surfaces to dry metal and rubber, and fit the clip behind the bead.",
+              "If there is a lot of oil in the hoses, find where it comes from."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "turbo-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "intercooler-leak",
+      "title": "Intercooler leaking or blocked",
+      "commonness": "occasional",
+      "fits": {
+        "power-loss-general": "often",
+        "black-smoke": "often",
+        "oil-in-intake": "sometimes",
+        "hot-under-load": "sometimes"
+      },
+      "keywords": [
+        "intercooler leaking",
+        "intercooler split",
+        "intercooler blocked",
+        "oil in intercooler"
+      ],
+      "why": "The intercooler is the aluminium radiator beside the main radiator that cools the air from the turbo. It can split at a seam, be holed by a stone or by rubbing on its mounting, or have its fins packed with mud and seeds. A leak loses boost just like a split hose. Blocked fins or a core full of oil give hot intake air, smoke and less power on long climbs.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped. Look at the intercooler from the front through the grille and from behind.",
+          "Look for an oily wet patch on the core or along the seams where the end tanks join. Oil mist marks the leak.",
+          "Look for a place where the intercooler has been rubbing on the radiator frame or a bracket.",
+          "Check the fins for mud, seeds and insects.",
+          "With a helper revving the engine briefly, and keeping clear of the fan, listen and feel near the core for escaping air."
+        ],
+        "pass": "The core is dry and clean with no oily patch and no air escaping.",
+        "fail": "There is an oily patch, a visible split, or air blowing from the core or a seam.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch",
+          "A helper"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Patches a small intercooler leak, or clears blocked fins.",
+        "steps": [
+          "Clear mud and seeds from the fins with low-pressure water or the compressor.",
+          "For a small split: clean to bare dry metal, work gasket maker into and over it, and leave it to cure fully.",
+          "Drive on a light throttle to keep boost low."
+        ],
+        "lastsFor": "A sealant patch may last days or may not hold at all.",
+        "risks": [
+          "If the patch fails you lose boost again. Nothing else is harmed.",
+          "Do not let loose sealant get inside the intercooler. It would be carried into the engine."
+        ],
+        "maxSpeed": "Light throttle.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the patch at every stop.",
+        "difficulty": 2,
+        "minutes": 45,
+        "tools": [
+          "brake-cleaner",
+          "sandpaper",
+          "air-compressor"
+        ],
+        "parts": [
+          "gasket-maker"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the intercooler. If oil has collected in it after a turbo fault, flush it and let it dry completely before refitting.",
+        "steps": [
+          {
+            "text": "Remove the intercooler as in the Fuel system section: Intercooler. It lifts out after the top hose, bottom hose and the radiator top cover are released.",
+            "checkManual": true
+          },
+          {
+            "text": "Flush as in the Maintenance section: Flush diesel intercooler. The cleaning fluid must be fully dried out before the engine is run.",
+            "checkManual": true
+          },
+          "Refit with the hoses fully home and the clips tight."
+        ],
+        "parts": [
+          "hose-clips"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "spanner-set",
+          "socket-set"
+        ],
+        "also": [
+          "A new or sound used intercooler"
+        ],
+        "garage": "Low power and smoke. The intercooler is leaking at the core or a seam. Please renew it, and flush it if there is oil inside.",
+        "difficulty": 2,
+        "minutes": 90
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The air from the turbo goes through a small radiator at the front to cool it. If that radiator has a hole, the air leaks out and the engine is weak. Look for an oily patch on it.",
+          "Look at the small radiator next to the main one. Oily patch or split: it is leaking."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Look through the grille for the narrow aluminium radiator beside the main one.",
+          "Look for an oily, dusty wet patch.",
+          "Look for mud blocking the fins.",
+          "Ask a helper to rev the engine briefly while you listen near it."
+        ],
+        "why": "Air from the turbo always carries a little oil mist, so wherever boost air escapes it leaves an oily mark that collects dust. Cooler air is denser, so a clean working intercooler gives more oxygen per stroke and lower exhaust temperature."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement intercooler",
+            "steps": [
+              "For a small split or pinhole: clean the area to bare dry metal with brake cleaner and sandpaper.",
+              "Work gasket maker well into and over the split and let it cure for as long as the tube directs before running the engine.",
+              "Drive on a light throttle."
+            ],
+            "limits": "A sealant patch on an intercooler is field practice and may not hold boost. Treat it as a short-term repair, check it at every stop, and renew the intercooler at the next opportunity.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The fins are packed with mud or seeds",
+            "steps": [
+              "Wash the fins through from the back towards the front with low-pressure water, or blow them through with the compressor.",
+              "Do not use a stiff brush or a knife. The fins bend very easily."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "There is a lot of liquid oil inside the intercooler",
+            "steps": [
+              "A film is normal. A pool is not. Check the turbo and the breather."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "turbo-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "wastegate",
+      "title": "Wastegate or its actuator stuck, disconnected or leaking",
+      "commonness": "occasional",
+      "fits": {
+        "power-loss-general": "often",
+        "power-loss-top": "sometimes",
+        "black-smoke": "sometimes"
+      },
+      "keywords": [
+        "wastegate",
+        "actuator",
+        "wastegate stuck",
+        "no boost",
+        "overboost",
+        "turbo actuator rod"
+      ],
+      "why": "The wastegate is a flap in the turbo that opens to limit boost. A small can on the turbo, the actuator, pushes it open through a rod when boost reaches the set level. If the flap seizes open, or the rod comes adrift, exhaust bypasses the turbo and there is little boost. If the actuator hose splits or the flap seizes shut, boost is not limited, which can damage the engine.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and fully cool. The turbo stays hot for a long time.",
+          "Find the actuator: a small round can on the turbo with a thin hose to it and a rod running to a lever on the exhaust side of the turbo.",
+          "Check the thin hose is on at both ends and not split or perished.",
+          "Check the rod is attached to the lever and its clip is in place.",
+          "Push the rod towards the lever by hand, against the spring in the can. It should move stiffly but smoothly and spring back fully when released."
+        ],
+        "pass": "The hose is sound, the rod is attached, and the lever moves smoothly and springs back.",
+        "fail": "The rod is off, the lever is seized or stays open, or the hose is split or missing.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "tools": [
+          "pliers-medium"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Frees a sticking wastegate so that the turbo can build boost again.",
+        "steps": [
+          "Engine cold. Soak the lever pivot on the turbo with penetrating spray.",
+          "Work the lever by hand until it moves freely and springs back shut.",
+          "Refit a detached rod with its clip, or wire it on with thin wire through the clip hole.",
+          "Do not shorten the rod or wire the flap shut to gain power."
+        ],
+        "lastsFor": "Often a lasting cure if the lever was only stiff with rust.",
+        "risks": [
+          "A flap wired or seized shut gives uncontrolled boost, which can damage the head gasket and pistons.",
+          "The turbo and manifold cause deep burns if touched hot."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "wd40",
+          "pliers-medium"
+        ],
+        "parts": [
+          "wire-thin"
+        ]
+      },
+      "workshop": {
+        "summary": "Free or renew the wastegate and actuator, and have the boost pressure checked with a gauge.",
+        "steps": [
+          "Free a stiff lever with penetrating spray and by working it by hand, engine cold.",
+          "Refit the rod and its clip. Do not alter the rod length.",
+          "Renew a split actuator hose.",
+          {
+            "text": "Check the boost pressure with a gauge teed into the pipe to the injection pump, under load: [[boost-pressure]]. See the Fuel system section: Turbocharger boost pressure check.",
+            "checkManual": true
+          }
+        ],
+        "tools": [
+          "pliers-medium",
+          "wd40"
+        ],
+        "also": [
+          "A boost gauge and tee piece",
+          "A new actuator or hose if needed"
+        ],
+        "garage": "Low power with no boost leak found. The wastegate lever is stiff or the actuator rod is off. Please free it, renew the actuator if needed, and check boost pressure.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The turbo has a small flap that opens when there is enough pressure. If it sticks open the turbo cannot build pressure. With the engine cold, push the little rod on the turbo and see that it moves and springs back.",
+          "Cold engine: push the rod on the turbo. It should move and spring back."
+        ],
+        "breakdown": [
+          "Wait until the turbo is cold.",
+          "Find the small round can fixed to the turbo.",
+          "Check its thin hose is connected.",
+          "Find the rod from the can to a small lever.",
+          "Push the rod towards the lever and let go.",
+          "Watch that the lever returns fully."
+        ],
+        "why": "Exhaust gas drives the turbo. The wastegate lets some of that gas go round the turbine instead of through it. Open means less drive and less boost. The actuator opens it only when boost pressure pushes on its diaphragm, so normally it stays shut until the engine is working hard."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The lever is stiff or stuck",
+            "steps": [
+              "Soak the lever pivot with penetrating spray, engine cold.",
+              "Work the lever back and forth by hand until it moves freely and returns by itself.",
+              "Repeat after the next drive. Heat cycles help the spray to creep in."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The actuator hose is split and there is no spare",
+            "steps": [
+              "Cut the split end off and refit the hose if it is long enough.",
+              "Otherwise bind the split with tape.",
+              "Until it is sealed, drive on a light throttle and moderate revs."
+            ],
+            "limits": "With the actuator hose leaking, boost is not limited. Keep to a light throttle until the hose is sealed. Do not block the hose off."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wastegate works properly",
+            "steps": [
+              "Check the air filter. Then compare with the lift pump and fuel filter faults, which also give low power."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "air-filter-blocked"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "turbo-worn",
+      "title": "Turbo bearings or oil seals worn: oil passing into the intake or exhaust",
+      "commonness": "occasional",
+      "fits": {
+        "blue-smoke": "hallmark",
+        "oil-in-intake": "often",
+        "whistle": "often",
+        "power-loss-general": "sometimes"
+      },
+      "keywords": [
+        "turbo worn",
+        "turbo failing",
+        "turbo whine",
+        "turbo siren",
+        "oil in boost pipes",
+        "turbo shaft play",
+        "turbo blue smoke",
+        "turbo oil seals"
+      ],
+      "why": "The turbo shaft spins at very high speed on a film of engine oil. When the bearings wear, the shaft wobbles, the seals stop holding, and oil is drawn into the intake side or blown into the exhaust. Signs are blue smoke, especially after idling or on the overrun, rising oil use, liquid oil pooling in the intercooler hoses, and a siren-like whine that rises with boost. The danger is that the engine starts to burn that oil as fuel.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and the turbo fully cold.",
+          "Slacken the clip and pull the intake hose off the front of the turbo. Cover the hose end.",
+          "Look at the compressor wheel. The blade edges should be sharp and whole, with no bright rub marks on the housing.",
+          "Hold the centre nut and try to move the shaft up and down and side to side. A little sideways movement is normal. The blades must not touch the housing.",
+          "Push and pull the shaft in and out along its length. There should be almost no movement: [[turbo-shaft-play]].",
+          "Spin the wheel with a finger. It should turn freely and quietly.",
+          "Look for liquid oil inside the turbo intake and in the hose to the intercooler.",
+          "Refit the hose and tighten the clip."
+        ],
+        "pass": "The wheel spins freely, the blades are whole and clear of the housing, there is almost no in-and-out play, and there is only a light film of oil.",
+        "fail": "The blades touch or have rubbed the housing, the shaft moves in and out, the wheel is stiff, or oil is pooled in the turbo or hoses.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set",
+          "blue-roll"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you nurse a worn but still turning turbo to a workshop.",
+        "steps": [
+          "Confirm the wheel spins freely and does not touch the housing.",
+          "Drain pooled oil from the lowest intercooler hose and wipe the hoses out.",
+          "Top the engine oil up to the maximum mark, not above it.",
+          "Drive on a light throttle at moderate revs. Idle for a minute before switching off.",
+          "Check the engine oil level every morning and at every fuel stop.",
+          "Know the runaway drill before you set off: brake hard, highest gear, clutch up to stall."
+        ],
+        "lastsFor": "Unpredictable. It may last a long way or fail the same day.",
+        "risks": [
+          "A failing turbo can feed the engine enough oil to make it race out of control.",
+          "If the oil runs low the engine is destroyed.",
+          "If the wheel breaks up, pieces go into the intercooler and possibly the engine."
+        ],
+        "maxSpeed": "Moderate revs and light throttle.",
+        "maxDistance": "To the nearest place a turbo can be fitted. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "screwdriver-set",
+          "blue-roll"
+        ],
+        "parts": [
+          "engine-oil-topup"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit a new or reconditioned turbo. Find out why it failed first: blocked oil feed, blocked oil drain, dirty oil or dust past the air filter.",
+        "steps": [
+          "Remove the turbo from the exhaust manifold, with its oil feed and drain pipes.",
+          "Check the oil feed pipe is clear and the drain pipe is not kinked or blocked.",
+          "Fit the new turbo with a new gasket: [[turbo-fixing-torque]].",
+          "Prime the new turbo with clean engine oil through the feed hole before connecting the pipe.",
+          {
+            "text": "Drain and flush the intercooler and hoses of oil as in the Maintenance section: Flush diesel intercooler. Oil left there can make the engine race after the new turbo is fitted.",
+            "checkManual": true
+          },
+          "Change the engine oil and filter, and fit a new air filter element.",
+          "Crank with the stop solenoid wire off until the oil light goes out, then reconnect and start. Idle for a few minutes before driving."
+        ],
+        "parts": [
+          "turbo-gasket",
+          "oil-filter",
+          "air-filter"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "An exchange turbo",
+          "Fresh engine oil"
+        ],
+        "garage": "Blue smoke, oil in the boost hoses and play in the turbo shaft. Please fit an exchange turbo with new gaskets, check the oil feed and drain pipes, clean the oil out of the intercooler and hoses, and change the oil and filter.",
+        "garageOnly": false,
+        "difficulty": 3,
+        "minutes": 240
+      },
+      "explain": {
+        "simpler": [
+          "The turbo spins on a shaft that floats in oil. When it wears, oil leaks past and the engine burns it, making blue smoke. Take the hose off the front of the turbo and wiggle the little wheel. It must not touch the sides or slide in and out.",
+          "Cold engine. Hose off the turbo. Wiggle the wheel. Touching the sides, or sliding in and out: worn."
+        ],
+        "breakdown": [
+          "Wait until the turbo is cold.",
+          "Undo the clip on the hose from the air filter where it meets the turbo.",
+          "Pull the hose off and cover its end.",
+          "Look at the small fan wheel inside.",
+          "Hold its centre and try to rock it.",
+          "Try to push and pull it in and out.",
+          "Spin it with a finger.",
+          "Put the hose back and tighten the clip."
+        ],
+        "why": "The bearings are plain bushes that rely on oil pressure, so some sideways float with the engine stopped is how they are made. In-and-out movement is controlled by a thrust bearing and should be barely detectable. Once blades touch the housing the wheel is being destroyed, and the same wear lets oil past the seals."
+      },
+      "stuck": {
+        "ifStop": "Refit the intake hose and tighten its clip before starting the engine.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "The intake hose clip cannot be reached",
+            "steps": [
+              "Remove the air filter housing lid and element and look down the intake hose with a torch instead.",
+              "You can judge oil pooling and sometimes see the wheel, but not the play."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement turbo",
+            "steps": [
+              "If the wheel still spins freely and is not touching the housing, the vehicle can be driven gently.",
+              "Take the lowest hose off the intercooler and drain any oil. Wipe the hoses out and refit.",
+              "Check the engine oil level every morning and at every fuel stop.",
+              "Keep the revs and throttle moderate. Let the engine idle for a minute before every shutdown.",
+              "Read the runaway cause now, so that you know how to stop the engine if it races."
+            ],
+            "limits": "Drive only as far as the nearest place a turbo can be fitted. Stop for good if smoke becomes heavy, oil use climbs sharply, the wheel starts to touch, or the engine ever revs by itself."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The turbo is sound but there is oil in the hoses",
+            "steps": [
+              "The oil is coming from the crankcase breather, not the turbo."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "breather-oil"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "Blades are broken or pieces are missing",
+            "steps": [
+              "Do not run the engine. Pieces of the wheel may be in the intercooler or hoses.",
+              "The intercooler and hoses must be removed and emptied before the engine is run again."
+            ],
+            "unsafe": "Fragments drawn into the engine wreck valves and pistons."
+          }
+        ]
+      }
+    },
+    {
+      "id": "turbo-seized",
+      "title": "Turbo seized or wheel damaged: no boost at all",
+      "commonness": "rare",
+      "fits": {
+        "power-loss-general": "often",
+        "black-smoke": "sometimes",
+        "whistle": "sometimes",
+        "blue-smoke": "sometimes"
+      },
+      "keywords": [
+        "turbo seized",
+        "turbo failed",
+        "turbo blown",
+        "turbo screech",
+        "no turbo"
+      ],
+      "why": "If the turbo shaft seizes or a wheel breaks up, there is no boost and the stalled turbo also restricts both the intake and the exhaust. The engine runs but is very weak and smoky. It usually follows a period of whining or screeching, an oil supply fault, or something drawn in through a damaged air filter.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and the turbo fully cold.",
+          "Pull the intake hose off the front of the turbo and cover the hose end.",
+          "Try to spin the compressor wheel with a finger.",
+          "Look for bent, chipped or missing blades and for bright scoring on the housing.",
+          "Refit the hose."
+        ],
+        "pass": "The wheel spins freely and the blades are whole.",
+        "fail": "The wheel will not turn, turns roughly, or has damaged or missing blades.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 15,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets the engine limp without boost to reach help, if the turbo is seized but whole.",
+        "steps": [
+          "Confirm no blades are missing and no oil is pooling in the hoses.",
+          "Drive on a light throttle in low gears. Do not chase power with the pedal.",
+          "Watch the temperature gauge and the mirror for smoke.",
+          "Check the engine oil level every morning and at every fuel stop."
+        ],
+        "lastsFor": "Only as far as the nearest help.",
+        "risks": [
+          "A seized turbo can still leak oil into the intake or exhaust.",
+          "Heavy fuelling without boost overheats the engine.",
+          "If the shaft frees and breaks up, pieces can enter the engine."
+        ],
+        "maxSpeed": "Low speed, light throttle.",
+        "maxDistance": "To the nearest help only. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "Fit a new or reconditioned turbo, clear any debris from the intercooler and hoses, and find the cause of the failure.",
+        "parts": [
+          "turbo-gasket",
+          "oil-filter",
+          "air-filter"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "An exchange turbo",
+          "Fresh engine oil"
+        ],
+        "garage": "No boost. The turbo wheel is seized or damaged. Please fit an exchange turbo with new gaskets, remove and clean out the intercooler and hoses, check the oil feed and drain, and change the oil and filters.",
+        "difficulty": 3,
+        "minutes": 240
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The turbo has stopped turning. The engine still runs but is very weak. With the engine cold, take the hose off the turbo and try to spin the small wheel with a finger.",
+          "Cold engine. Hose off. Does the turbo wheel spin? No: the turbo has failed."
+        ],
+        "breakdown": [
+          "Wait until the turbo is cold.",
+          "Take the intake hose off the front of the turbo.",
+          "Try to turn the small fan wheel with a finger.",
+          "Look at the blades for damage.",
+          "Put the hose back."
+        ],
+        "why": "Without boost the engine can only burn the fuel that its unassisted breathing allows, and a stalled turbine wheel sits in the way of the exhaust as well. The engine behaves like a small non-turbo diesel with a blocked exhaust."
+      },
+      "stuck": {
+        "ifStop": "Refit the intake hose before starting the engine.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement turbo",
+            "steps": [
+              "Check that no blades are missing. If any are, do not run the engine until the intercooler and hoses have been taken off and emptied.",
+              "If the wheel is whole but seized, and no oil is pooling in the hoses, the engine can be run gently without boost.",
+              "Use a light throttle and low gears. More throttle only makes smoke and heat.",
+              "Check the engine oil level every morning and at every fuel stop."
+            ],
+            "limits": "Driving on a seized turbo is a last resort to reach help, at low speed and light throttle. Stop if oil use rises, smoke becomes heavy or the temperature climbs. This is field practice, not from the manual.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The wheel spins freely",
+            "steps": [
+              "The turbo has not seized. Go back to the hoses, the intercooler and the wastegate."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "boost-hose"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "runaway",
+      "title": "Engine racing on its own oil: turbo seal failure or oil in the intake",
+      "commonness": "rare",
+      "fits": {
+        "engine-runaway": "hallmark",
+        "blue-smoke": "sometimes",
+        "oil-in-intake": "sometimes"
+      },
+      "keywords": [
+        "engine runaway",
+        "engine racing by itself",
+        "revving on its own",
+        "will not stop revving",
+        "running on its own oil"
+      ],
+      "why": "A diesel will burn engine oil as fuel. If a failed turbo seal, an overfull sump or a pool of oil in the intercooler feeds oil into the intake, the engine can speed up by itself with clouds of smoke and will not stop with the key, because the stop solenoid only shuts off diesel. It races until the oil is gone or the engine breaks.",
+      "quickTest": {
+        "steps": [
+          "Do not start the engine to test this.",
+          "Check the oil level on the dipstick. Note whether it is above the maximum mark and whether it smells of diesel.",
+          "Take the lowest hose off the intercooler and see how much oil runs out.",
+          "With the turbo cold, check the turbo shaft for play and the intake for liquid oil."
+        ],
+        "pass": "The oil level is correct, the hoses hold only a film, and the turbo is sound.",
+        "fail": "The oil is over the maximum mark, oil runs out of the intercooler hose, or the turbo has play and is wet with oil.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set",
+          "blue-roll"
+        ],
+        "also": [
+          "A container for oil"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no safe bush fix. An engine that has run away must not be restarted until the source of oil has been found and removed. To stop an engine that is racing by itself: foot hard on the brake, highest gear, and let the clutch up sharply to stall it. If that is not possible, block the air intake with a flat board or a thick folded cloth held by the edges, never with a bare hand. Switching off the key does nothing.",
+      "workshop": {
+        "summary": "Find and cure the oil source before the engine is run again: turbo, overfilled or diluted oil, or oil left in the intercooler. Then have the engine checked for damage.",
+        "garage": "The engine raced out of control with heavy smoke. Please find the source of oil in the intake, check the turbo, clean out the intercooler and hoses, change the oil and filter, and check the engine for over-revving damage.",
+        "garageOnly": true,
+        "difficulty": 3,
+        "minutes": 240
+      },
+      "stop": "If the engine is racing by itself: To stop an engine that is racing by itself: foot hard on the brake, highest gear, and let the clutch up sharply to stall it. If that is not possible, block the air intake with a flat board or a thick folded cloth held by the edges, never with a bare hand. Switching off the key does nothing. Do not restart it until the oil source has been found.",
+      "explain": {
+        "simpler": [
+          "The engine is burning its own oil and racing. The key will not stop it. Brake hard, put it in top gear and let the clutch up to stall it. Do not restart it.",
+          "Engine racing by itself: brake, top gear, clutch up, stall it."
+        ],
+        "breakdown": [
+          "Foot hard on the brake.",
+          "Select the highest gear.",
+          "Let the clutch up sharply so that the engine stalls.",
+          "If that fails, block the air intake with a board or thick folded cloth, held by its edges.",
+          "Once stopped, do not restart.",
+          "Check the oil level."
+        ],
+        "why": "The stop solenoid cuts off diesel, but in a runaway the fuel is oil arriving with the air. The only ways to stop it are to load the engine until it stalls or to cut off its air."
+      },
+      "stuck": {
+        "ifStop": "Leave the engine stopped.",
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No way to repair it here",
+            "steps": [
+              "Do not restart the engine to move the vehicle, even a short way.",
+              "Arrange a tow or recovery."
+            ],
+            "unsafe": "A second runaway may not be stoppable, and an engine that over-revs can throw a connecting rod."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The oil level is above maximum and smells of diesel",
+            "steps": [
+              "Diesel is getting into the oil. Find that leak, and change the oil and filter, before running the engine."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "diaphragm-split"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The oil level is normal but the turbo is wet with oil",
+            "steps": [
+              "The turbo seals are the likely source."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "turbo-worn"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "breather-oil",
+      "title": "Oil film in the boost hoses from the crankcase breather",
+      "commonness": "common",
+      "fits": {
+        "oil-in-intake": "hallmark",
+        "oil-leak-top": "sometimes",
+        "breather-fumes": "sometimes"
+      },
+      "keywords": [
+        "oil in intercooler hose",
+        "oily hoses",
+        "breather",
+        "oil separator",
+        "cyclone breather",
+        "oil mist in intake"
+      ],
+      "why": "Crankcase fumes are fed into the intake ahead of the turbo through a separator on the rocker cover. They always carry a little oil mist, so a thin film of oil inside the turbo, hoses and intercooler is normal on every 300Tdi and seeps out at the hose joints. It only matters if there is enough to pool. More oil than usual comes from a blocked separator, an overfilled sump, or a worn engine with heavy fumes.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped. Pull one end of the hose between the turbo and the intercooler.",
+          "Wipe a finger round the inside. Note whether it is a film or whether liquid oil runs out.",
+          "Check the engine oil level is not above the maximum mark.",
+          "Find the breather separator on the rocker cover and its hose to the intake. Check the hose is not kinked, collapsed or blocked.",
+          "With the engine idling, lift the oil filler cap slightly and note how strongly fumes puff out."
+        ],
+        "pass": "A thin film only, oil level correct, breather hose clear, gentle fumes at the filler. This is normal and needs no repair.",
+        "fail": "The film is heavy and wet at the joints, with the oil level too high, the breather hose blocked or collapsed, or fumes blowing hard from the filler.",
+        "ifPass": "nothing",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "screwdriver-set",
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Reduces the oil carried into the intake and stops the hoses slipping off.",
+        "steps": [
+          "Check the oil level and do not fill above the maximum mark.",
+          "Remove the separator, wash it out with brake cleaner, let it dry, and refit with the spare sealing ring.",
+          "Clean the boost hose joints to dry rubber and metal and retighten the clips."
+        ],
+        "lastsFor": "This is the proper repair.",
+        "risks": [
+          "Brake cleaner is flammable. Let the separator dry fully before refitting."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "parts": [
+          "oil-separator-o-ring"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean the breather separator and its hose, correct the oil level, and wipe the hose joints clean so that the clips grip.",
+        "steps": [
+          "Remove the breather separator from the rocker cover: one bolt.",
+          "Wash it out with brake cleaner until it runs clear, and let it dry.",
+          "Refit with a new sealing ring: [[breather-valve-bolt-torque]].",
+          "Check the breather hose to the intake is clear and not collapsed.",
+          "Clean the oil from the boost hose joints and retighten the clips."
+        ],
+        "parts": [
+          "oil-separator-o-ring",
+          "hose-clips"
+        ],
+        "tools": [
+          "spanner-set",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "garage": "Oil film in the boost hoses and seeping at the joints. Please clean the crankcase breather separator and hoses and check the oil level.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "A little oil inside the big air hoses is normal on this engine. It comes from the breather. Only worry if there is enough to pour out.",
+          "Thin film of oil in the air hoses: normal. A pool: not normal."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Take one end of a big air hose off.",
+          "Wipe a finger inside.",
+          "Decide: film, or liquid that runs?",
+          "Check the oil level on the dipstick."
+        ],
+        "why": "Every engine has some combustion gas leaking past the piston rings into the crankcase. It has to go somewhere, and it is fed back into the intake to be burnt. The separator spins most of the oil out of it, but never all."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The separator will not lift off",
+            "steps": [
+              "With its bolt out, twist it gently. It sits on a rubber ring that sticks with age.",
+              "Do not lever against the rocker cover. It is thin aluminium."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Liquid oil runs from the hose",
+            "steps": [
+              "Check the turbo shaft for play."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "turbo-worn"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Fumes blow hard from the filler cap",
+            "steps": [
+              "Heavy crankcase pressure has other causes. Compare with the head gasket fault. A generally worn engine also does this."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "blown-to-pushrod-tube"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "exhaust-leak",
+      "title": "Exhaust leaking before the turbo: manifold or turbo joint blowing",
+      "commonness": "occasional",
+      "fits": {
+        "whistle": "often",
+        "chuffing": "often",
+        "power-loss-general": "sometimes"
+      },
+      "keywords": [
+        "exhaust manifold leak",
+        "manifold blowing",
+        "turbo gasket",
+        "exhaust tick",
+        "cracked manifold",
+        "manifold studs"
+      ],
+      "why": "The turbo is driven by exhaust gas. If gas escapes at the manifold-to-head joint, through a cracked manifold, or at the joint between manifold and turbo, there is less to drive it. You hear a whistle, tick or chuff that is loudest when cold and under load, and find black soot streaks at the leak. Manifold studs loosen and manifolds warp after overheating.",
+      "quickTest": {
+        "steps": [
+          "Engine cold and stopped. Look along the exhaust manifold joint with the head, and at the joint where the turbo bolts to the manifold.",
+          "Look for black soot streaks, a missing or loose nut, or a crack in the manifold.",
+          "Start the engine from cold. Keeping clear of the fan and belt, listen along the manifold for a tick or chuff. It is often loudest in the first minute.",
+          "Hold a strip of paper on a stick near the joints. It flutters at a leak. Do not use your hand."
+        ],
+        "pass": "No soot, no loose nuts, no fluttering.",
+        "fail": "Soot streaks, a loose or missing nut, a crack, or gas blowing at a joint.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "Torch",
+          "A strip of paper on a stick"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Reduces an exhaust leak by nipping up loose fixings.",
+        "steps": [
+          "Engine cold. Check the manifold nuts and the turbo fixings evenly: [[manifold-nut-torque]], [[turbo-fixing-torque]].",
+          "Do not force a tight nut.",
+          "Drive with a window open if you can smell exhaust."
+        ],
+        "lastsFor": "Tightening may cure it or may only reduce it.",
+        "risks": [
+          "Exhaust fumes in the cab cause drowsiness and are dangerous.",
+          "Old studs shear easily."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the leaking gasket, check the manifold for flatness and cracks, and renew any stretched or broken studs.",
+        "steps": [
+          "Engine cold. Remove the heat shield.",
+          "For the turbo joint: undo the turbo fixings, renew the gasket, and refit: [[turbo-fixing-torque]].",
+          "For the manifold joint: the manifold comes off with the turbo. Renew the gasket and tighten evenly from the centre outwards: [[manifold-nut-torque]].",
+          {
+            "text": "Follow the Manifold and exhaust system section: Exhaust manifold, for the order of removal and the gasket direction.",
+            "checkManual": true
+          }
+        ],
+        "parts": [
+          "turbo-gasket",
+          "copper-grease"
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench",
+          "wd40"
+        ],
+        "also": [
+          "A manifold gasket, which you do not carry"
+        ],
+        "garage": "Whistle or chuff from the exhaust manifold area with soot marks. Please renew the manifold or turbo gasket and check the manifold face and studs.",
+        "difficulty": 3,
+        "minutes": 180
+      },
+      "explain": {
+        "simpler": [
+          "Exhaust gas spins the turbo. If the gas leaks out before it gets there, the turbo is weaker. Look for black soot marks on the exhaust side of the engine and listen for a ticking or puffing when cold.",
+          "Black soot marks near the turbo and a tick when cold: exhaust leak."
+        ],
+        "breakdown": [
+          "Open the bonnet with the engine cold.",
+          "Find the heavy cast pipe bolted along the side of the head, with the turbo on it.",
+          "Look for black sooty streaks along its joints.",
+          "Check for missing nuts.",
+          "Start the engine and listen there for the first minute."
+        ],
+        "why": "The turbine needs both the flow and the pressure of the exhaust. A leak ahead of it lets pressure escape. The leak is loudest cold because the metal has not yet expanded to close the gap."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A manifold or turbo nut will not move",
+            "steps": [
+              "Stop before the stud shears. Soak it with penetrating spray and leave it.",
+              "Try again after a heat cycle, with the engine warm but not hot."
+            ],
+            "unsafe": "A sheared stud in the head or manifold needs drilling out, which is a workshop job. A small leak is better than a broken stud."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No manifold gasket",
+            "for": "manifold-gasket",
+            "steps": [
+              "Engine cold. Check each manifold nut and the turbo fixings for tightness, evenly and without forcing: [[manifold-nut-torque]].",
+              "If a nut is missing, fit one of the right thread if you have it.",
+              "Accept a small leak and drive on."
+            ],
+            "limits": "A small exhaust leak before the turbo costs some power and makes noise but can be lived with for a long distance. Keep fumes out of the cab: drive with a window open. Have it repaired when you can."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The soot is round an injector, not the manifold",
+            "steps": [
+              "Open Dribbling injectors and black smoke."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "injector-seat-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "No leak found, but a chuff remains",
+            "steps": [
+              "Compare with the head gasket fault."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "blown-to-pushrod-tube"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "power-lost-suddenly",
+      "text": "Did the power go suddenly, from one moment to the next, rather than fading over days or weeks?",
+      "help": "A hose blowing off is instant, often with a pop or a new hiss. Wear comes on slowly.",
+      "yes": {
+        "boost-hose": "supports",
+        "turbo-seized": "supports",
+        "turbo-worn": "weakens"
+      },
+      "no": {
+        "boost-hose": "weakens",
+        "turbo-worn": "supports",
+        "wastegate": "supports",
+        "intercooler-leak": "supports"
+      }
+    },
+    {
+      "id": "hiss-on-acceleration",
+      "text": "Is there a new hiss or whoosh from under the bonnet when you accelerate?",
+      "help": "Listen with the window down next to a wall or cutting. It rises and falls with the throttle, not with road speed.",
+      "yes": {
+        "boost-hose": "supports",
+        "intercooler-leak": "supports",
+        "exhaust-leak": "supports"
+      },
+      "no": {
+        "boost-hose": "weakens"
+      }
+    },
+    {
+      "id": "boost-hose-found-faulty",
+      "text": "Have you found a large air hose off, loose enough to twist by hand, or split?",
+      "help": "Check every joint between the turbo, the intercooler and the inlet manifold with the engine stopped.",
+      "yes": {
+        "boost-hose": "confirms"
+      },
+      "no": {
+        "boost-hose": "rulesOut"
+      }
+    },
+    {
+      "id": "black-smoke-with-power-loss",
+      "text": "When the power drops, is there black smoke from the exhaust?",
+      "help": "Ask a passenger to watch the mirror, or look behind on a climb. Black smoke means fuel is arriving but there is not enough air. No smoke with low power means the engine is short of fuel.",
+      "yes": {
+        "boost-hose": "supports",
+        "intercooler-leak": "supports",
+        "turbo-seized": "supports"
+      },
+      "no": {
+        "wastegate": "supports",
+        "turbo-seized": "weakens"
+      }
+    },
+    {
+      "id": "oil-pools-in-hoses",
+      "text": "Does liquid oil run out when you take off the lowest boost hose, rather than just a film?",
+      "help": "Take one end of the hose at the bottom of the intercooler off with the engine stopped and have a rag ready.",
+      "yes": {
+        "turbo-worn": "supports",
+        "runaway": "supports",
+        "breather-oil": "weakens"
+      },
+      "no": {
+        "turbo-worn": "weakens",
+        "breather-oil": "supports"
+      }
+    },
+    {
+      "id": "turbo-shaft-loose",
+      "text": "With the intake hose off and the turbo cold, do the blades touch the housing, or does the shaft move in and out?",
+      "help": "Hold the centre of the small wheel and rock it. A little sideways float is normal. Touching the housing, or any clear in-and-out movement, is not.",
+      "yes": {
+        "turbo-worn": "confirms"
+      },
+      "no": {
+        "turbo-worn": "weakens",
+        "turbo-seized": "weakens"
+      }
+    },
+    {
+      "id": "oil-use-rising",
+      "text": "Is the engine using noticeably more oil than it used to?",
+      "help": "Check your service log for how often you have topped up.",
+      "yes": {
+        "turbo-worn": "supports"
+      },
+      "no": {
+        "turbo-worn": "weakens"
+      }
+    }
+  ]
+}

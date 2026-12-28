@@ -61,6 +61,31 @@
       "id": "job/clutch-master",
       "status": "general knowledge - needs my review",
       "note": "Stage 6 draft. Step order follows the workshop manual: master cylinder remove and refit for right-hand drive, bleed hydraulic system, then clutch pedal and master cylinder setting. Confirm on the vehicle how the air cleaner, trim and pedal box are arranged, and the type of push rod fixing."
+    },
+    {
+      "id": "fault/injectors",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Injector removal and refitting follow the workshop manual fuel injectors procedure. Slackening unions at idle to find a poor cylinder, softening a used copper washer and blowing out an air filter are field practice, not from the manual."
+    },
+    {
+      "id": "job/coolant-glow",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft. The drain and refill order follows the workshop manual: drain and refill cooling system. Glow plug removal follows the manual heater plugs procedure. The water flush, the test light check of each plug, taped hoses and reused coolant are field practice, not from the manual."
+    },
+    {
+      "id": "fault/turbo-boost",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Intercooler removal and flushing follow the workshop manual. The boost pressure check page could not be read, so it is referenced by name only. Turbo shaft play checks, sealant patches, taped hoses and driving on a seized turbo are field practice, not from the manual."
+    },
+    {
+      "id": "fault/injection-pump",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. The pump removal notes follow the workshop manual fuel injection pump procedure, which assumes a timing belt. Removing the solenoid plunger, the water test for a worn pump and the blow test for the boost diaphragm are field practice, not from the manual."
+    },
+    {
+      "id": "fault/glow-plugs",
+      "status": "general knowledge - needs my review",
+      "note": "Stage 6 draft from general knowledge. Plug removal follows the workshop manual heater plugs procedure. Testing plugs with a test light, powering the plugs by hand and starting without them are field practice, not from the manual."
     }
   ]
 }

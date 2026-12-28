@@ -1,0 +1,1252 @@
+{
+  "schema": "fault/1",
+  "id": "injection-pump",
+  "number": 6,
+  "title": "Injection pump leaks, wear and stop solenoid faults",
+  "system": "fuel",
+  "summary": "The injection pump meters the fuel and sends it to each injector at very high pressure. It is mechanical, with one electrical part: the stop solenoid, which lets fuel in when the ignition is on. This fault covers the solenoid and its supply, an engine that will not switch off, fuel leaks from the pump, internal wear, the boost control on top of the pump, and the throttle cable and idle speed. The solenoid, the leaks and the cable can be dealt with in the field. The inside of the pump cannot.",
+  "vehicleNote": "You carry a spare stop solenoid, a fused cable, a test light and a multimeter. You do not carry sealing washers for the pump unions or a boost signal pipe. This engine has Zeus timing gears in place of the timing belt, and you have no Zeus instructions with you, so removing the injection pump is not a field job: the manual procedure assumes the belt. The vehicle has an uprated alternator, a leisure battery and solar charging, which matter if the engine will not stop on the key.",
+  "keywords": [
+    "injection pump",
+    "stop solenoid",
+    "fuel cut off solenoid",
+    "will not switch off",
+    "pump leaking diesel",
+    "throttle cable",
+    "idle speed"
+  ],
+  "safety": [
+    "Diesel on a hot exhaust or turbo can catch fire. Let the engine cool, mop up spills, and keep the fire extinguisher within reach.",
+    "Diesel irritates skin and eyes. Wear gloves and eye protection when opening fuel lines.",
+    "Never put a hand or finger near a leaking injector pipe or a loosened union with the engine turning. Fuel at injection pressure goes through skin and gloves. If it happens, get to a hospital at once, even if the wound looks small.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "If the oil level is well above the maximum mark, or the engine has ever raced by itself, do not start it. A diesel can run away on its own oil, and the key will not stop it.",
+    "Never open the injection pump body or turn any sealed screw on it. The settings inside can only be restored on a test bench."
+  ],
+  "causes": [
+    {
+      "id": "solenoid-no-supply",
+      "title": "Stop solenoid has no power: wire, connector or supply fault",
+      "commonness": "occasional",
+      "fits": {
+        "cranks-no-start": "hallmark",
+        "cuts-out": "often",
+        "starts-then-dies": "sometimes"
+      },
+      "keywords": [
+        "stop solenoid wire",
+        "no power to solenoid",
+        "fuel cut off solenoid",
+        "solenoid wire fallen off",
+        "engine cut out like switched off"
+      ],
+      "why": "The stop solenoid is an electric valve on the injection pump. It needs power all the time the engine runs. One thin wire feeds it. If that wire breaks, its connector corrodes or falls off, or the supply from the ignition switch fails, the valve shuts and the engine gets no fuel. It cranks at normal speed with no smoke at all from the exhaust, or cuts out on the move as if switched off.",
+      "quickTest": {
+        "steps": [
+          "Find the stop solenoid: a small cylinder with a single wire on a screw terminal, screwed into the injection pump at the end where the injector pipes leave.",
+          "Check that the wire is on its terminal and the nut is snug. Tug it gently.",
+          "Engine stopped. Have a helper switch the ignition on and off while you rest a finger on the solenoid. You should feel and hear a click each time.",
+          "If there is no click, clip the test light to a clean earth on the engine and touch its probe on the solenoid terminal. Switch the ignition on.",
+          "Wiggle the wire along its length while watching the light."
+        ],
+        "pass": "The solenoid clicks every time and the test light is bright and steady, even when the wire is wiggled.",
+        "fail": "No click, and the test light stays off, is dim, or flickers when the wire is moved.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "test-light"
+        ],
+        "also": [
+          "A helper for the key"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets fuel flowing again when the supply to the solenoid has failed.",
+        "steps": [
+          "Run a temporary wire with a fuse in it from the battery positive terminal to the solenoid terminal. You carry a fused cable.",
+          "Route it clear of the fan, the belt, the exhaust and the turbo, and tie it in place.",
+          "The key will no longer stop the engine. To stop, pull the temporary wire off the solenoid, or stall the engine in gear.",
+          "Pull the wire off whenever the engine is stopped, or the solenoid stays powered and drains the battery."
+        ],
+        "lastsFor": "Until the proper feed is repaired. Check the wire at every stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "risks": [
+          "The engine cannot be stopped from the driver seat except by stalling it.",
+          "A wire with no fuse can start a fire if it chafes through.",
+          "A wire left connected overnight flattens the battery."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No fixed limit. Check the wire at every stop. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "fused-cable",
+          "zip-ties",
+          "electrical-tape"
+        ]
+      },
+      "workshop": {
+        "summary": "Trace the feed from the ignition switch to the solenoid and repair the break. Fit a new terminal and protect the wire where it passes hot or sharp parts.",
+        "steps": [
+          "Check the terminal at the solenoid and remake it if it is corroded or loose.",
+          "Follow the wire back along the engine. Look for chafing on brackets and for heat damage near the exhaust and turbo.",
+          {
+            "text": "If the wire is sound, check the supply at the ignition switch and at any immobiliser or alarm unit wired into this circuit. The wiring diagram is in the Electrical section. This vehicle was built from a kit, so the circuit may not match.",
+            "checkManual": true
+          },
+          "Repair with a soldered or crimped joint and insulate it."
+        ],
+        "parts": [
+          "wire-thin",
+          "crimp-rings",
+          "electrical-tape"
+        ],
+        "tools": [
+          "test-light",
+          "multimeter",
+          "wire-strippers",
+          "spanner-set"
+        ],
+        "garage": "The stop solenoid on the injection pump is getting no supply with the ignition on. Please trace and repair the feed. A temporary fused wire from the battery may be fitted.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The little valve on the injection pump needs electricity to let fuel through. Check that its wire is on, then use the test light to see whether electricity reaches it with the key on.",
+          "One wire, one valve. Key on: does it click? Does the test light glow at the wire? No light means no power."
+        ],
+        "breakdown": [
+          "Open the bonnet and find the injection pump: the unit with four thin steel pipes leaving it.",
+          "Find the small cylinder with one wire on it.",
+          "Push the wire connector to check it is tight.",
+          "Put a finger on the cylinder.",
+          "Ask a helper to turn the key to the position where the dash lights come on, then off.",
+          "Feel for a click each time.",
+          "If nothing, clip the test light lead to bare metal on the engine.",
+          "Touch the test light point to the terminal where the wire joins.",
+          "Ask the helper to turn the key on. Watch for the light."
+        ],
+        "why": "With no power the valve is held shut by a spring, which is how the key stops the engine. So anything that breaks the supply stops the fuel. The test light answers one question: is the fault in the wiring before the solenoid, or in the solenoid itself?"
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Set the multimeter to DC volts. Black lead on a clean earth, red lead on the solenoid terminal, ignition on.",
+              "A reading close to battery voltage means the supply is good. Nothing, or a low reading, means the feed has failed."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "No test light and no multimeter",
+            "steps": [
+              "Run the temporary fused wire from the battery positive terminal to the solenoid terminal for a moment.",
+              "If the solenoid now clicks, the solenoid is good and the normal feed has failed."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The light is on and it clicks, but the engine still will not start",
+            "steps": [
+              "The solenoid and its supply are working. The fuel is not arriving for another reason.",
+              "Open Hard starting and air in the fuel system."
+            ],
+            "see": {
+              "fault": "air-in-fuel"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "There is power but no click",
+            "steps": [
+              "The supply is good, so the solenoid itself has failed or its plunger is stuck."
+            ],
+            "see": {
+              "fault": "injection-pump",
+              "cause": "solenoid-failed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "solenoid-failed",
+      "title": "Stop solenoid failed, or its plunger stuck shut",
+      "commonness": "occasional",
+      "fits": {
+        "cranks-no-start": "often",
+        "cuts-out": "often",
+        "starts-then-dies": "sometimes"
+      },
+      "keywords": [
+        "stop solenoid failed",
+        "solenoid not clicking",
+        "fuel solenoid stuck",
+        "solenoid plunger stuck",
+        "fit new stop solenoid"
+      ],
+      "why": "If power reaches the solenoid and it still does not click, its coil has burnt out or the plunger inside is stuck with dirt or gum. The fuel passage stays shut. A solenoid that is failing may work cold and drop out when hot, so the engine cuts out and then restarts later.",
+      "quickTest": {
+        "steps": [
+          "Find the stop solenoid: a small cylinder with a single wire on a screw terminal, screwed into the injection pump at the end where the injector pipes leave.",
+          "Confirm with the test light that the terminal is live with the ignition on.",
+          "With the supply proven, feel for the click as the ignition is switched on and off.",
+          "If you have the temporary fused wire, touch it from the battery positive to the terminal as a second check."
+        ],
+        "pass": "It clicks firmly every time.",
+        "fail": "Power is present at the terminal but there is no click, or only a weak one now and then.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "test-light"
+        ],
+        "also": [
+          "A helper for the key"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets the engine running when the solenoid has failed and the spare cannot be used.",
+        "steps": [
+          "First choice: fit the spare solenoid you carry. That is the full repair, not a bush fix.",
+          "If there is no working spare: clean around the solenoid, unscrew it, and take out the plunger and spring. Keep them.",
+          "Refit the solenoid body with its sealing ring to close the hole.",
+          "The engine now runs whenever it is cranked. To stop it, stall it in a high gear with the brakes held on."
+        ],
+        "lastsFor": "Until a working solenoid is fitted.",
+        "risks": [
+          "The key will not stop the engine. In an emergency you must stall it.",
+          "Dirt entering the pump while the solenoid is out can wreck the pump.",
+          "Stalling to stop is hard on the clutch and the engine mountings."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No fixed limit, but fit a working solenoid at the first chance. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "brake-cleaner",
+          "blue-roll"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit a new stop solenoid with a new sealing ring. You carry a spare solenoid.",
+        "steps": [
+          "Clean thoroughly around the solenoid so that no dirt can fall into the pump.",
+          "Disconnect the wire. Unscrew the solenoid with a spanner on its hexagon. Catch the small plunger and spring.",
+          "Compare the new solenoid with the old one: same thread, same length, same plunger.",
+          "Fit the new plunger and spring, then the solenoid with its new sealing ring: [[stop-solenoid-torque]].",
+          "Reconnect the wire. Prime the system with the hand primer if any air got in.",
+          "Start the engine, check for leaks, and check that the key stops it."
+        ],
+        "parts": [
+          "stop-solenoid"
+        ],
+        "tools": [
+          "spanner-set",
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "garage": "The stop solenoid has supply but does not operate. Please fit the new solenoid I carry and check that the engine starts and stops on the key.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "Electricity is reaching the valve but the valve is not moving. The valve itself is broken or stuck. You carry a spare one.",
+          "Power there, no click: the solenoid is dead. Fit the spare."
+        ],
+        "breakdown": [
+          "Prove the power is there first, with the test light on the terminal and the key on.",
+          "Then listen and feel for the click.",
+          "No click with power present means the solenoid has failed.",
+          "Find the spare solenoid in your spares."
+        ],
+        "why": "The coil inside the solenoid is fine wire that can burn out, and the plunger is a close fit that dirt or old fuel can jam. Either way the passage stays shut. Proving the supply first matters, because a new solenoid cures nothing if the wire to it is dead."
+      },
+      "stuck": {
+        "ifStop": "If the solenoid is out, the pump is open to dirt. Refit the old solenoid finger-tight, or cover the hole with clean tape, before leaving it.",
+        "seized": [
+          {
+            "kind": "method",
+            "title": "The solenoid will not unscrew",
+            "steps": [
+              "Use a ring spanner or six-point socket that fits the hexagon exactly. The body is thin and crushes easily.",
+              "Do not grip the round body with pliers.",
+              "A sharp tap on the end of the spanner frees it better than a slow, heavy pull."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The spare solenoid is wrong, missing or also dead",
+            "for": "stop-solenoid",
+            "steps": [
+              "Unscrew the solenoid. Take out the plunger and its spring and keep them safe.",
+              "Refit the solenoid body with its sealing ring, to close the hole.",
+              "Fuel can now flow all the time. The engine will start and run, but the key will not stop it.",
+              "To stop: stall it in a high gear with the brakes held on."
+            ],
+            "limits": "Until a working solenoid is fitted. The engine cannot be stopped with the key, so never leave it running unattended and never work near the belt with it running."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The new solenoid clicks but the engine still will not start",
+            "steps": [
+              "Air got in while the solenoid was out, or the fault was never the solenoid.",
+              "Prime with the hand primer, then open Hard starting and air in the fuel system."
+            ],
+            "see": {
+              "fault": "air-in-fuel"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "Dirt fell into the hole",
+            "steps": [
+              "Do not start the engine.",
+              "Flood the hole with clean diesel using the hand primer, so that the dirt is washed outwards, and wipe it away.",
+              "If you cannot be sure it is clean, say so to the specialist who next opens the pump."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "solenoid-stuck-open",
+      "title": "Engine will not stop with the key: solenoid stuck open or still powered",
+      "commonness": "occasional",
+      "fits": {
+        "wont-stop": "hallmark"
+      },
+      "keywords": [
+        "will not switch off",
+        "engine keeps running",
+        "wont stop on the key",
+        "runs on after key off",
+        "solenoid stuck open"
+      ],
+      "why": "Turning the key off cuts the power to the stop solenoid, and a spring shuts the fuel off. If the engine carries on running, either the solenoid is still getting power from somewhere, or its plunger is stuck open, missing, or held off its seat by dirt. This is different from an engine racing out of control on its own oil: here it idles normally, but will not switch off.",
+      "quickTest": {
+        "steps": [
+          "To stop the engine now: foot hard on the brake, select a high gear, and let the clutch up to stall it.",
+          "Next time it is running at idle and will not stop on the key: with the key off, pull the wire off the solenoid terminal. Keep clear of the fan and belt.",
+          "If it stops when the wire comes off, the solenoid is good and power is reaching it with the key off.",
+          "If it keeps running with the wire off, the plunger is stuck open or missing.",
+          "Engine stopped, key off: touch the test light on the loose wire end. It should be dead."
+        ],
+        "pass": "The engine stops on the key every time.",
+        "fail": "The engine stops only when the wire is pulled off, or does not stop even then.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "test-light"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Lets you keep using the vehicle when the key will not stop the engine.",
+        "steps": [
+          "To stop: foot brake on hard, high gear, let the clutch up smoothly to stall.",
+          "If pulling the wire off stops it, fit a simple switch or leave a pull-off connector you can reach, and use that to stop.",
+          "After stopping, check that the wire is dead or disconnected, so that the solenoid does not drain the battery."
+        ],
+        "lastsFor": "Until the wiring or the solenoid is repaired.",
+        "risks": [
+          "In an emergency you cannot switch the engine off quickly.",
+          "A solenoid left powered overnight flattens the battery.",
+          "Stalling to stop is hard on the clutch and the engine mountings."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No fixed limit. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 5
+      },
+      "workshop": {
+        "summary": "If the wire is live with the key off, find what is feeding it: a faulty ignition switch, added wiring, or current feeding back through the charge warning light circuit. If the wire is dead and the engine still runs, renew the solenoid.",
+        "steps": [
+          "Test the solenoid wire with the key off. Live means a wiring fault. Dead means a solenoid fault.",
+          {
+            "text": "Wiring fault: check the ignition switch, any accessories joined to the ignition feed, and the charge warning light and alternator circuit. This vehicle has an uprated alternator, a leisure battery and solar charging, any of which could feed back. The wiring diagram is in the Electrical section.",
+            "checkManual": true
+          },
+          "Solenoid fault: take it out, check that the plunger and spring are present and slide freely, clean them in diesel, and refit. Renew the solenoid if in doubt: [[stop-solenoid-torque]]."
+        ],
+        "parts": [
+          "stop-solenoid"
+        ],
+        "tools": [
+          "test-light",
+          "multimeter",
+          "spanner-set"
+        ],
+        "garage": "The engine will not stop on the key. Please check whether the stop solenoid feed stays live with the ignition off, and renew the solenoid if it is sticking. I carry a spare.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The key should cut the electricity to the valve on the pump, and the valve should shut. Pull the wire off the valve while the engine runs. If it stops, the wiring is at fault. If not, the valve is stuck.",
+          "Pull the wire off. Stops: wiring fault. Keeps running: stuck valve."
+        ],
+        "breakdown": [
+          "Stall the engine in a high gear to stop it for now.",
+          "Later, with it idling and the key turned off, reach in carefully and pull the single wire off the solenoid.",
+          "Note whether the engine stops.",
+          "With the engine stopped and the key off, test the loose wire with the test light."
+        ],
+        "why": "There are only two ways the fuel can keep flowing with the key off: the valve is still being held open by electricity, or it is jammed open. Taking the wire off separates the two in a few seconds."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The engine is racing, not idling, and getting faster",
+            "steps": [
+              "This is a runaway, not a solenoid fault. The engine is burning its own oil.",
+              "Stall it in the highest gear with the brakes hard on, or block the air intake with a flat board or thick cloth."
+            ],
+            "unsafe": "A runaway engine can destroy itself within a minute and can throw parts. Do not stand beside it. Do not restart it until the cause is found."
+          },
+          {
+            "kind": "method",
+            "title": "A previous owner or mechanic may have removed the plunger",
+            "steps": [
+              "Removing the plunger is a known roadside fix for a dead solenoid. The engine then never stops on the key.",
+              "Unscrew the solenoid and look. If the plunger and spring are missing, fit your spare solenoid."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-external-leak",
+      "title": "Diesel leaking from the pump: throttle shaft seal, top cover or a pipe joint",
+      "commonness": "common",
+      "fits": {
+        "fuel-leak-pump": "hallmark",
+        "fuel-leak": "often",
+        "bubbles-in-fuel": "sometimes",
+        "hard-start-cold": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "injection pump leaking",
+        "diesel leak from pump",
+        "throttle shaft seal",
+        "pump top cover leak",
+        "banjo leaking at pump"
+      ],
+      "why": "The injection pump is full of fuel under low pressure, sealed by rubber rings and gaskets that harden with age and heat. The usual places are the seal round the throttle lever shaft on top, the top cover gasket, the joint between the pump body and the head where the injector pipes leave, and the banjo and pipe unions. A leak that lets fuel out when running can let air in when standing, so a leaking pump can also be slow to start.",
+      "quickTest": {
+        "steps": [
+          "Engine cold and stopped. Wash the pump and its pipes with brake cleaner and wipe everything dry.",
+          "Dust the dry pump lightly with road dust or talc, if you have it. Fresh fuel shows as a dark patch.",
+          "Start the engine and let it idle. Watch from the side with a torch. Do not put fingers near the injector pipe unions.",
+          "Have a helper work the throttle a few times and watch the base of the throttle lever.",
+          "Stop the engine. Find the highest wet point: fuel runs down, so the leak is at the top of the wet patch."
+        ],
+        "pass": "The pump stays dry after several minutes of running and throttle movement.",
+        "fail": "A wet patch appears at the throttle shaft, the top cover, the body joint, or a union.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "brake-cleaner",
+          "blue-roll"
+        ],
+        "also": [
+          "Torch",
+          "A helper for the throttle"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Slows a pump leak and keeps you moving until the pump can be resealed.",
+        "steps": [
+          "A weeping union: with the engine stopped, nip it up a little with the correct spanner. Do not heave on it.",
+          "A leaking pump seal cannot be fixed outside. Wipe the pump dry each morning so that you can see whether the leak is getting worse.",
+          "Tie a rag below the pump to catch drips, well clear of the belt and the exhaust. Change it daily and take the old one away from the engine.",
+          "Keep the main tank well filled. A higher fuel level makes starting easier if the leak lets air in.",
+          "Check the fuel level more often: the gauge will fall faster than you expect."
+        ],
+        "lastsFor": "A slow weep can go on for months. A leak that drips steadily will get worse and should be fixed at the next town with a diesel specialist.",
+        "risks": [
+          "Diesel on the engine is a fire risk if it reaches the exhaust or the turbo.",
+          "Diesel softens rubber hoses, engine mountings and wiring that it drips on.",
+          "The leak can suddenly worsen, leaving you short of fuel or unable to start."
+        ],
+        "maxSpeed": "Normal speeds while the leak is a weep. Guidance only.",
+        "maxDistance": "No fixed limit for a weep: check it daily. For a steady drip, to the nearest diesel specialist. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set",
+          "blue-roll",
+          "brake-cleaner"
+        ]
+      },
+      "workshop": {
+        "summary": "A leaking union or banjo is cured with new sealing washers. A leak from the throttle shaft, top cover or body joint means the pump needs new seals, which is specialist work because the governor and fuelling settings are disturbed.",
+        "steps": [
+          "Unions and banjos: undo, clean, fit new sealing washers and tighten: [[injection-pump-inlet-banjo-torque]], [[injector-pipe-union-torque]].",
+          {
+            "text": "Pump seals: the pump comes off for resealing by a specialist. Removing and refitting it needs the timing locked with the special tools in the Fuel system section: Fuel injection pump. This engine has Zeus timing gears in place of the belt, so that procedure will not match exactly.",
+            "checkManual": true
+          }
+        ],
+        "tools": [
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "New sealing washers for the leaking joint, which you do not carry"
+        ],
+        "garage": "The injection pump is leaking diesel. Please identify where from. If it is a pump seal rather than a union, the pump needs resealing by a diesel injection specialist.",
+        "garageOnly": false,
+        "difficulty": 4,
+        "minutes": 240
+      },
+      "explain": {
+        "simpler": [
+          "Clean the pump until it is dry. Run the engine and watch where the first wet spot appears. That is the leak.",
+          "Clean it. Dry it. Run it. Look for the first wet spot."
+        ],
+        "breakdown": [
+          "Let the engine cool.",
+          "Spray brake cleaner over the injection pump and wipe it dry with paper.",
+          "Start the engine.",
+          "Watch the pump with a torch for several minutes.",
+          "Ask a helper to press and release the throttle while you watch the lever on top of the pump.",
+          "Switch off and look for the highest wet place."
+        ],
+        "why": "An old leak coats the whole pump in oily dirt, so you cannot tell where it started. Only a clean, dry pump shows the true source. The source matters because a union can be fixed with a spanner, and a pump seal cannot."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No brake cleaner",
+            "for": "brake-cleaner",
+            "steps": [
+              "Wash the pump with a rag dipped in clean diesel, then wipe it as dry as you can.",
+              "Soapy water also works. Keep it away from the solenoid terminal and dry everything afterwards."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The diesel is coming from the injector pipes or injectors, not the pump",
+            "steps": [
+              "Fuel on the engine side of the pump, at the injectors or along the thin steel pipes, is a different leak."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "hp-pipe-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The fuel is coming from the thin return pipes between the injectors",
+            "steps": [
+              "Those are the leak-off pipes. They are a common, cheap fault."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "leak-off-pipes"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The pump is dry but the lift pump on the side of the block is wet",
+            "steps": [
+              "The lift pump is lower down on the block, with a hand lever. Open Failing lift pump."
+            ],
+            "see": {
+              "fault": "lift-pump"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-shaft-seal",
+      "title": "Pump drive shaft seal leaking diesel into the engine oil",
+      "commonness": "rare",
+      "fits": {
+        "oil-level-rising": "hallmark",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "diesel in engine oil",
+        "oil level rising",
+        "pump front seal",
+        "fuel in sump",
+        "oil smells of diesel"
+      ],
+      "why": "The injection pump is driven from the timing case at the front of the engine. A seal round its drive shaft keeps the fuel in the pump. If that seal fails, diesel leaks forwards into the timing case. On this engine the Zeus timing gears share the engine oil, so the diesel ends up in the sump. The oil level rises and the oil thins. The lift pump diaphragm is the more common way for diesel to reach the oil, so check that first. How the pump drive is sealed from the oil depends on the Zeus conversion: confirm it with the Zeus instructions or the fitter.",
+      "quickTest": {
+        "steps": [
+          "Level ground, engine stopped for several minutes. Wipe the dipstick, dip it and read the level.",
+          "Smell the oil on the stick and rub it between finger and thumb. Diesel gives a sharp fuel smell and a thin, watery feel.",
+          "Mark today's level in your notes. Check again each morning before starting.",
+          "Rule out the lift pump first: open Failing lift pump and do the test for a split diaphragm.",
+          "If the lift pump is proven sound and the level still rises with a fuel smell, the injection pump seal is the remaining suspect."
+        ],
+        "pass": "The level is steady from day to day and the oil does not smell of diesel.",
+        "fail": "The level rises between checks and the oil smells of diesel, with the lift pump ruled out.",
+        "ifPass": "rulesOut",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "blue-roll"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you cover a short distance to a workshop while fuel is leaking into the oil.",
+        "steps": [
+          "Change the engine oil and filter if you have the oil. If not, drain the level down to between the marks.",
+          "Check the level before every start and at every stop. Drain it down again before it reaches the maximum mark.",
+          "Drive gently: low revs, light throttle, no long climbs.",
+          "Stop at once if the oil light flickers or the engine note changes."
+        ],
+        "lastsFor": "Each oil change buys a short distance. The oil is being thinned all the time the engine runs.",
+        "risks": [
+          "Thinned oil wears the crankshaft bearings, the turbo and the Zeus gears. The damage is permanent.",
+          "If the level gets too high the engine can run away on its own oil.",
+          "You may run out of clean oil before you reach help."
+        ],
+        "maxSpeed": "About 60 km/h (40 mph), at low revs. Guidance only.",
+        "maxDistance": "To the nearest workshop, and no further than you can go while keeping the level between the marks. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 2,
+        "minutes": 60,
+        "tools": [
+          "spanner-set",
+          "socket-set"
+        ],
+        "parts": [
+          "engine-oil-topup",
+          "oil-filter"
+        ]
+      },
+      "workshop": {
+        "summary": "The injection pump has to come off for a new shaft seal, and the engine oil and filter must be changed afterwards. Pump removal and resealing is specialist work.",
+        "steps": [
+          {
+            "text": "Remove the injection pump with the timing locked. The procedure in the Fuel system section is written for the timing belt. This engine has Zeus gears, so get the Zeus fitting instructions first.",
+            "checkManual": true
+          },
+          "Have the pump resealed by a diesel injection specialist.",
+          "Refit the pump and check the injection timing: [[injection-timing]].",
+          "Change the engine oil and filter: open the Engine oil and filter job."
+        ],
+        "specialTools": [
+          "Flywheel timing pin and injection pump timing pin, as named in the Fuel system section"
+        ],
+        "garage": "The engine oil level is rising and smells of diesel, and the lift pump has been ruled out. Please check the injection pump drive shaft seal. The engine has Zeus timing gears that share the engine oil.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 360
+      },
+      "checkManual": true,
+      "stop": "Do not start the engine with the oil well above the maximum mark. Drain it to the correct level first.",
+      "explain": {
+        "simpler": [
+          "Check the oil level every morning. If it keeps going up and smells of diesel, fuel is leaking into the oil. Test the lift pump first. If that is fine, the big injection pump is leaking inside.",
+          "Oil level going up and smelling of diesel is serious. Lift pump first. If not that, the injection pump."
+        ],
+        "breakdown": [
+          "Park on level ground and wait a few minutes after stopping.",
+          "Pull the dipstick, wipe it, push it fully in, pull it again.",
+          "Read the level against the two marks.",
+          "Smell the oil.",
+          "Write the level down.",
+          "Repeat every morning."
+        ],
+        "why": "Oil thinned with diesel cannot hold the bearings apart, so they wear quickly. A sump that is overfull can also be drawn up the breather into the intake, and a diesel will run on that oil with nothing to stop it. Two parts can put fuel in the oil. The lift pump is cheaper, easier and more likely, so it is tested first."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The level is rising but the oil does not smell of diesel",
+            "steps": [
+              "Look under the oil filler cap for creamy sludge. Coolant in the oil is a different and serious fault."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "oil-coolant-mixing"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The level is far above the maximum mark",
+            "steps": [
+              "Do not start the engine.",
+              "Drain oil until the level is between the marks. Better, change the oil and filter."
+            ],
+            "unsafe": "An overfull sump of thinned oil can be drawn into the intake and the engine can run away on it. The key will not stop it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pump-worn",
+      "title": "Pump worn inside: hard hot starting, low power, uneven idle",
+      "commonness": "occasional",
+      "fits": {
+        "hard-start-hot": "hallmark",
+        "power-loss-general": "sometimes",
+        "idle-wrong": "sometimes",
+        "surging": "sometimes",
+        "misfire": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "worn injection pump",
+        "wont start hot",
+        "hot start problem",
+        "pump needs rebuild",
+        "cool the pump with water"
+      ],
+      "why": "Inside the pump, a close-fitting plunger pressurises the fuel. As it wears, fuel leaks back past it. Hot diesel is thin and leaks most, and cranking speed is slow, so a worn pump cannot build enough pressure to start a hot engine. The same wear later shows as lost power and an idle that wanders. Poor fuel, water and dirt speed the wear up.",
+      "quickTest": {
+        "steps": [
+          "Wait for a hot engine that cranks well but will not restart.",
+          "Pour cold water slowly over the body of the injection pump for a minute. Keep it off the solenoid terminal and other electrical parts. A wet rag laid on the pump also works.",
+          "Crank again.",
+          "Note also whether cold starts are still good, and whether the fuel filter and air filter are known to be clean."
+        ],
+        "pass": "Cooling the pump makes no difference, or the engine restarts hot without trouble.",
+        "fail": "The engine starts easily once the pump has been cooled, and cold starts are good.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Cold water",
+          "A rag"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Lets you restart a hot engine until the pump can be rebuilt.",
+        "steps": [
+          "Before a hot restart, cool the pump body with water or a wet rag for a minute.",
+          "On short stops, leave the engine idling, if it is safe and allowed.",
+          "Plan the day so that the first start is a cold one, and carry water for the pump.",
+          "Change the fuel filter and drain any water, so that the pump gets clean fuel."
+        ],
+        "lastsFor": "Weeks to months. The wear only gets worse.",
+        "risks": [
+          "One day it may not restart hot at all, even when cooled.",
+          "Power will keep falling.",
+          "Water poured carelessly can reach electrical parts or crack a very hot casting. Pour slowly."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No fixed limit. Arrange a rebuild at the next town with a diesel injection specialist. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 5,
+        "also": [
+          "Cold water",
+          "A rag"
+        ]
+      },
+      "workshop": {
+        "summary": "The pump needs rebuilding or exchanging by a diesel injection specialist. It cannot be repaired in the field or by a general garage.",
+        "steps": [
+          {
+            "text": "Remove the pump with the timing locked, as in the Fuel system section: Fuel injection pump. That procedure assumes the timing belt. Get the Zeus instructions before starting.",
+            "checkManual": true
+          },
+          "Send the pump to a diesel injection specialist for test and rebuild.",
+          "Refit, set the timing: [[injection-timing]], bleed and test."
+        ],
+        "specialTools": [
+          "Flywheel timing pin and injection pump timing pin, as named in the Fuel system section"
+        ],
+        "garage": "The engine starts well cold but will not restart hot unless the injection pump is cooled, and it is down on power. I believe the pump is worn. Please arrange a rebuild or exchange by a Bosch diesel specialist. The engine has Zeus timing gears, not a belt.",
+        "garageOnly": true,
+        "difficulty": 5,
+        "minutes": 360
+      },
+      "explain": {
+        "simpler": [
+          "When the hot engine will not restart, cool the injection pump with water and try again. If it then starts, the pump is worn.",
+          "Hot and will not start? Wet the pump. Starts now? Worn pump."
+        ],
+        "breakdown": [
+          "Wait until the fault happens: engine hot, starter turning well, no start.",
+          "Open the bonnet.",
+          "Pour a bottle of cold water slowly over the metal body of the injection pump.",
+          "Wait half a minute.",
+          "Try the starter."
+        ],
+        "why": "Cooling the pump thickens the fuel inside it and shrinks the leak path a little, which is just enough for a worn pump to build pressure again. A sound pump does not care whether it is hot or cold, so the water test picks out wear clearly."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "It is hard to start both hot and cold",
+            "steps": [
+              "A worn pump usually starts well cold. Trouble at both ends points to air in the fuel or a supply fault."
+            ],
+            "see": {
+              "fault": "air-in-fuel"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Low power but hot starting is fine",
+            "steps": [
+              "Check the fuel supply and the boost hoses before blaming the injection pump. They are far more common and far cheaper."
+            ],
+            "see": {
+              "fault": "lift-pump"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Low power with black smoke",
+            "steps": [
+              "Black smoke means fuel is arriving but air is short. Open Turbo failure and boost leaks."
+            ],
+            "see": {
+              "fault": "turbo-boost"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boost-control",
+      "title": "Boost control on the pump not working: signal pipe off or diaphragm split",
+      "commonness": "occasional",
+      "fits": {
+        "power-loss-general": "often",
+        "power-loss-top": "often",
+        "fuel-leak-pump": "sometimes",
+        "high-fuel": "sometimes"
+      },
+      "keywords": [
+        "boost compensator",
+        "boost diaphragm",
+        "boost pipe to injection pump",
+        "no power no smoke",
+        "aneroid"
+      ],
+      "why": "A small pipe carries boost pressure from the inlet side of the engine to a round housing on top of the injection pump. Inside is a rubber diaphragm that lets the pump give more fuel as boost rises. If the pipe splits or comes off, or the diaphragm tears, the pump never adds the extra fuel. The engine runs cleanly with no smoke, but feels flat, like an engine with no turbo.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cool. Find the thin pipe that runs to the top of the injection pump. Follow it to its other end.",
+          "Check both ends are tight and the pipe is not split, kinked, chafed through or blocked.",
+          "Look for diesel wetness at the round housing on top of the pump. A torn diaphragm can let fuel weep there.",
+          {
+            "text": "If you can remove the pipe at the pump end, blow gently into the housing by mouth through a clean tube. It should hold: no air should pass. This is field practice, not a manual test.",
+            "checkManual": true
+          }
+        ],
+        "pass": "The pipe is sound and tight at both ends, the housing is dry, and it holds when blown into.",
+        "fail": "The pipe is off, split or blocked, or air passes freely into the housing, or the housing is wet with fuel.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set"
+        ],
+        "also": [
+          "Torch",
+          "A short clean tube"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Restores the boost signal to the pump when the pipe has split or come off.",
+        "steps": [
+          "Refit a pipe that has come off and tighten it.",
+          "Join a split pipe with a short sleeve of rubber hose and clips, or bind it tightly with tape and tie the binding.",
+          "If the diaphragm itself is torn, nothing can be done outside. Drive on with reduced power."
+        ],
+        "lastsFor": "A sleeved pipe can last weeks. With a torn diaphragm the vehicle can be driven indefinitely at low power.",
+        "risks": [
+          "With no boost fuelling the vehicle is slow on hills and when overtaking.",
+          "A taped joint can blow off again."
+        ],
+        "maxSpeed": "No limit, but allow for much less power. Guidance only.",
+        "maxDistance": "No fixed limit. This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "pliers-medium",
+          "stanley-knife"
+        ],
+        "parts": [
+          "hose-clips",
+          "electrical-tape"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the boost signal pipe and its sealing washers. If the diaphragm is torn, it is renewed by a diesel injection specialist, because the fuelling setting under it must not be disturbed.",
+        "steps": [
+          "Renew a damaged pipe and fit new sealing washers at the banjo: [[boost-signal-banjo-torque]].",
+          {
+            "text": "Diaphragm: specialist work. If it must be opened, the position of the diaphragm and its pin has to be marked exactly before it is lifted, or the fuelling is lost.",
+            "checkManual": true
+          },
+          "Road test on a hill and check the boost pressure: [[boost-pressure]]."
+        ],
+        "tools": [
+          "spanner-set"
+        ],
+        "also": [
+          "New pipe and sealing washers, which you do not carry"
+        ],
+        "garage": "Low power with no smoke. The boost signal to the injection pump may be lost. Please check the signal pipe and the boost control diaphragm on the pump.",
+        "difficulty": 3,
+        "minutes": 60
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "A thin pipe tells the pump how hard the turbo is blowing. If the pipe is off or split, the pump does not add fuel and the engine feels weak. Find the pipe on top of the pump and check it.",
+          "Thin pipe to the top of the pump. Is it on? Is it split?"
+        ],
+        "breakdown": [
+          "Find the injection pump.",
+          "On its top is a round, flat housing.",
+          "One thin pipe joins it. Follow that pipe by hand to the other end.",
+          "Check each end is tight.",
+          "Bend the pipe gently along its length and look for cracks."
+        ],
+        "why": "The pump is set to give only a little fuel when there is no boost, so that the engine does not smoke. Extra fuel is released only when boost pressure pushes on the diaphragm. Lose the signal and the pump stays on its low setting however hard you press the pedal."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The pipe is split and there is no spare",
+            "steps": [
+              "Cut the split section out and join the ends with a short length of tight-fitting rubber hose, held with small clips or twisted wire.",
+              "A split near one end can be cut back and the pipe refitted, if there is slack."
+            ],
+            "limits": "Until a new pipe is fitted. Check the joint at each fuel stop. The pipe carries air only, at low pressure."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pipe and housing are fine but power is still low with no smoke",
+            "steps": [
+              "Low power with no smoke is most often a fuel supply fault: filter, lift pump or air in the fuel."
+            ],
+            "see": {
+              "fault": "lift-pump"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "There is black smoke as well",
+            "steps": [
+              "Black smoke means the fuel is being added but the air is escaping. Look for a split boost hose."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "boost-hose"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "idle-throttle",
+      "title": "Idle speed wrong, or throttle cable out of adjustment",
+      "commonness": "common",
+      "fits": {
+        "idle-wrong": "hallmark",
+        "power-loss-general": "sometimes",
+        "starts-then-dies": "sometimes",
+        "surging": "sometimes"
+      },
+      "keywords": [
+        "throttle cable",
+        "idle speed",
+        "tickover",
+        "accelerator cable slack",
+        "fast idle",
+        "cable stretched"
+      ],
+      "why": "The throttle cable pulls a lever on the injection pump. If the cable is slack or stretched, the lever never reaches its full-throttle stop and the engine is down on power for no other reason. If it is too tight or sticking, the lever cannot return and the idle is fast. The idle speed itself is set by a stop screw on the pump, and drifts as parts wear.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped. Have a helper press the throttle pedal to the floor and hold it.",
+          "Look at the throttle lever on the pump. It should be hard against its full-throttle stop.",
+          "Have the pedal released. The lever should snap back against its idle stop, with a little slack in the cable.",
+          "Work the lever by hand. It should move smoothly, with no sticking or gritty feel.",
+          "Check the cable for fraying, kinks and a seized outer sleeve.",
+          "Warm engine: listen to the idle, and compare with the figure if you have a way to measure it: [[idle-speed]]."
+        ],
+        "pass": "The lever reaches both stops, returns freely, and the engine idles evenly without stalling or racing.",
+        "fail": "The lever stops short of full throttle, does not return to the idle stop, or the cable sticks.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "A helper for the pedal"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets full throttle travel or a steady idle back with a simple cable adjustment.",
+        "steps": [
+          "Take up slack at the cable adjuster so that the lever reaches full throttle with the pedal down.",
+          "Leave a little slack at idle, so that the lever rests on its stop.",
+          "Free a sticking cable with spray lubricant worked in from the top end.",
+          "Leave the idle stop screw alone unless the engine stalls. If it does, turn the idle screw a little at a time until it idles steadily, and note how far you turned it."
+        ],
+        "lastsFor": "A cable adjustment is a proper repair. An idle set by ear should be checked against the figure later.",
+        "risks": [
+          "Turning the wrong screw on the pump changes the fuelling and can damage the engine. Only the idle stop screw and the cable adjuster are yours to touch.",
+          "A cable set too tight holds the engine above idle and makes gear changes harsh."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set",
+          "lube-spray"
+        ]
+      },
+      "workshop": {
+        "summary": "Adjust the throttle cable so that the lever reaches both stops with a little slack at idle, lubricate the linkage, and set the idle speed.",
+        "steps": [
+          "Lubricate the cable ends and the lever pivot.",
+          "Adjust the cable at its ferrule so that the lever just rests on the idle stop with slight slack, and reaches the full-throttle stop with the pedal down.",
+          {
+            "text": "Set the idle speed at the idle stop screw with the engine warm: [[idle-speed]]. Follow the Fuel system section: Low and high idle speed adjustment. Do not touch any other screw on the pump: the others are sealed fuelling settings.",
+            "checkManual": true
+          }
+        ],
+        "tools": [
+          "spanner-set",
+          "screwdriver-set",
+          "lube-spray"
+        ],
+        "garage": "Please adjust the throttle cable and set the low and high idle speeds to the manual figures.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "Have someone press the pedal fully while you watch the lever on the pump. It should go all the way one way with the pedal down, and all the way back with the pedal up.",
+          "Pedal down: lever on the stop? Pedal up: lever back on the other stop?"
+        ],
+        "breakdown": [
+          "Engine off.",
+          "Find the lever on the injection pump that the cable from the pedal pulls.",
+          "Ask a helper to press the pedal to the floor.",
+          "See whether the lever touches the stop at the end of its swing.",
+          "Ask the helper to let go.",
+          "See whether the lever comes fully back.",
+          "Move the lever by hand and feel for stiffness."
+        ],
+        "why": "The pump only gives full fuel when the lever is on its full stop, and only idles correctly when the lever is on its idle stop. A cable that is a few millimetres out at either end shows up as a real fault, and it is the cheapest thing on the pump to put right."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No spray lubricant",
+            "for": "lube-spray",
+            "needs": [
+              "wd40"
+            ],
+            "steps": [
+              "Use the penetrating spray on the cable ends and the lever pivot. A drop of engine oil also works."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The lever reaches both stops but the idle still wanders or hunts",
+            "steps": [
+              "Air in the fuel is the usual reason for a hunting idle. Check for bubbles before blaming the pump."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "suction-air-leak"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The lever and cable are right but the idle will not hold steady when hot",
+            "steps": [
+              "Internal pump wear shows as an idle that cannot be set and drifts with temperature."
+            ],
+            "see": {
+              "fault": "injection-pump",
+              "cause": "pump-worn"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "The throttle cable has frayed or snapped",
+            "steps": [
+              "Set a fast idle by hand at the pump lever with a zip tie or wire, enough to drive slowly in low range.",
+              "Or run a length of strong cord or wire from the pump lever through the bulkhead or a window and work it by hand.",
+              "Make sure the lever can always be released back to idle."
+            ],
+            "limits": "Walking pace to slow road speed, for as short a distance as possible. A hand-pulled throttle can jam open: be ready to stall the engine in gear."
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "solenoid-clicks",
+      "text": "With the engine stopped, does the stop solenoid on the injection pump click when the ignition is switched on?",
+      "help": "The solenoid is a small cylinder with one wire, screwed into the injection pump. Rest a finger on it while someone turns the key on and off.",
+      "yes": {
+        "solenoid-no-supply": "rulesOut",
+        "solenoid-failed": "rulesOut"
+      },
+      "no": {
+        "solenoid-no-supply": "supports",
+        "solenoid-failed": "supports"
+      }
+    },
+    {
+      "id": "power-at-solenoid",
+      "text": "With the ignition on, does a test light show power at the stop solenoid terminal?",
+      "help": "Clip the test light to bare metal on the engine and touch the point on the terminal where the single wire joins the solenoid. A bright, steady light means the supply is good.",
+      "yes": {
+        "solenoid-no-supply": "rulesOut",
+        "solenoid-failed": "supports"
+      },
+      "no": {
+        "solenoid-no-supply": "confirms",
+        "solenoid-failed": "weakens"
+      }
+    },
+    {
+      "id": "smoke-while-cranking",
+      "text": "While it is cranking, does white or grey smoke come out of the exhaust?",
+      "help": "Have someone watch the tailpipe while you crank. Smoke means fuel is being injected but not burning. No smoke at all means no fuel is reaching the cylinders.",
+      "yes": {
+        "solenoid-no-supply": "rulesOut",
+        "solenoid-failed": "rulesOut"
+      },
+      "no": {
+        "solenoid-no-supply": "supports",
+        "solenoid-failed": "supports"
+      }
+    },
+    {
+      "id": "stops-wire-off",
+      "text": "With the engine idling and the key off, does the engine stop when the wire is pulled off the stop solenoid?",
+      "help": "Keep clear of the fan and belt. The solenoid is the small cylinder with one wire on the injection pump.",
+      "yes": {
+        "solenoid-stuck-open": "supports"
+      },
+      "no": {
+        "solenoid-stuck-open": "supports"
+      }
+    },
+    {
+      "id": "worse-when-hot",
+      "text": "Does it start well from cold but badly after a hot stop?",
+      "help": "For example it starts first time in the morning but will not restart after stopping for fuel.",
+      "yes": {
+        "pump-worn": "supports"
+      },
+      "no": {
+        "pump-worn": "weakens"
+      }
+    },
+    {
+      "id": "oil-level-high",
+      "text": "Is the engine oil above the maximum mark, or does the dipstick smell of diesel?",
+      "help": "Check on level ground with the engine stopped for a few minutes. Wipe the dipstick, dip again and read it. Smell the oil on the stick: diesel has a sharp fuel smell and makes the oil feel thin.",
+      "yes": {
+        "pump-shaft-seal": "supports"
+      },
+      "no": {
+        "pump-shaft-seal": "rulesOut"
+      }
+    },
+    {
+      "id": "black-smoke-with-power-loss",
+      "text": "When the power drops, is there black smoke from the exhaust?",
+      "help": "Ask a passenger to watch the mirror, or look behind on a climb. Black smoke means fuel is arriving but there is not enough air. No smoke with low power means the engine is short of fuel.",
+      "yes": {
+        "boost-control": "weakens",
+        "pump-worn": "weakens",
+        "idle-throttle": "weakens"
+      },
+      "no": {
+        "boost-control": "supports",
+        "idle-throttle": "supports"
+      }
+    },
+    {
+      "id": "lever-full-travel",
+      "text": "With the engine stopped and the throttle pedal pressed to the floor, does the lever on the injection pump reach its stop?",
+      "help": "Have a helper hold the pedal down while you look at the lever that the cable pulls. It should rest against the stop at the end of its swing, and return fully when the pedal is released.",
+      "yes": {
+        "idle-throttle": "weakens"
+      },
+      "no": {
+        "idle-throttle": "confirms"
+      }
+    },
+    {
+      "id": "pump-wet",
+      "text": "After cleaning the injection pump dry and running the engine, does a wet patch of diesel come back on the pump?",
+      "help": "Wipe the pump dry with brake cleaner and paper, run the engine for a few minutes, and look with a torch.",
+      "yes": {
+        "pump-external-leak": "confirms"
+      },
+      "no": {
+        "pump-external-leak": "rulesOut"
+      }
+    }
+  ]
+}

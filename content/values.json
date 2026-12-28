@@ -434,6 +434,174 @@
       "value": null,
       "manual": "Parts catalogue, clutch section. Not in the workshop manual",
       "note": "A strengthened fork is sold for this engine. Ask for it by description."
+    },
+    {
+      "id": "glow-plug-torque",
+      "label": "Glow plug (heater plug) tightening torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Heater plugs'",
+      "note": "A glow plug is slender and snaps if overtightened or forced when seized."
+    },
+    {
+      "id": "glow-plug-part-number",
+      "label": "Glow plug part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, fuel system or electrical section. Not in the workshop manual",
+      "note": "Glow plugs are on your spares list but marked as not packed."
+    },
+    {
+      "id": "glow-time",
+      "label": "How long the glow plugs are powered before a cold start",
+      "kind": "specification",
+      "unit": "s",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Description' and 'Operation', or the Electrical section",
+      "note": "Needed only if you ever power the glow plugs by hand."
+    },
+    {
+      "id": "breather-valve-bolt-torque",
+      "label": "Rocker cover breather valve bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Heater plugs' (the breather valve comes off to reach no. 3)"
+    },
+    {
+      "id": "idle-speed",
+      "label": "Engine idle speed, warm",
+      "kind": "specification",
+      "unit": "rev/min",
+      "value": null,
+      "manual": "Likely Engine tuning data, and the Fuel system section: 'Low and high idle speed adjustment'"
+    },
+    {
+      "id": "boost-pressure",
+      "label": "Turbocharger boost pressure at the test point",
+      "kind": "pressure",
+      "unit": "bar",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Turbocharger boost pressure - check', and Engine tuning data",
+      "note": "The manual gives the engine speed and load at which to read it."
+    },
+    {
+      "id": "injector-spill-banjo-torque",
+      "label": "Injector spill return (leak-off) banjo bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Fuel injectors'"
+    },
+    {
+      "id": "injector-opening-pressure",
+      "label": "Injector opening pressure",
+      "kind": "pressure",
+      "unit": "bar",
+      "value": null,
+      "manual": "Likely Engine tuning data. Set and tested only by a diesel injection specialist"
+    },
+    {
+      "id": "injector-washer-part-number",
+      "label": "Injector copper sealing washer part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, fuel system section. Not in the workshop manual",
+      "note": "Not on your spares list."
+    },
+    {
+      "id": "injection-pump-fixing-torque",
+      "label": "Injection pump flange nut and bracket bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Fuel injection pump'"
+    },
+    {
+      "id": "boost-signal-banjo-torque",
+      "label": "Boost signal pipe banjo bolt torque at the injection pump",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Fuel system section: 'Fuel injection pump'"
+    },
+    {
+      "id": "turbo-shaft-play",
+      "label": "Turbocharger shaft play limits, side to side and end to end",
+      "kind": "clearance",
+      "unit": "mm",
+      "value": null,
+      "manual": "Likely the engine overhaul manual, or the turbocharger maker data. May not be in the workshop manual"
+    },
+    {
+      "id": "turbo-fixing-torque",
+      "label": "Turbocharger to exhaust manifold nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Manifold and exhaust system section"
+    },
+    {
+      "id": "manifold-nut-torque",
+      "label": "Inlet and exhaust manifold nut torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely the Manifold and exhaust system section: 'Manifolds and gasket'"
+    },
+    {
+      "id": "air-filter-part-number",
+      "label": "Air cleaner element part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue. Not in the workshop manual",
+      "note": "You carry one spare element."
+    },
+    {
+      "id": "coolant-mix",
+      "label": "Coolant mixture: proportion of anti-freeze to water",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Drain and refill cooling system', and Lubricants, fluids and capacities"
+    },
+    {
+      "id": "coolant-spec",
+      "label": "Anti-freeze (coolant) type",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids",
+      "note": "Do not mix different anti-freeze types unless the manual or the bottle says they are compatible."
+    },
+    {
+      "id": "coolant-settle-topup",
+      "label": "Extra coolant added to the expansion tank after the radiator is full",
+      "kind": "capacity",
+      "unit": "litres",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Drain and refill cooling system'"
+    },
+    {
+      "id": "coolant-idle-time",
+      "label": "How long to idle the engine after refilling the coolant",
+      "kind": "specification",
+      "unit": "min",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Drain and refill cooling system'"
+    },
+    {
+      "id": "coolant-change-interval",
+      "label": "Coolant change interval",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Maintenance section: maintenance schedule"
+    },
+    {
+      "id": "coolant-level",
+      "label": "Coolant level in the expansion tank, cold",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely the Cooling system section: 'Drain and refill cooling system', and the Maintenance section"
     }
   ]
 }

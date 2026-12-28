@@ -4,10 +4,10 @@ Everything in the guide that still needs checking against the paper workshop man
 or on the vehicle. Made by `node tools/review.mjs`. Do not edit by hand: it is rewritten
 each time the script runs.
 
-- Faults and jobs loaded: 12
-- Still marked "general knowledge - needs my review": 12
-- Steps and options marked CHECK AGAINST MANUAL: 95
-- Figures used and still unverified: 51 (of 55 listed in content/values.json)
+- Faults and jobs loaded: 17
+- Still marked "general knowledge - needs my review": 17
+- Steps and options marked CHECK AGAINST MANUAL: 132
+- Figures used and still unverified: 72 (of 76 listed in content/values.json)
 
 How to clear an item:
 
@@ -182,6 +182,145 @@ How to clear an item:
 
 - Lift pump fixing torque. Likely section 19, Fuel system (lift pump), or section 06, Torque values
 - Engine oil capacity with filter. Likely section 09, Lubricants, fluids and capacities
+
+## Fault 6: Injection pump leaks, wear and stop solenoid faults
+
+- File: `content/faults/injection-pump.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. The pump removal notes follow the workshop manual fuel injection pump procedure, which assumes a timing belt. Removing the solenoid plunger, the water test for a worn pump and the blow test for the boost diaphragm are field practice, not from the manual.
+
+### Causes
+
+1. Stop solenoid has no power: wire, connector or supply fault (bush fix given; 1 to check against the manual)
+2. Stop solenoid failed, or its plunger stuck shut (bush fix given; 1 unverified figure)
+3. Engine will not stop with the key: solenoid stuck open or still powered (bush fix given; 1 to check against the manual; 1 unverified figure)
+4. Diesel leaking from the pump: throttle shaft seal, top cover or a pipe joint (bush fix given; 1 to check against the manual; 2 unverified figures)
+5. Pump drive shaft seal leaking diesel into the engine oil (bush fix given; 2 to check against the manual; 1 unverified figure)
+6. Pump worn inside: hard hot starting, low power, uneven idle (bush fix given; 1 to check against the manual; 1 unverified figure)
+7. Boost control on the pump not working: signal pipe off or diaphragm split (bush fix given; 3 to check against the manual; 2 unverified figures)
+8. Idle speed wrong, or throttle cable out of adjustment (bush fix given; 1 to check against the manual; 1 unverified figure)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 1: If the wire is sound, check the supply at the ignition switch and at any immobiliser or alarm unit wired into this circuit. The wiring diagram is in...
+- Cause 3: Wiring fault: check the ignition switch, any accessories joined to the ignition feed, and the charge warning light and alternator circuit. This vehic...
+- Cause 4: Pump seals: the pump comes off for resealing by a specialist. Removing and refitting it needs the timing locked with the special tools in the Fuel sy...
+- Cause 5: Pump drive shaft seal leaking diesel into the engine oil
+- Cause 5: Remove the injection pump with the timing locked. The procedure in the Fuel system section is written for the timing belt. This engine has Zeus gears...
+- Cause 6: Remove the pump with the timing locked, as in the Fuel system section: Fuel injection pump. That procedure assumes the timing belt. Get the Zeus inst...
+- Cause 7: Boost control on the pump not working: signal pipe off or diaphragm split
+- Cause 7: If you can remove the pipe at the pump end, blow gently into the housing by mouth through a clean tube. It should hold: no air should pass. This is f...
+- Cause 7: Diaphragm: specialist work. If it must be opened, the position of the diaphragm and its pin has to be marked exactly before it is lifted, or the fuel...
+- Cause 8: Set the idle speed at the idle stop screw with the engine warm: the manual figure (Engine idle speed, warm). Follow the Fuel system section: Low and...
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Stop solenoid tightening torque. Likely section 19, Fuel system (injection pump), or section 06, Torque values
+- Injection pump fuel inlet banjo bolt torque. Likely section 19, Fuel system (injection pump), or section 06, Torque values
+- Injector pipe union torque. Likely section 19, Fuel system (injectors and pipes), or section 06, Torque values
+- Injection pump timing setting and method. Likely the Fuel system section (injection pump) and the Engine section ('Camshaft drive belt')
+- Boost signal pipe banjo bolt torque at the injection pump. Likely the Fuel system section: 'Fuel injection pump'
+- Turbocharger boost pressure at the test point. Likely the Fuel system section: 'Turbocharger boost pressure - check', and Engine tuning data
+- Engine idle speed, warm. Likely Engine tuning data, and the Fuel system section: 'Low and high idle speed adjustment'
+
+## Fault 7: Glow plug faults and cold-start white smoke
+
+- File: `content/faults/glow-plugs.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Plug removal follows the workshop manual heater plugs procedure. Testing plugs with a test light, powering the plugs by hand and starting without them are field practice, not from the manual.
+
+### Causes
+
+1. One or more glow plugs burnt out (bush fix given; 3 unverified figures)
+2. Glow plug feed wire or link wire loose, corroded or broken (bush fix given)
+3. Glow plug timer, relay or its supply failed: no power to the plugs (bush fix given; 3 to check against the manual; 1 unverified figure)
+4. Glow plug warning lamp failed, but the plugs still work (bush fix given; 1 to check against the manual)
+5. Glow plugs staying powered: timer or relay stuck on (bush fix given; 1 to check against the manual)
+6. White smoke that carries on when warm: not a glow plug fault (no safe bush option)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 3: Find the timer unit and its fuse or fusible link, and check the fuse. The location is given in the Fuel system section: Heater plug control unit, and...
+- Cause 3: Connect the fused cable from the battery positive terminal to the no. 4 plug terminal for a counted time, then take it off: the manual figure (How lo...
+- Cause 3: Check for battery voltage at the timer supply terminal, and for output on the heavy wire to the plugs when the ignition is switched on. Follow the wi...
+- Cause 4: Remove the warning lamp panel as in the Instruments or Electrical section: Warning lamp assembly.
+- Cause 5: Renew the timer unit. See the Fuel system section: Heater plug control unit.
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Glow plug resistance when good. Likely section 19, Fuel system (glow plugs), or section 86, Electrical
+- Glow plug (heater plug) tightening torque. Likely the Fuel system section: 'Heater plugs'
+- Rocker cover breather valve bolt torque. Likely the Fuel system section: 'Heater plugs' (the breather valve comes off to reach no. 3)
+- How long the glow plugs are powered before a cold start. Likely the Fuel system section: 'Description' and 'Operation', or the Electrical section
+
+## Fault 8: Dribbling injectors and black smoke
+
+- File: `content/faults/injectors.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Injector removal and refitting follow the workshop manual fuel injectors procedure. Slackening unions at idle to find a poor cylinder, softening a used copper washer and blowing out an air filter are field practice, not from the manual.
+
+### Causes
+
+1. Air filter blocked with dust (bush fix given; 1 unverified figure)
+2. Injector worn or dirty: dribbling instead of spraying (bush fix given; 1 to check against the manual; 5 unverified figures)
+3. Injector stuck open or nozzle tip damaged: one cylinder flooded with fuel (no safe bush option; 1 unverified figure)
+4. Injector not sealing in the head: blowing past its washer (bush fix given; 2 to check against the manual; 4 unverified figures)
+5. Steel injector pipe or union leaking fuel (no safe bush option; 1 unverified figure)
+6. Boost hose off or split: fuel but not enough air (bush fix given)
+7. More fuel than air under load: altitude, overloading or pump settings altered (bush fix given)
+8. Dirty, watery or contaminated fuel (bush fix given)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 2: With a spanner held at arm's length, slacken that union about half a turn, enough for fuel to weep into the rag, then tighten it again. Keep your han...
+- Cause 4: Injector not sealing in the head: blowing past its washer
+- Cause 4: No new sealing washer
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Air cleaner element part number. Parts catalogue. Not in the workshop manual
+- Injector pipe union torque. Likely section 19, Fuel system (injectors and pipes), or section 06, Torque values
+- Injector opening pressure. Likely Engine tuning data. Set and tested only by a diesel injection specialist
+- Injector copper sealing washer part number. Parts catalogue, fuel system section. Not in the workshop manual
+- Injector clamp nut torque. Likely the Fuel system section: 'Fuel injectors', or its torque values
+- Injector spill return (leak-off) banjo bolt torque. Likely the Fuel system section: 'Fuel injectors'
+
+## Fault 9: Turbo failure and boost or intercooler hose leaks
+
+- File: `content/faults/turbo-boost.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft from general knowledge. Intercooler removal and flushing follow the workshop manual. The boost pressure check page could not be read, so it is referenced by name only. Turbo shaft play checks, sealant patches, taped hoses and driving on a seized turbo are field practice, not from the manual.
+
+### Causes
+
+1. Boost hose blown off, loose or split (bush fix given)
+2. Intercooler leaking or blocked (bush fix given; 4 to check against the manual)
+3. Wastegate or its actuator stuck, disconnected or leaking (bush fix given; 1 to check against the manual; 1 unverified figure)
+4. Turbo bearings or oil seals worn: oil passing into the intake or exhaust (bush fix given; 1 to check against the manual; 2 unverified figures)
+5. Turbo seized or wheel damaged: no boost at all (bush fix given; 2 to check against the manual)
+6. Engine racing on its own oil: turbo seal failure or oil in the intake (no safe bush option)
+7. Oil film in the boost hoses from the crankcase breather (bush fix given; 1 unverified figure)
+8. Exhaust leaking before the turbo: manifold or turbo joint blowing (bush fix given; 1 to check against the manual; 2 unverified figures)
+
+### Marked CHECK AGAINST MANUAL
+
+- Cause 2: Intercooler leaking or blocked
+- Cause 2: Remove the intercooler as in the Fuel system section: Intercooler. It lifts out after the top hose, bottom hose and the radiator top cover are releas...
+- Cause 2: Flush as in the Maintenance section: Flush diesel intercooler. The cleaning fluid must be fully dried out before the engine is run.
+- Cause 2: No replacement intercooler
+- Cause 3: Check the boost pressure with a gauge teed into the pipe to the injection pump, under load: the manual figure (Turbocharger boost pressure at the tes...
+- Cause 4: Drain and flush the intercooler and hoses of oil as in the Maintenance section: Flush diesel intercooler. Oil left there can make the engine race aft...
+- Cause 5: Turbo seized or wheel damaged: no boost at all
+- Cause 5: No replacement turbo
+- Cause 8: Follow the Manifold and exhaust system section: Exhaust manifold, for the order of removal and the gasket direction.
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Turbocharger boost pressure at the test point. Likely the Fuel system section: 'Turbocharger boost pressure - check', and Engine tuning data
+- Turbocharger shaft play limits, side to side and end to end. Likely the engine overhaul manual, or the turbocharger maker data. May not be in the workshop manual
+- Turbocharger to exhaust manifold nut torque. Likely the Manifold and exhaust system section
+- Rocker cover breather valve bolt torque. Likely the Fuel system section: 'Heater plugs' (the breather valve comes off to reach no. 3)
+- Inlet and exhaust manifold nut torque. Likely the Manifold and exhaust system section: 'Manifolds and gasket'
 
 ## Fault 17: Clutch hydraulics and clutch fork or pivot failure
 
@@ -521,4 +660,58 @@ How to clear an item:
 - Clutch pedal height: lower edge of the pedal to the floor, without a mat. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
 - Free play between the master cylinder push rod and piston. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
 - Minimum free play at the clutch pedal before pressure is felt. Likely the Clutch section: 'Clutch pedal and master cylinder setting'
+
+## Job 12: Coolant change, hose check and glow plug test
+
+- File: `content/jobs/coolant-glow.json`
+- Status: general knowledge - needs my review
+- Note: Stage 6 draft. The drain and refill order follows the workshop manual: drain and refill cooling system. Glow plug removal follows the manual heater plugs procedure. The water flush, the test light check of each plug, taped hoses and reused coolant are field practice, not from the manual.
+- Manual section: Likely the Cooling system section: 'Drain and refill cooling system'. Coolant type and mixture are under 'Recommended lubricants and fluids'. Glow plugs are in the Fuel system section: 'Heater plugs'.
+
+### Steps
+
+1. Park, let the engine go cold, and chock
+2. Check what you have and decide how far to go (1 to check against the manual; 3 unverified figures)
+3. Check every hose and clip
+4. Check the radiator and intercooler fins
+5. Open the expansion tank and look at the coolant (1 unverified figure)
+6. Drain the coolant at the bottom hose
+7. Open the thermostat housing plug and the radiator plug
+8. Flush with clean water if the old coolant was dirty (1 to check against the manual)
+9. Refit the bottom hose
+10. Mix the new coolant (2 unverified figures)
+11. Fill through the expansion tank until the radiator is full (1 to check against the manual)
+12. Add the settling amount, then fit the last plug and the cap (1 unverified figure)
+13. Run the engine, let it cool, and check the level (1 to check against the manual; 2 unverified figures)
+14. Glow plugs: check that power reaches them
+15. Glow plugs: test each plug on its own (1 to check against the manual; 1 unverified figure)
+16. Glow plugs: renew a dead plug (2 to check against the manual; 3 unverified figures)
+17. Clean up, dispose of the old coolant, and log the job
+
+### Marked CHECK AGAINST MANUAL
+
+- Step 2: I am not sure what type of coolant is in it now
+- Step 8: Flush with clean water if the old coolant was dirty
+- Step 11: Fill through the expansion tank until the radiator is full
+- Step 13: Run the engine, let it cool, and check the level
+- Step 15: Glow plugs: test each plug on its own
+- Step 16: No torque wrench to hand
+- Step 16: The new plug looks different from the old one
+- Whole entry: No torque wrench to hand
+- Whole entry: No copper grease
+- Whole entry: What I find does not match these steps
+
+### Figures used, all UNVERIFIED until you type them in
+
+- Cooling system capacity. Likely the Lubricants, fluids and capacities section
+- Anti-freeze (coolant) type. Likely the Lubricants, fluids and capacities section: recommended lubricants and fluids
+- Coolant change interval. Likely the Maintenance section: maintenance schedule
+- Coolant level in the expansion tank, cold. Likely the Cooling system section: 'Drain and refill cooling system', and the Maintenance section
+- Coolant mixture: proportion of anti-freeze to water. Likely the Cooling system section: 'Drain and refill cooling system', and Lubricants, fluids and capacities
+- Extra coolant added to the expansion tank after the radiator is full. Likely the Cooling system section: 'Drain and refill cooling system'
+- How long to idle the engine after refilling the coolant. Likely the Cooling system section: 'Drain and refill cooling system'
+- Glow plug resistance when good. Likely section 19, Fuel system (glow plugs), or section 86, Electrical
+- Glow plug (heater plug) tightening torque. Likely the Fuel system section: 'Heater plugs'
+- Rocker cover breather valve bolt torque. Likely the Fuel system section: 'Heater plugs' (the breather valve comes off to reach no. 3)
+- Glow plug part number. Parts catalogue, fuel system or electrical section. Not in the workshop manual
 

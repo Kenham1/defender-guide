@@ -127,7 +127,11 @@
         "keeps running key off",
         "engine wont stop",
         "will not turn off",
-        "runs on"
+        "runs on",
+        "will not switch off",
+        "engine keeps running with key out",
+        "wont turn off",
+        "carries on running"
       ]
     },
     {
@@ -206,6 +210,34 @@
         "uneven running",
         "shaking at idle"
       ]
+    },
+    {
+      "id": "idle-wrong",
+      "label": "Idle speed too high, too low, or stalls at idle",
+      "group": "running",
+      "keywords": [
+        "idle too fast",
+        "idle too slow",
+        "tickover too high",
+        "tickover too low",
+        "stalls at idle",
+        "will not idle",
+        "revs stay up"
+      ]
+    },
+    {
+      "id": "engine-runaway",
+      "label": "Engine races by itself and will not slow down",
+      "group": "running",
+      "keywords": [
+        "engine runaway",
+        "revs out of control",
+        "racing engine",
+        "revving by itself",
+        "engine running away",
+        "screaming engine clouds of smoke"
+      ],
+      "stop": "To stop an engine that is racing by itself: foot hard on the brake, highest gear, and let the clutch up sharply to stall it. If that is not possible, block the air intake with a flat board or a thick folded cloth held by the edges, never with a bare hand. Switching off the key does nothing."
     },
     {
       "id": "high-fuel",
@@ -510,7 +542,10 @@
         "diesel on pump",
         "pump seal leak",
         "wet injection pump",
-        "throttle shaft leak"
+        "throttle shaft leak",
+        "diesel dripping from injection pump",
+        "pump wet with diesel",
+        "fuel leak at pump"
       ]
     },
     {
@@ -535,7 +570,10 @@
         "oil in boost pipes",
         "oily intercooler",
         "oil in turbo hose",
-        "oil from intake hose"
+        "oil from intake hose",
+        "oil in intercooler",
+        "oil in the air hoses",
+        "oily boost hoses"
       ]
     },
     {
@@ -771,7 +809,10 @@
       "keywords": [
         "glow plug light not coming on",
         "glow light stays on",
-        "preheat light"
+        "preheat light",
+        "glow plug light",
+        "heater plug light",
+        "no glow plug light"
       ]
     },
     {

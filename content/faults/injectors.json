@@ -1,0 +1,1170 @@
+{
+  "schema": "fault/1",
+  "id": "injectors",
+  "number": 8,
+  "title": "Dribbling injectors and black smoke",
+  "system": "fuel",
+  "summary": "Black smoke is fuel that has not found enough air to burn, or fuel that was injected as drops instead of mist. Check the cheap causes first: a blocked air filter, then a boost hose that has come off. Injectors themselves wear slowly and give a lumpy idle, a sharper knock and smoke at all speeds. A sudden hard knock with smoke is different and means stop.",
+  "vehicleNote": "You carry a spare air filter element, a compressor to blow a filter out, a spare fuel filter and a bottle of injector cleaner. You do not carry injectors, injector sealing washers, spill hose or a steel injector pipe. Your EGR has been removed, so there is no EGR valve to stick open and cause smoke. The engine is otherwise standard with the standard intercooler.",
+  "keywords": [
+    "black smoke",
+    "injectors",
+    "smoky exhaust",
+    "diesel knock",
+    "injector fault",
+    "sooty exhaust"
+  ],
+  "safety": [
+    "Never put a hand or finger near a leaking injector pipe or a loosened union with the engine turning. Fuel at injection pressure goes through skin and gloves. If it happens, get to a hospital at once, even if the wound looks small.",
+    "Diesel on a hot exhaust or turbo can catch fire. Let the engine cool, mop up spills, and keep the fire extinguisher within reach.",
+    "Diesel irritates skin and eyes. Wear gloves and eye protection when opening fuel lines.",
+    "The exhaust manifold and turbo stay hot enough to burn for a long time after the engine stops. Let them cool before reaching in.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "The manual says injectors must not be dismantled or spray-tested outside a specialist workshop. The spray from a test rig goes through skin."
+  ],
+  "causes": [
+    {
+      "id": "air-filter-blocked",
+      "title": "Air filter blocked with dust",
+      "commonness": "very common",
+      "fits": {
+        "black-smoke": "hallmark",
+        "power-loss-general": "often",
+        "high-fuel": "often",
+        "power-loss-top": "sometimes"
+      },
+      "keywords": [
+        "air filter blocked",
+        "air filter dirty",
+        "dusty air filter",
+        "air cleaner clogged",
+        "no air"
+      ],
+      "why": "A diesel makes black smoke when it gets more fuel than it has air to burn. The commonest reason by far on dusty roads is an air filter clogged with dust. The engine is strangled, the pump still delivers the same fuel, and the surplus leaves as soot. Following other vehicles on dirt can block a filter in a day or two.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped. Open the air filter housing and lift the element out.",
+          "Hold it up to the sun or a torch and look through the pleats from the inside.",
+          "Tap it gently, dirty side down, on a tyre and see how much dust falls out.",
+          "Look inside the housing and the intake hose on the clean side. There should be no dust there.",
+          "Check that the dump valve in the base of the housing is not blocked with mud."
+        ],
+        "pass": "Light shows evenly through the pleats and little dust falls out.",
+        "fail": "The pleats are packed with dust, light barely shows, or the element is oily or wet.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Clears a blocked element enough to restore airflow when no new one is to hand.",
+        "steps": [
+          "Tap the element gently on a tyre, dirty side down.",
+          "Blow it through with the compressor from the clean side outwards, nozzle a hand's width away.",
+          "Hold it to the light and check for holes or splits.",
+          "Wipe the housing clean and refit."
+        ],
+        "lastsFor": "Until a new element can be fitted. Check it daily on dusty roads.",
+        "risks": [
+          "A cleaned element filters less well each time.",
+          "Never run without an element, even for a short distance.",
+          "Never wash a paper element in fuel or water."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "air-compressor",
+          "blue-roll"
+        ]
+      },
+      "workshop": {
+        "summary": "Fit the spare air filter element you carry, clean out the housing, and check the intake hoses seal properly.",
+        "steps": [
+          "Lift out the old element.",
+          "Wipe out the housing with a damp cloth so that no dust falls into the clean side.",
+          "Fit the new element and make sure it seats squarely on its seal: [[air-filter-part-number]].",
+          "Close the housing and check the clips and hose clamps.",
+          "Buy another spare at the next town."
+        ],
+        "parts": [
+          "air-filter"
+        ],
+        "tools": [
+          "screwdriver-set",
+          "blue-roll"
+        ],
+        "garage": "Black smoke and low power. The air filter was heavily blocked. Please fit a new element and check the intake for leaks on the clean side.",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "explain": {
+        "simpler": [
+          "The engine breathes through a paper filter. When it clogs with dust the engine cannot get enough air and blows black smoke. Take it out and look through it at the light.",
+          "Take out the air filter. Clogged with dust? That is the black smoke."
+        ],
+        "breakdown": [
+          "Stop the engine.",
+          "Unclip the air filter housing.",
+          "Lift the paper element out without knocking dust into the engine side.",
+          "Hold it up to the light and look through it.",
+          "Tap it on a tyre and see what falls out."
+        ],
+        "why": "Burning diesel cleanly needs a large surplus of air. The injection pump on this engine is mechanical and does not measure the air, so when the filter chokes the airflow the fuel stays the same and the mixture goes rich. The unburnt carbon is the black smoke."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "The spare element has been used and the one fitted is blocked",
+            "for": "air-filter",
+            "needs": [
+              "air-compressor"
+            ],
+            "steps": [
+              "Tap the element gently on a tyre, dirty side down, turning it as you go.",
+              "Blow it through with the compressor from the clean side outwards, with the nozzle held a hand's width away.",
+              "Hold it to the light and check for any hole or split. A holed element must not be used.",
+              "Wipe the housing clean and refit."
+            ],
+            "limits": "Each cleaning opens the paper a little and lets finer dust through. Clean it no more than a few times, and fit a new element at the next town."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The filter is clean but the smoke continues",
+            "steps": [
+              "The next most likely cause of black smoke with low power is a boost hose that has split or blown off."
+            ],
+            "see": {
+              "fault": "turbo-boost",
+              "cause": "boost-hose"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "There is dust on the clean side of the housing or in the intake hose",
+            "steps": [
+              "Do not run the engine until you have found how it got past: a split element, a badly seated seal or a split hose.",
+              "Wipe out all the dust you can reach."
+            ],
+            "unsafe": "Dust drawn into the engine wears the turbo, the bores and the rings very quickly. A few hundred kilometres of dusting can ruin an engine."
+          }
+        ]
+      }
+    },
+    {
+      "id": "injector-dribbling",
+      "title": "Injector worn or dirty: dribbling instead of spraying",
+      "commonness": "common",
+      "fits": {
+        "black-smoke": "often",
+        "misfire": "often",
+        "high-fuel": "sometimes",
+        "engine-knock": "sometimes",
+        "white-smoke-cold": "sometimes",
+        "hard-start-cold": "sometimes"
+      },
+      "keywords": [
+        "injector dribbling",
+        "worn injector",
+        "dirty injectors",
+        "injector nozzle",
+        "bad injector",
+        "injector knock"
+      ],
+      "why": "An injector should open sharply, spray a fine mist and shut cleanly. With wear or carbon the needle no longer seats, and it dribbles drops of fuel after each injection. Drops burn late and badly. The result is black smoke, a lumpy idle, a sharper knock from one cylinder, and more fuel used. It comes on gradually over months.",
+      "quickTest": {
+        "steps": [
+          "Find the four injectors: in a row along the top of the cylinder head on the side away from the manifolds, each held by a single clamp and nut, each with a steel pipe from the injection pump and a small rubber spill hose linking it to its neighbour.",
+          "Warm the engine and let it idle. Listen to its rhythm.",
+          "Put on eye protection and gloves. Wrap a thick rag round the pipe union on top of the first injector.",
+          {
+            "text": "With a spanner held at arm's length, slacken that union about half a turn, enough for fuel to weep into the rag, then tighten it again. Keep your hand and face away from the union the whole time. This is field practice and is not in the Land Rover manual.",
+            "checkManual": true
+          },
+          "Note what the engine did while the union was slack: a good cylinder makes the engine stumble and slow.",
+          "Do the same for each of the other three in turn.",
+          "Tighten every union afterwards: [[injector-pipe-union-torque]]. Wipe up all the fuel."
+        ],
+        "pass": "Slackening each union in turn makes the engine stumble by about the same amount.",
+        "fail": "One cylinder makes little or no difference when its union is slackened, or a knock or the smoke stops when it is.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "spanner-set",
+          "safety-glasses",
+          "gloves-soft",
+          "blue-roll"
+        ],
+        "also": [
+          "A thick rag"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "May free a carboned-up injector and reduce smoke, with nothing taken apart.",
+        "steps": [
+          "Add the injector cleaner you carry to a full tank, following the directions on the bottle.",
+          "Drive a full tank through at moderate revs.",
+          "Keep off long full-throttle climbs: use a lower gear and less throttle.",
+          "Check the engine oil level every morning for any rise."
+        ],
+        "lastsFor": "It either helps within one tank or it does not. Wear is not cured by it.",
+        "risks": [
+          "A dribbling injector washes oil off the cylinder wall and can overheat the piston if it gets worse.",
+          "If the knock grows louder, the smoke turns to white fog, or the oil level rises, stop and treat it as a stuck injector."
+        ],
+        "maxSpeed": "Moderate revs. No sustained full throttle.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Check the oil level and listen for the knock at every stop.",
+        "difficulty": 1,
+        "minutes": 5,
+        "parts": [
+          "injector-cleaner"
+        ]
+      },
+      "workshop": {
+        "summary": "Have all four injectors tested and overhauled by a diesel specialist, or fit an exchange set, with new sealing washers. Testing and resetting needs a specialist with a test rig. The manual says injectors must not be dismantled or spray-tested outside a specialist workshop. The spray from a test rig goes through skin.",
+        "steps": [
+          "Clean thoroughly round the injectors before opening anything.",
+          "Remove the spill hoses, the steel pipes, then each clamp nut and clamp, and lift the injectors out. Keep them in cylinder order.",
+          "Plug every opening at once.",
+          "Hook the old sealing washer out of each seat.",
+          "Send the injectors for testing: [[injector-opening-pressure]].",
+          "Refit with a new washer under each: [[injector-washer-part-number]]. Clamp nut: [[injector-clamp-torque]]. Pipe unions: [[injector-pipe-union-torque]]. Spill banjos: [[injector-spill-banjo-torque]].",
+          "No. 4 injector, nearest the bulkhead, may carry a sensor lead on some engines. Yours has no EGR, so it probably does not."
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "New sealing washers for all four injectors",
+          "Clean plugs or caps for the open pipes"
+        ],
+        "garage": "Black smoke, uneven idle and a knock from one cylinder. Slackening the injector pipes in turn points to one cylinder. Please have the injectors pressure tested and overhauled or exchanged, and fit new sealing washers.",
+        "garageOnly": true,
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "explain": {
+        "simpler": [
+          "Each cylinder has a nozzle that should spray a fine mist of fuel. A worn one dribbles and makes smoke. Loosen the pipe to each nozzle a little, one at a time, with the engine idling. The cylinder that makes no difference is the bad one.",
+          "Loosen each injector pipe in turn at idle. No change in the engine: that injector is the poor one."
+        ],
+        "breakdown": [
+          "Warm the engine and leave it idling.",
+          "Put on glasses and gloves.",
+          "Wrap a rag round the nut where the steel pipe joins the first injector.",
+          "With the spanner at arm's length, turn the nut half a turn to loosen it.",
+          "Listen: did the engine stumble?",
+          "Tighten the nut again.",
+          "Repeat on the next injector."
+        ],
+        "why": "Slackening the union lets the fuel escape instead of opening the injector, so that cylinder stops firing. If the cylinder was working properly the engine notices the loss. If it was already firing badly, taking it away changes little. It is a way of switching off one cylinder at a time."
+      },
+      "stuck": {
+        "ifStop": "Tighten every union and wipe up the fuel. The engine is as it was.",
+        "missing-tool": [
+          {
+            "kind": "method",
+            "title": "The union cannot be reached with the spanners you have",
+            "steps": [
+              "Do not improvise with pliers or an adjustable spanner on these unions. They round off easily.",
+              "Judge by the other signs instead: which exhaust pulse puffs smoke, and whether the injector cleaner helps."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A pipe union will not slacken",
+            "steps": [
+              "Leave it. Do not force it with the engine running."
+            ],
+            "unsafe": "A rounded union or a twisted pipe leaves you with a fuel leak at injection pressure that cannot be mended at the roadside."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No specialist and no spare injectors",
+            "for": "injector-nozzle",
+            "needs": [
+              "injector-cleaner"
+            ],
+            "steps": [
+              "Add the injector cleaner you carry to a full tank, following the directions on the bottle.",
+              "Drive gently and keep the revs moderate. Avoid long full-throttle climbs.",
+              "Watch the oil level every morning."
+            ],
+            "limits": "A cleaner can free carbon but cannot mend wear. Have the injectors tested at the first diesel specialist. If the knock grows or the oil level rises, stop."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Every cylinder responds the same but the smoke continues",
+            "steps": [
+              "The injectors are probably not the cause. Go back to the air supply: filter, then boost hoses."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "air-filter-blocked"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "One cylinder knocks hard and the knock stops when its union is slackened",
+            "steps": [
+              "That injector may be stuck open. Do not keep driving on it."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "injector-stuck"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "A union weeps after the test",
+            "steps": [
+              "Stop the engine. Slacken the union, check the pipe end is seated squarely, and retighten.",
+              "Wipe dry and watch at idle from a safe distance. If it still weeps, see the leaking pipe cause."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "injector-stuck",
+      "title": "Injector stuck open or nozzle tip damaged: one cylinder flooded with fuel",
+      "commonness": "rare",
+      "fits": {
+        "engine-knock": "often",
+        "black-smoke": "sometimes",
+        "misfire": "sometimes",
+        "white-smoke-hot": "sometimes",
+        "oil-level-rising": "sometimes"
+      },
+      "keywords": [
+        "injector stuck open",
+        "sudden diesel knock",
+        "hard knock one cylinder",
+        "injector nozzle broken",
+        "hammering noise and smoke"
+      ],
+      "why": "If an injector needle sticks open or the nozzle tip breaks, that cylinder gets a stream of fuel instead of a metered mist. You hear a hard, sharp knock at engine speed, with heavy smoke and rough running that came on suddenly. The extra fuel burns on the piston crown and can melt it, and what does not burn runs down the bore into the oil.",
+      "quickTest": {
+        "steps": [
+          "Note whether the knock and the smoke came on suddenly.",
+          "At idle only, and briefly: wearing eye protection and gloves, with a thick rag round the union, slacken each injector pipe union half a turn in turn with the spanner at arm's length, then retighten.",
+          "Note whether the hard knock stops when one particular union is slack.",
+          "Stop the engine. Check the oil level and smell the dipstick for diesel."
+        ],
+        "pass": "The knock does not change with any union slackened.",
+        "fail": "The knock stops and the smoke drops when one union is slackened.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "safety-glasses",
+          "gloves-soft"
+        ],
+        "also": [
+          "A thick rag"
+        ]
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no safe bush fix. An injector cannot be repaired at the roadside, you carry no spare, and running a flooded cylinder destroys the piston. Recover the vehicle or have an injector brought to you.",
+      "workshop": {
+        "summary": "Renew or overhaul that injector, and preferably have all four tested. If it has been driven like this, check the oil for diesel and consider the piston. Injector testing needs a diesel specialist. The manual says injectors must not be dismantled or spray-tested outside a specialist workshop. The spray from a test rig goes through skin.",
+        "steps": [
+          "Remove the injectors and have them tested.",
+          "Fit an overhauled or exchange injector with a new sealing washer: [[injector-clamp-torque]].",
+          "Change the engine oil and filter if there is any sign of diesel in the oil.",
+          "If the knock remains with a good injector fitted, the damage is inside the engine."
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "An overhauled or exchange injector and sealing washer"
+        ],
+        "garage": "Sudden hard knock and heavy smoke from one cylinder. The knock stops when that injector pipe is slackened. Please remove and test the injectors, renew the faulty one, change the oil and filter, and check that cylinder for damage.",
+        "garageOnly": true,
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "stop": "Stop the engine. A hard knock with heavy smoke that came on suddenly can be an injector flooding one cylinder. Driving on can melt a piston.",
+      "explain": {
+        "simpler": [
+          "One nozzle is stuck open and pouring fuel into its cylinder. It makes a hard knock and a lot of smoke. Driving on can melt a piston. Stop the engine.",
+          "Sudden hard knock with smoke: stop. One injector may be stuck open."
+        ],
+        "breakdown": [
+          "Stop somewhere safe and let it idle only.",
+          "Put on glasses and gloves and wrap a rag round the first injector pipe nut.",
+          "Loosen it half a turn with the spanner at arm's length, listen, and tighten.",
+          "Do the same on the other three.",
+          "Note which one stops the knock.",
+          "Stop the engine and check the oil level."
+        ],
+        "why": "The knock is fuel burning all at once instead of progressively. Slackening the union stops fuel reaching that injector, so if the knock disappears, that injector was the source. A knock that stays with the fuel cut off is mechanical: a bearing, a piston or a valve."
+      },
+      "stuck": {
+        "ifStop": "Stop the engine and leave it stopped.",
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "No replacement injector",
+            "for": "injector-nozzle",
+            "steps": [
+              "There is no safe way to drive on with an injector stuck open.",
+              "Arrange a tow or recovery, or have an injector brought to you."
+            ],
+            "unsafe": "A flooded cylinder can melt its piston within kilometres, and the diesel in the oil can make the engine run away."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The knock stays whichever union is slackened",
+            "steps": [
+              "The knock is mechanical, not fuel. Do not run the engine.",
+              "Check the oil level and look for metal on the dipstick."
+            ],
+            "unsafe": "A bearing or piston knock ends in a wrecked engine if it is run. This needs a garage."
+          },
+          {
+            "kind": "check",
+            "title": "The oil level is above the maximum mark",
+            "steps": [
+              "Diesel is reaching the oil. Do not start the engine. Compare with the lift pump diaphragm fault as well."
+            ],
+            "see": {
+              "fault": "lift-pump",
+              "cause": "diaphragm-split"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "injector-seat-leak",
+      "title": "Injector not sealing in the head: blowing past its washer",
+      "commonness": "occasional",
+      "fits": {
+        "chuffing": "hallmark",
+        "misfire": "sometimes",
+        "black-smoke": "sometimes"
+      },
+      "keywords": [
+        "injector blowing",
+        "injector washer",
+        "soot round injector",
+        "injector seal leaking",
+        "black tar round injector",
+        "loose injector"
+      ],
+      "why": "Each injector seals into the cylinder head on a small copper washer, held down by a clamp. If the clamp nut loosens or the washer fails, combustion gas blows up past the injector on every firing stroke. You hear a chuff or tick in time with the engine, and black tarry soot builds round the base of that injector. It is often mistaken for a head gasket.",
+      "quickTest": {
+        "steps": [
+          "Find the four injectors: in a row along the top of the cylinder head on the side away from the manifolds, each held by a single clamp and nut, each with a steel pipe from the injection pump and a small rubber spill hose linking it to its neighbour.",
+          "Engine cold and stopped. Look round the base of each injector for black soot, wet tar or a blown-clean streak.",
+          "Start the engine. Keeping clear of the fan and belt, listen along the row of injectors for a regular chuff or tick.",
+          "Dribble a little soapy water round the base of the suspect injector at idle and watch for bubbles or spitting.",
+          "Stop the engine and check each clamp nut is tight by feel with a spanner. Do not heave on it."
+        ],
+        "pass": "No soot, no bubbles, no chuff at any injector.",
+        "fail": "Soot round one injector, bubbles in the soapy water, or a loose clamp nut.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "spanner-set"
+        ],
+        "also": [
+          "Soapy water",
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Stops or slows the blow-by at the injector seat.",
+        "steps": [
+          "Engine cold. Clean round the injector.",
+          "Check the clamp nut. If it is loose, tighten it: [[injector-clamp-torque]].",
+          "Run the engine and test with soapy water.",
+          "If it still blows and you have no new washer, see Stuck for softening the old one."
+        ],
+        "lastsFor": "Tightening a loose clamp can be a lasting cure. A reused washer is temporary.",
+        "risks": [
+          "Overtightening the clamp nut can crack the clamp or strip the stud.",
+          "Left blowing, the seat in the head erodes and the injector seizes in carbon."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance. Look for fresh soot every few days.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "torque-wrench"
+        ]
+      },
+      "workshop": {
+        "summary": "Remove that injector, clean the seat, fit a new sealing washer and tighten the clamp correctly.",
+        "steps": [
+          "Clean thoroughly round the injector.",
+          "Remove the spill hose banjo, the steel pipe, the clamp nut and clamp, and lift the injector out. Plug the pipes.",
+          "Hook out the old washer. Make sure it has come out and that there is only ever one in the seat.",
+          "Clean the carbon from the seat with a wooden stick and a rag, keeping the dirt out of the cylinder.",
+          "Fit a new washer: [[injector-washer-part-number]].",
+          "Refit the injector and clamp: [[injector-clamp-torque]]. Pipe union: [[injector-pipe-union-torque]]. Spill banjo: [[injector-spill-banjo-torque]].",
+          "Run the engine and check with soapy water."
+        ],
+        "tools": [
+          "spanner-set",
+          "socket-set",
+          "torque-wrench",
+          "blue-roll"
+        ],
+        "also": [
+          "A new injector sealing washer, which you do not carry"
+        ],
+        "garage": "Chuffing noise and soot round one injector. It is blowing past its sealing washer. Please remove it, clean the seat and refit with a new washer.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "checkManual": true,
+      "explain": {
+        "simpler": [
+          "The injector sits on a small copper ring that seals it into the engine. If it leaks, the engine puffs gas out round the injector and leaves black soot. Look for soot and listen for a chuff.",
+          "Soot round one injector and a chuffing noise: its sealing ring is leaking."
+        ],
+        "breakdown": [
+          "Look at the base of each injector with a torch.",
+          "Find any that is black and sooty.",
+          "Start the engine and listen for a regular puffing noise there.",
+          "Dribble soapy water round it and watch for bubbles.",
+          "Stop the engine and check the clamp nut is tight."
+        ],
+        "why": "The washer is the only seal between the combustion chamber and the outside at that point. Combustion pressure is very high, so any gap blows gas and soot out on every firing stroke. Left alone, the hot gas erodes the seat in the head and the injector can seize in a bed of hard carbon."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Tighten the clamp nut firmly with a normal-length spanner and one hand, then check with soapy water.",
+              "Have it set to the figure when a torque wrench is available."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "The injector will not lift out of the head",
+            "steps": [
+              "Do not lever against the injector body or the pipe stubs.",
+              "Soak round it with penetrating spray, refit the clamp and leave it."
+            ],
+            "unsafe": "An injector carboned into the head needs a puller. Levering it breaks the injector or the head casting."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new sealing washer",
+            "steps": [
+              "First try simply tightening the clamp nut: [[injector-clamp-torque]]. If the chuff stops, leave it.",
+              "If the injector has to come out, the old copper washer can be softened for reuse: heat it with the blow torch until it glows dull red, let it cool, and clean it bright with fine sandpaper.",
+              "Refit and check with soapy water."
+            ],
+            "limits": "A reused washer is a temporary seal. Softening a used washer is field practice, not the manual method. Fit a new washer at the next opportunity and check for soot every few days.",
+            "checkManual": true
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No soot at the injectors, but the chuff is there",
+            "steps": [
+              "Check the exhaust manifold joint and then the head gasket."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "chuff-not-gasket"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "hp-pipe-leak",
+      "title": "Steel injector pipe or union leaking fuel",
+      "commonness": "occasional",
+      "fits": {
+        "fuel-leak": "often",
+        "misfire": "sometimes",
+        "fuel-leak-pump": "sometimes",
+        "hard-start-cold": "sometimes"
+      },
+      "keywords": [
+        "injector pipe leaking",
+        "high pressure pipe",
+        "fuel spraying",
+        "cracked injector pipe",
+        "loose injector union",
+        "diesel mist"
+      ],
+      "why": "Four thin steel pipes carry fuel at very high pressure from the injection pump to the injectors. A union can work loose, or a pipe can crack where it has been bent, rubbed or left unclamped. The leak is a fine spray or a steady wetness that appears only with the engine running, and that cylinder may misfire. It is a fire risk and an injury risk.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped and cool. Wipe all four pipes and their unions at both ends completely dry.",
+          "Dust the unions with a little talc, flour or road dust so that fresh fuel shows.",
+          "Start the engine and stand back. Do not put your hands near the pipes.",
+          "Watch from arm's length, with eye protection, for a wet line or a fine mist. A piece of card held on a stick shows up a mist.",
+          "Stop the engine before touching anything."
+        ],
+        "pass": "All four pipes and unions stay dry.",
+        "fail": "A union or a point along a pipe goes wet or throws a mist.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "blue-roll",
+          "safety-glasses"
+        ],
+        "also": [
+          "A piece of card on a stick"
+        ]
+      },
+      "fieldFix": "yes",
+      "noSafeBush": "A loose union is cured by tightening it. A cracked pipe has no safe bush fix: nothing you carry holds injection pressure, and fuel sprayed on a hot engine can catch fire. Fit a new pipe.",
+      "workshop": {
+        "summary": "Tighten the loose union, or renew the cracked pipe, and refit the pipe clamps so that the pipes cannot vibrate.",
+        "steps": [
+          "Engine stopped. Slacken the leaking union, check the pipe is seated squarely, and tighten: [[injector-pipe-union-torque]].",
+          "If the pipe itself is cracked, renew it. It cannot be repaired.",
+          "Refit any missing clamps between the pipes.",
+          "Run the engine and check from a distance."
+        ],
+        "tools": [
+          "spanner-set",
+          "torque-wrench",
+          "blue-roll"
+        ],
+        "also": [
+          "A new injector pipe if cracked, which you do not carry"
+        ],
+        "garage": "Fuel leak from a high-pressure injector pipe. Please renew the pipe or reseat the union and refit the pipe clamps.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "stop": "Do not drive with fuel spraying or misting from a steel injector pipe. It is a fire risk. Never feel for the leak with a hand.",
+      "explain": {
+        "simpler": [
+          "Thin steel pipes carry fuel to the injectors at very high pressure. Wipe them dry, start the engine, and watch from a distance for one going wet. Never feel for the leak with your hand.",
+          "Wipe the steel pipes dry. Run the engine. Watch, do not touch."
+        ],
+        "breakdown": [
+          "Stop the engine and let it cool.",
+          "Wipe the four steel pipes dry along their whole length.",
+          "Start the engine and step back.",
+          "Look for wetness or mist without reaching in.",
+          "Stop the engine.",
+          "Check the nut at each end of the wet pipe with a spanner."
+        ],
+        "why": "The pressure in these pipes is far higher than anywhere else on the vehicle. A pinhole makes a jet fine enough to go through skin, and a mist of diesel over a hot exhaust manifold is how engine fires start. That is why the test is done by eye from a distance."
+      },
+      "stuck": {
+        "ifStop": "Stop the engine. Nothing has been taken apart.",
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "The union will not move or is rounding off",
+            "steps": [
+              "Stop before the hexagon is destroyed.",
+              "Use the right size of open spanner, pushed fully on. Do not use pliers."
+            ],
+            "unsafe": "A rounded union on a leaking pipe leaves a leak that cannot be closed at the roadside."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "stop",
+            "title": "The pipe is cracked and there is no spare",
+            "steps": [
+              "Do not tape, glue or clamp a cracked injector pipe. Nothing you carry holds that pressure.",
+              "Do not drive with it spraying.",
+              "Get a pipe brought to you, or be recovered. A pipe from any 300Tdi fits, cylinder for cylinder."
+            ],
+            "unsafe": "Diesel sprayed over a hot manifold or turbo can catch fire, and the spray can go through skin."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The pipes are dry but there is fuel on the engine",
+            "steps": [
+              "The small rubber spill hoses between the injectors are a much more common leak. Check those."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "leak-off-pipes"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The wetness is on the pump body, not the pipes",
+            "steps": [
+              "Open Injection pump leaks and wear."
+            ],
+            "see": {
+              "fault": "injection-pump",
+              "cause": "pump-external-leak"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "boost-leak",
+      "title": "Boost hose off or split: fuel but not enough air",
+      "commonness": "common",
+      "fits": {
+        "black-smoke": "often",
+        "power-loss-general": "often",
+        "whistle": "sometimes"
+      },
+      "keywords": [
+        "boost hose off",
+        "intercooler hose split",
+        "turbo hose"
+      ],
+      "why": "When a hose between the turbo, intercooler and inlet manifold splits or blows off, the turbo's air escapes. The pump still adds the extra fuel meant for boosted running, so the engine blows black smoke under load and feels flat, often with a hiss or whoosh on acceleration.",
+      "quickTest": {
+        "steps": [
+          "Engine stopped. Follow the large hoses from the turbo to the intercooler and from the intercooler to the inlet manifold.",
+          "Pull and twist each hose end. Look for one blown off, a loose clip, a split, or an oily wet patch.",
+          "Check the thin pipe from the manifold or turbo to the top of the injection pump as well."
+        ],
+        "pass": "Every hose is tight and whole.",
+        "fail": "A hose is off, loose, split or soft and oily.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "screwdriver-set"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Gets boost back with a refitted or patched hose.",
+        "steps": [
+          "Clean the oil off the hose end and the pipe stub with brake cleaner so that the hose grips.",
+          "Push the hose fully home and tighten the clip.",
+          "A split can be bound tightly with tape and backed up with zip ties as a short-term patch."
+        ],
+        "lastsFor": "A refitted hose is a proper repair. A taped split is temporary.",
+        "risks": [
+          "A taped hose can blow again under full boost. Drive on light throttle."
+        ],
+        "maxSpeed": "Moderate throttle.",
+        "maxDistance": "This is a cautious checking interval, not a guaranteed safe distance.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "screwdriver-set",
+          "brake-cleaner"
+        ],
+        "parts": [
+          "hose-clips",
+          "electrical-tape",
+          "zip-ties"
+        ]
+      },
+      "workshop": {
+        "summary": "Refit or renew the hose and its clips.",
+        "parts": [
+          "hose-clips"
+        ],
+        "tools": [
+          "screwdriver-set"
+        ],
+        "garage": "Black smoke and low power. A boost hose was found off or split. Please renew the hose and clips and check the others.",
+        "difficulty": 1,
+        "minutes": 20
+      },
+      "seeFault": "turbo-boost",
+      "explain": {
+        "simpler": [
+          "The turbo pushes air to the engine through big rubber hoses. If one pops off, the engine gets fuel but not enough air and smokes. Pull on each big hose to check it is on tight.",
+          "Check the big air hoses from the turbo are all on and not split."
+        ],
+        "breakdown": [
+          "Open the bonnet with the engine stopped.",
+          "Find the turbo and follow its hose to the intercooler at the front.",
+          "Follow the hose from the intercooler back to the engine.",
+          "Pull and twist each end."
+        ],
+        "why": "The pump adds fuel in proportion to boost pressure. With a big leak the boost that reaches the engine is low, but a partial leak still lets some pressure reach the pump, so fuel outruns air and the surplus becomes smoke."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "All hoses are sound",
+            "steps": [
+              "Check the air filter, then the injectors."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "air-filter-blocked"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "overfuelling",
+      "title": "More fuel than air under load: altitude, overloading or pump settings altered",
+      "commonness": "occasional",
+      "fits": {
+        "black-smoke": "often",
+        "high-fuel": "often",
+        "hot-under-load": "sometimes"
+      },
+      "keywords": [
+        "smoke at altitude",
+        "smoke on hills",
+        "pump turned up",
+        "overfuelling",
+        "smokes under load",
+        "tuned pump"
+      ],
+      "why": "Some black smoke on hard acceleration is normal for this engine. It gets worse at altitude, where the air is thin, and with a heavy vehicle on a long climb in too high a gear. It is also worse if someone has turned up the fuelling screws on the injection pump for more power, which is common on these engines. Continuous heavy smoke under load means high exhaust temperature, and that damages the engine.",
+      "quickTest": {
+        "steps": [
+          "Note when the smoke appears: only on hard acceleration and climbs, or all the time.",
+          "Note your altitude and load.",
+          "On a climb that smokes, change down a gear and ease the throttle. See whether the smoke clears.",
+          "Look at the injection pump for signs of tampering: missing seals or caps on the adjusting screws, fresh spanner marks, a turned boost diaphragm cover.",
+          "Watch the temperature gauge on long climbs."
+        ],
+        "pass": "The smoke is there at idle or on light throttle too.",
+        "fail": "The smoke is only under heavy load, is worse at altitude, and clears with a lower gear and less throttle.",
+        "ifPass": "weakens",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Keeps smoke and exhaust temperature down by driving to the conditions.",
+        "steps": [
+          "Change down early on climbs and hold moderate revs.",
+          "Ease the throttle until the smoke thins. More pedal past that point gives smoke, not power.",
+          "Stop and idle for a minute before switching off after a long climb, so that the turbo cools."
+        ],
+        "lastsFor": "For as long as you are at altitude or heavily loaded.",
+        "risks": [
+          "Sustained heavy smoke under load overheats the pistons, the turbo and the head."
+        ],
+        "maxSpeed": "As the climb allows.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 1
+      },
+      "workshop": {
+        "summary": "Have the pump fuelling set correctly by a diesel specialist if it has been altered. Otherwise drive to the conditions. Setting pump fuelling properly needs a specialist and a smoke or exhaust temperature measurement. Do not adjust the pump screws yourself.",
+        "garage": "Black smoke under load, worse at altitude. Please check whether the injection pump fuelling and boost compensator settings have been altered from standard and reset them.",
+        "garageOnly": true,
+        "difficulty": 3,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "At high altitude the air is thin, so there is less air for the same fuel and the engine smokes on hills. Use a lower gear and less throttle. If the smoke goes, nothing is broken.",
+          "Smoke only on climbs, worse high up, gone in a lower gear: normal. Drive more gently."
+        ],
+        "breakdown": [
+          "Notice when the smoke shows.",
+          "On the next climb, change down one gear.",
+          "Ease the throttle until the smoke thins.",
+          "Watch the temperature gauge."
+        ],
+        "why": "The pump meters fuel by throttle position and boost, not by how much oxygen is in the air. In thin air the turbo makes up some of the loss but not all. Easing the throttle cuts the fuel to match the air that is available."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "It smokes on light throttle too",
+            "steps": [
+              "That is not altitude or load. Check the air filter, then the boost hoses, then the injectors."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "air-filter-blocked"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The temperature gauge climbs on every hill",
+            "steps": [
+              "Running hot under load has its own causes. The overheating fault is not written yet: check the radiator fins, the fan coupling and the coolant level, and compare with the head gasket signs."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "poor-fuel",
+      "title": "Dirty, watery or contaminated fuel",
+      "commonness": "occasional",
+      "fits": {
+        "black-smoke": "sometimes",
+        "misfire": "often",
+        "power-loss-general": "sometimes",
+        "white-smoke-hot": "sometimes",
+        "surging": "sometimes"
+      },
+      "keywords": [
+        "bad fuel",
+        "dirty diesel",
+        "water in fuel",
+        "contaminated fuel",
+        "drum fuel"
+      ],
+      "why": "Fuel from drums and remote pumps can carry water, dirt, kerosene or petrol. Water and dirt give misfiring, uneven smoke and loss of power soon after filling up. Dirt that gets past the filter is also what wears injectors and makes them dribble.",
+      "quickTest": {
+        "steps": [
+          "Think back: did the trouble begin within a tank of filling up, especially from a drum or a small station?",
+          "Drain a little fuel from the filter drain into a clear container: see the fuel filter job.",
+          "Let it stand for a few minutes. Look for water beads at the bottom, cloudiness or grit.",
+          "Smell it. Petrol and kerosene smell clearly different from diesel."
+        ],
+        "pass": "The sample is clear, bright and smells of diesel only.",
+        "fail": "There is water, cloudiness or grit, or the smell is wrong.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "also": [
+          "A clear bottle or jar"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Clears water and dirt from the filter so that the engine runs cleanly again.",
+        "steps": [
+          "Drain the filter until clean fuel runs, catching the fuel in a container.",
+          "Fit the spare filter if the old one is dirty, then bleed.",
+          "Fill up with the cleanest fuel you can find to dilute what is left.",
+          "Drain the filter again each morning for the next few days.",
+          "If you carry your tank from a drum, pour through a cloth and leave the last of the drum behind."
+        ],
+        "lastsFor": "Until the contaminated tankful is used up.",
+        "risks": [
+          "Water left in the system corrodes the pump.",
+          "One spare filter is carried. Once it is used, buy another."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 40,
+        "tools": [
+          "spanner-set",
+          "blue-roll"
+        ],
+        "parts": [
+          "fuel-filter"
+        ]
+      },
+      "workshop": {
+        "summary": "Drain the water, change the fuel filter, bleed the system, and refill with clean fuel.",
+        "steps": [
+          "Drain the filter until clean fuel runs.",
+          "Fit the spare fuel filter and bleed: see the fuel filter job.",
+          "If the tank is badly contaminated, it needs draining."
+        ],
+        "parts": [
+          "fuel-filter"
+        ],
+        "tools": [
+          "spanner-set",
+          "blue-roll"
+        ],
+        "garage": "Misfiring and smoke after refuelling. Water or dirt found in the fuel sample. Please drain the tank sump and filter, renew the filter and bleed.",
+        "difficulty": 1,
+        "minutes": 40
+      },
+      "job": "fuel-filter-bleed",
+      "explain": {
+        "simpler": [
+          "Bad fuel has water or dirt in it. Drain a little from the filter into a clear bottle and look. Water sits at the bottom in beads.",
+          "Drain a sample from the fuel filter. Water or dirt in it: bad fuel."
+        ],
+        "breakdown": [
+          "Open the fuel filter job and follow the water drain step.",
+          "Catch the fuel in a clear bottle.",
+          "Let it stand.",
+          "Look for beads of water or grit at the bottom."
+        ],
+        "why": "Water is heavier than diesel and collects in the bottom of the filter. A little is trapped there harmlessly. Too much gets carried through to the pump and injectors, where it does not burn and does not lubricate."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "The fuel looks clean",
+            "steps": [
+              "Go on to the injector test."
+            ],
+            "see": {
+              "fault": "injectors",
+              "cause": "injector-dribbling"
+            }
+          },
+          {
+            "kind": "stop",
+            "title": "The sample smells of petrol",
+            "steps": [
+              "Do not run the engine on it. Drain the tank and refill with diesel."
+            ],
+            "unsafe": "Petrol in diesel removes the lubrication the injection pump relies on and can wreck it in a short distance."
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "smoke-only-under-load",
+      "text": "Does the black smoke appear only on hard acceleration or climbs, and clear on a light throttle?",
+      "help": "Watch in the mirror. Compare a hard pull in a high gear with steady cruising and with idle.",
+      "yes": {
+        "overfuelling": "supports",
+        "boost-leak": "supports",
+        "air-filter-blocked": "supports",
+        "injector-stuck": "weakens"
+      },
+      "no": {
+        "injector-dribbling": "supports",
+        "injector-stuck": "supports",
+        "overfuelling": "rulesOut"
+      }
+    },
+    {
+      "id": "air-filter-seen-clean",
+      "text": "Have you had the air filter element out in the last few days and seen that it is clean?",
+      "help": "Answer yes only if you have looked through it against the light recently. On dusty roads a filter can block in a day or two.",
+      "yes": {
+        "air-filter-blocked": "rulesOut"
+      },
+      "no": {
+        "air-filter-blocked": "supports"
+      }
+    },
+    {
+      "id": "knock-sudden-one-cylinder",
+      "text": "Is there a new, hard knock at engine speed that came on suddenly with the smoke?",
+      "help": "A normal diesel rattle is even and has always been there. This is a sharp hammering that was not there yesterday.",
+      "yes": {
+        "injector-stuck": "confirms",
+        "injector-dribbling": "supports"
+      },
+      "no": {
+        "injector-stuck": "rulesOut"
+      }
+    },
+    {
+      "id": "soot-at-injector",
+      "text": "Are there black sooty or wet marks round the base of an injector, or along the exhaust manifold joint?",
+      "help": "Look with a torch, engine cold. Soot is dry and black. A leaking injector seat often leaves a wet, tarry ring.",
+      "yes": {
+        "injector-seat-leak": "confirms"
+      },
+      "no": {
+        "injector-seat-leak": "weakens"
+      }
+    },
+    {
+      "id": "at-high-altitude",
+      "text": "Are you at high altitude, or heavily loaded on long climbs, compared with when it ran cleanly?",
+      "help": "Thin air above about two thousand metres makes any diesel smoke more under load.",
+      "yes": {
+        "overfuelling": "supports"
+      },
+      "no": {
+        "overfuelling": "weakens"
+      }
+    },
+    {
+      "id": "began-after-refuel",
+      "text": "Did the trouble begin within a tank of filling up, especially from a drum or a small station?",
+      "help": "Check your notes or receipts for where you last filled.",
+      "yes": {
+        "poor-fuel": "supports"
+      },
+      "no": {
+        "poor-fuel": "weakens"
+      }
+    },
+    {
+      "id": "fuel-wet-on-pipes",
+      "text": "With the engine running, does one of the thin steel injector pipes or its unions go wet with fuel?",
+      "help": "Wipe the pipes dry with the engine stopped, start it, and look from a distance. Do not touch the pipes with the engine running.",
+      "yes": {
+        "hp-pipe-leak": "confirms"
+      },
+      "no": {
+        "hp-pipe-leak": "rulesOut"
+      }
+    },
+    {
+      "id": "hiss-on-acceleration",
+      "text": "Is there a new hiss or whoosh from under the bonnet when you accelerate?",
+      "help": "Listen with the window down next to a wall or cutting. It rises and falls with the throttle, not with road speed.",
+      "yes": {
+        "boost-leak": "supports"
+      },
+      "no": {
+        "boost-leak": "weakens"
+      }
+    }
+  ]
+}

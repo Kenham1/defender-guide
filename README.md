@@ -9,8 +9,9 @@ build step, no framework, no account, no API and no network use once it is insta
 Current stage: 6 of 7, in progress. Built so far: the offline shell, the content checker, the
 diagnosis engine, the guided walkthrough for jobs, the pre-written "I'm stuck" help,
 the three explanation layers on every step and quick test, the glossary, the first
-batch of content (faults 1 to 5 and jobs 1 to 3) and the clutch batch (fault 17 and
-jobs 8, 9 and 10). Every fault and job is a draft that
+batch of content (faults 1 to 5 and jobs 1 to 3), the clutch batch (fault 17 and
+jobs 8, 9 and 10) and the fuel, glow plug and turbo batch (faults 6 to 9 and job 12).
+Every fault and job is a draft that
 needs your review: see `docs/REVIEW.md`. The remaining faults and jobs, notes, log,
 verified values and backup arrive in later stages and show as "Not built yet" in the app.
 
@@ -187,6 +188,41 @@ Do this on the iPhone, from the Home Screen icon, after updating to version 0.4.
 15. More, Content check: no errors, and counts shown for stuck help, explanation layers
     and glossary.
 
+## Fuel, glow plug and turbo batch checklist (stage 6, second batch)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.7.0.
+Have the paper workshop manual (Fuel system and Cooling system sections) and
+`docs/REVIEW.md` to hand.
+
+1. Home shows version 0.7.0. Stage 6 is not ticked yet.
+2. More, Content check: no errors, 10 faults and 7 jobs, all listed as needing your review.
+3. Diagnose: tap "Black smoke". A blocked air filter is listed first and a boost hose
+   second. Injectors come lower down.
+4. Diagnose: start again and tap "Low power everywhere". The boost hose is first.
+   A worn turbo and a worn injection pump are not in the "likely" group.
+5. Diagnose: start again and tap "Hard to start from cold" and "White smoke on a cold
+   start". The glow plug feed wire is listed first, because it is the easiest check. Tap
+   "Most likely first": burnt-out glow plugs move to the top. Answer the questions, using
+   "Not sure" where needed. When asked whether power reaches the glow plug feed, answer
+   "no": the glow plug timer moves to the top, marked confirmed.
+6. Diagnose: start again and tap "Will not switch off with the key". The stop solenoid
+   stuck open is listed, with how to stall the engine.
+7. Diagnose: start again and tap "Engine races by itself and will not slow
+   down". A red stop warning shows the
+   stall drill, and the cause has no bush fix.
+8. Jobs: open "Coolant change, hose check and glow plug test" (17 steps). Check the two
+   drawings: the cooling system fill and drain points, and the glow plugs.
+9. In that job, step 2 asks what you have. The drain and refill steps can each be skipped
+   when you are only doing the checks.
+10. Read against the manual: Cooling system, "Drain and refill cooling system"; Fuel
+    system, "Heater plugs", "Fuel injectors", "Fuel injection pump" and "Intercooler".
+    Note anything that does not match your vehicle, above all where the glow plug timer
+    and its fuse are, and the type of radiator and thermostat housing plugs fitted.
+11. Field practice to judge for yourself, all marked CHECK AGAINST MANUAL: slackening
+    injector unions at idle, softening a used injector washer, powering glow plugs by
+    hand, sealant on an intercooler, and driving on a seized turbo.
+12. Close the guide fully, turn on Aeroplane Mode, reopen it and repeat steps 3 and 8.
+
 ## Clutch batch checklist (stage 6, first batch)
 
 Do this on the iPhone, from the Home Screen icon, after updating to version 0.6.0.
@@ -243,7 +279,7 @@ Have the paper workshop manual and `docs/REVIEW.md` to hand.
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.6.0` to `0.6.1`. Without this, phones will not notice the change.
+   `0.7.0` to `0.7.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`

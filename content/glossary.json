@@ -244,11 +244,12 @@
     },
     {
       "id": "fire",
-      "term": "Fire",
+      "term": "Fire (the engine fires)",
       "means": "The engine fires when the fuel starts to burn and the engine begins to run under its own power.",
       "also": [
-        "catch",
-        "start"
+        "fires",
+        "fired",
+        "firing"
       ],
       "see": [
         "crank"
@@ -1621,6 +1622,393 @@
       ],
       "see": [
         "gasket"
+      ]
+    },
+    {
+      "id": "wastegate",
+      "term": "Wastegate",
+      "means": "A small flap in the turbo that opens to let exhaust gas go round the turbine instead of through it. It limits how much boost the turbo makes.",
+      "also": [
+        "waste gate"
+      ],
+      "see": [
+        "actuator",
+        "turbo",
+        "boost"
+      ]
+    },
+    {
+      "id": "actuator",
+      "term": "Actuator (turbo)",
+      "means": "The small round can on the turbo that opens the wastegate. Boost pressure pushes on a diaphragm inside it, which moves a rod joined to the wastegate lever.",
+      "also": [
+        "wastegate actuator",
+        "turbo actuator"
+      ],
+      "see": [
+        "wastegate",
+        "diaphragm"
+      ]
+    },
+    {
+      "id": "boost-hose",
+      "term": "Boost hose",
+      "means": "One of the large rubber hoses that carry air from the turbo to the intercooler and from the intercooler to the engine. They blow off or split, and the engine then loses power.",
+      "also": [
+        "intercooler hose",
+        "turbo hose",
+        "boost pipe"
+      ],
+      "see": [
+        "intercooler",
+        "boost",
+        "turbo"
+      ]
+    },
+    {
+      "id": "compressor-wheel",
+      "term": "Compressor wheel",
+      "means": "The small fan wheel you can see inside the front of the turbo when the intake hose is off. It pumps air into the engine. Its blades must be whole and must not touch the housing.",
+      "also": [
+        "turbo wheel",
+        "impeller"
+      ],
+      "see": [
+        "turbo",
+        "shaft-play"
+      ]
+    },
+    {
+      "id": "shaft-play",
+      "term": "Shaft play",
+      "means": "How much the turbo shaft can be moved by hand. A little sideways movement is normal. In-and-out movement, or blades touching the housing, means the turbo is worn.",
+      "also": [
+        "turbo play"
+      ],
+      "see": [
+        "compressor-wheel",
+        "turbo"
+      ]
+    },
+    {
+      "id": "inlet-manifold",
+      "term": "Inlet manifold",
+      "means": "The cast aluminium pipe on the side of the cylinder head that shares the incoming air between the four cylinders.",
+      "also": [
+        "intake manifold"
+      ],
+      "see": [
+        "exhaust-manifold",
+        "boost-hose"
+      ]
+    },
+    {
+      "id": "exhaust-manifold",
+      "term": "Exhaust manifold",
+      "means": "The heavy cast iron pipe bolted to the side of the cylinder head that collects exhaust gas from the four cylinders. The turbo bolts to it. It stays very hot long after the engine stops.",
+      "see": [
+        "turbo",
+        "inlet-manifold"
+      ]
+    },
+    {
+      "id": "air-filter",
+      "term": "Air filter",
+      "means": "The pleated paper element in the round housing that cleans the air before it reaches the turbo. On dusty roads it blocks quickly and the engine then smokes and loses power.",
+      "also": [
+        "air cleaner",
+        "air filter element"
+      ],
+      "see": [
+        "turbo"
+      ]
+    },
+    {
+      "id": "black-smoke",
+      "term": "Black smoke",
+      "means": "Soot from fuel that did not have enough air to burn. Usually an air supply fault: blocked air filter or a boost leak.",
+      "see": [
+        "white-smoke",
+        "blue-smoke"
+      ]
+    },
+    {
+      "id": "white-smoke",
+      "term": "White smoke",
+      "means": "Either unburnt diesel, which smells sharp and stings the eyes, or steam from coolant, which smells sweet. Normal for a few seconds on a cold start.",
+      "see": [
+        "black-smoke",
+        "blue-smoke",
+        "glow-plug"
+      ]
+    },
+    {
+      "id": "blue-smoke",
+      "term": "Blue smoke",
+      "means": "Engine oil being burnt. On this engine the turbo oil seals are a common source.",
+      "see": [
+        "black-smoke",
+        "white-smoke",
+        "turbo"
+      ]
+    },
+    {
+      "id": "link-wire",
+      "term": "Link wire",
+      "means": "The wire or metal strap that joins the tops of the four glow plugs so that one feed wire powers them all.",
+      "also": [
+        "glow plug strap",
+        "bus bar"
+      ],
+      "see": [
+        "glow-plug",
+        "feed-wire"
+      ]
+    },
+    {
+      "id": "feed-wire",
+      "term": "Feed wire",
+      "means": "A wire that brings power to a part. The glow plug feed wire joins the plug nearest the bulkhead.",
+      "also": [
+        "supply wire"
+      ],
+      "see": [
+        "link-wire",
+        "glow-plug"
+      ]
+    },
+    {
+      "id": "glow-plug-timer",
+      "term": "Glow plug timer",
+      "means": "The unit that switches the glow plugs on for a set time when the ignition is turned on, and lights the lamp on the dash. The manual calls it the heater plug control unit.",
+      "also": [
+        "heater plug control unit",
+        "glow plug relay",
+        "glow plug controller"
+      ],
+      "see": [
+        "glow-plug",
+        "relay"
+      ]
+    },
+    {
+      "id": "relay",
+      "term": "Relay",
+      "means": "An electric switch worked by a small current. It lets a light switch or a timer control a heavy current without carrying it.",
+      "see": [
+        "solenoid",
+        "glow-plug-timer"
+      ]
+    },
+    {
+      "id": "test-light",
+      "term": "Test light",
+      "means": "A probe with a small lamp in it and a lead with a clip. Clip the lead to earth and touch the point on a terminal: the lamp lights if power is there.",
+      "also": [
+        "test lamp",
+        "circuit tester"
+      ],
+      "see": [
+        "earth",
+        "multimeter"
+      ]
+    },
+    {
+      "id": "multimeter",
+      "term": "Multimeter",
+      "means": "A meter that measures voltage and resistance. Use the DC volts range to see whether power is present, and the resistance range, with the battery disconnected, to see whether a part is broken inside.",
+      "also": [
+        "meter",
+        "volt meter"
+      ],
+      "see": [
+        "test-light",
+        "open-circuit"
+      ]
+    },
+    {
+      "id": "earth",
+      "term": "Earth",
+      "means": "The return path for electricity through the metal of the engine and chassis to the battery negative terminal. Any clean bare metal on the engine is an earth.",
+      "also": [
+        "earthed",
+        "earth lead",
+        "earth strap"
+      ],
+      "see": [
+        "test-light"
+      ]
+    },
+    {
+      "id": "open-circuit",
+      "term": "Open circuit",
+      "means": "A break in an electrical path, so that no current can pass. A burnt-out glow plug is open circuit. A multimeter shows the same reading as with its leads held apart.",
+      "see": [
+        "multimeter"
+      ]
+    },
+    {
+      "id": "injector-washer",
+      "term": "Injector sealing washer",
+      "means": "The small copper washer under each injector that seals it into the cylinder head. It is renewed every time an injector is taken out.",
+      "also": [
+        "injector copper washer",
+        "injector seat washer"
+      ],
+      "see": [
+        "injector",
+        "sealing-washer"
+      ]
+    },
+    {
+      "id": "injector-clamp",
+      "term": "Injector clamp",
+      "means": "The forked steel plate and single nut that hold each injector down in the cylinder head.",
+      "see": [
+        "injector",
+        "injector-washer"
+      ]
+    },
+    {
+      "id": "overfuelling",
+      "term": "Over-fuelling",
+      "means": "More fuel being injected than the available air can burn. It shows as black smoke under load and raises the exhaust temperature.",
+      "also": [
+        "overfuelling",
+        "running rich"
+      ],
+      "see": [
+        "black-smoke",
+        "injection-pump"
+      ]
+    },
+    {
+      "id": "exchange-unit",
+      "term": "Exchange unit",
+      "means": "A reconditioned part supplied in return for your old one, such as a turbo or a set of injectors.",
+      "also": [
+        "reconditioned",
+        "recon"
+      ]
+    },
+    {
+      "id": "radiator-plug",
+      "term": "Radiator plug",
+      "means": "The small screw plug on top of the radiator. It is taken out when draining and refilling so that air can get in and out. It is often plastic and easily damaged.",
+      "also": [
+        "radiator filler plug",
+        "radiator bleed plug"
+      ],
+      "see": [
+        "thermostat-plug",
+        "air-lock"
+      ]
+    },
+    {
+      "id": "thermostat-plug",
+      "term": "Thermostat housing plug",
+      "means": "The small screw plug on top of the thermostat housing, where the top hose joins the engine. It is the highest point of the engine and lets air out when filling.",
+      "also": [
+        "thermostat housing filler plug"
+      ],
+      "see": [
+        "radiator-plug",
+        "thermostat",
+        "air-lock"
+      ]
+    },
+    {
+      "id": "air-lock",
+      "term": "Air lock",
+      "means": "A pocket of air trapped in the cooling system. Coolant cannot circulate past it, so part of the engine overheats even though the system looks full.",
+      "also": [
+        "airlock",
+        "trapped air"
+      ],
+      "see": [
+        "radiator-plug",
+        "thermostat-plug"
+      ]
+    },
+    {
+      "id": "anti-freeze",
+      "term": "Anti-freeze",
+      "means": "The concentrated liquid mixed with water to make coolant. It lowers the freezing point, raises the boiling point and stops the inside of the engine corroding. It is poisonous.",
+      "also": [
+        "antifreeze",
+        "coolant concentrate"
+      ],
+      "see": [
+        "coolant"
+      ]
+    },
+    {
+      "id": "bottom-hose",
+      "term": "Bottom hose",
+      "means": "The large hose from the bottom of the radiator back to the engine. This engine has no drain tap, so the cooling system is drained by taking this hose off at the radiator.",
+      "also": [
+        "lower hose"
+      ],
+      "see": [
+        "top-hose"
+      ]
+    },
+    {
+      "id": "bleed-hose-coolant",
+      "term": "Bleed hose (coolant)",
+      "means": "A thin hose from a high point of the cooling system to the expansion tank. It carries air and steam bubbles away to the tank.",
+      "also": [
+        "expansion tank bleed hose"
+      ],
+      "see": [
+        "expansion-tank",
+        "air-lock"
+      ]
+    },
+    {
+      "id": "radiator",
+      "term": "Radiator",
+      "means": "The large finned cooler at the front of the vehicle. Hot coolant from the engine passes through it and is cooled by the air blowing through the fins.",
+      "also": [
+        "rad"
+      ],
+      "see": [
+        "intercooler",
+        "top-hose",
+        "bottom-hose"
+      ]
+    },
+    {
+      "id": "fins",
+      "term": "Fins",
+      "means": "The thin metal strips between the tubes of a radiator or intercooler. Air passing over them carries the heat away. They bend easily and block with mud and seeds.",
+      "see": [
+        "radiator",
+        "intercooler"
+      ]
+    },
+    {
+      "id": "hose-clip",
+      "term": "Hose clip",
+      "means": "A metal band tightened by a screw that clamps a hose onto its pipe stub.",
+      "also": [
+        "jubilee clip",
+        "worm-drive clip",
+        "hose clamp"
+      ]
+    },
+    {
+      "id": "breather-valve",
+      "term": "Breather valve",
+      "means": "The round separator on top of the rocker cover, held by one bolt. Crankcase fumes pass through it on their way to the intake, and it spins most of the oil out of them.",
+      "also": [
+        "oil separator",
+        "cyclone breather",
+        "breather separator"
+      ],
+      "see": [
+        "breather",
+        "rocker-cover"
       ]
     }
   ]

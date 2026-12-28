@@ -186,7 +186,7 @@ test('no symptoms gives no causes', () => {
 
 test('"cranks but will not start" lists the fuel causes, cheapest check first', () => {
   const result = rank(kb, session({ symptoms: ['cranks-no-start'] }));
-  ok(keys(result.causes).includes('air-in-fuel/stop-solenoid-closed'));
+  ok(keys(result.causes).includes('injection-pump/solenoid-no-supply'));
   ok(keys(result.causes).includes('air-in-fuel/main-tank-empty'));
   const likely = result.causes.filter((r) => r.band === 'likely');
   for (let i = 1; i < likely.length; i += 1) {
@@ -207,17 +207,17 @@ test('an answer can rule a cause out, and it moves to the ruled-out list', () =>
 });
 
 test('an answer can confirm a cause, and it goes to the top', () => {
-  const result = rank(kb, session({ symptoms: ['cranks-no-start'], answers: { 'solenoid-clicks': 'no' } }));
-  equal(result.causes[0].key, 'air-in-fuel/stop-solenoid-closed');
+  const result = rank(kb, session({ symptoms: ['cranks-no-start'], answers: { 'power-at-solenoid': 'no' } }));
+  equal(result.causes[0].key, 'injection-pump/solenoid-no-supply');
   equal(result.causes[0].band, 'confirmed');
 });
 
-test('answers re-rank: black smoke moves the boost leak above the lift pump', () => {
+test('answers re-rank: black smoke moves the boost hose above the lift pump', () => {
   const before = rank(kb, session({ symptoms: ['power-loss-top'], sort: 'likely' }));
   const after = rank(kb, session({ symptoms: ['power-loss-top'], sort: 'likely', answers: { 'black-smoke-with-power-loss': 'yes' } }));
   const pos = (result, key) => keys(result.causes).indexOf(key);
-  ok(pos(before, 'lift-pump/pump-worn') < pos(before, 'lift-pump/boost-leak-not-fuel'), 'before');
-  ok(pos(after, 'lift-pump/boost-leak-not-fuel') < pos(after, 'lift-pump/pump-worn'), 'after');
+  ok(pos(before, 'lift-pump/pump-worn') < pos(before, 'turbo-boost/boost-hose'), 'before');
+  ok(pos(after, 'turbo-boost/boost-hose') < pos(after, 'lift-pump/pump-worn'), 'after');
 });
 
 test('"not sure" changes nothing and the question is not asked again', () => {
@@ -269,7 +269,7 @@ test('a dangerous symptom raises a stop warning', () => {
 
 test('describing a cause in words finds it without any chip', () => {
   const result = rank(kb, session({ text: 'I think the stop solenoid is not clicking' }));
-  ok(keys(result.causes).includes('air-in-fuel/stop-solenoid-closed'));
+  ok(keys(result.causes).includes('injection-pump/solenoid-failed'));
 });
 
 test('"will not fire after changing the fuel filter" is understood', () => {
@@ -1018,6 +1018,169 @@ test('a job step that needs the bleed tube offers a way forward without one', ()
     ok((step.stuck['missing-tool'] || []).some((b) => b.for === 'bleed-hose'), id);
   }
   equal(kb.inventory.get('bleed-hose').carried, false);
+});
+
+/* ---------- stage 6, second batch: faults 6 to 9 and job 12 ---------- */
+
+const band = (result, key) => (result.causes.find((c) => c.key === key) || {}).band;
+const causeOf = (fault, id) => kb.faults.get(fault).causes.find((c) => c.id === id);
+const stepText = (s) => (typeof s === 'string' ? s : s.text);
+
+test('the second batch is loaded: faults 6 to 9 and job 12', () => {
+  equal(kb.faults.get('injection-pump').number, 6);
+  equal(kb.faults.get('glow-plugs').number, 7);
+  equal(kb.faults.get('injectors').number, 8);
+  equal(kb.faults.get('turbo-boost').number, 9);
+  equal(kb.jobs.get('coolant-glow').number, 12);
+  for (const id of ['cooling-fill-drain', 'glow-plugs']) ok(kb.diagrams.has(id), id);
+});
+
+test('a placeholder cause is dropped once the fault it pointed to is written', () => {
+  const all = rank(kb, session({ symptoms: ['cranks-no-start', 'black-smoke', 'hard-start-cold'] }));
+  for (const key of ['air-in-fuel/stop-solenoid-closed', 'air-in-fuel/glow-plugs-dead', 'lift-pump/boost-leak-not-fuel', 'injectors/boost-leak']) {
+    ok(!keys(all.causes).includes(key), key + ' should be replaced by the full fault');
+  }
+});
+
+test('an engine that will not stop on the key points to the stop solenoid', () => {
+  equal(top({ symptoms: ['wont-stop'] }), 'injection-pump/solenoid-stuck-open');
+});
+
+test('no power at the stop solenoid confirms a supply fault, and power there moves it to the solenoid', () => {
+  const none = likely({ symptoms: ['cranks-no-start'], answers: { 'power-at-solenoid': 'no' } });
+  equal(band(none, 'injection-pump/solenoid-no-supply'), 'confirmed');
+  const live = likely({ symptoms: ['cranks-no-start'], answers: { 'power-at-solenoid': 'yes' } });
+  ok(!keys(live.causes).includes('injection-pump/solenoid-no-supply') || band(live, 'injection-pump/solenoid-no-supply') === 'ruledOut' || band(live, 'injection-pump/solenoid-no-supply') === 'unlikely', 'supply ruled out');
+});
+
+test('a worn injection pump is never called likely from one common symptom, and is marked as a garage job', () => {
+  for (const id of ['power-loss-general', 'cranks-no-start', 'black-smoke', 'high-fuel']) {
+    ok(band(likely({ symptoms: [id] }), 'injection-pump/pump-worn') !== 'likely', id);
+  }
+  ok(causeOf('injection-pump', 'pump-worn').workshop.garageOnly, 'garage only');
+});
+
+test('hard cold starting with white smoke puts the glow plugs first', () => {
+  equal(top({ symptoms: ['hard-start-cold', 'white-smoke-cold'] }), 'glow-plugs/plugs-failed');
+});
+
+test('no power at the glow plug feed confirms the timer, and smoke that stays when warm leaves the glow plugs', () => {
+  const r = likely({ symptoms: ['hard-start-cold'], answers: { 'power-at-glow-feed': 'no' } });
+  equal(r.causes[0].key, 'glow-plugs/timer-relay');
+  equal(r.causes[0].band, 'confirmed');
+  const warm = likely({ symptoms: ['white-smoke-cold'], answers: { 'smoke-clears-warm': 'no' } });
+  equal(band(warm, 'glow-plugs/smoke-not-glow'), 'confirmed');
+  ok(band(warm, 'glow-plugs/plugs-failed') !== 'likely', 'plugs drop');
+});
+
+test('glow plugs are not blamed for a misfire on its own', () => {
+  const r = likely({ symptoms: ['misfire'] });
+  ok(!keys(r.causes).some((k) => k.startsWith('glow-plugs/')), 'no glow plug cause for a plain misfire');
+});
+
+test('the glow plug bush fixes never suggest starting fluid, and say that spare plugs are not carried', () => {
+  const f = kb.faults.get('glow-plugs');
+  ok(f.safety.some((s) => /Do not spray starting fluid/.test(s)), 'warning');
+  ok(/not packed/.test(f.vehicleNote), 'not carried');
+  equal(kb.inventory.get('glow-plug').carried, false);
+  const hand = causeOf('glow-plugs', 'timer-relay').bush;
+  ok(hand.steps.some((s) => typeof s !== 'string' && s.checkManual && /\[\[glow-time\]\]/.test(s.text)), 'hand powering is flagged and uses the figure');
+});
+
+test('black smoke puts the air filter first, then the boost hose', () => {
+  const r = likely({ symptoms: ['black-smoke'] });
+  equal(r.causes[0].key, 'injectors/air-filter-blocked');
+  equal(band(r, 'turbo-boost/boost-hose'), 'likely');
+  ok(band(r, 'injectors/injector-stuck') !== 'likely', 'stuck injector is not likely from smoke alone');
+});
+
+test('a sudden hard knock with smoke confirms a stuck injector and shows a stop warning', () => {
+  const r = likely({ symptoms: ['black-smoke'], answers: { 'knock-sudden-one-cylinder': 'yes' } });
+  equal(band(r, 'injectors/injector-stuck'), 'confirmed');
+  const c = causeOf('injectors', 'injector-stuck');
+  ok(c.stop && c.noSafeBush && !c.bush, 'stop, no bush');
+  ok(causeOf('injectors', 'hp-pipe-leak').stop, 'pipe leak stop');
+});
+
+test('the injector entry says injectors are not tested or dismantled at the roadside', () => {
+  const f = kb.faults.get('injectors');
+  ok(f.safety.some((s) => /must not be dismantled or spray-tested/.test(s)), 'manual warning');
+  ok(f.safety.some((s) => /goes through skin/.test(s)), 'injection injury');
+  ok(causeOf('injectors', 'injector-dribbling').workshop.garageOnly, 'garage only');
+});
+
+test('sudden loss of power puts the boost hose first, well ahead of the turbo', () => {
+  const r = likely({ symptoms: ['power-loss-general'] });
+  equal(r.causes[0].key, 'turbo-boost/boost-hose');
+  for (const id of ['turbo-worn', 'turbo-seized']) ok(band(r, 'turbo-boost/' + id) !== 'likely', id);
+  const found = likely({ symptoms: ['power-loss-general'], answers: { 'boost-hose-found-faulty': 'yes' } });
+  equal(band(found, 'turbo-boost/boost-hose'), 'confirmed');
+});
+
+test('blue smoke points to the turbo, and oil in the hoses alone points to the breather first', () => {
+  equal(top({ symptoms: ['blue-smoke'] }), 'turbo-boost/turbo-worn');
+  equal(top({ symptoms: ['oil-in-intake'] }), 'turbo-boost/breather-oil');
+});
+
+test('an engine racing by itself gives a stop warning with the stall drill and no bush fix', () => {
+  equal(top({ symptoms: ['engine-runaway'] }), 'turbo-boost/runaway');
+  const c = causeOf('turbo-boost', 'runaway');
+  ok(/highest gear/.test(c.stop) && /clutch/.test(c.stop), 'stall drill');
+  ok(c.noSafeBush && !c.bush, 'no bush');
+  ok(kb.symptoms.get('engine-runaway').stop, 'chip carries a stop warning');
+});
+
+test('typed descriptions of the second batch find their chips', () => {
+  const found = (text) => detectSymptoms(kb, text).map((d) => d.id);
+  ok(found('engine will not switch off with the key').includes('wont-stop'), 'wont-stop');
+  ok(found('lots of black smoke up hills').includes('black-smoke'), 'black-smoke');
+  ok(found('glow plug light does not come on').includes('glow-light'), 'glow-light');
+  ok(found('white smoke on cold start').includes('white-smoke-cold'), 'white-smoke-cold');
+});
+
+test('the coolant job never opens the system hot and fills in the manual order', () => {
+  const j = kb.jobs.get('coolant-glow');
+  ok(j.safety.some((s) => /Never open the expansion tank cap/.test(s)), 'scald warning');
+  ok(j.safety.some((s) => /poisonous/.test(s)), 'poison warning');
+  const ids = j.steps.map((s) => s.id);
+  for (const need of ['make-safe', 'check-supplies', 'check-hoses', 'check-fins', 'open-cap', 'drain', 'open-plugs', 'refit-hose', 'mix', 'fill', 'settle', 'run-check', 'glow-supply', 'glow-each', 'glow-replace', 'finish']) ok(ids.includes(need), 'step ' + need);
+  const order = ['make-safe', 'open-cap', 'drain', 'open-plugs', 'refit-hose', 'fill', 'settle', 'run-check'];
+  for (let i = 1; i < order.length; i += 1) ok(ids.indexOf(order[i - 1]) < ids.indexOf(order[i]), order[i - 1] + ' before ' + order[i]);
+  const text = (id) => j.steps.find((s) => s.id === id).do.map(stepText).join(' ');
+  ok(/radiator plug/i.test(text('fill')) && /expansion tank/.test(text('fill')), 'fill through the tank to the radiator plug');
+  ok(/\[\[coolant-settle-topup\]\]/.test(text('settle')) && /thermostat housing plug/.test(text('settle')), 'settle then last plug');
+  ok(/\[\[coolant-idle-time\]\]/.test(text('run-check')) && /\[\[coolant-level\]\]/.test(text('run-check')), 'run and level figures');
+  ok(/\[\[coolant-mix\]\]/.test(text('mix')), 'mixture figure');
+});
+
+test('the coolant job can be done as checks only, and offers ways forward without coolant, a bucket or glow plugs', () => {
+  const j = kb.jobs.get('coolant-glow');
+  for (const id of ['drain', 'open-plugs', 'flush', 'refit-hose', 'mix', 'fill', 'settle', 'run-check']) ok(j.steps.find((s) => s.id === id).skipIf, id + ' can be skipped');
+  for (const id of ['check-hoses', 'check-fins', 'glow-supply', 'glow-each']) ok(!j.steps.find((s) => s.id === id).skipIf, id + ' always applies');
+  for (const id of ['coolant-full', 'bucket', 'glow-plug']) equal(kb.inventory.get(id).carried, false, id);
+  const branches = (id) => Object.values(j.steps.find((s) => s.id === id).stuck).filter(Array.isArray).flat();
+  ok(branches('drain').some((b) => b.for === 'bucket'), 'no bucket');
+  ok(branches('mix').some((b) => b.for === 'coolant-full' && b.limits), 'no coolant');
+  ok(branches('glow-replace').some((b) => b.for === 'glow-plug'), 'no plug');
+  ok(branches('glow-replace').some((b) => b.kind === 'stop' && /snaps/.test(b.unsafe)), 'tight plug is a stop');
+});
+
+test('the glow plug steps separate the plugs before testing and put the feed back on no. 4', () => {
+  const j = kb.jobs.get('coolant-glow');
+  const each = j.steps.find((s) => s.id === 'glow-each').do.map(stepText).join(' ');
+  ok(/lift the link wire and feed wire clear/.test(each), 'separate');
+  ok(/feed on no\. 4/.test(each), 'feed back on no. 4');
+  ok(/\[\[glow-plug-resistance\]\]/.test(each), 'resistance figure');
+  const rep = j.steps.find((s) => s.id === 'glow-replace').do.map(stepText).join(' ');
+  ok(/\[\[glow-plug-torque\]\]/.test(rep) && /copper grease/.test(rep) && /breather valve/.test(rep), 'replace');
+});
+
+test('everyday words do not pull in glossary entries they do not mean', () => {
+  const plain = stuck.termsIn(kb.glossary, ['Park on level ground and start the engine. Catch the old coolant in a bowl. Diesel is a fire risk.']).map((t) => t.id);
+  ok(!plain.includes('earth'), 'ground is not an earth');
+  ok(!plain.includes('fire'), 'start, catch and fire risk are not the engine firing');
+  const meant = stuck.termsIn(kb.glossary, ['Disconnect the battery earth lead. The engine fires and runs.']).map((t) => t.id);
+  ok(meant.includes('earth') && meant.includes('fire'), 'real uses are still found');
 });
 
 /* ---------- report ---------- */

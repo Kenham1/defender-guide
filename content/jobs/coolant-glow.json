@@ -1,0 +1,1499 @@
+{
+  "schema": "job/1",
+  "id": "coolant-glow",
+  "number": 12,
+  "title": "Coolant change, hose check and glow plug test",
+  "system": "cooling",
+  "summary": "Check every coolant hose and clip and the radiator fins, then drain the old coolant at the bottom hose, refill slowly through the expansion tank so that no air is trapped, run, cool and recheck the level. Finish by testing the glow plug supply and each glow plug. The checks can be done alone, without draining, when you do not have enough coolant for a full change.",
+  "vehicleNote": "You carry enough coolant to top up, not to refill, and no bucket, so plan the full change for a town. You carry spare sealing rings for the radiator plug, hose clips, two thermostats, a housing gasket, two expansion tank caps, a test light and a multimeter. Glow plugs are on your list but not packed. With no air conditioning, no. 1 glow plug is easy to reach. Standard radiator and intercooler.",
+  "manual": "Likely the Cooling system section: 'Drain and refill cooling system'. Coolant type and mixture are under 'Recommended lubricants and fluids'. Glow plugs are in the Fuel system section: 'Heater plugs'.",
+  "minutes": 120,
+  "difficulty": 2,
+  "safety": [
+    "Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+    "Anti-freeze is poisonous and tastes sweet. Animals and children will drink it. Catch all of it, keep the container covered, wash spills away with plenty of water, and never leave it standing open.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "Glow plugs and their wiring carry a heavy current. A spanner that bridges a live terminal to the engine gets red hot. Take off rings and a metal watch strap, and disconnect the battery before undoing terminals.",
+    "You should not need to lift the vehicle. If you do, support it on axle stands on firm ground with the wheels chocked. Never work under a vehicle held only by a jack.",
+    "A glow plug is slender and snaps if forced. If one is tight, leave it in."
+  ],
+  "tools": [
+    "screwdriver-set",
+    "spanner-set",
+    "socket-set",
+    "test-light",
+    "multimeter",
+    "torque-wrench",
+    "bucket",
+    "air-compressor",
+    "safety-glasses"
+  ],
+  "parts": [
+    "radiator-plug-o-ring",
+    "hose-clips",
+    "glow-plug",
+    "oil-separator-o-ring"
+  ],
+  "consumables": [
+    "coolant-full",
+    "coolant-topup",
+    "copper-grease",
+    "electrical-tape",
+    "blue-roll",
+    "gloves-soft"
+  ],
+  "also": [
+    "Clean water, enough to mix the coolant and to flush",
+    "A helper for the ignition key",
+    "Torch",
+    "Wheel chocks, rocks or timber",
+    "Bottles with lids, for the old coolant",
+    "A deep socket to fit the glow plugs, if one is to be renewed"
+  ],
+  "before": [
+    "Do this on a cold engine, ideally first thing in the morning.",
+    "Read the coolant type, mixture, capacity and level figures from the manual into Verified values, so that they show in the steps.",
+    "If you do not have enough anti-freeze for a full refill, do the checks only. The drain and refill steps say when to skip them.",
+    "Keep children and animals away. Anti-freeze is poisonous and tastes sweet."
+  ],
+  "steps": [
+    {
+      "id": "make-safe",
+      "title": "Park, let the engine go cold, and chock",
+      "do": [
+        "Park on firm, level ground. Handbrake on, engine off, key out.",
+        "Chock a wheel front and back.",
+        "Let the engine go fully cold. First thing in the morning is best.",
+        "Squeeze the top radiator hose. It must be cool and soft before you open anything.",
+        "Keep children and animals away from the work area.",
+        "Put on gloves and eye protection."
+      ],
+      "expect": "A cold engine, a soft top hose, and the vehicle unable to roll.",
+      "mistake": "Starting on a warm engine because it \"feels cool enough\". The coolant deep in the engine stays hot long after the outside feels cool.",
+      "explain": {
+        "simpler": [
+          "Park on flat ground and block a wheel. Wait until the engine is completely cold. The big rubber pipe at the top of the radiator should feel cool and squashy.",
+          "Flat ground. Wheel blocked. Engine stone cold."
+        ],
+        "breakdown": [
+          "Park on flat, firm ground.",
+          "Pull the handbrake on and take the key out.",
+          "Put a chock or rock against a wheel, front and back.",
+          "Wait several hours, or overnight.",
+          "Open the bonnet and squeeze the thick hose at the top of the radiator.",
+          "If it is warm or hard, wait longer."
+        ],
+        "why": "Hot coolant is held under pressure so that it does not boil. Open the system hot and the pressure is released all at once: the coolant flashes to steam and sprays out. A cold system has no pressure in it. The glow plug tests also need a cold engine, because the timer shortens the heating time when the engine is warm."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is no time to let it cool fully",
+            "steps": [
+              "Do the hose and fin checks, which need nothing opened, and leave the rest for the morning.",
+              "Do not open the cap to speed things up."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-supplies",
+      "title": "Check what you have and decide how far to go",
+      "do": [
+        "A full coolant change needs enough anti-freeze and clean water to refill the whole system: [[coolant-capacity]]. Your spares list has only enough coolant to top up.",
+        "It also needs a clean container big enough to catch everything that drains out. You do not carry a bucket.",
+        "Check the anti-freeze is the right type: [[coolant-spec]]. Do not mix different types unless the label says they are compatible.",
+        "Check your service log for when the coolant was last changed: [[coolant-change-interval]].",
+        "Decide. If you have the coolant, the water and the container, do the whole job. If not, do the checks only: the steps for draining and refilling say when to skip them."
+      ],
+      "needs": [
+        "coolant-full",
+        "bucket"
+      ],
+      "expect": "You know whether this is a full change or a check only, and everything needed is laid out.",
+      "mistake": "Draining the system and then finding there is not enough coolant to refill it.",
+      "explain": {
+        "simpler": [
+          "Changing the coolant needs a lot of new coolant and a big clean tub to catch the old. You only carry a little coolant. If you do not have enough, just do the checks and skip the draining.",
+          "Enough new coolant and a big tub? Do it all. If not, checks only."
+        ],
+        "breakdown": [
+          "Read the amount the system holds from the manual or your Verified values.",
+          "Look at how much anti-freeze you have, and its type.",
+          "Find clean water: bottled or filtered, not salty or muddy.",
+          "Find a clean container to catch the old coolant.",
+          "Look in the service log for the last change.",
+          "Decide: full change, or checks only."
+        ],
+        "why": "Anti-freeze does more than stop freezing. It raises the boiling point and carries the additives that stop the aluminium head and the radiator corroding from inside. Those additives wear out, which is why it is changed on a time basis. But old coolant in the engine is far better than no coolant, so do not drain what you cannot replace."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I am not sure what type of coolant is in it now",
+            "steps": [
+              "Look at the colour and compare with what you carry, but do not rely on colour alone.",
+              "If in doubt, change all of it rather than mixing, and flush with water in between."
+            ],
+            "checkManual": true
+          },
+          {
+            "kind": "method",
+            "title": "The only water available is poor",
+            "steps": [
+              "Use the cleanest drinking water you can get. Let muddy water settle and pour off the top through a cloth.",
+              "Avoid salty or brackish water completely.",
+              "Plan to change the coolant again when good water is available."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-hoses",
+      "title": "Check every hose and clip",
+      "do": [
+        "With the engine cold, work along each coolant hose in turn: top hose, bottom hose, the heater hoses to the bulkhead, the thin bleed hoses, and the hoses at the expansion tank.",
+        "Squeeze each along its length. A good hose is firm and springs back. Reject one that is rock hard, spongy, sticky, swollen or crackles when squeezed.",
+        "Bend each gently and look for surface cracks, especially near the clips.",
+        "Look for chafing where a hose touches a bracket, the fan cowl or another hose.",
+        "Look at every joint for white, green or pink crust, which marks a slow leak.",
+        "Check each clip is tight. Nip up any that turn easily, without crushing the hose.",
+        "Look over the expansion tank for hairline cracks and check the seal inside the cap is soft and whole."
+      ],
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "The hoses to check: top hose (5), bottom hose (6), bleed hose (8) and the tank hose (9). The heater hoses are not shown: they run from the engine to the bulkhead.",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "Every hose is firm and uncracked, every clip is tight, and there is no crust at any joint.",
+      "mistake": "Checking only the two big hoses. The small bleed and heater hoses fail just as often and empty the system just as completely.",
+      "explain": {
+        "simpler": [
+          "Squeeze and look at every rubber pipe that carries coolant. They should be firm and bouncy, with no cracks, and no crusty marks at the ends. Tighten any loose clips.",
+          "Squeeze every coolant hose. Look for cracks and crust. Tighten loose clips."
+        ],
+        "breakdown": [
+          "Start at the top of the radiator and find the thick top hose.",
+          "Squeeze it from one end to the other.",
+          "Bend it a little and look for cracks.",
+          "Check the clip at each end with a screwdriver.",
+          "Do the same for the bottom hose.",
+          "Follow the two heater hoses to the bulkhead and check them.",
+          "Check the thin hoses to the expansion tank.",
+          "Look at the tank and the cap seal."
+        ],
+        "why": "Rubber hoses age from the inside, so a hose can look sound and still be soft and ready to burst. Squeezing finds what looking misses. Crust at a joint is dried coolant: the leak is too slow to drip but it lets air in as the engine cools, and it gets worse."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "bush",
+            "title": "A hose is cracked or swollen and there is no spare",
+            "steps": [
+              "You do not carry spare coolant hoses.",
+              "If the damage is near one end and the hose is long enough, cut the bad end off square and refit it.",
+              "Otherwise dry the hose, bind the weak place tightly with several layers of tape, and back it up with zip ties.",
+              "Leave the expansion tank cap one click loose so that the system does not build full pressure, and watch the temperature gauge."
+            ],
+            "limits": "A taped coolant hose is a short-term repair. With the cap loose the coolant boils at a lower temperature, so drive gently, carry water, check the level at every stop, and fit a new hose at the next town."
+          },
+          {
+            "kind": "check",
+            "title": "There is crust or a drip at the water pump or the front of the engine",
+            "steps": [
+              "The water pump and P-gasket fault is not written yet. Note where the leak is and keep the level topped up.",
+              "You carry a water pump, gaskets and a P-gasket."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "joint-weep"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "A clip is rusted solid or stripped",
+            "steps": [
+              "Cut it off with side cutters, keeping the blade away from the hose.",
+              "Fit one of your spare hose clips."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "check-fins",
+      "title": "Check the radiator and intercooler fins",
+      "do": [
+        "Look through the grille and from behind at the radiator and the intercooler beside it.",
+        "Look for fins packed with mud, grass seed or insects, and for fins bent flat.",
+        "Look for green or white stains on the radiator core, which mark a leak.",
+        "Clear blocked fins from the back towards the front with low-pressure water or the compressor.",
+        "Spin the fan by hand with the engine off. It should turn with some drag and not wobble. Check the blades for cracks."
+      ],
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "The radiator fins (7). The intercooler stands beside the radiator and is cleaned the same way.",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "Light shows through the cores, the fins are mostly straight, and there are no stains.",
+      "mistake": "Cleaning with a stiff brush, a screwdriver or a pressure washer held close. The fins fold over and block the airflow for good.",
+      "explain": {
+        "simpler": [
+          "Look at the radiator at the front. The thin metal fins should be clear of mud and seeds so that air can blow through. Wash or blow them clean from behind.",
+          "Radiator fins blocked? Blow or wash them clean from the back."
+        ],
+        "breakdown": [
+          "Look through the front grille with a torch.",
+          "Look for mud, seeds or insects in the fins.",
+          "Look from the engine side as well.",
+          "Blow through from the engine side with the compressor, or pour water through.",
+          "Turn the fan by hand and look at its blades."
+        ],
+        "why": "The radiator only works if air passes through it. Grass seed and mud collect in the lower half where you cannot see them from above, and the engine then runs hot on long climbs even though the coolant level is right."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been opened. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The space between the radiator and intercooler is packed solid",
+            "steps": [
+              "Soak it with water and leave it for ten minutes, then flush through from behind.",
+              "Repeat rather than poking at it."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The fan spins freely with no drag at all, or is locked solid",
+            "steps": [
+              "The viscous coupling may have failed. The overheating fault is not written yet. Watch the temperature gauge closely in slow, hot work."
+            ],
+            "see": {
+              "fault": "cracked-head",
+              "cause": "overheat-cause-remains"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-cap",
+      "title": "Open the expansion tank and look at the coolant",
+      "do": [
+        "Check once more that the top hose is cool and soft.",
+        "Lay a rag over the expansion tank cap. Turn it slowly to the first stop and listen. If anything hisses, stop and wait.",
+        "Take the cap off.",
+        "Look at the coolant. It should be clear and brightly coloured. Note any brown rust, oily film, floating scum or sludge.",
+        "Note the level against the indicator post: [[coolant-level]]."
+      ],
+      "warning": "Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "The expansion tank cap (3) and the level indicator post inside the tank (4).",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "The cap is off with no hiss, and you have seen the colour, condition and level of the coolant.",
+      "mistake": "Opening the cap in one quick turn. Always pause at the first stop.",
+      "explain": {
+        "simpler": [
+          "Put a rag over the cap of the coolant tank and open it slowly. Look at the coolant inside: it should be clean and coloured, not brown or oily.",
+          "Rag over the cap. Open slowly. Look at the coolant."
+        ],
+        "breakdown": [
+          "Squeeze the top hose again.",
+          "Put a rag over the cap on the plastic tank.",
+          "Turn the cap a little and wait.",
+          "If there is no hiss, take it off.",
+          "Look inside with a torch.",
+          "Note the colour and the level."
+        ],
+        "why": "What the coolant looks like tells you about the engine. Brown means the corrosion protection has worn out. An oily film or mayonnaise-like scum means oil is getting in. A low level with no visible leak means it is going somewhere it should not."
+      },
+      "stuck": {
+        "ifStop": "Refit the cap. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "There is oil or creamy scum in the coolant",
+            "steps": [
+              "Do not just change the coolant and carry on. Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "oil-coolant-mixing"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The level is well down and no leak was found",
+            "steps": [
+              "Top up, note the level and the date in the job notes, and check it daily. Compare with the head gasket signs."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "gas-into-coolant"
+            }
+          },
+          {
+            "kind": "method",
+            "title": "The coolant is brown and rusty",
+            "steps": [
+              "It is overdue. Change it and flush with clean water as soon as you have enough coolant."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "drain",
+      "title": "Drain the coolant at the bottom hose",
+      "do": [
+        "Put the clean container under the bottom hose where it joins the radiator.",
+        "Slacken the clip and slide it back along the hose.",
+        "Twist the hose to break its grip on the radiator stub, then ease it off. Do not lever against the radiator stub.",
+        "Let the coolant run into the container. It comes out fast at first.",
+        "Cover the container when it has finished."
+      ],
+      "warning": "Anti-freeze is poisonous and tastes sweet. Animals and children will drink it. Catch all of it, keep the container covered, wash spills away with plenty of water, and never leave it standing open.",
+      "needs": [
+        "bucket"
+      ],
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "Disconnect the bottom hose at the radiator (6).",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "Coolant runs out at the bottom hose into the container, and the expansion tank empties.",
+      "mistake": "Levering the hose off with a screwdriver against the radiator stub. The stub is thin and cracks or bends.",
+      "bushNote": "In the bush, catch the coolant in a clean container even if you plan to change it. If the new coolant runs short, clean old coolant strained through a cloth is better than plain water.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "Put a tub under the bottom of the radiator. Loosen the clip on the big bottom hose and pull the hose off the radiator. The coolant runs out into the tub.",
+          "Tub under. Bottom hose off the radiator. Catch the coolant."
+        ],
+        "breakdown": [
+          "Find the thick hose at the bottom of the radiator.",
+          "Put the container under it.",
+          "Loosen its clip with a screwdriver.",
+          "Slide the clip back along the hose.",
+          "Twist the hose to free it.",
+          "Pull it off and step back.",
+          "Wait until the flow stops."
+        ],
+        "why": "The bottom hose is the lowest point of the radiator, so opening it empties the radiator and most of the engine by gravity. This engine has no drain tap, which is why the manual drains it at the hose."
+      },
+      "stuck": {
+        "ifStop": "The cooling system is empty or part full. Do not start the engine. Refit the bottom hose and both plugs, and fill it, even with plain clean water, before the engine is run at all.",
+        "no-part": [
+          {
+            "kind": "substitute",
+            "title": "No bucket or large container",
+            "for": "bucket",
+            "steps": [
+              "Use any clean container that fits under the hose: a washing-up bowl, a cut-down water container, or several cooking pots used in turn.",
+              "A hollow scraped in the ground and lined with your tarpaulin also works. Bail it into bottles afterwards.",
+              "If you plan to reuse the coolant, the container must be clean."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The hose is stuck to the stub",
+            "steps": [
+              "Twist it back and forth with large pliers gripping the hose over a rag, close to the end.",
+              "Slide a thin, blunt blade between hose and stub and run a little soapy water in.",
+              "Do not cut the hose unless you have another."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "There is an undertray in the way",
+            "steps": [
+              "Some vehicles have a tray under the front. Remove it or its access panel first."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "open-plugs",
+      "title": "Open the thermostat housing plug and the radiator plug",
+      "do": [
+        "When the expansion tank has emptied, unscrew the plug on top of the thermostat housing. This lets air in and helps the engine drain.",
+        "When the flow slows, unscrew the plug on top of the radiator.",
+        "Use a tool that fits the plug properly and turn gently. The plugs are often plastic and the slots chew up easily.",
+        "Look at each plug and its sealing ring. Renew a ring that is flattened, hard or cut.",
+        "Leave both plugs out until the system is refilled."
+      ],
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "The thermostat housing plug (2) comes out first, then the radiator plug (1).",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "Both plugs are out, undamaged, and the last of the coolant has drained.",
+      "mistake": "Forcing a plastic plug with a badly fitting screwdriver. The head breaks up and the plug then cannot be removed or sealed.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "There are two small plugs: one on top of the radiator and one on top of the engine near the top hose. Unscrew both gently. They are plastic and break easily.",
+          "Unscrew the two small top plugs, gently."
+        ],
+        "breakdown": [
+          "Find the plug on the thermostat housing, where the top hose joins the engine.",
+          "Choose a tool that fills the slot or fits the hexagon.",
+          "Unscrew it gently and put it somewhere safe.",
+          "Find the plug on top of the radiator.",
+          "Unscrew it the same way.",
+          "Look at the rubber rings on both."
+        ],
+        "why": "Liquid cannot drain out unless air can get in behind it. The two plugs are at the highest points of the engine and the radiator, so opening them lets each drain fully. They are also the places where air escapes when you refill."
+      },
+      "stuck": {
+        "ifStop": "The cooling system is empty or part full. Do not start the engine. Refit the bottom hose and both plugs, and fill it, even with plain clean water, before the engine is run at all.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A plug will not turn",
+            "steps": [
+              "Stop before the head breaks up. Clean out the slot and try a better-fitting tool with firm downward pressure.",
+              "If it still will not move, leave it in. The system will drain more slowly and you must take extra care to let the air out on refilling: fill slowly and squeeze the top hose repeatedly."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "bush",
+            "title": "A plug has broken or its head is chewed",
+            "steps": [
+              "You carry spare sealing rings but no spare plugs.",
+              "If the plug still screws in and seals, refit it with a new ring and replace it when you can. Brass plugs are sold as an upgrade.",
+              "If it will not seal, wrap the thread with PTFE tape and refit it gently."
+            ],
+            "limits": "A damaged plug sealed with tape may weep. Check it at every stop until a new plug is fitted."
+          }
+        ]
+      }
+    },
+    {
+      "id": "flush",
+      "title": "Flush with clean water if the old coolant was dirty",
+      "do": [
+        "Skip the flush if the old coolant was clean and bright.",
+        "Refit the bottom hose loosely. Fill slowly with clean water through the expansion tank until it shows at the radiator plug hole.",
+        "Take the bottom hose off again and let the water drain into the container.",
+        "Repeat until the water runs clear.",
+        "Do not run the engine during the flush unless the system is completely full with both plugs fitted."
+      ],
+      "checkManual": true,
+      "expect": "Water draining from the bottom hose is clear.",
+      "mistake": "Flushing with dirty or salty water. It leaves behind exactly what you are trying to remove.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "If the old coolant was brown or dirty, rinse the system. Put the bottom hose back on, fill with clean water, then take the hose off and let it run out. Do this until the water comes out clean.",
+          "Dirty coolant? Fill with clean water, drain, repeat until clear."
+        ],
+        "breakdown": [
+          "Push the bottom hose back on by hand.",
+          "Pour clean water into the expansion tank until it reaches the radiator plug hole.",
+          "Pull the bottom hose off and catch the water.",
+          "Look at the water.",
+          "Repeat if it is still coloured or dirty."
+        ],
+        "why": "New coolant mixed with the dregs of worn-out coolant starts life diluted and contaminated. A plain water rinse carries out the loose rust and sludge. This rinse is general practice: the manual procedure only drains and refills."
+      },
+      "stuck": {
+        "ifStop": "The cooling system is empty or part full. Do not start the engine. Refit the bottom hose and both plugs, and fill it, even with plain clean water, before the engine is run at all.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is not enough clean water for a flush",
+            "steps": [
+              "Skip it. A drain and refill with good coolant is still worth doing."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Thick sludge keeps coming out",
+            "steps": [
+              "The system needs a proper chemical flush and probably a radiator clean at a workshop.",
+              "Refill with coolant for now and watch the temperature gauge."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "refit-hose",
+      "title": "Refit the bottom hose",
+      "do": [
+        "Wipe the radiator stub and the inside of the hose end clean.",
+        "Look at the hose end. If it is split or hard, deal with it now.",
+        "Push the hose fully onto the stub, past the raised bead.",
+        "Position the clip behind the bead, not on top of it, and tighten it fully.",
+        "Tug the hose to check it is secure."
+      ],
+      "expect": "The bottom hose is fully on, with its clip tight behind the bead.",
+      "mistake": "Leaving the clip half tight \"for now\". It is forgotten, and the hose comes off on the road.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "Push the big bottom hose back onto the radiator all the way and tighten its clip hard.",
+          "Bottom hose back on. Clip tight."
+        ],
+        "breakdown": [
+          "Wipe the pipe stub on the radiator.",
+          "Push the hose on as far as it will go.",
+          "Slide the clip up to just behind the raised ring on the stub.",
+          "Tighten the clip.",
+          "Pull on the hose to test it."
+        ],
+        "why": "The raised bead on the stub is what stops the hose blowing off under pressure. The clip has to sit behind it to work. On the bead, it only squeezes the hose against a ridge and leaks."
+      },
+      "stuck": {
+        "ifStop": "The cooling system is empty or part full. Do not start the engine. Refit the bottom hose and both plugs, and fill it, even with plain clean water, before the engine is run at all.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The clip is damaged or will not tighten",
+            "steps": [
+              "Fit one of your spare hose clips of the right size."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mix",
+      "title": "Mix the new coolant",
+      "do": [
+        "Mix the anti-freeze and clean water in a clean container before pouring it in: [[coolant-mix]].",
+        "Make enough to fill the system, plus a little spare: [[coolant-capacity]].",
+        "If the anti-freeze is sold ready-mixed, do not add water. Read the label.",
+        "Stir it."
+      ],
+      "needs": [
+        "coolant-full"
+      ],
+      "expect": "A container of evenly mixed coolant, enough to fill the system.",
+      "mistake": "Pouring neat anti-freeze in first and water after. They do not mix properly inside the engine, and the strength is then unknown.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "Mix the new anti-freeze with clean water in a tub before it goes in. The manual gives the proportions. If the bottle says ready to use, do not add water.",
+          "Mix anti-freeze and clean water in a tub first. Check the label."
+        ],
+        "breakdown": [
+          "Read the label on the anti-freeze: concentrate, or ready to use?",
+          "Read the mixing proportion from the manual or your Verified values.",
+          "Measure the anti-freeze into a clean container.",
+          "Add the measured amount of clean water.",
+          "Stir."
+        ],
+        "why": "The proportion matters both ways. Too weak and the corrosion protection and boiling protection are poor. Too strong and it carries heat away less well than the right mixture. Mixing outside the engine is the only way to know the strength."
+      },
+      "stuck": {
+        "ifStop": "The cooling system is empty or part full. Do not start the engine. Refit the bottom hose and both plugs, and fill it, even with plain clean water, before the engine is run at all.",
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "Not enough anti-freeze to fill the system",
+            "for": "coolant-full",
+            "steps": [
+              "If the old coolant was clean, strain it through a clean cloth and put it back, topped up with what new coolant you have.",
+              "If the old coolant is lost or filthy, fill with the cleanest water you can get, plus whatever anti-freeze you have.",
+              "Write in the job notes that the mixture is weak."
+            ],
+            "limits": "Plain or weak coolant boils sooner and does not protect the engine from corrosion. It is acceptable for days to weeks in warm weather, not in frost. Change to the correct mixture at the first place that sells anti-freeze."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "I have nothing to measure with",
+            "steps": [
+              "Use any one container as the measure for both liquids, such as a drinking bottle, and count the fills."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fill",
+      "title": "Fill through the expansion tank until the radiator is full",
+      "do": [
+        "Check both plugs are still out and the bottom hose is tight.",
+        "Pour the coolant slowly into the expansion tank.",
+        "Watch the radiator plug hole. Stop when coolant reaches the top of the radiator, with the level in the expansion tank about the same height.",
+        "Squeeze the top hose several times to help air out, and top up again if the level drops.",
+        "Fit the radiator plug with a sound sealing ring. Tighten it gently: it is plastic."
+      ],
+      "checkManual": true,
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "Fill at the expansion tank (3) until coolant shows at the radiator plug hole (1). The thermostat housing plug (2) stays out for now.",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "Coolant shows at the radiator plug hole, and the radiator plug is fitted.",
+      "mistake": "Pouring fast. Air is trapped in the engine, the system looks full, and the engine then overheats on the first drive.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "Pour the new coolant slowly into the plastic tank. Watch the small hole on top of the radiator. When coolant appears there, stop and screw the radiator plug back in, gently.",
+          "Pour slowly into the tank until coolant shows at the radiator hole. Then fit the radiator plug."
+        ],
+        "breakdown": [
+          "Check the bottom hose clip is tight.",
+          "Pour coolant slowly into the expansion tank.",
+          "Pause every litre or so and squeeze the top hose.",
+          "Watch the open hole on top of the radiator.",
+          "Stop pouring when coolant reaches it.",
+          "Screw the radiator plug in gently by hand, then nip it."
+        ],
+        "why": "The expansion tank sits higher than the engine, so coolant poured there pushes up through the engine and radiator from below and drives the air out of the two open plug holes at the top. Filling slowly gives the air time to escape. This order is the one in the workshop manual, and the manual warns that getting it wrong traps air."
+      },
+      "stuck": {
+        "ifStop": "The cooling system is empty or part full. Do not start the engine. Refit the bottom hose and both plugs, and fill it, even with plain clean water, before the engine is run at all.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The level in the tank rises but nothing shows at the radiator",
+            "steps": [
+              "There is an air lock. Stop pouring.",
+              "Squeeze the top and bottom hoses repeatedly, and wait a few minutes.",
+              "Check the thin bleed hose to the tank is not kinked or blocked.",
+              "Carry on slowly."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "Coolant runs out underneath as fast as it goes in",
+            "steps": [
+              "Stop. Check the bottom hose and its clip, then every other joint you disturbed."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "settle",
+      "title": "Add the settling amount, then fit the last plug and the cap",
+      "do": [
+        "Pour a further measured amount of coolant into the expansion tank and let it settle: [[coolant-settle-topup]].",
+        "Fit the thermostat housing plug with a sound sealing ring. Tighten gently.",
+        "Check the cap seal, then fit the expansion tank cap fully.",
+        "Wipe up all spilt coolant and rinse the area with water."
+      ],
+      "diagram": {
+        "id": "cooling-fill-drain",
+        "caption": "The thermostat housing plug (2) and the expansion tank cap (3) go on last.",
+        "labels": [
+          "Radiator plug, on top of the radiator. Plastic and easily damaged",
+          "Thermostat housing plug, on top of the housing at the front of the cylinder head",
+          "Expansion tank cap. Never open it hot",
+          "Level indicator post inside the expansion tank",
+          "Top hose, from the thermostat housing to the radiator",
+          "Bottom hose at the radiator. Disconnect here to drain",
+          "Radiator fins. The intercooler stands beside the radiator",
+          "Thin bleed hose from the top of the radiator to the expansion tank",
+          "Hose from the bottom of the expansion tank back to the engine"
+        ]
+      },
+      "expect": "Both plugs and the cap are fitted, and the outside of the engine is dry.",
+      "mistake": "Forgetting the thermostat housing plug. Coolant pours out of it as soon as the engine warms.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "Add the extra amount of coolant the manual gives into the tank. Then screw in the plug on top of the engine and put the tank cap on. Wipe up any spills.",
+          "Add the extra coolant. Fit the engine plug. Fit the cap. Wipe up."
+        ],
+        "breakdown": [
+          "Measure the extra amount.",
+          "Pour it into the expansion tank and wait a minute.",
+          "Screw in the thermostat housing plug gently.",
+          "Fit the expansion tank cap until it stops.",
+          "Wipe and rinse any spills."
+        ],
+        "why": "The extra coolant in the tank is the reserve that is drawn into the engine as the last of the air works its way out. Without it the level would drop below the tank outlet on the first run."
+      },
+      "stuck": {
+        "ifStop": "If the system is full, the bottom hose is tight and both plugs and the cap are fitted, the vehicle can be driven. Check the level again when it has cooled.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "A plug weeps after fitting",
+            "steps": [
+              "Take it out, check the sealing ring is seated and not twisted, and fit a new ring from your spares.",
+              "Do not tighten harder. The plug will crack."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "run-check",
+      "title": "Run the engine, let it cool, and check the level",
+      "do": [
+        "Start the engine and let it idle for the time given: [[coolant-idle-time]]. Set the heater to hot.",
+        "Keep clear of the fan and belt. Watch the temperature gauge, and look at the bottom hose, both plugs and every clip for leaks.",
+        "Switch off and let the engine cool completely.",
+        "Open the cap slowly, with a rag over it.",
+        "Check the level against the indicator post in the tank and top up if needed: [[coolant-level]].",
+        "Refit the cap."
+      ],
+      "warning": "Never open the expansion tank cap, the radiator plug or the thermostat housing plug on a hot engine. The system is under pressure and the coolant comes out as scalding spray. Wait until the top hose is cool enough to hold and soft to squeeze.",
+      "checkManual": true,
+      "expect": "No leaks, a normal gauge reading, and the cold level at the top of the indicator post.",
+      "mistake": "Opening the cap straight after the run to check the level. The system is hot and under pressure.",
+      "skipIf": "you are only checking the hoses and the glow plugs, not changing the coolant.",
+      "explain": {
+        "simpler": [
+          "Start the engine and let it tick over for a few minutes while you look for drips. Switch off and wait until it is cold again. Then check the coolant is up to the mark in the tank and add more if not.",
+          "Idle a few minutes. Look for leaks. Let it go cold. Top up to the mark."
+        ],
+        "breakdown": [
+          "Start the engine and leave it idling.",
+          "Look at the bottom hose joint and both plugs.",
+          "Watch the temperature gauge.",
+          "Switch off after the set time.",
+          "Wait until the top hose is cool and soft.",
+          "Open the cap slowly and look at the level.",
+          "Top up to the mark and refit the cap."
+        ],
+        "why": "Running the engine circulates the coolant and carries the remaining air to the expansion tank. As the air leaves, the level falls. That is why the level is checked again cold, and again after the first drive."
+      },
+      "stuck": {
+        "ifStop": "If the system is full, the bottom hose is tight and both plugs and the cap are fitted, the vehicle can be driven. Check the level again when it has cooled.",
+        "unexpected": [
+          {
+            "kind": "stop",
+            "title": "The gauge climbs towards the red at idle",
+            "steps": [
+              "Switch off at once and let it cool fully.",
+              "There is an air lock or the system is not full. When cold, open the cap and both plugs, top up slowly, squeeze the hoses, and refit."
+            ],
+            "unsafe": "An engine run with an air lock overheats locally with no warning from the gauge until it is too late. Overheating is what cracks 300Tdi cylinder heads."
+          },
+          {
+            "kind": "method",
+            "title": "The level has dropped a long way",
+            "steps": [
+              "That is normal once after a refill. Top up cold.",
+              "If it keeps dropping day after day, look for a leak."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The heater blows cold",
+            "steps": [
+              "Air is trapped in the heater. Let the engine cool, top up, and run again. It usually clears in one or two heat cycles."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "glow-supply",
+      "title": "Glow plugs: check that power reaches them",
+      "do": [
+        "This needs a cold engine, so do it before the first start of the day, or after the engine has cooled.",
+        "Find the four glow plugs, low on the cylinder head, joined by a link wire. The feed wire joins the plug nearest the bulkhead, no. 4.",
+        "Clip the test light lead to clean bare metal on the engine.",
+        "Hold the point of the test light on the feed terminal at no. 4 plug.",
+        "Have a helper turn the ignition on, without cranking. Watch at once: the supply lasts only some seconds.",
+        "Note whether the glow plug lamp on the dash lit as well.",
+        "Move the point to the terminal of no. 1 plug, at the front, and repeat."
+      ],
+      "warning": "Glow plugs and their wiring carry a heavy current. A spanner that bridges a live terminal to the engine gets red hot. Take off rings and a metal watch strap, and disconnect the battery before undoing terminals.",
+      "needs": [
+        "test-light"
+      ],
+      "diagram": {
+        "id": "glow-plugs",
+        "caption": "The feed wire joins no. 4 plug (4). The link wire (3) carries power along to no. 1 (1).",
+        "labels": [
+          "No. 1 glow plug, at the front of the engine",
+          "Terminal nut on top of each glow plug",
+          "Link wire joining the four plugs",
+          "Feed wire, joined to no. 4 plug nearest the bulkhead",
+          "Breather valve on the rocker cover. It comes off to reach no. 3 plug",
+          "Injector. Larger than a glow plug, with a steel pipe on top. Leave these alone",
+          "Test light: clip on battery positive, point on the plug terminal",
+          "Battery positive terminal"
+        ]
+      },
+      "expect": "The test light glows brightly for a few seconds at no. 4 and at no. 1 each time the ignition is switched on.",
+      "mistake": "Testing on a warm engine. The timer cuts the heating time short when warm, so a good circuit looks dead.",
+      "explain": {
+        "simpler": [
+          "The glow plugs are small heaters low down on the engine, joined by a wire. Clip the test light to bare metal, touch its point on the plug nearest the back, and have someone turn the key on. The light should come on for a few seconds.",
+          "Test light on the back glow plug. Key on. Light for a few seconds: good."
+        ],
+        "breakdown": [
+          "Find the row of four small nuts with a wire joining them, low on the head.",
+          "Clip the test light lead to bare engine metal.",
+          "Hold the point on the nut nearest the bulkhead.",
+          "Ask a helper to turn the key to the ignition position.",
+          "Watch the test light for the first few seconds.",
+          "Repeat with the point on the nut nearest the front."
+        ],
+        "why": "This splits the circuit in two. Power at no. 4 proves the timer, relay, fuse and feed wire. Power at no. 1 as well proves the link wire and its joints. If both pass, any starting trouble is in the plugs themselves."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been disconnected. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Set the multimeter to DC volts. Black lead on the engine, red lead on the plug terminal.",
+              "Expect close to battery voltage for a few seconds after switching on."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No power at no. 4",
+            "steps": [
+              "The supply is not being switched on. Open Glow plug faults."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "timer-relay"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Power at no. 4 but not at no. 1",
+            "steps": [
+              "The link wire or a terminal between them is broken or corroded."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "feed-wiring"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "glow-each",
+      "title": "Glow plugs: test each plug on its own",
+      "do": [
+        "Disconnect the battery earth lead.",
+        "Undo the terminal nut on each plug and lift the link wire and feed wire clear, so that no plug is joined to another. Keep the nuts and washers in order.",
+        "Tape the end of the feed wire so that it cannot touch metal.",
+        "Reconnect the battery earth lead.",
+        "Clip the test light lead to the battery positive terminal.",
+        "Touch the point of the test light on the top terminal of each plug in turn. A good plug lights the lamp. A dead plug gives no light.",
+        "With a multimeter instead: measure resistance from each plug terminal to the engine and compare the four: [[glow-plug-resistance]].",
+        "Write the result for each plug in the job notes.",
+        "Disconnect the battery again, refit the wires with the feed on no. 4, fit the nuts snugly, and reconnect the battery."
+      ],
+      "warning": "Glow plugs and their wiring carry a heavy current. A spanner that bridges a live terminal to the engine gets red hot. Take off rings and a metal watch strap, and disconnect the battery before undoing terminals.",
+      "checkManual": true,
+      "needs": [
+        "test-light"
+      ],
+      "diagram": {
+        "id": "glow-plugs",
+        "caption": "With the wires off, the test light (7) goes from the battery positive (8) to each plug terminal (2) in turn.",
+        "labels": [
+          "No. 1 glow plug, at the front of the engine",
+          "Terminal nut on top of each glow plug",
+          "Link wire joining the four plugs",
+          "Feed wire, joined to no. 4 plug nearest the bulkhead",
+          "Breather valve on the rocker cover. It comes off to reach no. 3 plug",
+          "Injector. Larger than a glow plug, with a steel pipe on top. Leave these alone",
+          "Test light: clip on battery positive, point on the plug terminal",
+          "Battery positive terminal"
+        ]
+      },
+      "expect": "You know which plugs work. Four lit lamps means four good plugs.",
+      "mistake": "Testing with the link wire still on. Every plug then appears good, because the lamp finds a path through the neighbours.",
+      "bushNote": "In the bush, a dead plug can stay where it is. The engine starts without it in warm weather. Refit the wires and move on.",
+      "explain": {
+        "simpler": [
+          "Take the battery lead off. Unhook the wires from all four glow plugs. Put the battery lead back. Clip the test light to the battery positive and touch its point on top of each plug. Light on means that plug works.",
+          "Wires off the plugs. Test light from battery positive to each plug top. No light: dead plug."
+        ],
+        "breakdown": [
+          "Disconnect the battery earth lead.",
+          "Undo the small nut on each plug and lift the wires off.",
+          "Tape the loose feed wire end.",
+          "Reconnect the battery.",
+          "Clip the test light lead to the battery positive post.",
+          "Touch the point on the first plug. Note light or no light.",
+          "Repeat on the other three.",
+          "Disconnect the battery, refit the wires and nuts, and reconnect."
+        ],
+        "why": "A glow plug is a heating coil between its terminal and its body, and the body is earthed through the head. Current from the battery positive through the test light and a good plug reaches earth and lights the lamp. A burnt-out coil is a break in the circuit. The plugs are wired side by side, so each has to be separated to be tested."
+      },
+      "stuck": {
+        "ifStop": "If glow plug wires are off, tape the loose feed wire so that it cannot touch metal, and reconnect the battery. The engine will start without glow plugs in warm weather.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Leave the battery disconnected.",
+              "Set the multimeter to its lowest resistance range and measure from each plug terminal to bare engine metal.",
+              "A good plug reads very low. A dead plug reads the same as with the leads held apart."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "All four test good but cold starting is still poor",
+            "steps": [
+              "A plug can pass current and still heat weakly. Compare the resistance of the four with the multimeter.",
+              "Then look at the fuel side: open Hard starting and air in the fuel system."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "I cannot reach no. 3 plug terminal",
+            "steps": [
+              "It sits under the breather valve on the rocker cover. See the next step for removing the valve."
+            ]
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "A terminal stud turns or snaps",
+            "steps": [
+              "Stop. That plug can no longer be connected and will need renewing.",
+              "Leave it in the head, and connect the link wire across the remaining plugs."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "glow-replace",
+      "title": "Glow plugs: renew a dead plug",
+      "do": [
+        "Disconnect the battery earth lead.",
+        "For no. 3 plug, remove the bolt holding the breather valve to the rocker cover and lift the valve aside.",
+        "Remove the terminal nut and lift the wire off the plug.",
+        "Clean all dirt from round the plug so that nothing falls into the hole.",
+        "Unscrew the plug with a deep socket, keeping the socket square. If it is tight, stop: see Stuck.",
+        "Clean the seating in the head.",
+        "Put a thin smear of copper grease on the thread of the new plug only, not on its tip.",
+        "Screw it in by hand, then tighten: [[glow-plug-torque]].",
+        "Refit the wires, with the feed wire on no. 4. Refit the breather valve with a new sealing ring: [[breather-valve-bolt-torque]].",
+        "Reconnect the battery."
+      ],
+      "warning": "A glow plug is slender and snaps if forced. If it does not turn with moderate force, stop.",
+      "needs": [
+        "glow-plug",
+        "torque-wrench"
+      ],
+      "diagram": {
+        "id": "glow-plugs",
+        "caption": "The breather valve (5) comes off to reach no. 3 plug. Do not disturb the injectors (6).",
+        "labels": [
+          "No. 1 glow plug, at the front of the engine",
+          "Terminal nut on top of each glow plug",
+          "Link wire joining the four plugs",
+          "Feed wire, joined to no. 4 plug nearest the bulkhead",
+          "Breather valve on the rocker cover. It comes off to reach no. 3 plug",
+          "Injector. Larger than a glow plug, with a steel pipe on top. Leave these alone",
+          "Test light: clip on battery positive, point on the plug terminal",
+          "Battery positive terminal"
+        ]
+      },
+      "expect": "The new plug is in and tight, the wires are back as they were, and the breather valve is refitted.",
+      "mistake": "Forcing a tight plug. It snaps, and the broken tip stays in the cylinder head.",
+      "skipIf": "all four plugs tested good, or you have no new plugs.",
+      "explain": {
+        "simpler": [
+          "Take the battery lead off. Undo the small nut and lift the wire off the dead plug. Unscrew the plug carefully with a long socket. Screw the new one in by hand, then tighten it to the figure. Put the wires back.",
+          "Wire off. Old plug out, gently. New plug in. Wire back on."
+        ],
+        "breakdown": [
+          "Disconnect the battery earth lead.",
+          "Take the nut and wire off the plug.",
+          "Brush and wipe the dirt away from round it.",
+          "Fit a deep socket squarely over the plug.",
+          "Turn anticlockwise with steady, gentle force.",
+          "Lift the old plug out.",
+          "Smear copper grease on the new plug thread.",
+          "Screw it in by hand until it seats.",
+          "Tighten with the torque wrench.",
+          "Refit the wire and nut. Reconnect the battery."
+        ],
+        "why": "Glow plugs sit in the combustion chamber and carbon builds up round the tip, which is what makes old ones tight. The body is slender, so the torque is low and has to be right: too little and it leaks gas, too much and it stretches or snaps. Copper grease on the thread makes the next removal easier. This follows the workshop manual heater plugs procedure."
+      },
+      "stuck": {
+        "ifStop": "If glow plug wires are off, tape the loose feed wire so that it cannot touch metal, and reconnect the battery. The engine will start without glow plugs in warm weather. An open plug hole must be closed before the engine is turned: refit the old plug if you have no new one.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No torque wrench to hand",
+            "for": "torque-wrench",
+            "steps": [
+              "Screw the plug in by hand until it seats, then tighten gently with a short ratchet held near its head, using wrist force only.",
+              "Have it checked with a torque wrench when one is available."
+            ],
+            "checkManual": true
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "The plug is tight and will not unscrew",
+            "steps": [
+              "Stop turning and screw it back to where it was.",
+              "Soak round the thread with penetrating spray and leave it overnight.",
+              "Try again with the engine warm, not hot, working it a little each way.",
+              "If it still will not move, leave it in."
+            ],
+            "unsafe": "A glow plug that snaps leaves its tip in the head, and removing it means taking the cylinder head off. A dead plug left in place does no harm."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new glow plugs",
+            "for": "glow-plug",
+            "steps": [
+              "Glow plugs are on your spares list but are not packed.",
+              "Leave the dead plug in place and refit the wires.",
+              "Start in the warmest part of the day, cranking in short bursts with rests."
+            ],
+            "limits": "No distance limit. Cold starts are slow and smoky until new plugs are fitted. The engine is not harmed."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The new plug looks different from the old one",
+            "steps": [
+              "Compare the thread, the length below the seat and the terminal. If any differ, do not fit it.",
+              "Check the part number: [[glow-plug-part-number]]."
+            ],
+            "checkManual": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "finish",
+      "title": "Clean up, dispose of the old coolant, and log the job",
+      "do": [
+        "Wipe up and rinse away every trace of spilt coolant from the ground and the engine.",
+        "Pour the old coolant into containers with lids. Label them. Take them to a garage or a town for disposal. Do not pour it on the ground or into water.",
+        "Check the tools are all out of the engine bay and the cap and plugs are fitted.",
+        "Record the job in the service log: date, distance, what was changed, the coolant type and mixture.",
+        "Note any hose that needs renewing and any glow plug that tested dead.",
+        "Check the coolant level again, cold, after the first drive and the next morning."
+      ],
+      "warning": "Anti-freeze is poisonous and tastes sweet. Animals and children will drink it. Catch all of it, keep the container covered, wash spills away with plenty of water, and never leave it standing open.",
+      "expect": "Nothing spilt is left behind, the old coolant is sealed in containers, and the job is in the log.",
+      "mistake": "Leaving a tub of old coolant standing while you pack up. Animals find it within minutes.",
+      "explain": {
+        "simpler": [
+          "Wash away any spilt coolant with water. Put the old coolant in bottles with lids and take it away with you. Write down what you did. Check the level again tomorrow morning.",
+          "Rinse spills. Bottle the old coolant. Log the job. Recheck the level tomorrow."
+        ],
+        "breakdown": [
+          "Rinse the ground and the engine where coolant was spilt.",
+          "Pour the old coolant into bottles and close them.",
+          "Mark the bottles clearly as poison.",
+          "Count your tools back into the kit.",
+          "Open the Service log and record the job.",
+          "Next morning, check the level cold."
+        ],
+        "why": "A small amount of anti-freeze is enough to kill a dog, a goat or a child, and it tastes sweet. Logging the date and the mixture means that next time you know how old the coolant is and what type to top up with."
+      },
+      "stuck": {
+        "ifStop": "If the system is full, the bottom hose is tight and both plugs and the cap are fitted, the vehicle can be driven. Check the level again when it has cooled.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "There is nowhere to dispose of the old coolant",
+            "steps": [
+              "Keep it sealed and labelled until you reach a town with a garage.",
+              "Do not store it in drink bottles without marking them clearly."
+            ]
+          },
+          {
+            "kind": "method",
+            "title": "The level keeps dropping over the following days",
+            "steps": [
+              "Look for crust or drips at every joint you disturbed.",
+              "If there is no leak, compare with the head gasket fault."
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "worked": {
+    "checks": [
+      "No drips at the bottom hose, the two plugs or any clip, with the engine warm.",
+      "The temperature gauge sits at its normal place on the first drive.",
+      "The heater blows hot.",
+      "The cold level is at the top of the indicator post the next morning.",
+      "The test light shows power at the glow plugs for a few seconds from cold.",
+      "Each glow plug lights the test lamp on its own, and the engine starts cleanly from cold."
+    ],
+    "ifNot": "A level that keeps falling with no leak, hoses that go hard from cold, or bubbles in the tank point to gas getting into the coolant: open Head gasket failure. A gauge that climbs after a refill means trapped air: let it cool, open the plugs and top up slowly. Poor cold starting with good glow plugs points to the fuel side: open Hard starting and air in the fuel system."
+  },
+  "bush": {
+    "achieves": "Keeps the cooling system safe when a full change is not possible, and gets the engine started with dead glow plugs.",
+    "steps": [
+      "Do the hose, clip and fin checks. They cost nothing and find most problems.",
+      "Top up with the coolant you carry, or with clean water if that runs out.",
+      "If the system has to be drained for a repair, catch the coolant in a clean container, strain it through a cloth and put it back.",
+      "Leave dead glow plugs in place and start in the warmth of the day.",
+      "Write in the job notes what went in, so that the mixture can be corrected later."
+    ],
+    "lastsFor": "Until the coolant can be changed properly at a town.",
+    "risks": [
+      "Old or diluted coolant protects less against corrosion and boiling.",
+      "Plain water must not be relied on where it freezes.",
+      "Dirty water blocks the radiator over time."
+    ],
+    "maxSpeed": "No limit.",
+    "maxDistance": "No limit. Check the level every morning.",
+    "difficulty": 1,
+    "minutes": 30,
+    "parts": [
+      "coolant-topup"
+    ]
+  },
+  "garage": "Please drain, flush and refill the cooling system with the correct anti-freeze mixture, following the manual filling order so that no air is trapped, and renew any doubtful hoses. Please also test the glow plugs and their supply. I carry spare hose clips, radiator plug sealing rings, thermostats and a test light, but not enough coolant for a full change.",
+  "stuck": {
+    "missing-tool": [
+      {
+        "kind": "substitute",
+        "title": "No test light",
+        "for": "test-light",
+        "needs": [
+          "multimeter"
+        ],
+        "steps": [
+          "Use the multimeter: DC volts for the supply test, resistance for the test of each plug."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No torque wrench to hand",
+        "for": "torque-wrench",
+        "steps": [
+          "Only the glow plug and breather valve bolt need one. Tighten gently by feel with a short tool and have them checked later."
+        ],
+        "checkManual": true
+      },
+      {
+        "kind": "substitute",
+        "title": "No bucket or large container",
+        "for": "bucket",
+        "steps": [
+          "Use a washing-up bowl, a cut-down water container, cooking pots in turn, or a hollow in the ground lined with the tarpaulin."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No multimeter",
+        "for": "multimeter",
+        "needs": [
+          "test-light"
+        ],
+        "steps": [
+          "The test light does both glow plug tests. The multimeter only adds a resistance figure to compare."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No screwdriver that fits the hose clips",
+        "for": "screwdriver-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "Most worm-drive clips have a small hexagon head as well as a slot. Use a small socket or spanner.",
+          "For the plastic plugs, do not improvise. Use only a tool that fills the slot or fits the hexagon."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No spanner that fits the glow plug terminal nuts",
+        "for": "spanner-set",
+        "needs": [
+          "socket-set"
+        ],
+        "steps": [
+          "Use a small socket on an extension, turned with the fingers. The nuts are small and need very little force."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No deep socket for a glow plug",
+        "for": "socket-set",
+        "steps": [
+          "Do not use pliers or an open spanner on a glow plug. They slip and bend it.",
+          "Leave the plug in place until the right socket is to hand."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No compressor",
+        "for": "air-compressor",
+        "steps": [
+          "Clear the fins with water poured or gently hosed through from the engine side."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No gloves",
+        "for": "gloves-soft",
+        "steps": [
+          "Work bare-handed and wash your hands with soap and water afterwards, before eating or drinking."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No safety glasses",
+        "for": "safety-glasses",
+        "steps": [
+          "Sunglasses or reading glasses are better than nothing.",
+          "Keep your face away from the cap and plugs as they are opened."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No blue roll",
+        "for": "blue-roll",
+        "steps": [
+          "Use any clean cloth. Wash it out afterwards: coolant on a rag is still poisonous to animals."
+        ]
+      }
+    ],
+    "seized": [
+      {
+        "kind": "method",
+        "title": "A hose clip will not undo",
+        "steps": [
+          "Soak it with penetrating spray. If the screw is chewed, cut the band with side cutters and fit a spare clip."
+        ]
+      },
+      {
+        "kind": "stop",
+        "title": "A glow plug or a plastic plug will not move",
+        "steps": [
+          "Leave it in place. Neither is worth breaking."
+        ],
+        "unsafe": "A snapped glow plug means the cylinder head has to come off. A broken radiator plug leaves the cooling system open."
+      }
+    ],
+    "no-part": [
+      {
+        "kind": "bush",
+        "title": "Not enough anti-freeze",
+        "for": "coolant-full",
+        "steps": [
+          "Do the checks only and leave the coolant in.",
+          "If the system is already drained, refill with strained old coolant or clean water plus what anti-freeze you have."
+        ],
+        "limits": "Weak coolant is temporary. Change to the correct mixture at the first place that sells anti-freeze, and do not rely on it in frost."
+      },
+      {
+        "kind": "bush",
+        "title": "No new glow plugs",
+        "for": "glow-plug",
+        "steps": [
+          "Leave dead plugs in place and start without them in the warmth of the day."
+        ],
+        "limits": "No distance limit. Cold starts are slow and smoky until new plugs are fitted."
+      },
+      {
+        "kind": "bush",
+        "title": "The top-up coolant has run out",
+        "for": "coolant-topup",
+        "steps": [
+          "Top up with the cleanest water you have.",
+          "Write it in the job notes, so that the mixture can be corrected later."
+        ],
+        "limits": "Each top-up with water weakens the mixture. Correct it at the next town, and find out why the level is dropping."
+      },
+      {
+        "kind": "substitute",
+        "title": "No new sealing ring for a plug",
+        "for": "radiator-plug-o-ring",
+        "steps": [
+          "Reuse the old ring if it is soft, round and uncut.",
+          "If it is flattened or hard, add a turn or two of PTFE tape to the plug thread and tighten gently."
+        ]
+      },
+      {
+        "kind": "bush",
+        "title": "No spare hose clip",
+        "for": "hose-clips",
+        "steps": [
+          "Reuse the old clip if its screw still tightens.",
+          "If it will not, bind the joint with two turns of wire twisted tight with pliers, over a strip of tape to protect the hose."
+        ],
+        "limits": "A wired joint is a short-term repair. Check it at every stop and fit a proper clip at the next town."
+      },
+      {
+        "kind": "substitute",
+        "title": "No new sealing ring for the breather valve",
+        "for": "oil-separator-o-ring",
+        "steps": [
+          "Reuse the old ring if it is soft and uncut. Wipe it and its seat clean.",
+          "Check for an oil weep round the valve after the next drive."
+        ]
+      },
+      {
+        "kind": "substitute",
+        "title": "No copper grease",
+        "for": "copper-grease",
+        "steps": [
+          "Fit the new plug with a clean, dry thread and tighten to the figure.",
+          "Do not use ordinary grease. It burns to carbon and makes the plug harder to remove."
+        ],
+        "checkManual": true
+      },
+      {
+        "kind": "substitute",
+        "title": "No electrical tape",
+        "for": "electrical-tape",
+        "steps": [
+          "Wrap the loose feed wire end in a strip of rubber or several layers of masking tape, and tie it clear of all metal with a zip tie."
+        ]
+      }
+    ],
+    "unexpected": [
+      {
+        "kind": "method",
+        "title": "What I find does not match these steps",
+        "steps": [
+          "This vehicle was assembled from a kit and may have parts from different years. The radiator or the thermostat housing may differ.",
+          "Find the highest points of the radiator and of the engine: those are where air has to be let out when filling.",
+          "Compare with the Cooling system section of the workshop manual before going further."
+        ],
+        "checkManual": true
+      },
+      {
+        "kind": "check",
+        "title": "Oil or scum in the coolant",
+        "steps": [
+          "Open Head gasket failure before going further."
+        ],
+        "see": {
+          "fault": "head-gasket",
+          "cause": "oil-coolant-mixing"
+        }
+      }
+    ],
+    "damage": [
+      {
+        "kind": "method",
+        "title": "Coolant has been spilt on the ground",
+        "steps": [
+          "Flood the area with water and cover it with soil.",
+          "Keep animals away until it has soaked in."
+        ]
+      },
+      {
+        "kind": "method",
+        "title": "Coolant in an eye or swallowed",
+        "steps": [
+          "Eye: wash with clean water for ten minutes.",
+          "Swallowed: this is a medical emergency. Get to a hospital and take the container label with you."
+        ]
+      },
+      {
+        "kind": "bush",
+        "title": "A plastic plug has cracked",
+        "steps": [
+          "Refit it with a new sealing ring and PTFE tape on the thread, tightened gently."
+        ],
+        "limits": "Check it at every stop and fit a new plug, preferably brass, at the next opportunity."
+      }
+    ]
+  }
+}

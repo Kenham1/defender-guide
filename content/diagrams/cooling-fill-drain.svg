@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280">
+  <!-- Simplified side view of the cooling system fill and drain points. Original drawing for this guide. Not to scale. Front of the vehicle is on the left. -->
+  <!-- radiator -->
+  <rect class="d-body" x="34" y="72" width="40" height="150" rx="3"/>
+  <path class="d-thin" d="M42 90 H66 M42 106 H66 M42 122 H66 M42 138 H66 M42 154 H66 M42 170 H66 M42 186 H66 M42 202 H66"/>
+  <!-- radiator plug -->
+  <rect class="d-hi" x="48" y="63" width="12" height="9" rx="1"/>
+  <!-- fan -->
+  <ellipse class="d-thin" cx="126" cy="158" rx="5" ry="36"/>
+  <path class="d-thin" d="M131 158 H150"/>
+  <!-- engine -->
+  <rect class="d-body" x="150" y="112" width="118" height="112" rx="4"/>
+  <!-- thermostat housing and plug -->
+  <rect class="d-body" x="150" y="90" width="36" height="22" rx="3"/>
+  <rect class="d-hi" x="162" y="81" width="12" height="9" rx="1"/>
+  <!-- top hose -->
+  <path class="d-line" d="M150 100 C122 100 108 86 74 86"/>
+  <!-- bottom hose -->
+  <path class="d-hi" d="M74 208 C104 208 116 186 150 186"/>
+  <!-- expansion tank, cap, level post -->
+  <rect class="d-body" x="246" y="30" width="52" height="46" rx="4"/>
+  <rect class="d-hi" x="262" y="20" width="20" height="10" rx="2"/>
+  <path class="d-thin" d="M258 76 V52"/>
+  <path class="d-thin" d="M250 54 H294"/>
+  <!-- bleed hose from radiator top to tank -->
+  <path class="d-thin" d="M246 42 C196 42 120 46 70 66"/>
+  <!-- tank hose down to the engine -->
+  <path class="d-thin" d="M282 76 V112"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M38 46 L52 63"/>
+  <path class="d-lead" d="M203 70 L174 84"/>
+  <path class="d-lead" d="M309 20 L282 24"/>
+  <path class="d-lead" d="M309 62 L259 62"/>
+  <path class="d-lead" d="M104 119 L108 93"/>
+  <path class="d-lead" d="M95 237 L82 209"/>
+  <path class="d-lead" d="M26 150 L38 150"/>
+  <path class="d-lead" d="M132 28 L136 47"/>
+  <path class="d-lead" d="M309 98 L283 96"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="30" cy="38" r="11"/><text x="30" y="38">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="212" cy="66" r="11"/><text x="212" y="66">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="320" cy="18" r="11"/><text x="320" y="18">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="320" cy="62" r="11"/><text x="320" y="62">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="102" cy="130" r="11"/><text x="102" y="130">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="100" cy="247" r="11"/><text x="100" y="247">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="15" cy="150" r="11"/><text x="15" y="150">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="130" cy="18" r="11"/><text x="130" y="18">8</text></g>
+  <g class="d-pin" data-pin="9"><circle cx="320" cy="100" r="11"/><text x="320" y="100">9</text></g>
+</svg>

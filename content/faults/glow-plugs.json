@@ -1,0 +1,910 @@
+{
+  "schema": "fault/1",
+  "id": "glow-plugs",
+  "number": 7,
+  "title": "Glow plug faults and cold-start white smoke",
+  "system": "electrical",
+  "summary": "Glow plugs are small electric heaters, one in each cylinder, that warm the air for a few seconds before a cold start. A timer unit switches them on with the ignition and lights a lamp on the dash. When plugs, wiring or timer fail, the engine is slow to start from cold and blows white smoke until it warms up. In warm weather this engine usually starts without them, so the fault often goes unnoticed until a cold morning at altitude.",
+  "vehicleNote": "Glow plugs are on your spares list but are marked as not packed, so a dead plug cannot be renewed on the road. You carry a test light, a multimeter, a fused cable, two spare relays, crimp terminals, copper grease and a sealing ring for the breather valve. This vehicle has no air conditioning, so no. 1 plug is not hidden by a compressor. No. 3 plug sits under the breather valve on the rocker cover.",
+  "keywords": [
+    "glow plugs",
+    "heater plugs",
+    "cold start",
+    "white smoke on starting",
+    "glow plug light",
+    "glow plug relay"
+  ],
+  "safety": [
+    "Glow plugs and their wiring carry a heavy current. A spanner that bridges a live terminal to the engine gets red hot. Take off rings and a metal watch strap, and disconnect the battery before undoing terminals.",
+    "The exhaust manifold and turbo stay hot enough to burn for a long time after the engine stops. Let them cool before reaching in.",
+    "Keep hands, sleeves, rags and tools clear of the fan and the belt whenever the engine is running.",
+    "Glow plug tips get red hot within seconds. Never power a plug that is out of the engine while holding it, and keep fuel and rags away.",
+    "A glow plug is slender and can snap if forced. If one is tight, stop and leave it in.",
+    "Do not spray starting fluid into the intake of this engine. With hot glow plugs it can fire early and damage the engine."
+  ],
+  "causes": [
+    {
+      "id": "plugs-failed",
+      "title": "One or more glow plugs burnt out",
+      "commonness": "very common",
+      "fits": {
+        "hard-start-cold": "hallmark",
+        "white-smoke-cold": "hallmark"
+      },
+      "keywords": [
+        "glow plug burnt out",
+        "heater plug failed",
+        "dead glow plug",
+        "starts on three cylinders",
+        "test glow plugs"
+      ],
+      "why": "Each glow plug has a small heating element in its tip. It heats the air in one cylinder for a few seconds before a cold start. The elements burn out with age, one at a time. With one dead plug the engine starts on three cylinders and picks up the fourth after a few seconds, with a puff of white smoke. With two or more dead it cranks for a long time. In warm weather you may not notice at all.",
+      "quickTest": {
+        "steps": [
+          "Find the four glow plugs: one per cylinder, screwed into the cylinder head below the injectors, each with a small nut on top and a wire linking them in a row. The feed wire from the vehicle joins the plug nearest the bulkhead, no. 4.",
+          "Disconnect the battery earth lead.",
+          "Undo the small nut on each plug and lift the link wire and feed wire clear, so that no plug is joined to another. Keep the nuts and washers safe.",
+          "Reconnect the battery. Clip the test light lead to the battery positive terminal.",
+          "Touch the test light probe on the top terminal of each plug in turn.",
+          "A good plug lights the lamp brightly. A dead plug gives no light.",
+          "With a multimeter instead: measure resistance from each plug terminal to the engine. Compare the four with each other and with the figure: [[glow-plug-resistance]].",
+          "Refit the wires as they were, with the feed wire on no. 4."
+        ],
+        "pass": "All four plugs light the test lamp brightly, or all four read the same low resistance.",
+        "fail": "One or more plugs give no light, or read open circuit or much higher than the others.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 30,
+        "tools": [
+          "test-light",
+          "spanner-set",
+          "multimeter"
+        ],
+        "also": [
+          "Torch"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Gets the engine started with one or more dead glow plugs. You do not carry spare plugs.",
+        "steps": [
+          "Wait for the warmest part of the day, or park in the evening so that the morning sun reaches the bonnet.",
+          "Crank in bursts of about ten seconds, with half a minute of rest between them.",
+          "Press the throttle about a third of the way while cranking.",
+          "Expect white smoke and rough running for the first minute. Hold a fast idle until it smooths out.",
+          "If the starter slows, connect the jump starter rather than running the starter battery flat."
+        ],
+        "lastsFor": "Until the glow plug circuit is repaired. The engine is not harmed by starting without them.",
+        "risks": [
+          "Long cranking overheats the starter motor and flattens the battery.",
+          "Do not spray starting fluid into the intake of this engine. With hot glow plugs it can fire early and damage the engine.",
+          "On a truly cold morning, at altitude, it may not start at all until the day warms up."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "jump-starter"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the dead plugs, and preferably all four, since the others are the same age. Glow plugs are on your spares list but are not packed.",
+        "steps": [
+          "Disconnect the battery.",
+          "No. 3 plug sits under the breather valve on the rocker cover: remove its bolt and lift the valve off first.",
+          "Remove the terminal nut and the wire from each plug.",
+          "Clean round each plug, then unscrew it with a deep socket. Stop if it feels tight: see Stuck.",
+          "Clean the seating. Put a little copper grease on the threads of the new plug.",
+          "Fit and tighten: [[glow-plug-torque]].",
+          "Refit the wires with the feed on no. 4, and the breather valve with a new sealing ring: [[breather-valve-bolt-torque]].",
+          "Reconnect the battery and test."
+        ],
+        "parts": [
+          "glow-plug",
+          "oil-separator-o-ring",
+          "copper-grease"
+        ],
+        "tools": [
+          "socket-set",
+          "spanner-set",
+          "torque-wrench"
+        ],
+        "also": [
+          "A deep socket to fit the glow plug hexagon"
+        ],
+        "garage": "Cold starting is poor with white smoke. Testing shows one or more glow plugs dead. Please renew all four and check the supply to them.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "job": "coolant-glow",
+      "explain": {
+        "simpler": [
+          "Each cylinder has a small heater. Unhook the wires from all four, then test each heater with the test light joined to the battery positive. Light on means the heater works. No light means it is dead.",
+          "Four heaters. Test each one. No light, dead plug."
+        ],
+        "breakdown": [
+          "Disconnect the battery earth lead.",
+          "Find the row of four small nuts with a wire strap joining them, low on the cylinder head.",
+          "Undo each nut and lift the wires away.",
+          "Put the battery lead back on.",
+          "Clip the test light wire to the battery positive post.",
+          "Touch the point of the test light on the top of the first plug.",
+          "Note whether the light comes on.",
+          "Repeat for the other three.",
+          "Disconnect the battery again, refit the wires and nuts, and reconnect."
+        ],
+        "why": "The plugs are wired side by side, so with the link wire on, a test at one plug reads through all of them and a dead one hides behind its neighbours. Separating them is the only way to test each one. The test light passes current through the plug to earth: a burnt-out element is a broken wire, and no current passes."
+      },
+      "stuck": {
+        "ifStop": "If the wires are off, the engine can still be started without glow plugs in warm weather. Tape the loose feed wire so that it cannot touch metal.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Use the multimeter on its resistance range, from each plug terminal to bare metal on the engine.",
+              "A good plug reads very low. A dead plug reads open circuit, the same as with the leads held apart."
+            ]
+          }
+        ],
+        "seized": [
+          {
+            "kind": "stop",
+            "title": "A glow plug is tight and will not unscrew",
+            "steps": [
+              "Stop turning. Screw it back in to where it was.",
+              "Soak round the thread with penetrating spray and leave it overnight. Try again with the engine warm, not hot.",
+              "Work it a little each way. If it still will not come, leave it in."
+            ],
+            "unsafe": "A glow plug that snaps leaves its tip in the cylinder head. Getting it out means removing the head. A dead plug left in place does no harm."
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No new glow plugs",
+            "for": "glow-plug",
+            "steps": [
+              "Leave the dead plugs in place and refit the wires.",
+              "Start the engine without them: see the Bush fix for this cause."
+            ],
+            "limits": "No distance limit. Cold starts are slow and smoky until new plugs are fitted. The engine is not harmed."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "All four plugs test good",
+            "steps": [
+              "The plugs are sound, so check whether power is reaching them."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "feed-wiring"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The smoke carries on after the engine is warm",
+            "steps": [
+              "Glow plugs only matter for the first minute. Smoke from a warm engine has another cause."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "smoke-not-glow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "feed-wiring",
+      "title": "Glow plug feed wire or link wire loose, corroded or broken",
+      "commonness": "common",
+      "fits": {
+        "hard-start-cold": "often",
+        "white-smoke-cold": "often"
+      },
+      "keywords": [
+        "glow plug wire",
+        "glow plug link wire",
+        "corroded glow plug terminal",
+        "loose glow plug wire"
+      ],
+      "why": "One heavy wire brings power to the plug nearest the bulkhead, and a link wire passes it along to the other three. The terminals sit low on a hot, oily engine and corrode or shake loose. A bad joint at the first plug leaves all four cold. A break in the link leaves only the plugs beyond the break cold.",
+      "quickTest": {
+        "steps": [
+          "Find the four glow plugs: one per cylinder, screwed into the cylinder head below the injectors, each with a small nut on top and a wire linking them in a row. The feed wire from the vehicle joins the plug nearest the bulkhead, no. 4.",
+          "Engine stopped. Check each terminal nut is snug and each connector is clean and unbroken. Look for green or white crust and for heat-darkened insulation.",
+          "Clip the test light lead to a clean earth on the engine. Hold the probe on the terminal of the plug furthest from the feed, no. 1.",
+          "Have a helper switch the ignition on. The supply only lasts some seconds, so watch at once.",
+          "If there is no light at no. 1, move the probe to each plug in turn back towards the feed, switching the ignition off and on each time."
+        ],
+        "pass": "The test light comes on brightly at every plug for a few seconds after switching on.",
+        "fail": "The light is missing or dim at some plugs, or at all of them while the feed wire itself is live.",
+        "ifPass": "weakens",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 15,
+        "tools": [
+          "test-light"
+        ],
+        "also": [
+          "A helper for the key",
+          "Torch"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Restores power to the glow plugs with a cleaned or remade joint.",
+        "steps": [
+          "Disconnect the battery earth lead.",
+          "Clean the terminals with sandpaper and refit the nuts snugly. The studs are small: do not force them.",
+          "A broken link can be bridged with wire twisted tightly round the terminals under the nuts. Use the heaviest wire you have, doubled.",
+          "Reconnect the battery and test."
+        ],
+        "lastsFor": "A cleaned joint is a proper repair. A twisted bridge is good until a proper link wire is fitted.",
+        "risks": [
+          "Wire that is too thin gets hot and can melt its insulation. Check it by touch after the first use.",
+          "A loose strand touching the engine short-circuits the supply."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 20,
+        "tools": [
+          "spanner-set",
+          "sandpaper",
+          "wire-strippers"
+        ],
+        "parts": [
+          "wire-thin",
+          "electrical-tape"
+        ]
+      },
+      "workshop": {
+        "summary": "Clean or renew the terminals and the link wire, and make sure the feed wire is on the no. 4 plug.",
+        "steps": [
+          "Disconnect the battery.",
+          "Undo the terminal nuts, clean each terminal and plug top to bright metal, and refit.",
+          "Renew a broken link wire with wire of the same thickness and new ring terminals.",
+          "Reconnect and test at no. 1 plug."
+        ],
+        "parts": [
+          "crimp-rings",
+          "electrical-tape"
+        ],
+        "tools": [
+          "spanner-set",
+          "wire-strippers",
+          "sandpaper"
+        ],
+        "also": [
+          "Heavy wire of the same thickness as the old link wire. The thin wire you carry is too light for this."
+        ],
+        "garage": "Some or all glow plugs are not getting power although the feed is live. Please clean or renew the glow plug terminals and link wire.",
+        "difficulty": 1,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "A wire brings power to the first heater and a strap passes it to the others. Check the nuts are tight and clean. Then use the test light on the last heater in the row with the key on.",
+          "Are the nuts tight and clean? Does the test light glow at the far plug with the key on?"
+        ],
+        "breakdown": [
+          "Find the row of four small nuts low on the cylinder head.",
+          "Look at each for looseness, crust or burnt insulation.",
+          "Clip the test light lead to bare engine metal.",
+          "Hold the point on the plug nearest the front of the engine.",
+          "Ask a helper to turn the key on.",
+          "Watch for the light during the first few seconds."
+        ],
+        "why": "Glow plugs draw a heavy current, so even a slightly poor joint drops the voltage and the plugs run cool. Testing at the plug furthest from the feed proves the whole chain in one go."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Set the multimeter to DC volts, black lead on the engine, red lead on the plug terminal, ignition on.",
+              "Expect close to battery voltage for a few seconds."
+            ]
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "No power at any plug, and none at the feed wire either",
+            "steps": [
+              "The wiring at the plugs is not the fault. The supply is not being switched on."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "timer-relay"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Power reaches every plug but starting is still poor",
+            "steps": [
+              "Test each plug on its own."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "plugs-failed"
+            }
+          }
+        ],
+        "damage": [
+          {
+            "kind": "method",
+            "title": "A terminal stud on a plug has snapped or stripped",
+            "steps": [
+              "That plug can no longer be connected. Leave it in place.",
+              "Join the link wire across to the next plug so that the others still work.",
+              "Renew the plug when you can."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "timer-relay",
+      "title": "Glow plug timer, relay or its supply failed: no power to the plugs",
+      "commonness": "occasional",
+      "fits": {
+        "glow-light": "hallmark",
+        "hard-start-cold": "often",
+        "white-smoke-cold": "often"
+      },
+      "keywords": [
+        "glow plug relay",
+        "glow plug timer",
+        "heater plug control unit",
+        "no power to glow plugs",
+        "glow plug fuse"
+      ],
+      "why": "When the key is turned on, a timer unit switches battery power to the glow plugs for a set time and lights the warning lamp on the dash. If the timer, its relay contacts or its supply fuse fails, the plugs stay cold although nothing is wrong with them. The lamp usually stays dark as well, but not always, because the lamp and the heavy feed are separate outputs.",
+      "quickTest": {
+        "steps": [
+          "Turn the key to the ignition position and watch the glow plug lamp. Note whether it lights and for how long.",
+          "Clip the test light lead to a clean earth on the engine and hold the probe on the feed terminal at no. 4 plug.",
+          "Have a helper switch the ignition on. Watch the test light during the first seconds.",
+          "Listen near the bulkhead for a click as the ignition goes on, and another when the timer drops out.",
+          {
+            "text": "Find the timer unit and its fuse or fusible link, and check the fuse. The location is given in the Fuel system section: Heater plug control unit, and the Electrical section. On a kit-built vehicle it may have been moved.",
+            "checkManual": true
+          }
+        ],
+        "pass": "The test light at the feed terminal lights for several seconds each time the ignition is switched on from cold.",
+        "fail": "No power ever arrives at the feed terminal, with the wire itself undamaged.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 2,
+        "minutes": 20,
+        "tools": [
+          "test-light"
+        ],
+        "also": [
+          "A helper for the key"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Heats the glow plugs by hand for a cold start when the timer has failed.",
+        "steps": [
+          "In warm weather, simply start without them: crank in short bursts with rests.",
+          "In cold weather: take the feed wire off the no. 4 plug and tape its end, so that the dead timer circuit is isolated.",
+          {
+            "text": "Connect the fused cable from the battery positive terminal to the no. 4 plug terminal for a counted time, then take it off: [[glow-time]]. If you have no figure, count ten seconds and no more.",
+            "checkManual": true
+          },
+          "Crank at once.",
+          "Better, wire one of your spare relays with a push switch so that the heavy current is not made and broken by hand. Do this only if you are confident with vehicle wiring.",
+          "Never leave the cable connected."
+        ],
+        "lastsFor": "A few cold starts, until the timer is renewed.",
+        "risks": [
+          "Plugs powered for too long burn out within a minute or so, and you carry no spares.",
+          "The cable carries a heavy current. It sparks when connected and gets warm. Keep it away from fuel and from the battery vents.",
+          "A fuse that is too small will blow at once. A cable with no fuse can start a fire.",
+          "Do not spray starting fluid into the intake of this engine. With hot glow plugs it can fire early and damage the engine."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 2,
+        "minutes": 10,
+        "tools": [
+          "fused-cable",
+          "electrical-tape",
+          "spanner-set"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the glow plug timer unit, or repair its supply.",
+        "steps": [
+          "Check the supply fuse or fusible link and the earth of the timer unit.",
+          {
+            "text": "Check for battery voltage at the timer supply terminal, and for output on the heavy wire to the plugs when the ignition is switched on. Follow the wiring diagram in the Electrical section.",
+            "checkManual": true
+          },
+          "Renew the timer unit if it has supply and earth but gives no output."
+        ],
+        "tools": [
+          "test-light",
+          "multimeter"
+        ],
+        "also": [
+          "A new timer unit, which you do not carry"
+        ],
+        "garage": "No power reaches the glow plugs when the ignition is switched on. Please check the heater plug control unit, its supply and its earth, and renew the unit if needed.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "A timer box switches the heaters on for a few seconds when you turn the key. Put the test light on the wire at the back plug and turn the key. No light means the timer or its fuse is not working.",
+          "Key on. Does power reach the back plug for a few seconds? No: timer or fuse."
+        ],
+        "breakdown": [
+          "Watch the glow plug lamp on the dash as you turn the key on.",
+          "Clip the test light lead to bare engine metal.",
+          "Hold the point on the terminal of the plug nearest the bulkhead.",
+          "Ask a helper to turn the key on.",
+          "Watch the test light for the first few seconds.",
+          "Turn the key off, wait a moment, and repeat once."
+        ],
+        "why": "The plugs take a heavy current, far too much for the ignition switch, so a relay does the switching and a timer limits how long it stays on. If that unit fails, four good plugs sit cold. Testing at the feed terminal splits the circuit in half: everything before that point, or everything after it."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "missing-tool": [
+          {
+            "kind": "substitute",
+            "title": "No test light",
+            "for": "test-light",
+            "needs": [
+              "multimeter"
+            ],
+            "steps": [
+              "Multimeter on DC volts, black lead on the engine, red on the feed terminal, ignition on."
+            ]
+          }
+        ],
+        "no-part": [
+          {
+            "kind": "bush",
+            "title": "No replacement timer unit",
+            "steps": [
+              "Start without glow plugs in warm weather.",
+              "In cold weather, power the plugs by hand for a short count: see the Bush fix for this cause."
+            ],
+            "limits": "Hand-powering is for a few cold starts only, counted carefully each time. Plugs left powered burn out, and you carry no spares."
+          }
+        ],
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The supply only appears for a moment, or not at all, on a warm engine",
+            "steps": [
+              "That can be normal. The timer shortens or skips the heating time when the engine is warm.",
+              "Repeat the test first thing in the morning before deciding."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "Power is reaching the feed terminal",
+            "steps": [
+              "The timer is working. Test the plugs and the link wire."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "plugs-failed"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "lamp-only",
+      "title": "Glow plug warning lamp failed, but the plugs still work",
+      "commonness": "occasional",
+      "fits": {
+        "glow-light": "often"
+      },
+      "keywords": [
+        "glow plug light not working",
+        "glow plug bulb",
+        "no glow light but starts"
+      ],
+      "why": "The lamp on the dash only tells you when to crank. Its bulb, its holder or its wire can fail on its own. If the engine still starts cleanly from cold after a short wait with the key on, the plugs are being heated and only the lamp is missing.",
+      "quickTest": {
+        "steps": [
+          "From cold, turn the key to the ignition position. Note that the lamp does not light.",
+          "Wait a slow count of ten, then crank.",
+          "Note how the engine starts: at once and cleanly, or after long cranking with white smoke.",
+          "If you have the test light, confirm power at the no. 4 plug feed during the first seconds after switching on."
+        ],
+        "pass": "The engine cranks for a long time and smokes, or there is no power at the plugs: the fault is more than the lamp.",
+        "fail": "The engine starts cleanly after the wait, and power reaches the plugs, but the lamp stays dark.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 5,
+        "tools": [
+          "test-light"
+        ]
+      },
+      "fieldFix": "yes",
+      "bush": {
+        "achieves": "Lets you start reliably without the warning lamp.",
+        "steps": [
+          "Turn the key to the ignition position and count slowly to ten before cranking.",
+          "In hot weather a shorter count is enough."
+        ],
+        "lastsFor": "Indefinitely. Renew the bulb when convenient.",
+        "risks": [
+          "With no lamp you will not notice if the timer later fails as well. If cold starts get worse, test for power at the plugs."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 1
+      },
+      "workshop": {
+        "summary": "Renew the warning lamp bulb or repair its holder and wire.",
+        "steps": [
+          {
+            "text": "Remove the warning lamp panel as in the Instruments or Electrical section: Warning lamp assembly.",
+            "checkManual": true
+          },
+          "Renew the bulb, clean the holder contacts, and check the wire from the timer unit."
+        ],
+        "tools": [
+          "screwdriver-set",
+          "test-light"
+        ],
+        "also": [
+          "A bulb of the right type"
+        ],
+        "garage": "The glow plug warning lamp does not light, but the plugs are powered and the engine starts normally. Please renew the bulb or repair the lamp circuit.",
+        "difficulty": 2,
+        "minutes": 30
+      },
+      "explain": {
+        "simpler": [
+          "The little light only tells you how long to wait. If the engine starts well after you wait ten seconds anyway, the heaters are working and only the light is broken.",
+          "No light, but starts fine after a count of ten: just a dead bulb."
+        ],
+        "breakdown": [
+          "Do this on a cold engine.",
+          "Turn the key to where the other dash lamps come on.",
+          "Count slowly to ten.",
+          "Turn the key to start.",
+          "Notice whether it starts quickly and without smoke."
+        ],
+        "why": "The lamp and the plugs are fed by separate outputs of the timer unit. One can fail without the other. The engine tells you the truth: a clean, quick cold start means warm plugs."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "It does not start well after the wait",
+            "steps": [
+              "The lamp is dark because the timer is not working at all. Check for power at the plugs."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "timer-relay"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "The lamp stays on all the time",
+            "steps": [
+              "A lamp that never goes out is a different fault and can burn out the plugs."
+            ],
+            "see": {
+              "fault": "glow-plugs",
+              "cause": "relay-stuck-on"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "relay-stuck-on",
+      "title": "Glow plugs staying powered: timer or relay stuck on",
+      "commonness": "rare",
+      "fits": {
+        "glow-light": "often",
+        "battery-flat": "often",
+        "hard-start-cold": "sometimes"
+      },
+      "keywords": [
+        "glow plugs stay on",
+        "glow plug relay stuck",
+        "glow light stays on",
+        "glow plugs keep burning out"
+      ],
+      "why": "If the relay contacts weld shut, or the timer fails switched on, the plugs are powered all the time the ignition is on, or even with the key out. They draw a heavy current, so the battery goes flat when parked, and the plugs burn out one after another. Repeated plug failures, or new plugs that fail within weeks, point here.",
+      "quickTest": {
+        "steps": [
+          "Start the engine and let it idle for two minutes.",
+          "Keeping clear of the fan and belt, clip the test light to a clean earth and touch the probe on the feed terminal at no. 4 plug.",
+          "The feed should be dead by now.",
+          "Stop the engine, take the key out, and test the feed terminal again.",
+          "Feel the feed wire near the plugs with the engine off for a while. It should be cold."
+        ],
+        "pass": "The feed is dead two minutes after starting, and dead with the key out.",
+        "fail": "The feed is still live after two minutes of running, or live with the key out.",
+        "ifPass": "rulesOut",
+        "ifFail": "confirms",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "test-light"
+        ]
+      },
+      "fieldFix": "temporary",
+      "bush": {
+        "achieves": "Protects the plugs and the battery when the timer is stuck on.",
+        "steps": [
+          "Disconnect the battery earth lead.",
+          "Take the feed wire off the no. 4 plug. Wrap its end thoroughly in tape and tie it clear of metal.",
+          "Reconnect the battery.",
+          "Start without glow plugs: crank in short bursts with rests. In cold weather, power the plugs by hand as in the timer fault."
+        ],
+        "lastsFor": "Indefinitely in warm weather.",
+        "risks": [
+          "The taped wire end is live. If the tape wears through it will short to the engine.",
+          "Cold starts are slow and smoky.",
+          "Do not spray starting fluid into the intake of this engine. With hot glow plugs it can fire early and damage the engine."
+        ],
+        "maxSpeed": "No limit.",
+        "maxDistance": "No limit.",
+        "difficulty": 1,
+        "minutes": 10,
+        "tools": [
+          "spanner-set",
+          "electrical-tape",
+          "zip-ties"
+        ]
+      },
+      "workshop": {
+        "summary": "Renew the glow plug timer unit, then test all four plugs, because some will have been damaged.",
+        "steps": [
+          "Disconnect the feed at once to protect the plugs and the battery.",
+          {
+            "text": "Renew the timer unit. See the Fuel system section: Heater plug control unit.",
+            "checkManual": true
+          },
+          "Test each plug on its own and renew any that have failed."
+        ],
+        "tools": [
+          "test-light",
+          "spanner-set"
+        ],
+        "also": [
+          "A new timer unit, which you do not carry"
+        ],
+        "garage": "The glow plug feed stays live after the engine has started. Please renew the heater plug control unit and test all four plugs.",
+        "difficulty": 2,
+        "minutes": 60
+      },
+      "explain": {
+        "simpler": [
+          "The heaters should switch off soon after the engine starts. Test the wire at the back plug after two minutes of running, and again with the key out. If it is still live, the switch box is stuck on.",
+          "Engine running two minutes: is the glow plug wire still live? It should not be."
+        ],
+        "breakdown": [
+          "Start the engine.",
+          "Wait two minutes.",
+          "Clip the test light lead to bare engine metal, away from the belt.",
+          "Touch the point on the terminal of the plug nearest the bulkhead.",
+          "Note whether the light is on.",
+          "Switch off, take the key out, and test again."
+        ],
+        "why": "A glow plug is made to work for seconds, not minutes. Left on, the element overheats and breaks. The current is also large enough to flatten a battery in a few hours."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "method",
+            "title": "The feed stays live for a short while after starting, then goes dead",
+            "steps": [
+              "That is normal. The timer keeps the plugs on briefly after a cold start to smooth the idle and cut smoke."
+            ]
+          },
+          {
+            "kind": "check",
+            "title": "The feed is dead but the battery still goes flat",
+            "steps": [
+              "The drain is somewhere else. The charging and battery fault is not written yet: check the leisure battery wiring, the solar charger and anything added to the vehicle."
+            ],
+            "see": {
+              "fault": "air-in-fuel",
+              "cause": "slow-cranking"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "smoke-not-glow",
+      "title": "White smoke that carries on when warm: not a glow plug fault",
+      "commonness": "occasional",
+      "fits": {
+        "white-smoke-cold": "sometimes"
+      },
+      "keywords": [
+        "white smoke when warm",
+        "white smoke all the time",
+        "steam from exhaust",
+        "smoke not glow plugs"
+      ],
+      "why": "Glow plugs only help for the first minute. White smoke that is still there when the engine is warm has a different cause. Sweet-smelling steam with a falling coolant level means coolant is getting into a cylinder. Sharp, eye-stinging smoke that smells of raw diesel means fuel is not burning, from late injection timing, a poor injector or air in the fuel.",
+      "quickTest": {
+        "steps": [
+          "Start from cold and time how long the white smoke lasts.",
+          "Once the temperature gauge is at its normal place, look at the exhaust again at idle and at a fast idle.",
+          "Smell the smoke from a safe distance: sweet, or sharp and oily?",
+          "Check the coolant level in the expansion tank, cold, and note it. Check again after a day."
+        ],
+        "pass": "The smoke clears within a minute or two of starting and does not come back.",
+        "fail": "White smoke or steam carries on with the engine warm, or the coolant level is falling.",
+        "ifPass": "rulesOut",
+        "ifFail": "supports",
+        "difficulty": 1,
+        "minutes": 15
+      },
+      "fieldFix": "no",
+      "noSafeBush": "There is no bush fix for this as a glow plug fault. Find which fault it really is and follow the bush option given there.",
+      "workshop": {
+        "summary": "Find the true cause. Coolant loss with steam: test for a head gasket or head fault. Raw diesel smoke: have the injectors and the injection timing checked.",
+        "garage": "White smoke continues with the engine fully warm. Please check for coolant entering a cylinder, and check the injectors and injection timing.",
+        "difficulty": 3,
+        "minutes": 120
+      },
+      "explain": {
+        "simpler": [
+          "Glow plugs only matter when the engine is cold. If it still smokes white when it is warm, look elsewhere. Sweet smell and coolant going down: head gasket. Diesel smell: fuel not burning.",
+          "Still white smoke when warm? Not the glow plugs."
+        ],
+        "breakdown": [
+          "Start the engine cold.",
+          "Watch the exhaust until the smoke stops, and note how long that took.",
+          "Drive or idle until the gauge is at normal.",
+          "Look at the exhaust again.",
+          "Check the coolant level next morning."
+        ],
+        "why": "A cold cylinder cannot light all its fuel, and the unburnt part comes out as white smoke. Once the engine is warm that reason is gone. Whatever is still making white smoke then is either water turning to steam or fuel that is being injected badly or at the wrong time."
+      },
+      "stuck": {
+        "ifStop": "Nothing has been taken apart. The vehicle is as it was.",
+        "unexpected": [
+          {
+            "kind": "check",
+            "title": "Sweet smell, coolant going down",
+            "steps": [
+              "Open Head gasket failure."
+            ],
+            "see": {
+              "fault": "head-gasket",
+              "cause": "coolant-into-cylinder"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "Raw diesel smell, rough running",
+            "steps": [
+              "Open Dribbling injectors and black smoke."
+            ],
+            "see": {
+              "fault": "injectors"
+            }
+          },
+          {
+            "kind": "check",
+            "title": "It began after work on the pump or the timing case",
+            "steps": [
+              "Injection timing that is late gives white smoke and poor starting."
+            ],
+            "see": {
+              "fault": "timing-drive",
+              "cause": "timing-out"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "smoke-clears-warm",
+      "text": "Does the white smoke clear within a minute or two of starting, and stay away once the engine is warm?",
+      "help": "Watch the exhaust from cold until it clears, then look again when the temperature gauge has reached its normal place.",
+      "yes": {
+        "plugs-failed": "supports",
+        "feed-wiring": "supports",
+        "timer-relay": "supports",
+        "smoke-not-glow": "rulesOut"
+      },
+      "no": {
+        "smoke-not-glow": "confirms",
+        "plugs-failed": "weakens",
+        "feed-wiring": "weakens",
+        "timer-relay": "weakens"
+      }
+    },
+    {
+      "id": "glow-lamp-normal",
+      "text": "From cold, does the glow plug lamp come on with the ignition and go out after a few seconds?",
+      "help": "Turn the key to the ignition position without cranking and watch the lamp. On a warm engine it may only flash or not light at all, so check this first thing in the morning.",
+      "yes": {
+        "timer-relay": "weakens",
+        "lamp-only": "rulesOut",
+        "relay-stuck-on": "weakens"
+      },
+      "no": {
+        "timer-relay": "supports",
+        "lamp-only": "supports",
+        "relay-stuck-on": "supports"
+      }
+    },
+    {
+      "id": "power-at-glow-feed",
+      "text": "With a test light on the glow plug feed terminal, does power arrive for a few seconds when the ignition is switched on from cold?",
+      "help": "Clip the test light lead to bare metal on the engine. Hold its point on the terminal of the glow plug nearest the bulkhead, where the feed wire joins. Have a helper switch the ignition on and watch at once.",
+      "yes": {
+        "timer-relay": "rulesOut",
+        "plugs-failed": "supports",
+        "feed-wiring": "supports"
+      },
+      "no": {
+        "timer-relay": "confirms",
+        "lamp-only": "rulesOut"
+      }
+    },
+    {
+      "id": "starts-fine-warm-day",
+      "text": "Does the engine start normally later in the day, once the air and the engine are warm?",
+      "help": "Compare the first start of the morning with a restart in the afternoon.",
+      "yes": {
+        "plugs-failed": "supports",
+        "feed-wiring": "supports",
+        "timer-relay": "supports"
+      },
+      "no": {
+        "plugs-failed": "weakens",
+        "feed-wiring": "weakens",
+        "timer-relay": "weakens"
+      }
+    },
+    {
+      "id": "plugs-keep-failing",
+      "text": "Have glow plugs been renewed before and failed again soon after, or does the battery go flat when parked?",
+      "help": "Check your service log. Plugs normally last for years.",
+      "yes": {
+        "relay-stuck-on": "supports"
+      },
+      "no": {
+        "relay-stuck-on": "weakens"
+      }
+    }
+  ]
+}

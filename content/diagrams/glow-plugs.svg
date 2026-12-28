@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 280">
+  <!-- Simplified side view of the cylinder head showing the four glow plugs and how to test them. Original drawing for this guide. Not to scale. Front of the engine is on the left. -->
+  <!-- rocker cover -->
+  <rect class="d-body" x="54" y="44" width="236" height="38" rx="6"/>
+  <!-- breather valve -->
+  <circle class="d-hi" cx="206" cy="62" r="10"/>
+  <!-- cylinder head -->
+  <rect class="d-body" x="44" y="82" width="256" height="58" rx="3"/>
+  <!-- injectors -->
+  <rect class="d-thin" x="68" y="88" width="14" height="26" rx="2"/>
+  <rect class="d-thin" x="128" y="88" width="14" height="26" rx="2"/>
+  <rect class="d-thin" x="188" y="88" width="14" height="26" rx="2"/>
+  <rect class="d-thin" x="248" y="88" width="14" height="26" rx="2"/>
+  <!-- glow plugs -->
+  <rect class="d-hi" x="72" y="122" width="8" height="20" rx="1"/>
+  <rect class="d-hi" x="132" y="122" width="8" height="20" rx="1"/>
+  <rect class="d-hi" x="192" y="122" width="8" height="20" rx="1"/>
+  <rect class="d-hi" x="252" y="122" width="8" height="20" rx="1"/>
+  <!-- terminal nuts -->
+  <circle class="d-hi" cx="76" cy="146" r="4"/>
+  <circle class="d-hi" cx="136" cy="146" r="4"/>
+  <circle class="d-hi" cx="196" cy="146" r="4"/>
+  <circle class="d-hi" cx="256" cy="146" r="4"/>
+  <!-- link wire -->
+  <path class="d-line" d="M76 153 H256"/>
+  <!-- feed wire -->
+  <path class="d-line" d="M256 153 C284 153 294 168 326 174"/>
+  <!-- battery -->
+  <rect class="d-body" x="44" y="222" width="62" height="40" rx="3"/>
+  <rect class="d-hi" x="54" y="213" width="11" height="9" rx="1"/>
+  <rect class="d-thin" x="85" y="215" width="11" height="7" rx="1"/>
+  <!-- test light: lead, handle, point -->
+  <path class="d-thin" d="M59 213 C60 196 76 188 94 188"/>
+  <rect class="d-body" x="94" y="183" width="34" height="10" rx="4"/>
+  <path class="d-hi" d="M128 188 L135 152"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M36 160 L72 148"/>
+  <path class="d-lead" d="M178 174 L194 150"/>
+  <path class="d-lead" d="M230 171 L230 154"/>
+  <path class="d-lead" d="M300 193 L304 170"/>
+  <path class="d-lead" d="M206 31 L206 52"/>
+  <path class="d-lead" d="M309 101 L262 101"/>
+  <path class="d-lead" d="M146 207 L122 193"/>
+  <path class="d-lead" d="M30 204 L54 215"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="26" cy="164" r="11"/><text x="26" y="164">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="172" cy="183" r="11"/><text x="172" y="183">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="230" cy="182" r="11"/><text x="230" y="182">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="298" cy="204" r="11"/><text x="298" y="204">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="206" cy="20" r="11"/><text x="206" y="20">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="320" cy="101" r="11"/><text x="320" y="101">6</text></g>
+  <g class="d-pin" data-pin="7"><circle cx="155" cy="213" r="11"/><text x="155" y="213">7</text></g>
+  <g class="d-pin" data-pin="8"><circle cx="20" cy="199" r="11"/><text x="20" y="199">8</text></g>
+</svg>
