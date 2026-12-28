@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /*
   Tests for the parts of the guide that make decisions: the content checker,
-  the word matching and the ranking of causes.
+  the word matching, the ranking of causes and the guided walkthrough.
 
   Run from the guide folder:   node tools/test.mjs
   Needs Node.js 18 or newer. No packages to install. Exit code 0 means all passed.
@@ -12,7 +12,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validate, editDistance } from '../js/validate.js';
 import { SCHEMAS } from '../js/schema.js';
-import { buildKnowledgeBase } from '../js/kb.js';
+import { buildKnowledgeBase, checkDiagram, diagramId } from '../js/kb.js';
+import * as run from '../js/jobrun.js';
 import { rank, emptySession, detectSymptoms, tokens, wordsMatch, phraseScore } from '../js/diagnose.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -29,7 +30,8 @@ function equal(actual, expected, message) {
 
 const read = (name) => JSON.parse(readFileSync(join(root, name), 'utf8'));
 const index = read('content/index.json');
-const realFiles = () => index.files.map((name) => ({ name, data: read(name) }));
+const readText = (name) => readFileSync(join(root, name), 'utf8');
+const realFiles = () => index.files.map((name) => (/\.svg$/i.test(name) ? { name, text: readText(name) } : { name, data: read(name) }));
 const { kb, problems } = buildKnowledgeBase(realFiles());
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const session = (extra) => ({ ...emptySession(), ...extra });
@@ -311,6 +313,241 @@ test('ranking is repeatable', () => {
   const a = rank(kb, session({ symptoms: ['cuts-out', 'surging'] }));
   const b = rank(kb, session({ symptoms: ['cuts-out', 'surging'] }));
   equal(keys(a.causes), keys(b.causes));
+});
+
+/* ---------- jobs: the content checker ---------- */
+
+const JOB_FILE = 'content/jobs/fuel-filter-bleed.json';
+const withJob = (change) => {
+  const files = realFiles();
+  const file = files.find((f) => f.name === JOB_FILE);
+  change(file.data);
+  return { files, built: buildKnowledgeBase(files) };
+};
+const jobErrors = (change) => withJob(change).built.problems.filter((p) => p.level === 'error' && p.file === JOB_FILE).map((p) => p.message);
+
+test('the fuel filter job and its drawings load', () => {
+  ok(kb.jobs.has('fuel-filter-bleed'), 'job loaded');
+  ok(kb.diagrams.has('fuel-filter') && kb.diagrams.has('lift-pump'), 'drawings loaded');
+  equal(kb.files.used, kb.files.listed, 'every listed file is used');
+});
+
+test('every job has a review status entry, and none is marked reviewed by the build', () => {
+  for (const job of kb.jobs.values()) {
+    const entry = kb.status.get('job/' + job.id);
+    ok(entry, 'no status entry for ' + job.id);
+    equal(entry.status, 'general knowledge - needs my review');
+  }
+});
+
+test('a job without safety warnings is rejected', () => {
+  ok(jobErrors((job) => { job.safety = []; }).length > 0);
+  ok(jobErrors((job) => { delete job.safety; }).some((m) => /safety/.test(m)));
+});
+
+test('a job needs a bush alternative or "no safe bush option", not neither and not both', () => {
+  ok(jobErrors((job) => { delete job.bush; }).length > 0, 'neither');
+  ok(jobErrors((job) => { job.noSafeBush = 'None.'; }).length > 0, 'both');
+  equal(jobErrors((job) => { delete job.bush; job.noSafeBush = 'None.'; }), []);
+});
+
+test('a step must say what to do, what you should see and what a mistake looks like', () => {
+  for (const field of ['do', 'expect', 'mistake']) {
+    ok(jobErrors((job) => { delete job.steps[0][field]; }).some((m) => m.includes(field)), field);
+  }
+});
+
+test('two steps with the same id are an error', () => {
+  ok(jobErrors((job) => { job.steps[1].id = job.steps[0].id; }).some((m) => /twice/.test(m)));
+});
+
+test('a step that needs a tool the job does not list is an error', () => {
+  ok(jobErrors((job) => { job.steps[0].needs = ['hammer']; }).some((m) => /hammer/.test(m)));
+  ok(jobErrors((job) => { job.tools.push('no-such-tool'); }).some((m) => /no-such-tool/.test(m)));
+});
+
+test('a step that points at a drawing that is not loaded is an error', () => {
+  ok(jobErrors((job) => { job.steps[1].diagram.id = 'no-such-drawing'; }).some((m) => /no-such-drawing/.test(m)));
+});
+
+test('a drawing key with the wrong number of labels is flagged', () => {
+  const { built } = withJob((job) => { job.steps[1].diagram.labels.pop(); });
+  ok(built.problems.some((p) => p.level === 'warning' && p.file === JOB_FILE && /label/.test(p.message)));
+});
+
+test('a figure typed straight into a job step is flagged', () => {
+  const { built } = withJob((job) => { job.steps[0].do.push('Tighten to 25 Nm.'); });
+  ok(built.problems.some((p) => p.level === 'warning' && /25 Nm/.test(p.message)));
+});
+
+test('a broken job file is left out, and faults that link to it still load', () => {
+  const { built } = withJob((job) => { delete job.steps; });
+  ok(!built.kb.jobs.has('fuel-filter-bleed'), 'job left out');
+  ok(built.kb.faults.size === kb.faults.size, 'faults still loaded');
+  ok(built.problems.some((p) => p.level === 'warning' && /not written yet/.test(p.message)), 'link reported as a note');
+});
+
+test('no job step text contains a stored figure', () => {
+  const notes = problems.filter((p) => p.level === 'warning' && p.file === JOB_FILE && /Put it in content\/values.json/.test(p.message));
+  equal(notes.map((p) => p.message), []);
+});
+
+/* ---------- drawings ---------- */
+
+test('a drawing must be an svg with a viewBox', () => {
+  ok(checkDiagram('<p>hello</p>').error);
+  ok(checkDiagram('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>').error, 'no viewBox');
+  ok(!checkDiagram('<?xml version="1.0"?><!-- note --><svg viewBox="0 0 10 10"><path d="M0 0"/></svg>').error);
+});
+
+test('a drawing may not carry scripts, styles, photos or links out', () => {
+  const wrap = (inner) => `<svg viewBox="0 0 10 10">${inner}</svg>`;
+  for (const bad of ['<script>alert(1)</script>', '<style>path{}</style>', '<image href="x.png"/>', '<foreignObject></foreignObject>',
+    '<path onclick="x()" d="M0 0"/>', '<a href="https://example.com"><path d="M0 0"/></a>', '<a href="javascript:x()"></a>']) {
+    ok(checkDiagram(wrap(bad)).error, 'should be refused: ' + bad);
+  }
+});
+
+test('the numbered pins in a drawing are counted', () => {
+  const drawing = checkDiagram('<svg viewBox="0 0 10 10"><g data-pin="2"/><g data-pin="1"/><g data-pin="2"/></svg>');
+  equal(drawing.pins, [1, 2]);
+  equal(diagramId('content/diagrams/fuel-filter.svg'), 'fuel-filter');
+  equal(kb.diagrams.get('fuel-filter').pins, [1, 2, 3, 4, 5, 6]);
+});
+
+test('a broken drawing is reported, and the step that uses it takes the job out', () => {
+  const files = realFiles();
+  files.find((f) => f.name === 'content/diagrams/lift-pump.svg').text = '<svg viewBox="0 0 1 1"><script>1</script></svg>';
+  const built = buildKnowledgeBase(files);
+  ok(built.problems.some((p) => p.level === 'error' && p.file === 'content/diagrams/lift-pump.svg'));
+  ok(!built.kb.jobs.has('fuel-filter-bleed'));
+  ok(built.kb.faults.size === kb.faults.size);
+});
+
+/* ---------- jobs: the walkthrough ---------- */
+
+const job = kb.jobs.get('fuel-filter-bleed');
+const last = job.steps.length - 1;
+
+test('a new job is not started, with nothing ticked', () => {
+  const p = run.normalise(job, null);
+  equal([p.startedAt, p.finishedAt, p.at, p.safetyRead], [null, null, 0, false]);
+  equal(run.counts(job, p), { total: job.steps.length, done: 0, skipped: 0, handled: 0, left: job.steps.length, percent: 0 });
+  equal(run.inProgress(p), false);
+  equal(run.statusLine(job, p), 'Not started');
+});
+
+test('ticking a step counts it, and Next goes to the following step', () => {
+  const p = run.normalise(job, null);
+  run.start(job, p, 1000);
+  run.tick(job, p, 0, 2000);
+  equal(run.stepState(job, p, 0), 'done');
+  equal(run.counts(job, p).done, 1);
+  equal(run.nextTarget(job, 0), 1);
+  equal(run.firstOpen(job, p), 1);
+  equal([p.startedAt, p.updatedAt], [1000, 2000]);
+  ok(run.inProgress(p));
+});
+
+test('after the last step, Next goes to the finish check', () => {
+  equal(run.nextTarget(job, last), 'finish');
+});
+
+test('a step is ticked or skipped, never both, and can be unticked', () => {
+  const p = run.normalise(job, null);
+  run.skip(job, p, 3);
+  equal(run.stepState(job, p, 3), 'skipped');
+  run.tick(job, p, 3);
+  equal(run.stepState(job, p, 3), 'done');
+  equal(run.counts(job, p), { ...run.counts(job, p), done: 1, skipped: 0 });
+  run.skip(job, p, 3);
+  equal([run.counts(job, p).done, run.counts(job, p).skipped], [0, 1]);
+  run.untick(job, p, 3);
+  equal(run.stepState(job, p, 3), 'todo');
+});
+
+test('the place is remembered, and saved progress survives a round trip', () => {
+  const p = run.normalise(job, null);
+  run.start(job, p);
+  run.tick(job, p, 0);
+  run.tick(job, p, 1);
+  run.visit(job, p, 2);
+  const back = run.normalise(job, JSON.parse(JSON.stringify(p)));
+  equal(back.at, 2);
+  equal(run.counts(job, back).done, 2);
+  ok(/^Step 3 of/.test(run.statusLine(job, back)));
+});
+
+test('progress saved for an older version of the job is made safe', () => {
+  const saved = { at: 99, done: { 'make-safe': 1, 'step-that-was-deleted': 1 }, skipped: { 'make-safe': 1 }, worked: { 0: true, 42: true }, stuck: 'nonsense', have: null };
+  const p = run.normalise(job, saved);
+  equal(p.at, last);
+  equal(Object.keys(p.done), ['make-safe']);
+  equal(p.skipped, {});
+  equal(p.worked, { 0: true });
+  equal(p.stuck, []);
+  equal(p.have, {});
+  equal(run.normalise(job, 'rubbish').at, 0);
+});
+
+test('a job is finished only when you say so, and unticking a step reopens it', () => {
+  const p = run.normalise(job, null);
+  run.start(job, p);
+  job.steps.forEach((_, i) => run.tick(job, p, i));
+  ok(run.allHandled(job, p));
+  ok(run.inProgress(p), 'still in progress until Finish');
+  equal(run.statusLine(job, p), 'All steps ticked. Check that it worked');
+  job.worked.checks.forEach((_, i) => run.setWorked(job, p, i, true));
+  equal(run.workedCount(job, p), job.worked.checks.length);
+  run.finish(job, p, 5000);
+  equal(p.finishedAt, 5000);
+  equal(run.inProgress(p), false);
+  run.untick(job, p, 2);
+  equal(p.finishedAt, null);
+});
+
+test('what you have starts from the carried list and your answer for the job wins', () => {
+  const carried = { 'spanner-set': true, 'fuel-filter': true, 'socket-set': false };
+  const carriedOf = (id) => carried[id];
+  const nameOf = (id) => id;
+  const p = run.normalise(job, null);
+  const find = (key) => run.needs(job, p, carriedOf, nameOf).find((row) => row.key === key);
+  equal([find('spanner-set').have, find('spanner-set').from], [true, 'list']);
+  equal(find('socket-set').have, false);
+  equal(find('also:0').have, null, 'not on the list, so not answered yet');
+  run.setHave(p, 'fuel-filter', false);
+  run.setHave(p, 'also:0', true);
+  equal([find('fuel-filter').have, find('fuel-filter').from], [false, 'you']);
+  equal(find('also:0').have, true);
+  run.setHave(p, 'also:0', null);
+  equal(find('also:0').have, null);
+});
+
+test('a step warns about the things it needs that you do not have', () => {
+  const p = run.normalise(job, null);
+  const carriedOf = () => true;
+  const nameOf = (id) => id;
+  const step = job.steps.find((s) => (s.needs || []).includes('fuel-filter'));
+  equal(run.stepMissing(job, p, step, carriedOf, nameOf), []);
+  run.setHave(p, 'fuel-filter', false);
+  equal(run.stepMissing(job, p, step, carriedOf, nameOf).map((row) => row.id), ['fuel-filter']);
+});
+
+test('stuck notes are kept with the step, and empty notes are ignored', () => {
+  const p = run.normalise(job, null);
+  run.addStuckNote(job, p, 5, '   ', 10);
+  equal(p.stuck, []);
+  run.addStuckNote(job, p, 5, '  filter will not unscrew ', 20);
+  equal(p.stuck, [{ step: job.steps[5].id, text: 'filter will not unscrew', at: 20 }]);
+  run.removeStuckNote(p, 20);
+  equal(p.stuck, []);
+});
+
+test('every step of every job has the three things a step must say', () => {
+  for (const j of kb.jobs.values()) {
+    for (const step of j.steps) ok(step.do.length && step.expect && step.mistake, j.id + ' / ' + step.id);
+    ok(j.safety.length && j.worked.checks.length && j.garage, j.id);
+  }
 });
 
 /* ---------- report ---------- */

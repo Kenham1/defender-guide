@@ -7,6 +7,9 @@
     "content/inventory.json",
     "content/status.json",
     "content/faults/air-in-fuel.json",
-    "content/faults/lift-pump.json"
+    "content/faults/lift-pump.json",
+    "content/jobs/fuel-filter-bleed.json",
+    "content/diagrams/fuel-filter.svg",
+    "content/diagrams/lift-pump.svg"
   ]
 }

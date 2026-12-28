@@ -14,9 +14,11 @@
     6. no app file loads anything from another website at run time
     7. no path starts with "/" (that breaks on GitHub Pages sub-folders)
     8. every content file passes its schema, and every cross-reference
-       (symptom ids, tool and part ids, [[figure]] ids, question targets) exists
+       (symptom ids, tool and part ids, [[figure]] ids, question targets,
+       drawings used by job steps) exists
     9. no figure is stored in a content file: every "value" in values.json is empty
-   10. the fault template in docs/ is still valid
+   10. the fault template and the job template in docs/ are still valid
+   11. every fault and job has an entry in content/status.json
 
   Exit code 0 means everything passed.
 */
@@ -137,6 +139,10 @@ else pass('No paths starting with "/"');
 
 // 8, 9 and 10. content schema and cross-references
 function readContent(name) {
+  if (/\.svg$/i.test(name)) {
+    try { return { name, text: readFileSync(join(root, name), 'utf8') }; }
+    catch (e) { return { name, error: 'the file is missing' }; }
+  }
   try { return { name, data: JSON.parse(readFileSync(join(root, name), 'utf8')) }; }
   catch (e) { return { name, error: existsSync(join(root, name)) ? 'this is not valid JSON: ' + e.message : 'the file is missing' }; }
 }
@@ -146,19 +152,24 @@ try {
   const errors = problems.filter((p) => p.level === 'error');
   contentNotes.push(...problems.filter((p) => p.level === 'warning'));
   if (errors.length) fail('Content passes schema and cross-reference checks', errors.map((p) => `${p.file}: ${p.message}`).join(' | '));
-  else pass('Content passes schema and cross-reference checks', `${kb.faults.size} faults, ${kb.symptoms.size} symptoms, ${kb.values.size} figures, ${kb.inventory.size} inventory items`);
+  else pass('Content passes schema and cross-reference checks', `${kb.faults.size} faults, ${kb.jobs.size} jobs, ${kb.diagrams.size} drawings, ${kb.symptoms.size} symptoms, ${kb.values.size} figures, ${kb.inventory.size} inventory items`);
 
   const filled = [...kb.values.values()].filter((v) => v.value !== null && v.value !== undefined);
   if (filled.length) fail('No figures stored in content files', 'these must be null in content/values.json: ' + filled.map((v) => v.id).join(', '));
   else pass('No figures stored in content files', `${kb.values.size} figures, all UNVERIFIED until typed into the app`);
 
-  const templatePath = 'docs/fault-template.json';
-  if (existsSync(join(root, templatePath))) {
+  for (const [label, templatePath] of [['Fault template is valid', 'docs/fault-template.json'], ['Job template is valid', 'docs/job-template.json']]) {
+    if (!existsSync(join(root, templatePath))) { fail(label, templatePath + ' is missing'); continue; }
     const withTemplate = buildKnowledgeBase([...contentFiles.map(readContent), readContent(templatePath)]);
     const templateErrors = withTemplate.problems.filter((p) => p.level === 'error' && p.file === templatePath);
-    if (templateErrors.length) fail('Fault template is valid', templateErrors.map((p) => p.message).join(' | '));
-    else pass('Fault template is valid');
+    if (templateErrors.length) fail(label, templateErrors.map((p) => p.message).join(' | '));
+    else pass(label);
   }
+
+  // every step id and every drawing a job uses is checked by buildKnowledgeBase; here, the review list
+  const unlisted = [...[...kb.faults.keys()].map((id) => 'fault/' + id), ...[...kb.jobs.keys()].map((id) => 'job/' + id)].filter((id) => !kb.status.has(id));
+  if (unlisted.length) fail('Every fault and job is in content/status.json', 'missing: ' + unlisted.join(', '));
+  else pass('Every fault and job is in content/status.json', `${kb.status.size} entries`);
 } catch (e) {
   fail('Content passes schema and cross-reference checks', e.message);
 }

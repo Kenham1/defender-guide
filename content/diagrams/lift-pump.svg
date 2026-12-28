@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220">
+  <!-- Simplified lift pump with its hand priming lever. Original drawing for this guide. Not to scale. -->
+  <!-- side of the engine block -->
+  <path class="d-body" d="M10 16 H96 V204 H10 Z"/>
+  <path class="d-thin" d="M22 40 H84 M22 180 H84"/>
+  <!-- pump flange bolted to the block -->
+  <rect class="d-body" x="96" y="80" width="16" height="72" rx="2"/>
+  <circle class="d-thin" cx="104" cy="90" r="3.5"/>
+  <circle class="d-thin" cx="104" cy="142" r="3.5"/>
+  <!-- fuel pipes -->
+  <path class="d-line" d="M150 60 V30 H304"/>
+  <path class="d-line" d="M188 108 H304"/>
+  <!-- pump body and domed top -->
+  <path class="d-body" d="M124 88 C124 54 178 54 178 88 Z"/>
+  <rect class="d-body" x="112" y="86" width="76" height="62" rx="12"/>
+  <!-- lever, second position and movement arrow -->
+  <path class="d-thin" stroke-dasharray="5 5" d="M138 152 L208 196"/>
+  <path class="d-hi" d="M138 152 L216 170"/>
+  <circle class="d-body" cx="138" cy="152" r="6"/>
+  <path class="d-flow" d="M226 174 A82 82 0 0 1 219 196"/>
+  <path class="d-flow-head" d="M221 166 L233 176 L221 180 Z"/>
+  <path class="d-flow-head" d="M211 193 L225 191 L219 204 Z"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M262 59 V31 M262 81 V107"/>
+  <path class="d-lead" d="M244 153 L220 167"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="150" cy="117" r="11"/><text x="150" y="117">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="254" cy="148" r="11"/><text x="254" y="148">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="262" cy="70" r="11"/><text x="262" y="70">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="53" cy="110" r="11"/><text x="53" y="110">4</text></g>
+</svg>

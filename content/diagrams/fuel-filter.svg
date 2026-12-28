@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 244">
+  <!-- Simplified fuel filter and head. Original drawing for this guide. Not to scale. -->
+  <!-- body panel the head is bolted to -->
+  <path class="d-line" d="M270 26 V122"/>
+  <path class="d-thin" d="M270 38 l12 -10 M270 56 l12 -10 M270 74 l12 -10 M270 92 l12 -10 M270 110 l12 -10"/>
+  <!-- fuel pipes -->
+  <path class="d-line" d="M118 42 C118 24 96 20 18 20"/>
+  <path class="d-line" d="M83 62 H18"/>
+  <circle class="d-body" cx="118" cy="48" r="8"/>
+  <rect class="d-body" x="83" y="55" width="12" height="14" rx="2"/>
+  <!-- mounting bracket -->
+  <rect class="d-body" x="225" y="58" width="45" height="18" rx="2"/>
+  <circle class="d-thin" cx="258" cy="67" r="3.5"/>
+  <!-- filter head -->
+  <rect class="d-body" x="95" y="50" width="130" height="34" rx="6"/>
+  <!-- bleed screw -->
+  <rect class="d-hi" x="176" y="36" width="20" height="14" rx="2"/>
+  <!-- seal -->
+  <rect class="d-body" x="108" y="84" width="104" height="6" rx="3"/>
+  <!-- canister -->
+  <rect class="d-body" x="105" y="90" width="110" height="96" rx="10"/>
+  <path class="d-thin" d="M120 172 V182 M135 172 V182 M150 172 V182 M170 172 V182 M185 172 V182 M200 172 V182"/>
+  <!-- drain tap -->
+  <rect class="d-hi" x="150" y="186" width="20" height="12" rx="2"/>
+  <path class="d-hi" d="M144 198 H176"/>
+  <!-- container underneath -->
+  <path class="d-thin" d="M104 216 L113 238 H207 L216 216"/>
+  <path class="d-thin" d="M160 203 V210"/>
+  <!-- leaders -->
+  <path class="d-lead" d="M213 30 L198 40"/>
+  <path class="d-lead" d="M236 99 L213 88"/>
+  <path class="d-lead" d="M197 203 L172 194"/>
+  <path class="d-lead" d="M40 30 V21 M40 52 V61"/>
+  <!-- pins -->
+  <g class="d-pin" data-pin="1"><circle cx="222" cy="24" r="11"/><text x="222" y="24">1</text></g>
+  <g class="d-pin" data-pin="2"><circle cx="150" cy="67" r="11"/><text x="150" y="67">2</text></g>
+  <g class="d-pin" data-pin="3"><circle cx="160" cy="134" r="11"/><text x="160" y="134">3</text></g>
+  <g class="d-pin" data-pin="4"><circle cx="246" cy="103" r="11"/><text x="246" y="103">4</text></g>
+  <g class="d-pin" data-pin="5"><circle cx="207" cy="207" r="11"/><text x="207" y="207">5</text></g>
+  <g class="d-pin" data-pin="6"><circle cx="40" cy="41" r="11"/><text x="40" y="41">6</text></g>
+</svg>

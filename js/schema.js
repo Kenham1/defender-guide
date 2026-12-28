@@ -141,7 +141,76 @@ const QUESTION = {
   }
 };
 
+/* A drawing shown with a step. "id" is the file name in content/diagrams/ without ".svg".
+   "labels" is the numbered key: label 1 explains pin 1 in the drawing, and so on. */
+const DIAGRAM_REF = {
+  type: 'object',
+  required: ['id', 'caption'],
+  additionalProperties: false,
+  properties: { id: ID, caption: TEXT, labels: TEXT_LIST }
+};
+
+/* One step of a guided job. Shown on its own screen. */
+const JOB_STEP = {
+  type: 'object',
+  required: ['id', 'title', 'do', 'expect', 'mistake'],
+  additionalProperties: false,
+  properties: {
+    id: ID,
+    title: TEXT,
+    do: { type: 'array', minItems: 1, items: TEXT },   // what to do: one short instruction per line
+    expect: TEXT,                                       // what you should see or feel
+    mistake: TEXT,                                      // what a mistake looks like
+    warning: TEXT,                                      // shown in red above the step
+    checkManual: { type: 'boolean' },                   // shows CHECK AGAINST MANUAL
+    needs: ID_LIST,                                     // tools and parts used in this step
+    diagram: DIAGRAM_REF,
+    bushNote: TEXT,                                     // extra line shown in Bush mode
+    skipIf: TEXT                                        // when the step does not apply, e.g. "no sedimenter is fitted"
+  }
+};
+
 export const SCHEMAS = {
+  'job/1': {
+    type: 'object',
+    required: ['schema', 'id', 'title', 'summary', 'system', 'minutes', 'difficulty', 'safety',
+      'tools', 'parts', 'consumables', 'steps', 'worked', 'garage'],
+    oneRequired: ['bush', 'noSafeBush'],
+    additionalProperties: false,
+    properties: {
+      schema: { type: 'string', enum: ['job/1'] },
+      id: ID,
+      number: { type: 'integer', minimum: 1 },
+      title: TEXT,
+      summary: TEXT,
+      system: { type: 'string', enum: SYSTEMS },
+      vehicleNote: TEXT,
+      manual: TEXT,                                     // likely section of the workshop manual
+      minutes: MINUTES,
+      difficulty: DIFFICULTY,
+      safety: { type: 'array', minItems: 1, items: TEXT },
+      tools: ID_LIST,
+      parts: ID_LIST,
+      consumables: ID_LIST,
+      also: TEXT_LIST,                                  // needed, but not on the carried list
+      specialTools: TEXT_LIST,
+      before: TEXT_LIST,                                // things to do or know before step 1
+      steps: { type: 'array', minItems: 1, items: JOB_STEP },
+      worked: {
+        type: 'object',
+        required: ['checks'],
+        additionalProperties: false,
+        properties: {
+          checks: { type: 'array', minItems: 1, items: TEXT },   // how do I know it worked
+          ifNot: TEXT                                            // what to do if a check fails
+        }
+      },
+      bush: BUSH,
+      noSafeBush: TEXT,
+      garage: TEXT
+    }
+  },
+
   'fault/1': {
     type: 'object',
     required: ['schema', 'id', 'title', 'summary', 'system', 'safety', 'causes', 'questions'],
@@ -294,5 +363,5 @@ export const INDEX_SCHEMA = {
   type: 'object',
   required: ['files'],
   additionalProperties: false,
-  properties: { files: { type: 'array', items: { type: 'string', pattern: '^content/.+\\.json$', patternMessage: 'must be a path like content/faults/lift-pump.json' } } }
+  properties: { files: { type: 'array', items: { type: 'string', pattern: '^content/.+\\.(json|svg)$', patternMessage: 'must be a path like content/faults/lift-pump.json or content/diagrams/fuel-filter.svg' } } }
 };

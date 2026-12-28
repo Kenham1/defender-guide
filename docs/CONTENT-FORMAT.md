@@ -25,9 +25,11 @@ old version stays in use.
 | `content/status.json` | `status/1` | Review status of every fault and job. |
 | `content/vehicle.json` | `vehicle/1` | What is fitted to this vehicle. |
 | `content/faults/*.json` | `fault/1` | One fault per file. |
+| `content/jobs/*.json` | `job/1` | One guided job per file. |
+| `content/diagrams/*.svg` | | One line drawing per file, used by job steps. |
 
-Guided jobs (`job/1`) are added in stage 3, and stuck branches and explain-simpler layers
-in stage 4. This document is extended at each stage.
+Stuck branches and explain-simpler layers are added in stage 4. This document is extended
+at each stage.
 
 Any key that starts with `_` (for example `_readme`) is ignored, so you can leave yourself notes.
 
@@ -44,6 +46,12 @@ Any key that starts with `_` (for example `_readme`) is ignored, so you can leav
   (a sentence saying why there is none).
 - Every symptom id, tool id, part id and figure id used in a fault must exist in the matching file.
 - A question must name causes that are in the same fault file.
+- Every job needs at least one safety warning, exactly one of `bush` or `noSafeBush`, at
+  least one step, at least one "how do I know it worked" check, and wording for a garage.
+- Every job step needs `do`, `expect` and `mistake`. Step ids must not repeat within a job.
+- A tool or part named in a step's `needs` must be in the job's own `tools`, `parts` or
+  `consumables` list.
+- A drawing named by a step must be a loaded `.svg` file.
 - If the same question id is used in two faults, the wording must be identical. It is asked once.
 
 ## Adding a fault
@@ -123,3 +131,94 @@ The rules are at the top of `js/diagnose.js`. In short, each cause scores:
 within 60% of the best score are Likely, within 30% Possible, the rest Unlikely. Inside each
 group the easiest, quickest check comes first. The next question asked is the one that would
 move the Likely and Possible causes the most.
+
+## Adding a job
+
+1. Copy `docs/job-template.json` to `content/jobs/your-job.json` and rewrite it.
+2. Add `"content/jobs/your-job.json"` to the list in `content/index.json`.
+3. Add `{ "id": "job/your-job", "status": "general knowledge - needs my review" }` to `content/status.json`.
+4. To link a cause in a fault to the job, give the cause `"job": "your-job"`.
+5. Run the checks, change `VERSION` in `sw.js`, upload.
+
+## Job fields
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `schema` | yes | Always `"job/1"`. |
+| `id` | yes | Used in the address and in `"job"` links from causes. |
+| `number` | no | Position in the job menu. |
+| `title`, `summary` | yes | Shown at the top of the job. |
+| `system` | yes | One of the fixed list, for example `fuel`, `clutch`, `axles`. |
+| `vehicleNote` | no | Anything particular to this vehicle. |
+| `manual` | no | The likely section of the workshop manual. |
+| `minutes`, `difficulty` | yes | Time in minutes, and difficulty from 1 (very easy) to 5 (specialist). |
+| `safety` | yes | List of warnings. They must be ticked as read before Start works. |
+| `tools`, `parts`, `consumables` | yes | Lists of ids from `content/inventory.json`. May be empty lists. |
+| `also` | no | Things needed that are not on the carried list, in plain words. |
+| `specialTools` | no | Special tools, in plain words. |
+| `before` | no | Things to do or know before step 1. |
+| `steps` | yes | The steps, in order. See below. |
+| `worked` | yes | `checks`: the list shown under "How do I know it worked?". `ifNot`: what to do if a check fails. |
+| `bush` or `noSafeBush` | exactly one | The same `bush` block as a cause uses, or a sentence saying why there is none. |
+| `garage` | yes | What to tell a garage if you are not doing the job yourself. |
+
+## Step fields
+
+Each step is shown on a screen of its own.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `id` | yes | Ticks are saved against this id. If you rename it, the tick for that step is lost. |
+| `title` | yes | Short name of the step. |
+| `do` | yes | List of short instructions, one action each. |
+| `expect` | yes | What you should see or feel. |
+| `mistake` | yes | What a mistake looks like. |
+| `warning` | no | Shown in red above the step. |
+| `checkManual` | no | `true` shows CHECK AGAINST MANUAL. Use it on any step you are not sure of. |
+| `needs` | no | Ids of the tools and parts this step uses. The step warns if you said you do not have one. |
+| `diagram` | no | `id` of a drawing, a `caption`, and `labels`: one line of text for each numbered pin. |
+| `bushNote` | no | An extra line shown only in Bush mode. |
+| `skipIf` | no | The end of the sentence "Skip it if ...". Adds a Skip button to the step. |
+
+## Drawings
+
+A drawing is a small `.svg` file in `content/diagrams/`, listed in `content/index.json`.
+Its file name without `.svg` is its id. Draw your own: do not copy pictures from a
+copyrighted manual.
+
+Rules the checker enforces:
+
+- The file starts with `<svg`, has a `viewBox`, and ends with `</svg>`.
+- No `<script>`, `<style>`, `<image>`, `<foreignObject>`, `on...=` attributes or links to
+  other websites. A drawing is lines and shapes only.
+- If a step lists a different number of `labels` than the drawing has pins, a note is shown.
+
+So that a drawing follows the dark and sunlight themes, do not set colours in the file.
+Give each shape one of these classes instead:
+
+| Class | Use |
+| --- | --- |
+| `d-line` | A main outline or a pipe. |
+| `d-body` | A filled solid part. |
+| `d-hi` | The part the step is about. Drawn in the highlight colour. |
+| `d-thin` | Light detail: hatching, a second position, a container. |
+| `d-flow`, `d-flow-head` | An arrow showing movement or flow, and its arrowhead. |
+| `d-lead` | A thin leader line from a pin to the part. |
+| `d-text`, `d-note` | Text inside the drawing. Prefer numbered pins and `labels`. |
+
+A numbered pin is written like this. The number in `data-pin` matches the position of its
+text in the step's `labels` list:
+
+```
+<g class="d-pin" data-pin="1"><circle cx="222" cy="24" r="11"/><text x="222" y="24">1</text></g>
+```
+
+`content/diagrams/fuel-filter.svg` is a short example to copy.
+
+## How job progress is saved
+
+Progress is stored on the device, one record per job: whether the safety warnings were
+ticked, your Have / Don't have answers, the step you were on, the steps ticked and skipped,
+any notes typed on the Stuck screen, the "how do I know it worked" ticks and the finish
+date. If you edit a job later, ticks for steps that no longer exist are dropped and the
+rest are kept.

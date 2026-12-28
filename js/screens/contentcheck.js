@@ -25,6 +25,8 @@ export default {
     const { kb, errors, warnings } = await getContent();
     const faults = [...kb.faults.values()].sort((a, b) => (a.number || 99) - (b.number || 99));
     const needReview = faults.filter((f) => statusOf(kb, 'fault/' + f.id) !== 'reviewed');
+    const jobs = [...kb.jobs.values()].sort((a, b) => (a.number || 99) - (b.number || 99));
+    const jobsNeedReview = jobs.filter((j) => statusOf(kb, 'job/' + j.id) !== 'reviewed');
     const figures = [...kb.values.values()];
 
     const checks = [
@@ -41,15 +43,15 @@ export default {
         detail: warnings.length ? 'Notes do not stop a file being used. They are listed below.' : 'Nothing to tidy up.'
       },
       {
-        level: needReview.length ? 'warn' : 'pass',
-        title: `${needReview.length} of ${faults.length} faults need your review`,
+        level: needReview.length + jobsNeedReview.length ? 'warn' : 'pass',
+        title: `${needReview.length} of ${faults.length} faults and ${jobsNeedReview.length} of ${jobs.length} jobs need your review`,
         detail: 'Every entry starts as "general knowledge - needs my review" until you mark it reviewed in content/status.json.'
       }
     ];
 
     return `
       <h1>Content check</h1>
-      <p class="lede">The faults, symptoms and figures are plain files in the content folder. They are checked every time the guide opens.</p>
+      <p class="lede">The faults, jobs, drawings, symptoms and figures are plain files in the content folder. They are checked every time the guide opens.</p>
       <ul class="checks card">${checks.map(checkRow).join('')}</ul>
 
       ${errors.length ? `<h2>Errors</h2><section class="notice notice-bad">${problemList(errors)}</section>` : ''}
@@ -58,6 +60,8 @@ export default {
       <section class="card">
         <dl class="facts">
           <div><dt>Faults</dt><dd>${faults.length} of 20</dd></div>
+          <div><dt>Jobs</dt><dd>${jobs.length} of 12</dd></div>
+          <div><dt>Drawings</dt><dd>${kb.diagrams.size}</dd></div>
           <div><dt>Symptoms</dt><dd>${kb.symptoms.size}</dd></div>
           <div><dt>Figures</dt><dd>${figures.length}, all UNVERIFIED until you enter them from your manual (stage 7)</dd></div>
           <div><dt>Tools and spares</dt><dd>${kb.inventory.size} items, ${[...kb.inventory.values()].filter((i) => i.carried).length} carried</dd></div>
@@ -71,6 +75,11 @@ export default {
             <p><a href="#/diagnose/fault/${esc(f.id)}">${f.number ? f.number + '. ' : ''}${esc(f.title)}</a></p>
             <p class="hint">${esc(statusOf(kb, 'fault/' + f.id))}${kb.status.get('fault/' + f.id) && kb.status.get('fault/' + f.id).note ? '. ' + esc(kb.status.get('fault/' + f.id).note) : ''}</p>
           </div></li>`).join('') || '<li><div><p>No faults loaded.</p></div></li>'}
+        ${jobs.map((j) => `
+          <li><div>
+            <p><a href="#/jobs/${esc(j.id)}">Job${j.number ? ' ' + j.number : ''}: ${esc(j.title)}</a></p>
+            <p class="hint">${esc(statusOf(kb, 'job/' + j.id))}${kb.status.get('job/' + j.id) && kb.status.get('job/' + j.id).note ? '. ' + esc(kb.status.get('job/' + j.id).note) : ''}</p>
+          </div></li>`).join('')}
       </ul>
 
       <h2>Figures still unverified</h2>

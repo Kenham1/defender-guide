@@ -1,7 +1,10 @@
 import * as db from '../db.js';
-import { esc, icon } from '../ui.js';
+import { esc, icon, formatDate } from '../ui.js';
 import { runChecks, swState, isInstalled, isAppleTouchDevice } from '../offline.js';
 import { getContent } from '../content.js';
+import { allProgress } from '../jobstore.js';
+import { inProgress, statusLine, firstOpen, clampIndex } from '../jobrun.js';
+import { TOTAL_JOBS_PLANNED } from './jobs.js';
 
 const STAGES = [
   'Offline shell: install, offline store, readiness checks',
@@ -12,7 +15,7 @@ const STAGES = [
   'Remaining faults and jobs',
   'Job notes, service log, verified values, backup, job summary'
 ];
-const STAGES_DONE = 2;
+const STAGES_DONE = 3;
 
 function statusCard(result) {
   if (result.offlineReady) {
@@ -102,6 +105,22 @@ export default {
     });
     const content = await getContent();
     const faultCount = content.kb.faults.size;
+    const jobCount = content.kb.jobs.size;
+    const progressMap = await allProgress(content.kb);
+    const active = [...content.kb.jobs.values()]
+      .filter((job) => progressMap.has(job.id) && inProgress(progressMap.get(job.id)))
+      .sort((a, b) => (progressMap.get(b.id).updatedAt || 0) - (progressMap.get(a.id).updatedAt || 0));
+    const resume = active.map((job) => {
+      const progress = progressMap.get(job.id);
+      const open = firstOpen(job, progress);
+      const href = open === -1 ? `#/jobs/${esc(job.id)}/finish` : `#/jobs/${esc(job.id)}/step/${clampIndex(job, progress.at) + 1}`;
+      return `
+        <section class="notice notice-warn">
+          <p class="notice-title">Job in progress: ${esc(job.title)}</p>
+          <p>${esc(statusLine(job, progress, formatDate))}.</p>
+          <a class="btn btn-small" href="${href}">${open === -1 ? 'Check that it worked' : 'Resume'}</a>
+        </section>`;
+    }).join('');
     const modeLine = ctx.state.mode === 'bush'
       ? 'Bush mode is on: minimum-tool temporary fixes are shown first.'
       : 'Workshop mode is on: the full correct repair is shown first.';
@@ -116,6 +135,7 @@ export default {
       </a>
 
       ${notices(ctx, result, content)}
+      ${resume}
 
       <h2>Start</h2>
       <div class="tiles">
@@ -127,7 +147,7 @@ export default {
         <a class="tile" href="#/jobs">
           <span class="tile-icon">${icon('wrench', 28)}</span>
           <span class="tile-title">Do a job</span>
-          <span class="tile-note">Not built yet · stage 3</span>
+          <span class="tile-note">${jobCount} of ${TOTAL_JOBS_PLANNED} jobs loaded</span>
         </a>
       </div>
       <a class="row-link" href="#/vehicle">

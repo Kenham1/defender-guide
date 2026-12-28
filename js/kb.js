@@ -1,7 +1,8 @@
 /*
   Builds the knowledge base from the content files and checks it.
 
-  Input:  a list of { name, data } or { name, error } (one per content file)
+  Input:  a list of { name, data } for .json files, { name, text } for .svg drawings,
+          or { name, error } for a file that could not be read
   Output: { kb, problems }
 
   A file with an ERROR is left out, and the rest of the guide carries on working.
@@ -44,6 +45,35 @@ export function stepText(step) {
   return typeof step === 'string' ? step : step.text;
 }
 
+/* A drawing is put straight into the page, so it must be a plain drawing and nothing else. */
+const SVG_BANNED = [
+  [/<script/i, 'a <script> tag'],
+  [/<style/i, 'a <style> tag (use the d-... classes instead, see docs/CONTENT-FORMAT.md)'],
+  [/<foreignObject/i, 'a <foreignObject> tag'],
+  [/<image/i, 'an <image> tag (no photos or scans inside a drawing)'],
+  [/<iframe|<object|<embed/i, 'an embedded page'],
+  [/\son[a-z]+\s*=/i, 'an on...= attribute'],
+  [/javascript:/i, 'a javascript: link'],
+  [/(?:href|src)\s*=\s*["'](?:https?:)?\/\//i, 'a link to another website']
+];
+
+export function diagramId(fileName) {
+  return fileName.split('/').pop().replace(/\.svg$/i, '');
+}
+
+/* Returns { svg, pins } or { error }. */
+export function checkDiagram(text) {
+  const svg = String(text || '').replace(/<\?xml[\s\S]*?\?>/g, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  if (!/^<svg[\s>]/i.test(svg)) return { error: 'a drawing must start with <svg' };
+  if (!/<\/svg>\s*$/i.test(svg)) return { error: 'a drawing must end with </svg>' };
+  if (!/\sviewBox\s*=/.test(svg.slice(0, svg.indexOf('>') + 1))) return { error: 'the <svg> tag needs a viewBox, or the drawing cannot scale to the screen' };
+  for (const [rule, what] of SVG_BANNED) {
+    if (rule.test(svg)) return { error: `a drawing must not contain ${what}` };
+  }
+  const pins = new Set([...svg.matchAll(/data-pin\s*=\s*["'](\d+)["']/g)].map((m) => Number(m[1])));
+  return { svg, pins: [...pins].sort((a, b) => a - b) };
+}
+
 export function buildKnowledgeBase(files) {
   const problems = [];
   const error = (file, message) => problems.push({ level: 'error', file, message });
@@ -53,6 +83,8 @@ export function buildKnowledgeBase(files) {
     groups: [],
     symptoms: new Map(),
     faults: new Map(),
+    jobs: new Map(),
+    diagrams: new Map(),
     values: new Map(),
     inventory: new Map(),
     inventorySource: '',
@@ -61,9 +93,38 @@ export function buildKnowledgeBase(files) {
     files: { listed: files.length, used: 0 }
   };
 
+  /* Every [[figure]] must exist, and no figure may be typed straight into the text. */
+  const lintText = (node, name) => {
+    eachString(node, (text, path) => {
+      for (const match of text.matchAll(TOKEN)) {
+        if (!kb.values.has(match[1])) error(name, `${path}: [[${match[1]}]] is not in content/values.json`);
+      }
+      const plain = text.replace(TOKEN, '').replace(NOT_PART_NUMBERS, '');
+      for (const { name: what, rule } of FIGURE_RULES) {
+        const hit = plain.match(rule);
+        if (hit) warn(name, `${path}: contains ${what} ("${hit[0]}"). Put it in content/values.json as UNVERIFIED and refer to it as [[its-id]]`);
+      }
+    });
+  };
+  const inInventory = (name, where, label, list) => {
+    for (const itemId of list || []) {
+      if (!kb.inventory.has(itemId)) error(name, `${where}${label} names "${itemId}", which is not in content/inventory.json`);
+    }
+  };
+
   const good = [];
   for (const file of files) {
     if (file.error) { error(file.name, file.error); continue; }
+    if (/\.svg$/i.test(file.name)) {
+      const drawing = checkDiagram(file.text);
+      const id = diagramId(file.name);
+      if (drawing.error) { error(file.name, drawing.error); continue; }
+      if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) { error(file.name, 'the file name must be lower-case letters, numbers and hyphens only, like "fuel-filter.svg"'); continue; }
+      if (kb.diagrams.has(id)) { error(file.name, `another drawing is already called "${id}"`); continue; }
+      kb.diagrams.set(id, { id, file: file.name, svg: drawing.svg, pins: drawing.pins });
+      kb.files.used += 1;
+      continue;
+    }
     const data = file.data;
     const kind = data && typeof data === 'object' ? data.schema : null;
     if (!kind || !SCHEMAS[kind]) {
@@ -172,21 +233,59 @@ export function buildKnowledgeBase(files) {
       }
     }
 
-    eachString(fault, (text, path) => {
-      for (const match of text.matchAll(TOKEN)) {
-        if (!kb.values.has(match[1])) error(name, `${path}: [[${match[1]}]] is not in content/values.json`);
-      }
-      const plain = text.replace(TOKEN, '').replace(NOT_PART_NUMBERS, '');
-      for (const { name: what, rule } of FIGURE_RULES) {
-        const hit = plain.match(rule);
-        if (hit) warn(name, `${path}: contains ${what} ("${hit[0]}"). Put it in content/values.json as UNVERIFIED and refer to it as [[its-id]]`);
-      }
-    });
+    lintText(fault, name);
 
     const errorsAfter = problems.filter((p) => p.level === 'error').length;
     if (errorsAfter > errorsBefore) continue; // leave a broken fault out
     fault.file = name;
     kb.faults.set(fault.id, fault);
+    kb.files.used += 1;
+  }
+
+  /* Pass 2b: jobs, checked against the reference lists and the drawings. */
+  for (const { name, kind, data } of good) {
+    if (kind !== 'job/1') continue;
+    const job = data;
+    const errorsBefore = problems.filter((p) => p.level === 'error').length;
+
+    if (kb.jobs.has(job.id)) { error(name, `job id "${job.id}" is already used by another file`); continue; }
+
+    inInventory(name, '', 'tools', job.tools);
+    inInventory(name, '', 'parts', job.parts);
+    inInventory(name, '', 'consumables', job.consumables);
+    if (job.bush) {
+      inInventory(name, '', 'bush.tools', job.bush.tools);
+      inInventory(name, '', 'bush.parts', job.bush.parts);
+    }
+    const listed = new Set([...job.tools, ...job.parts, ...job.consumables]);
+    const stepIds = new Set();
+    job.steps.forEach((step, i) => {
+      const where = `step ${i + 1} ("${step.id}")`;
+      if (stepIds.has(step.id)) error(name, `${where}: this id is used twice in the file`);
+      stepIds.add(step.id);
+      for (const itemId of step.needs || []) {
+        if (!kb.inventory.has(itemId)) error(name, `${where}: "needs" names "${itemId}", which is not in content/inventory.json`);
+        else if (!listed.has(itemId)) error(name, `${where}: "needs" names "${itemId}", but it is not in the job's tools, parts or consumables list`);
+      }
+      if (step.diagram) {
+        const drawing = kb.diagrams.get(step.diagram.id);
+        if (!drawing) {
+          error(name, `${where}: drawing "${step.diagram.id}" is not loaded. It should be content/diagrams/${step.diagram.id}.svg and be listed in content/index.json`);
+        } else {
+          const labels = (step.diagram.labels || []).length;
+          const highest = drawing.pins.length ? drawing.pins[drawing.pins.length - 1] : 0;
+          if (labels < highest) warn(name, `${where}: the drawing has pins up to ${highest} but only ${labels} ${labels === 1 ? 'label' : 'labels'}`);
+          if (labels > highest) warn(name, `${where}: there are ${labels} labels but the drawing only has pins up to ${highest}`);
+        }
+      }
+    });
+
+    lintText(job, name);
+
+    const errorsAfter = problems.filter((p) => p.level === 'error').length;
+    if (errorsAfter > errorsBefore) continue; // leave a broken job out
+    job.file = name;
+    kb.jobs.set(job.id, job);
     kb.files.used += 1;
   }
 
@@ -196,14 +295,28 @@ export function buildKnowledgeBase(files) {
       if (cause.seeFault && !kb.faults.has(cause.seeFault)) {
         warn(fault.file, `cause "${cause.id}": links to fault "${cause.seeFault}", which is not written yet`);
       }
+      if (cause.job && !kb.jobs.has(cause.job)) {
+        warn(fault.file, `cause "${cause.id}": links to job "${cause.job}", which is not written yet`);
+      }
     }
     if (!kb.status.has('fault/' + fault.id)) {
       warn(fault.file, `no entry for "fault/${fault.id}" in content/status.json. It is treated as "general knowledge - needs my review"`);
     }
   }
+  for (const job of kb.jobs.values()) {
+    if (!kb.status.has('job/' + job.id)) {
+      warn(job.file, `no entry for "job/${job.id}" in content/status.json. It is treated as "general knowledge - needs my review"`);
+    }
+  }
+  const usedDrawings = new Set();
+  for (const job of kb.jobs.values()) for (const step of job.steps) if (step.diagram) usedDrawings.add(step.diagram.id);
+  for (const drawing of kb.diagrams.values()) {
+    if (!usedDrawings.has(drawing.id)) warn(drawing.file, 'this drawing is not used by any job step');
+  }
   for (const id of kb.status.keys()) {
     const [kind, key] = id.split('/');
     if (kind === 'fault' && !kb.faults.has(key)) warn('content/status.json', `"${id}" is listed but no such fault is loaded`);
+    if (kind === 'job' && !kb.jobs.has(key)) warn('content/status.json', `"${id}" is listed but no such job is loaded`);
   }
   if (!kb.symptoms.size) error('content/symptoms.json', 'no symptom list was loaded, so Diagnose cannot work');
 

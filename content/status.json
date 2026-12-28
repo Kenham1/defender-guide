@@ -11,6 +11,11 @@
       "id": "fault/lift-pump",
       "status": "general knowledge - needs my review",
       "note": "Draft written to test the diagnosis engine. Stuck branches and explain-simpler layers are added in stages 4 and 5."
+    },
+    {
+      "id": "job/fuel-filter-bleed",
+      "status": "general knowledge - needs my review",
+      "note": "Draft written to test the guided walkthrough. Based on the workshop manual procedure for the fuel filter and priming. Stuck branches and explain-simpler layers are added in stages 4 and 5."
     }
   ]
 }

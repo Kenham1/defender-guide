@@ -17,6 +17,7 @@ import vehicle from './screens/vehicle.js';
 import help from './screens/help.js';
 import diagnose from './screens/diagnose.js';
 import contentcheck from './screens/contentcheck.js';
+import jobs from './screens/jobs.js';
 import { placeholder } from './screens/placeholder.js';
 
 const STALE_AFTER_DAYS = 21;
@@ -29,15 +30,7 @@ const ROUTES = {
   help,
   diagnose,
   content: contentcheck,
-  jobs: placeholder({
-    title: 'Jobs', tab: 'jobs', stage: 3,
-    summary: 'Pick a job and work through it one step at a time, with Next, Back and Stuck buttons.',
-    points: [
-      'Tools, parts, time, difficulty and safety before step 1',
-      'A "what do you actually have with you?" check',
-      'Progress saved so you can resume later'
-    ]
-  }),
+  jobs,
   notes: placeholder({
     title: 'Job notes', tab: 'notes', stage: 7,
     summary: 'What you have established, what you have ruled out, the tools and parts you have, and the steps done.',

@@ -6,8 +6,10 @@ Land Rover Defender 110 300Tdi (R380, LT230, Salisbury rear axle, Zeus timing ge
 It is a Progressive Web App written in plain HTML, CSS and JavaScript. There is no
 build step, no framework, no account, no API and no network use once it is installed.
 
-Current stage: 1 of 7 (offline shell). Diagnosis, jobs, notes, log, verified values
-and backup arrive in later stages and show as "Not built yet" in the app.
+Current stage: 3 of 7. Built so far: the offline shell, the content checker, the
+diagnosis engine and the guided walkthrough for jobs. Stuck branches, explain-simpler
+layers, the remaining faults and jobs, notes, log, verified values and backup arrive
+in later stages and show as "Not built yet" in the app.
 
 ## Folder structure
 
@@ -29,6 +31,9 @@ defender-guide/
   js/content.js           Loads the content files into the app
   js/values.js            Shows figures as UNVERIFIED or VERIFIED (my manual)
   js/session.js           Saves the diagnosis in progress
+  js/jobrun.js            The guided walkthrough rules: ticking, skipping, resuming, what you have
+  js/jobstore.js          Saves the progress of each job on the device
+  js/render.js            Pieces of screen shared by Diagnose and Jobs (bush block, drawings)
   js/screens/             One file per screen
   content/index.json      List of every content file. Add new files here
   content/vehicle.json    Facts about this vehicle
@@ -37,11 +42,14 @@ defender-guide/
   content/inventory.json  Tools, parts and consumables carried, from your spreadsheet
   content/status.json     Review status of every fault and job
   content/faults/         One file per fault
+  content/jobs/           One file per guided job
+  content/diagrams/       Simple line drawings (.svg) used by job steps
   docs/CONTENT-FORMAT.md  How to write and edit content. Not part of the running app
   docs/fault-template.json  A fault to copy. Not part of the running app
+  docs/job-template.json    A job to copy. Not part of the running app
   icons/                  App icons
   tools/check.mjs         Pre-upload check. Not part of the running app
-  tools/test.mjs          Tests for the checker and the diagnosis engine. Not part of the running app
+  tools/test.mjs          Tests for the checker, the diagnosis engine and the walkthrough. Not part of the running app
   package.json            Lets Node.js run the two tools. Nothing to install
   README.md               This file. Not part of the running app
 ```
@@ -117,11 +125,36 @@ The update test needs a new version to be uploaded. See below.
 7. Close the guide fully, turn on Aeroplane Mode, reopen it. Diagnose should offer to continue.
 8. More, Content check: no errors.
 
+## Guided job test checklist (stage 3)
+
+Do this on the iPhone, from the Home Screen icon, after updating to version 0.3.0.
+
+1. Home: the "Do a job" tile says "1 of 12 jobs loaded".
+2. Jobs: open "Fuel filter, water drain and fuel system bleed".
+3. Tap Start before ticking the safety box. It should refuse and scroll to the warnings.
+4. Tick "I have read these warnings". Under "What do you actually have with you?",
+   tap Don't have on one item.
+5. Tap Start. Step 1 shows on its own, with Back, Stuck and Done at the bottom.
+6. Tap Done, next a few times. The progress bar fills.
+7. On step 2 check the drawing is readable, in the dark theme and in the sunlight theme.
+8. On a step marked "This step may not apply", tap Skip this step.
+9. Tap Back, then Untick this step.
+10. Tap Stuck, type a note, tap Save this note, then go back to the step.
+11. Open a step that uses the item you said you do not have. It should warn you.
+12. Close the guide fully, turn on Aeroplane Mode, reopen it. Home should show
+    "Job in progress" with a Resume button that returns to the step you were on.
+13. Tap All steps: ticked, skipped and open steps are listed, and tapping one opens it.
+14. Go through to the last step. Done leads to "How do I know it worked?".
+15. Tick the checks and tap Finish job. Jobs then shows the finish date.
+16. Open the job again and tap "Do this job again" twice. The ticks clear, and your
+    Have / Don't have answers are kept.
+17. More, Content check: no errors, and the job is listed as needing your review.
+
 ## Edit and publish a change
 
 1. Edit the file on the laptop.
 2. Open `sw.js` and change the VERSION number near the top, for example from
-   `0.2.0` to `0.2.1`. Without this, phones will not notice the change.
+   `0.3.0` to `0.3.1`. Without this, phones will not notice the change.
 3. New content file: list it in `content/index.json`.
    New app file: add it to the SHELL list in `sw.js`.
 4. Optional but recommended, if Node.js is installed: run `node tools/check.mjs`

@@ -1,0 +1,50 @@
+{
+  "schema": "job/1",
+  "id": "example-job",
+  "title": "Example job: copy this file and rewrite it",
+  "system": "fuel",
+  "summary": "One or two plain sentences saying what this job does and when to do it.",
+  "vehicleNote": "Optional. Anything particular to this vehicle.",
+  "manual": "Optional. The likely section of the workshop manual.",
+  "minutes": 30,
+  "difficulty": 2,
+  "safety": [
+    "At least one safety warning. For example: support the vehicle on axle stands and chock the wheels before going underneath."
+  ],
+  "tools": ["spanner-set"],
+  "parts": [],
+  "consumables": ["blue-roll"],
+  "also": ["Something needed that is not on the carried list, for example: a drain tray"],
+  "specialTools": ["Optional. A special tool the job needs, in plain words"],
+  "before": ["Optional. Something to do or know before step 1."],
+  "steps": [
+    {
+      "id": "first-step",
+      "title": "Short name of the step",
+      "do": [
+        "One short instruction per line.",
+        "A second instruction. Tighten to [[stop-solenoid-torque]]."
+      ],
+      "needs": ["spanner-set"],
+      "expect": "What you should see or feel when it has gone right.",
+      "mistake": "What a mistake looks like, and what to do about it.",
+      "warning": "Optional. Shown in red above the step.",
+      "checkManual": true,
+      "bushNote": "Optional. An extra line that is only shown in Bush mode.",
+      "skipIf": "the part is not fitted. Optional: the rest of the sentence 'Skip it if ...'."
+    },
+    {
+      "id": "second-step",
+      "title": "A step can be as small as this",
+      "do": ["Wipe everything dry."],
+      "expect": "It stays dry.",
+      "mistake": "A weep that comes back within a minute."
+    }
+  ],
+  "worked": {
+    "checks": ["One thing you can see for yourself that proves the job worked."],
+    "ifNot": "Optional. What to do if a check fails."
+  },
+  "noSafeBush": "Say why there is no safe improvised version of this job. Or delete this line and write a 'bush' block instead: see docs/CONTENT-FORMAT.md.",
+  "garage": "What to tell a garage if you are not doing the job yourself."
+}

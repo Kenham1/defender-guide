@@ -49,6 +49,28 @@
       "kind": "part number",
       "value": null,
       "manual": "Parts catalogue, fuel injection section. Not in the workshop manual"
+    },
+    {
+      "id": "fuel-filter-part-number",
+      "label": "Fuel filter part number",
+      "kind": "part number",
+      "value": null,
+      "manual": "Parts catalogue, fuel system section. Not in the workshop manual"
+    },
+    {
+      "id": "fuel-filter-tightening",
+      "label": "Fuel filter: how far to tighten after the seal touches",
+      "kind": "specification",
+      "value": null,
+      "manual": "Likely section 19, Fuel system (fuel filter element). Often printed on the filter itself"
+    },
+    {
+      "id": "injection-pump-inlet-banjo-torque",
+      "label": "Injection pump fuel inlet banjo bolt torque",
+      "kind": "torque",
+      "unit": "Nm",
+      "value": null,
+      "manual": "Likely section 19, Fuel system (injection pump), or section 06, Torque values"
     }
   ]
 }

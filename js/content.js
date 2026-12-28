@@ -23,6 +23,7 @@ async function readJson(name) {
   let text = '';
   try {
     text = await response.text();
+    if (/\.svg$/i.test(name)) return { name, text }; // a drawing: checked in js/kb.js
     return { name, data: JSON.parse(text) };
   } catch (e) {
     return { name, error: 'this is not valid JSON: ' + String(e && e.message || e) };

@@ -12,36 +12,17 @@ import { getContent, getUserData, itemInfo } from '../content.js';
 import { rank, usableSymptoms, effectiveSymptoms, causeKey, tokens } from '../diagnose.js';
 import { getSession, saveSession, resetSession, sessionInUse } from '../session.js';
 import { rich } from '../values.js';
-import { statusOf, stepText } from '../kb.js';
+import { statusOf } from '../kb.js';
+import { effort, statusTag, stepsList, haveList, bushBlock } from '../render.js';
 
 const TOTAL_FAULTS_PLANNED = 20;
 const BAND_LABEL = { confirmed: 'Confirmed', likely: 'Likely', possible: 'Possible', unlikely: 'Unlikely' };
-const DIFFICULTY = ['', 'Very easy', 'Easy', 'Moderate', 'Hard', 'Specialist'];
 const FIELD_FIX = {
   yes: 'Yes',
   temporary: 'Temporary fix only',
   no: 'No. Needs a garage'
 };
 const ANSWER_LABEL = { yes: 'Yes', no: 'No', skip: 'Not sure' };
-
-export function minutesText(minutes) {
-  if (!minutes && minutes !== 0) return '';
-  if (minutes < 60) return `about ${minutes} min`;
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return `about ${h} h${m ? ' ' + m + ' min' : ''}`;
-}
-
-function effort(difficulty, minutes) {
-  return [DIFFICULTY[difficulty] || '', minutesText(minutes)].filter(Boolean).join(' · ');
-}
-
-function statusTag(kb, id) {
-  const status = statusOf(kb, id);
-  return status === 'reviewed'
-    ? '<span class="tag tag-ok">Reviewed</span>'
-    : '<span class="tag tag-review">General knowledge - needs my review</span>';
-}
 
 function causeHref(row, go) {
   return `#/diagnose/cause/${encodeURIComponent(row.fault.id)}/${encodeURIComponent(row.cause.id)}${go ? '?go=' + go : ''}`;
@@ -369,62 +350,6 @@ function mountResults(screen, ctx, kb, session) {
 
 /* ---------- view 3: one cause ---------- */
 
-function stepsList(kb, user, steps) {
-  return `<ol class="steps">${steps.map((step) => `
-    <li>${rich(kb, user, stepText(step))}${typeof step === 'object' && step.checkManual ? ' <span class="tag tag-review">Check against manual</span>' : ''}</li>`).join('')}</ol>`;
-}
-
-function haveList(kb, user, ids, extra) {
-  const rows = (ids || []).map((id) => {
-    const item = itemInfo(kb, user, id);
-    const state = !item.known ? 'Not on your list' : item.carried ? `Carried${item.qty > 1 ? ' × ' + item.qty : ''}` : 'Not carried';
-    const number = item.partNumber
-      ? `<span class="have-note">Number on your spares list: <span class="mono">${esc(item.partNumber)}</span>. UNVERIFIED - check the parts catalogue.</span>` : '';
-    const note = item.note ? `<span class="have-note">${esc(item.note)}</span>` : '';
-    return `
-      <li class="have ${item.carried ? 'have-yes' : 'have-no'}">
-        <span class="have-mark" aria-hidden="true">${icon(item.carried ? 'check' : 'x', 18)}</span>
-        <span class="have-body"><span>${esc(item.name)}</span><span class="have-state">${esc(state)}</span>${number}${note}</span>
-      </li>`;
-  });
-  for (const text of extra || []) {
-    rows.push(`
-      <li class="have">
-        <span class="have-mark" aria-hidden="true">${icon('circle-alert', 18)}</span>
-        <span class="have-body"><span>${rich(kb, user, text)}</span><span class="have-state">Not on your list: check you have it</span></span>
-      </li>`);
-  }
-  return rows.length ? `<ul class="have-list">${rows.join('')}</ul>` : '';
-}
-
-function bushBlock(kb, user, cause) {
-  if (!cause.bush) {
-    return `
-      <section class="notice notice-bad">
-        <p class="notice-title">No safe bush option</p>
-        <p>${rich(kb, user, cause.noSafeBush)}</p>
-      </section>`;
-  }
-  const b = cause.bush;
-  const needs = haveList(kb, user, [...(b.tools || []), ...(b.parts || [])], b.also);
-  return `
-    <p class="tag tag-bush">Bush fix · temporary</p>
-    <dl class="facts">
-      <div><dt>What it achieves</dt><dd>${rich(kb, user, b.achieves)}</dd></div>
-      ${b.difficulty || b.minutes ? `<div><dt>Effort</dt><dd>${esc(effort(b.difficulty, b.minutes))}</dd></div>` : ''}
-    </dl>
-    ${needs ? `<h3 class="sub">You need</h3>${needs}` : ''}
-    <h3 class="sub">Steps</h3>
-    ${stepsList(kb, user, b.steps)}
-    <dl class="facts">
-      <div><dt>How long it should last</dt><dd>${rich(kb, user, b.lastsFor)}</dd></div>
-      <div><dt>Maximum safe speed</dt><dd>${rich(kb, user, b.maxSpeed)}</dd></div>
-      <div><dt>Maximum safe distance</dt><dd>${rich(kb, user, b.maxDistance)}</dd></div>
-    </dl>
-    <h3 class="sub">Risks</h3>
-    <ul class="plain-list">${b.risks.map((r) => `<li>${rich(kb, user, r)}</li>`).join('')}</ul>`;
-}
-
 function workshopBlock(kb, user, cause) {
   const w = cause.workshop;
   const needs = haveList(kb, user, [...(w.tools || []), ...(w.parts || [])], [...(w.specialTools || []).map((t) => 'Special tool: ' + t), ...(w.also || [])]);
@@ -536,8 +461,11 @@ function renderCause(kb, user, session, ctx) {
     ${cause.job ? `
       <section class="card">
         <p class="hint">Guided job for this repair</p>
-        <button type="button" class="btn btn-secondary" disabled>Open guided job (stage 3)</button>
-        <p class="hint">One-step-at-a-time walkthroughs are built in stage 3. Until then, use the steps above.</p>
+        ${kb.jobs.has(cause.job)
+          ? `<a class="btn btn-secondary" href="#/jobs/${esc(cause.job)}">Open guided job: ${esc(kb.jobs.get(cause.job).title)}</a>
+             <p class="hint">One step at a time, with tick-off and resume.</p>`
+          : `<button type="button" class="btn btn-secondary" disabled>Guided job not written yet</button>
+             <p class="hint">This job arrives in a later content batch. Until then, use the steps above.</p>`}
       </section>` : ''}
     ${cause.seeFault ? (linked
       ? `<a class="row-link" href="#/diagnose/fault/${esc(linked.id)}"><span><span class="row-label">More on this</span><span class="row-note">${esc(linked.title)}</span></span>${icon('chevron-right', 20)}</a>`
